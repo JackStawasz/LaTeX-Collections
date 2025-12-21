@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{1.9} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+\usepackage{caption}
+
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{}
+\titlespacing*{\section}{0pt}{0pt}{-0.3cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{}
+\titlespacing*{\subsection}{0pt}{0pt}{0cm}
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, CSCI 416 (Homework 1)}
+\vskip 0.3cm
+
+
+\section*{\underline{Skewness}}
+
+\subsection*{\underline{Problem \#1 (Bonus)}}
+$
+\mu(x) = \frac{1}{n}\Sum{i+1}{n} x_i
+\step \mu(ax+b) = \frac{1}{n}\Sum{i+1}{n} \p{ax_i + b}
+= a \p{\frac{1}{n}\Sum{i+1}{n} x_i} + \frac{1}{n}\Sum{i+1}{n} b
+= a\mu(x) + b
+$
+\vspace{0.3cm}
+\\ Let $s$ represent sample skewness
+$
+\\ s(x) = \frac{\frac{1}{n} \Sum{i=1}{n} \p{x_i - \mu}^3}{\sigma^3}
+= \frac{\frac{1}{n} \Sum{i=1}{n} \p{x_i - \mu}^3}{\left(  \frac{1}{n}\Sum{i=1}{n} \p{x_i - \mu}^2 \right)^\frac{3}{2}}
+\xstep{x \rightarrow ax+b}{} s(ax+b) = \frac{\frac{1}{n}\Sum{i=1}{n} \p{ax_i + b - (a\mu + b)}^3}{\left(  \frac{1}{n}\Sum{i=1}{n} \p{ax_i + b - (a\mu + b)}^2 \right)^\frac{3}{2}}
+\\ \step s(ax+b) = \frac{\frac{1}{n} \Sum{i=1}{n} \p{a\p{x_i - \mu} + b - b}^3}{\left(  \frac{1}{n} \Sum{i=1}{n} \p{a\p{x_i - \mu} + b - b}^2 \right)^\frac{3}{2}}
+= \frac{a^3 \cdot \frac{1}{n} \Sum{i=1}{n} \p{x_i - \mu}^3}{\left(  a^2 \cdot \frac{1}{n} \Sum{i=1}{n} \p{x_i - \mu}^2 \right)^\frac{3}{2}}
+= \frac{a^3}{a^3} \frac{\frac{1}{n} \Sum{i=1}{n} \p{x_i - \mu}^3}{\sigma^3}
+%
+\\ \boxed{\therefore s(ax+b) = s(x)}
+$
+
+
+
+\newpage
+\subsection*{\underline{Problem \#2 \& \#3}}
+\begin{figure}[h!]
+    \centering
+    %
+    %
+    %
+    \begin{subfigure}[h!]{0.48\linewidth}
+        \includegraphics[width=\linewidth]{AI & Machine Learning/Resources/BoxCox_lam0.png}
+        \-\vspace{-1cm}
+        \caption{$\lambda = 0$}
+        \label{fig:p2a}
+    \end{subfigure}
+    %
+    \begin{subfigure}[h!]{0.48\linewidth}
+        \includegraphics[width=\linewidth]{AI & Machine Learning/Resources/BoxCox_lam0.1.png}
+        \-\vspace{-1cm}
+        \caption{$\lambda = 0.1$}
+        \label{fig:p2b}
+    \end{subfigure}
+    %
+    \begin{subfigure}[h!]{0.48\linewidth}
+        \includegraphics[width=\linewidth]{AI & Machine Learning/Resources/BoxCox_lam0.2.png}
+        \-\vspace{-1cm}
+        \caption{$\lambda = 0.2$}
+        \label{fig:p2b}
+    \end{subfigure}
+    %
+    \begin{subfigure}[h!]{0.48\linewidth}
+        \includegraphics[width=\linewidth]{AI & Machine Learning/Resources/BoxCox_lam0.3.png}
+        \-\vspace{-1cm}
+        \caption{$\lambda = 0.3$}
+        \label{fig:p2b}
+    \end{subfigure}
+    %
+    \begin{subfigure}[h!]{0.48\linewidth}
+        \includegraphics[width=\linewidth]{AI & Machine Learning/Resources/BoxCox_lam0.4.png}
+        \-\vspace{-1cm}
+        \caption{$\lambda = 0.4$}
+        \label{fig:p2b}
+    \end{subfigure}
+    %
+    \begin{subfigure}[h!]{0.48\linewidth}
+        \includegraphics[width=\linewidth]{AI & Machine Learning/Resources/BoxCox_sklearn.png}
+        \-\vspace{-1cm}
+        \caption{sklearn \texttt{power\_transform}}
+        \label{fig:sklearn_boxcox}
+    \end{subfigure}
+    %
+    %
+    %
+    \-\vspace{-0.2cm}
+    \caption{Skenesses for various values of $\lambda$ in the Box Cox transformation $x \,\rightarrow\, \frac{x^{\lambda} - 1}{\lambda}$. The skewness is shown to decrease for small $\lambda$s. For problem \#3, the sklearn transformation is shown in Fig.~\ref{fig:sklearn_boxcox}. Note that sklearn standardized the distribution to have mean = 0 and standard deviation = 1 while the manual Box Cox implementation did not do so.}
+    \label{fig:p2}
+\end{figure}
+
+
+
+
+\newpage
+\section*{\underline{Linear Regression}}
+
+\subsection*{\underline{Problem \#2}}
+\begin{figure}[h!]
+    \centering
+    %
+    %
+    %
+    \begin{subfigure}[h!]{0.48\linewidth}
+        \includegraphics[width=\linewidth]{AI & Machine Learning/Resources/steep_descent.png}
+        \-\vspace{-1cm}
+        \caption{Steepest Descent}
+        \label{fig:p2a}
+    \end{subfigure}
+    %
+    \begin{subfigure}[h!]{0.48\linewidth}
+        \includegraphics[width=\linewidth]{AI & Machine Learning/Resources/newton_method.png}
+        \-\vspace{-1cm}
+        \caption{Newton's Method}
+        \label{fig:p2b}
+    \end{subfigure}
+    %
+    %
+    %
+    \-\vspace{-0.2cm}
+    \caption{Plotted line fits for two linear regression models.}
+    \label{fig:p2}
+\end{figure}
+
+
+\subsection*{\underline{Part a \& b)}} \vspace{-0.2cm}
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|ccc|}
+\hline
+Method & Iteration Count & Log-Likelihood Evaluations & Gradient Evaluations \\
+\hline
+Steepest Descent & 999 & 1000 & 1000 \\
+Newton's Method & 7 & 9 & 8 \\
+\hline
+\end{tabular}
+\caption{Runtime metrics between two linear regression models. Note that the steepest descent always reached the \texttt{max\_iteration} count set by the program.}
+\label{tab:2a}
+\end{table}
+
+
+
+\subsection*{\underline{Part c)}}
+\begin{Explain}
+Steepest Descent Description: the algorithm ``wobbled" back and forth in decreasing increments of change. Eventually, the wobbles became so small they were imperceivable with the naked eye. However, this did not stop the algorithm from continuing to iterate indefinitely until reaching the maximum iteration limit.
+\end{Explain}
+
+
+\subsection*{\underline{Part d)}}
+\begin{Explain}
+Newton's Method Description: the algorithm rapidly converged to its final result near instantaneously.
+\end{Explain}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

@@ -1,0 +1,315 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.6} % Array/Matrix row spacing
+\usepackage{multirow}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{}
+\titlespacing*{\section}{0pt}{0pt}{-0.3cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.3cm}
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 303 (Homework 5)}
+\vskip 0.6cm
+
+\section*{\underline{Problem 1}}
+Note: the coriolis force $\vec{F}_{cor} \propto \dot{\vec{r}} \times \vec{\Omega}$ has no effect due to the $xy$ plane constraint.
+$
+\\ m\ddot{\vec{r}} = \vec{F}_g + \vec{F}_{cf}
+= m\vec{g}_0 + m\p{\p{\vec{\Omega} \times \vec{r}} \times \vec{\Omega}}
+\step \ddot{\vec{r}} = -g\hat{y}
++ \p{ \p{
+\begin{Mx}{c} 0 \\ \Omega \\ 0 \end{Mx}
+\times \begin{Mx}{c} x \\ y \\ 0 \end{Mx}
+}
+\times \begin{Mx}{c} 0 \\ \Omega \\ 0 \end{Mx}
+}
+%
+\\ \step \ddot{\vec{r}} = \begin{Mx}{c} 0 \\ -g \\ 0 \end{Mx}
++ \p{ \p{
+\begin{Mx}{c} \Omega \cdot 0 - 0 \cdot y \\
+-\p{0 \cdot 0 - 0 \cdot x} \\
+0 \cdot y - \Omega \cdot x \end{Mx}
+}
+\times \begin{Mx}{c} 0 \\ \Omega \\ 0 \end{Mx}
+}
+= \begin{Mx}{c}
+0 - \Omega \cdot (-\Omega x) \\ -g \\ 0
+\end{Mx}
+\step \left\{ \begin{array}{c}
+\ddot{x} = \Omega^2 x \\
+\ddot{y} = -g
+\end{array} \right.
+%
+\\ \step \boxed{
+\left\{ \begin{array}{c}
+x = Ae^{\Omega x} + Be^{-\Omega x} \\
+y = y_0 + v_{0,y}t - \frac{1}{2}gt^2
+\end{array} \right.
+}
+%
+%
+\begin{array}{l}
+\hstep \text{mass flung exponentially to the left or right due to } \vec{F}_{cf} \\
+\hstep \text{purely vertical free fall}
+\end{array}
+$
+
+
+
+
+
+
+
+\section*{\underline{Problem 2}}
+$
+\vec{R}_{CM} = \frac{1}{M} \Int{}{} \vec{r} \,dm
+= \frac{1}{M} \Int{}{} r_z \hat{z} \rho \,dV
+= \frac{\rho}{M} \Int{0}{2\pi} \Int{0}{\frac{\pi}{2}} \Int{0}{R} r \,\p{r^2 \sin(\theta) \,dr \,d\theta \,d\phi} \hat{z}
+\\ \step z_{CM} = \frac{\rho}{M} \Int{0}{2\pi} d\phi \Int{0}{\frac{\pi}{2}} \cos(\theta)\sin(\theta) \,d\theta \Int{0}{R} r^3 \,dr
+= \frac{2\pi \p{\frac{3M}{2\pi R^3}}}{M}  \p{\frac{1}{2}\sin^2(\theta)}\Big|_0^\frac{\pi}{2} \p{\frac{r^4}{4}}\Big|_0^R
+\\ \step \vec{R}_{CM} = \frac{3}{R^3}  \frac{1}{2}\p{\sin^2\p{\frac{\pi}{2}} - \sin^2(0)} \frac{R^4}{4}
+\step \boxed{   \vec{R}_{CM} = \frac{3}{8} R \hat{z}   }
+$
+
+
+
+
+
+
+
+\section*{\underline{Problem 3}}
+$
+\vec{R}_{CM} = \frac{1}{M} \Int{}{} \vec{r} \,dm
+= \frac{1}{M} \Int{}{} r_z \hat{z} \rho \,dV
+= \frac{\rho}{M} \Int{0}{2\pi} \Int{0}{\frac{\pi}{2}} \Int{a}{b} r \,\p{r^2 \sin(\theta) \,dr \,d\theta \,d\phi} \hat{z}
+\\ \hstep z_{CM} = \frac{\rho}{M} \Int{0}{2\pi} d\phi \Int{0}{\frac{\pi}{2}} \cos(\theta)\sin(\theta) \,d\theta \Int{a}{b} r^3 \,dr
+= \frac{2\pi \p{\frac{3M}{2\pi (b^3 - a^3)}}}{M}  \p{\frac{1}{2}\sin^2(\theta)}\Big|_0^\frac{\pi}{2} \p{\frac{b^4 - a^4}{4}}
+\\ \hstep \vec{R}_{CM} = \frac{3}{(b - a)(b^2 + ab + a^2)}  \frac{1}{2}\p{\sin^2\p{\frac{\pi}{2}} - 0} \frac{(b^2 - a^2)(b^2 + a^2)}{4}
+\step \boxed{   \vec{R}_{CM} = \frac{3}{8} \frac{(b + a)(b^2 + a^2)}{(b^2 + ab + a^2)} \hat{z}   }
+$
+
+
+
+
+
+
+
+\section*{\underline{Problem 4}}
+$
+\left(  a \otimes b  \right)_{ij}'
+= a_i' b_j'
+= \left(   \Sum{l}{} R_{il} a_i   \right) \left(   \Sum{m}{} R_{jm} b_j   \right)
+= \Sum{l,m}{} R_{il} R_{jm} a_i b_j
+= \Sum{l,m}{} R_{il} R_{jm} \left(  a \otimes b  \right)_{ij}
+%
+%
+\\ \text{Tensor Definition: } \left(  a \otimes b  \right)_{ij} \,\rightarrow\, \left(  a \otimes b  \right)_{ij}' = \Sum{l,m}{} R_{il} R_{jm} \left(  a \otimes b  \right)_{ij}
+\quad \boxed{   \therefore a \otimes b \text{ is a tensor}}
+$
+
+
+
+
+
+
+
+\section*{\underline{Problem 5}}
+$
+I_{jk}' = \Int{}{} dV' \rho(\vec{r}\,') \p{\delta_{jk}' r'^2 - r_j' r_k'}
+\xstep{r'^2 = \vec{r}\,'\cdot\vec{r}\,' = r^2}{\text{and } \rho(\vec{r}\,')dV'=\rho(\vec{r})dV}
+I_{jk}' = \Int{}{} dV \rho(r) \p{\delta_{jk} r^2 - r_j' r_k'}
+\\ \step I_{jk}' = \Sum{a,b}{} \Int{}{} dV \rho(r) \p{\p{R_{aj} R_{bk} \delta_{ab}}' r^2 - (R_{aj} r_j) (R_{bk} r_k)}
+\\ \step I_{jk}' = \Sum{a,b}{} R_{aj} R_{bk} \Int{}{} dV \rho(r) \p{\delta_{ab} r^2 - r_j r_k}
+= \Sum{a,b}{} R_{aj} R_{bk} I_{jk}
+\\ \text{Tensor Definition: } I_{jk} \rightarrow I_{jk}' = \Sum{a,b}{} R_{aj} R_{bk} I_{jk}
+\quad \boxed{   \therefore I_{jk} \text{ transforms as a rank-2 tensor}}
+$
+
+
+
+
+
+
+
+\section*{\underline{Problem 6}}
+An array transforms as a physical vector if it is a rotation of $\vec{v}$ meaning $\textbf{R}\vec{v} = \vec{v}\,'$ (and vice versa) where
+$\textbf{R} = \begin{Mx}{cc}
+\cos(\phi) & -\sin(\phi) \\
+\sin(\phi) & \cos(\phi) \\
+\end{Mx}
+\text{ and } \vec{v} = \begin{Mx}{c} x \\ y \end{Mx}$
+
+
+
+\subsection*{\underline{Part a)}}
+\vspace{-0.7cm} \phantom{na} \hspace{2cm} $\phi = \frac{\pi}{2}$
+$
+\\ \textbf{R}\vec{v} =
+\begin{Mx}{cc}
+0 & -1 \\
+1 & 0 \\
+\end{Mx}
+\begin{Mx}{c}
+x \\ y
+\end{Mx}
+=
+\begin{Mx}{c}
+-y \\ x
+\end{Mx}
+= \vec{v}\,'
+%
+%
+\hfill \text{Physical Vector: } \boxed{\text{TRUE}}
+$
+
+\subsection*{\underline{Part b)}}
+\vspace{-0.7cm} \phantom{na} \hspace{2cm} $\phi = \text{n/a}$
+$
+\\ \text{Reflection operation $\,\rightarrow\,$ NOT rotational $SO(2)$ operation}
+\hfill \text{Physical Vector: } \boxed{\text{FALSE}}
+$
+
+\subsection*{\underline{Part c)}}
+\vspace{-0.7cm} \phantom{na} \hspace{2cm} $\phi = \text{n/a}$
+$
+\\ \text{Reflection operation $\,\rightarrow\,$ NOT rotational $SO(2)$ operation}
+\hfill \text{Physical Vector: } \boxed{\text{FALSE}}
+$
+
+\subsection*{\underline{Part d)}}
+\vspace{-0.7cm} \phantom{na} \hspace{2cm} $\phi = \frac{3\pi}{2}$
+$
+\\ \textbf{R}\vec{v} =
+\begin{Mx}{cc}
+0 & 1 \\
+-1 & 0 \\
+\end{Mx}
+\begin{Mx}{c}
+x \\ y
+\end{Mx}
+=
+\begin{Mx}{c}
+y \\ -x
+\end{Mx}
+= \vec{v}\,'
+%
+%
+\hfill \text{Physical Vector: } \boxed{\text{TRUE}}
+$
+
+\subsection*{\underline{Part e)}}
+\vspace{-0.7cm} \phantom{na} \hspace{2cm} $\phi = \pi$
+$
+\\ \textbf{R}\vec{v} =
+\begin{Mx}{cc}
+-1 & 0 \\
+0 & -1 \\
+\end{Mx}
+\begin{Mx}{c}
+x \\ y
+\end{Mx}
+=
+\begin{Mx}{c}
+-x \\ -y
+\end{Mx}
+= \vec{v}\,'
+%
+%
+\hfill \text{Physical Vector: } \boxed{\text{TRUE}}
+$
+
+
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 7}}
+\subsection*{\underline{Part a}}
+$
+\dot{L}_z = \der{}{t} \Sum{i}{} \mathds{I}_{iz} \omega_z
+= \der{}{t}\p{\omega_z \left(  I_{xz} + I_{yz} + I_{zz}  \right)}
+= \dot{\omega}_z \Int{}{} \left(
+(0-r_x r_z)
++ (0-r_y r_z)
++ (1 \cdot r^2 - r_z r_z)
+\right) \rho(\vec{r}) \,dV
+%
+\\ \step \ddot{\theta} \Int{}{} \left(
+-xz - yz + x^2 + y^2
+\right) \rho(\vec{r}) \,dV
+\xstep{z \approx 0}{\text{for small angles } \theta}
+\ddot{\theta} \Int{}{} \p{x^2 + y^2} \rho(\vec{r}) \,dV
+= I \ddot{\theta}
+%
+\\ \vec{\Gamma}_z = \vec{r}_{CM} \times \vec{F}_g
+= r_{CM}\begin{Mx}{c} \sin(\theta) \\ \cos(\theta) \\ 0 \end{Mx}
+\times m\begin{Mx}{c} 0 \\ -g \\ 0 \end{Mx}
+= 0 - 0 + r_{CM}\sin(\theta)(-mg)\hat{z}
+\hstep \Gamma_z \approx -mga\theta
+%
+%
+\\ \dot{L}_z = \Gamma_z
+\step I \ddot{\theta} = -mga\theta
+\step \theta = A\cos\p{\sqrt{\frac{mga}{I}}t} + B\sin\p{\sqrt{\frac{mga}{I}}t}
+\\ \step T = \frac{2\pi}{\omega_\theta}
+\step \boxed{   T = 2\pi \sqrt{\frac{I}{mga}}   }
+$
+
+\subsection*{\underline{Part b}}
+$
+T_{simple} = T_{rod}
+\step 2\pi \sqrt{\frac{L_{eq}}{g}} = 2\pi \sqrt{\frac{I}{mga}}
+\step \boxed{   L_{eq} = \frac{I}{ma}   }
+$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

@@ -1,0 +1,341 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{siunitx} % Units in math mode \SI{number}{\units}
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{}
+\titlespacing*{\section}{0pt}{0pt}{-0.3cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.3cm}
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 303 (Homework 1)}
+\vskip 0.6cm
+
+\section*{\underline{Problem 1}}
+Let $v_0$, $r_0$, and $t_0=0$ be the initial velocity, position, and time respectively.
+\\ Let origin $O=\{ 0,0 \}$ be set at the base of the cliff.
+
+$
+\vec{F} = -mg\hat{y} = m\ddot{\vec{r}}
+\hstep \ddot{\vec{r}} = -g\hat{y}
+\,\,\xrightarrow[]{\text{Separable ODE}}\,\,
+\Int{0}{\vec{v}_0} d\dot{\vec{r}} = \Int{0}{t} -g\hat{y} \, dt
+\step \dot{\vec{r}} = (-gt) \hat{y} + \vec{v_0}
+\\ \quad\xrightarrow[]{\text{Separable ODE}}\quad
+\Int{\vec{r_0}}{\vec{r}(t)} d\vec{r} = \Int{0}{t} ((-gt) \hat{y} + \vec{v}_0) \, dt
+\step \vec{r}(t) = \left( -\frac{1}{2}gt^2 \right) \hat{y} + \vec{v}_0 t + \vec{r}_0
+%
+\\ \xtstep{Insert initial conditions}{}
+\vec{r}(t) = \left( -\frac{1}{2}gt^2 \right) \hat{y} + \left( v_0 t\cos(\alpha)\hat{x} + v_0 t\sin(\alpha)\hat{y} \right) + \left( 0\hat{x} + H\hat{y} \right)
+\\ \xstep{\text{Group $\hat{x}$ \& $\hat{y}$ terms}}{} \vec{r}(t) = \left( -\frac{1}{2}gt^2 + v_0 t\sin(\alpha) + H \right) \hat{y} + v_0 t\cos(\alpha) \hat{x}
+%
+\\ \xstep{\text{At } r=D\hat{x}}{\text{When } t=t_f}
+\left\{ \begin{tabular}{cc}
+$y$ eq.: & $0 = \left( -\frac{1}{2}gt_f^2 + v_0 t_f\sin(\alpha) + H \right) \hat{y}$
+\\ $x$ eq.: & $D = v_0 t_f\cos(\alpha) \hat{x}$
+\end{tabular}
+\right.
+\xstep{\text{Bottom step}}{\text{Solve for } t_f} t_f = \frac{D}{v_0 \cos(\alpha)}
+\\ \xstep{\text{Plug } t_f \text{ into top equation}}{\text{Solve for } v_0}
+0 = \left( -\frac{1}{2}g\left( \frac{D}{v_0 \cos(\alpha)} \right)^2 + v_0 \frac{D}{v_0 \cos(\alpha)} \sin(\alpha) + H \right) \hat{y}
+\\ \step 0 = - \frac{gD^2}{2v_0^2} \sec^2(\alpha) + D\tan(\alpha) + H
+\step H + D\tan(\alpha) = \frac{gD^2}{2v_0^2} \sec^2(\alpha)
+\\ \step v_0^2 = \frac{gD^2}{2(H + D\tan(\alpha))} \sec^2(\alpha)
+\step v_0 = \frac{D}{\cos(\alpha)} \sqrt{\frac{g}{2(H + D\tan(\alpha))}}
+%
+\\ \xstep{\text{Recall velocity eq in direction } \hat{y}}{\text{Evaluate at } t=t_{max}}
+\dot{y}(t_{max}) = 0 = -gt_{max} + v_0\sin(\alpha)
+\step t_{max} = \frac{v_0}{g}\sin(\alpha)
+$
+\\ Let $t_{max}$ be the time at which the projectile reaches its max height $y_{max}$.
+$
+\\ \xstep{\text{Recall position eq in direction } \hat{y}}{\text{Evaluate at } t=t_{max}}
+y_{max} = -\frac{1}{2}gt_{max}^2 + v_0 t_{max}\sin(\alpha) + H
+\\ \xstep{\text{Plug in } t_{max}}{} y_{max} = -\frac{1}{2}g\left(  \frac{v_0}{g}\sin(\alpha)  \right)^2 + v_0 \left(  \frac{v_0}{g}\sin(\alpha)  \right) \sin(\alpha) + H
+\\ \step y_{max} = -\frac{v_0^2}{2g}\sin^2(\alpha) + \frac{v_0^2}{g}\sin^2(\alpha) + H
+= \frac{v_0^2}{2g}\sin^2(\alpha) + H
+\\ \hstep y_{max} = \frac{1}{2g} \left(   \frac{gD^2}{2(H + D\tan(\alpha))} \sec^2(\alpha)   \right) \sin^2(\alpha) + H
+\hstep \boxed{   y_{max} = \frac{D^2}{4(H + D\tan(\alpha))} \tan^2(\alpha) + H   }
+$
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 2}}
+Let $h_0$ be the cylinder's vertical equilibrium position where $F_{net}=0$.
+\\ Let $F_B$ be the buoyant force and $\omega$ be the angular frequency of the cylinder's bobbing.
+$
+\\ \Sum{}{} F_y = m\ddot{y}
+\step \rho g A(h_0 - y) - mg = m\ddot{y}
+\hfill F_B = \rho g V = \rho g A(h_0 - y)
+%
+\\ \xstep{\text{At } y=0}{\text{solve for } h_0} \rho g A(h_0 - 0) - mg = 0
+\step h_0 = \frac{m}{\rho A}
+%
+\\ \xstep{\text{Plug in } h_0}{} \rho g A(\frac{m}{\rho A} - y) - mg = m\ddot{y}
+\step mg - \rho g A y - mg = m\ddot{y}
+\step \ddot{y} + \frac{\rho g A}{m} y = 0
+%
+\\ \tau = \frac{2\pi}{\omega} = \frac{2\pi}{\sqrt{\frac{\rho g A}{m}}}
+\step \boxed{   \tau = 2\pi \sqrt{\frac{m}{\rho g A}}   }
+$
+
+
+
+\-\vspace{0.4cm}
+\section*{\underline{Problem 3}}
+\subsection{\underline{Part a)}}
+$
+F(r) = \frac{dU}{dr}
+= \frac{d}{dr} \left(   U_0\left( \frac{r}{R} + \lambda^2 \frac{R}{r} \right)   \right)
+= U_0 \left( \frac{1}{R} - \lambda^2 \frac{R}{r^2} \right)
+\\ \xstep{\text{At equilibrium}}{} F(r_0) = 0
+\step 0 = U_0 \left( \frac{1}{R} - \lambda^2 \frac{R}{r_0^2} \right)
+\step \boxed{   r_0 = \lambda R   }$
+%
+\\ \-\hspace{-0.5cm} For $x \ll r_0$: \,
+$
+U(x) = U_0\left( \frac{x}{R} + \lambda^2 \frac{R}{x} \right)
+\xstep{\text{Taylor Expand } \frac{1}{x}}{\text{centered at } -r_0} U(x) = \frac{U_0}{R} x + \lambda^2 R \Sum{n=0}{\infty} \frac{\frac{d^n \left( \frac{1}{x} \right)}{dx^n}\big|_{r_0}}{n!} (x + r_0)^n
+%
+\\ \xtstep{Approximate}{first 3 terms} U(x) \approx \frac{U_0}{R} x + U_0 \lambda^2 R \left(   
+\frac{\left( \frac{1}{r_0} \right)}{0!} (x + r_0)^0
++ \frac{\left( -\frac{1}{r_0^2} \right)}{1!} (x + r_0)^1
++ \frac{\left( \frac{2}{r_0^3} \right)}{2!} (x + r_0)^2
+\right)
+\\ \hstep U(x) \approx \frac{U_0}{R} x + U_0 \lambda^2 R \left(   \frac{1}{r_0}
+- \frac{1}{r_0^2} (x + r_0)
++ \frac{1}{r_0^3} (x^2 + 2xr_0 + r_0^2)
+\right)
+\\ \hstep U(x) \approx \frac{U_0}{R} x + U_0 \lambda^2 R \left(   \frac{1}{r_0} - \frac{x}{r_0^2} - \frac{1}{r_0} + \frac{x^2}{r_0^3} + \frac{2x}{r_0^2} + \frac{1}{r_0}
+\right)
+\\ \xstep{\text{Plug in } r_0 = \lambda R}{\text{and simplify}} U(x) \approx \frac{U_0}{R} x + \frac{U_0 \lambda^2 R}{\left( \lambda R \right)} - \frac{U_0 \lambda^2 R}{\left( \lambda R \right)^2}x + \frac{U_0 \lambda^2 R}{\left( \lambda R \right)^3} x^2
+= \frac{U_0}{R} x + U_0 \lambda - \frac{U_0}{R} x + \frac{U_0}{\lambda R^2} x^2
+%
+\\ \xstep{x^1 \text{ terms cancel}}{} \boxed{
+U(x) \approx U_0 \lambda + \frac{U_0}{\lambda R^2} x^2
+\sim \text{const} + \frac{1}{2}kx^2
+\quad \text{where } k = U''(x) = \frac{2U_0}{\lambda R^2}
+}$
+
+
+\subsection{\underline{Part b)}}
+Angular Frequency: \quad
+$\omega = \sqrt{\frac{k}{m}}
+\step \boxed{   \omega = \sqrt{\frac{2U_0}{m\lambda R^2}}   }$
+
+
+
+\newpage
+\section*{\underline{Problem 4}}
+
+\-\vspace{-1.1cm}
+\subsection{\underline{Part a)}}
+\-\vspace{-1.7cm}
+
+\phantom{Part a)}\hfill
+Let $u=\frac{1}{r}$
+\hfill Angular Momentum: $\ell = m r^2 \dot{\phi}$
+\hfill Identity: $\der{}{t} = \dot{\phi}\der{}{\phi}
+= \frac{\ell u^2}{m} \der{}{\phi}$
+%
+%
+$
+\\ \text{Solve for acceleration:}\,\, \ddot{r} = \der{}{t} \left( \der{r}{t} \right)
+= \frac{\ell^2 u^4}{m^2} \der{}{\phi} \left( \der{}{\phi}\left( ke^{\alpha \phi} \right) \right)
+= \frac{\ell^2 u^4}{m^2} \left(   \alpha^2 ke^{\alpha \phi}   \right)
+= \frac{\alpha^2 \ell^2 u^3}{m^2}
+$
+%
+%
+\\ Textbook Eq. 8.37: 
+$
+m \ddot{r} = F(r) + F_{\text{centripetal}}
+\step \frac{\alpha^2 \ell^2 u^3}{m} = F(r) + \frac{\ell^2 u^3}{m}
+\\ \step  F(r) = \frac{\alpha^2 \ell^2 u^3}{m} - \frac{\ell^2 u^3}{m}
+\step  \boxed{   F(r) = - \frac{\ell^2}{mr^3} \left(  1 - \alpha^2  \right)   }
+$
+
+\-\vspace{-1.1cm}
+\subsection{\underline{Part b)}}
+$
+\ell = m r^2 \dot{\phi}
+\step \dot{\phi} = \frac{\ell}{m r^2}
+\step \der{\phi}{t} = \frac{\ell}{m k^2 e^{2\alpha \phi}}
+\step \Int{}{} e^{2\alpha \phi} \, d\phi = \frac{\ell}{m k^2} \Int{}{} dt
+\\ \step \frac{1}{2\alpha} e^{2\alpha \phi} = \frac{\ell}{m k^2} t + C
+%
+\\ \xstep{\text{Evaluate at } \phi(t=0)=0}{} \frac{1}{2\alpha} e^{2\alpha (0)} = \frac{\ell}{m k^2} (0) + C
+\step C = \frac{1}{2\alpha}
+%
+\\ \xstep{\text{Plug in } C}{} \frac{1}{2\alpha} e^{2\alpha \phi} = \frac{\ell}{m k^2} t + \frac{1}{2\alpha}
+\step \boxed{   \phi(t) = \frac{1}{2\alpha} \ln\left(   \frac{2 \alpha \ell}{m k^2} t + 1   \right)   }
+%
+%
+\\ r(t) = k e^{\alpha \phi(t)}
+= k e^{\frac{1}{2} \ln\left(   \frac{2 \alpha \ell}{m k^2} t + 1   \right)}
+\step \boxed{   r(t) = k \sqrt{\frac{2 \alpha \ell}{m k^2} t + 1}   }
+$
+
+
+
+\-\vspace{-0.3cm}
+\section*{\underline{Problem 5}}
+Let $T$ and $U$ represent the kinetic and potential energies respectively.
+
+\-\vspace{-1.1cm}
+\subsection{\underline{Part a)}}
+Let $I$ be the pendulum's inertia.
+$
+\\ E = T + U
+= \frac{1}{2}I\omega^2 + mgh
+\step \boxed{   E = \frac{1}{2}m\ell^2\dot{\phi}^2 + mg\ell (1-\cos(\phi))   }
+$
+
+\-\vspace{-1.1cm}
+\subsection{\underline{Part b)}}
+$
+\mathcal{L} = T - U = \frac{1}{2}m\ell^2\dot{\phi}^2 - mg\ell (1-\cos(\phi))
+%
+\\ \frac{d}{dt} \left( \parder{\mathcal{L}}{\dot{\phi}} \right) = \parder{\mathcal{L}}{\phi}
+%
+\hstep \frac{d}{dt} \left(   m\ell^2\dot{\phi} \right) = -mg\ell \sin(\phi)
+\hstep \ddot{\phi} = -\frac{g}{\ell} \sin(\phi)
+%
+\\ \xstep{\text{Small } \phi \text{ Approximation}}{\sin(\phi) \approx \phi}
+\ddot{\phi} + \frac{g}{\ell} \phi = 0
+\step \boxed{   \phi(t) = A \cos(\omega t + \delta)   }$
+where $\omega = \sqrt{\frac{g}{\ell}}$, A is the maximum angle, and $\delta$ is the initial phase
+%
+%
+$\\ \tau = \frac{2\pi}{\omega}
+= \frac{2\pi}{\sqrt{\frac{g}{\ell}}}
+\step \boxed{   \tau = 2\pi \sqrt{\frac{\ell}{g}}   }
+$
+
+
+
+
+\newpage
+\section*{\underline{Problem 6}}
+\subsection{\underline{Part a)}}
+Solve pendulum's velocity ($\dot{r}$):
+$
+\vec{r} = \{ x_\text{pend}, y_\text{pend} \}
+= \{ x + L\sin(\phi), -L\cos(\phi) \}
+\\ \step \dot{r}^2 = \dot{x}_\text{pend}^2 + \dot{y}_\text{pend}^2
+= (\dot{x} + L\dot{\phi}\cos(\phi))^2 + (L\dot{\phi}\sin(\phi))^2
+\\ \step \dot{r}^2 = \dot{x}^2 + 2L\dot{x}\dot{\phi}\cos(\phi) + L^2\dot{\phi}^2\cos^2(\phi) + L^2\dot{\phi}^2\sin^2(\phi)
+= \dot{x}^2 + 2L\dot{x}\dot{\phi}\cos(\phi) + L^2\dot{\phi}^2
+$
+
+$
+\mathcal{L} = T - U
+= \frac{1}{2}m\dot{x}^2 + \frac{1}{2}M\dot{r}_\text{pend} - \left(   \frac{1}{2}kx^2 + Mgh   \right)
+\\ \step \mathcal{L} = \frac{1}{2}m\dot{x}^2 + \frac{1}{2}M \left( \dot{x}^2 + 2L\dot{x}\dot{\phi}\cos(\phi) + L^2\dot{\phi}^2 \right) - \left(   \frac{1}{2}kx^2 + MgL(1-\cos(\phi))   \right)
+\\ \step \boxed{   \mathcal{L} = \frac{1}{2}(m+M)\dot{x}^2 + ML\dot{x}\dot{\phi}\cos(\phi) + \frac{1}{2}ML^2\dot{\phi}^2 - \frac{1}{2}kx^2 - MgL(1-\cos(\phi))   }
+$
+
+\subsection{\underline{Part b)}}
+$
+\frac{d}{dt} \left(  \parder{\mathcal{L}}{\dot{x}}  \right) = \parder{\mathcal{L}}{x}
+\step \frac{d}{dt} \left(  (m+M)\dot{x} + ML\dot{\phi}\cos(\phi)  \right) = -kx
+\\ \step (m+M)\ddot{x} + ML\left(  \ddot{\phi}\cos(\phi) - \dot{\phi}^2\sin(\phi)  \right) + kx = 0
+\\ \xstep{\text{Small } \phi \text{ approximation}}{\text{Nonlinear terms $\rightarrow$ 0}}
+\boxed{   (m+M)\ddot{x} + ML\ddot{\phi} + kx = 0   }
+%
+%
+%
+\\ \frac{d}{dt} \left(  \parder{\mathcal{L}}{\dot{\phi}}  \right) = \parder{\mathcal{L}}{\phi}
+\step \frac{d}{dt} \left(  ML\dot{x}\cos(\phi) + ML^2\dot{\phi}  \right) = -ML\dot{x}\dot{\phi}\sin(\phi) - MgL\sin(\phi)
+\\ \step ML\ddot{x}\cos(\phi) - ML\dot{x}\dot{\phi}\sin(\phi) + ML^2\ddot{\phi} = -ML\dot{x}\dot{\phi}\sin(\phi) - MgL\sin(\phi)
+\\ \xstep{\text{Divide by } ML}{} \ddot{x}\cos(\phi) + L\ddot{\phi} - \dot{x}\dot{\phi}\sin(\phi) + \dot{x}\dot{\phi}\sin(\phi) + g\sin(\phi) = 0
+\\ \xstep{\text{Small } \phi \text{ approximation}}{\text{Nonlinear terms $\rightarrow$ 0}}
+\boxed{   \ddot{x} + L\ddot{\phi} + g\phi = 0   }
+$
+
+
+
+
+\newpage
+\section*{\underline{Problem 7}}
+\subsection{\underline{Part a)}}
+Let $dv$ be the incremental velocity the rocket gains after burning fuel with mass $dm$.
+\\ Assume all motion is along a 1D axis.
+$
+\\ \rho_0 = \rho_f
+\step (m + dm)(v + dv) + (-dm) \cdot v_{fuel} = mv + F \cdot dt
+$
+\\ Setup Step Explained: the total initial momentum $\rho_0$ is the the rocket's changed momentum plus the burnt fuel's momentum where $v_{fuel} = v - v_{ex}$ (from a stationary observer's perspective). The total final momentum is the original momentum plus a small force at the instance of time $dt$.
+$
+\\ \xtstep{Expand via multiplication}{}step mv + v \cdot dm + m \cdot dv + dv \cdot dm + (-dm) \cdot (v - v_{ex}) = mv + F \cdot dt
+\\ \xstep{\text{Cancel like terms}}{\text{(Also } dv \cdot dm \rightarrow 0 \text{ because very small)}}
+m \cdot dv + dm \cdot v_{ex} = F \cdot dt
+\xstep{\text{Divide by } dt}{} \boxed{   m \frac{dv}{dt} + v_{ex} \frac{dm}{dt} = F   }
+$
+
+\subsection{\underline{Part b)}}
+Given: $\dot{m} = -k = \text{const}
+\step \Int{0}{t} \dot{m} \, dt' = \Int{0}{t} (-k) \, dt'
+\\ \step m(t) - m(t\text{=0}) = -(kt - 0)
+\hstep m(t) = m_0 - kt$
+%
+%
+\\ Let $v_0$ be the rocket's initial velocity at $t=0$.
+$
+\\ m\dot{v} + v_{ex}\dot{m} = -mg
+\step \dot{v} = \frac{v_{ex}}{m}k - g
+\xstep{\text{Plug in } m(t)}{} \Int{0}{t} \dot{v} \, dt' = \Int{0}{t} \left(   \frac{v_{ex}k}{m_0 - kt'} - g   \right) dt'
+\\ \step v(t) - v_0 = \left(   -v_{ex}k\ln\left( m_0 - kt \right) - gt   \right) \big|_0^t
+\step \boxed{   v(t) = v_{ex}k\ln\left( \frac{m_0}{m_0 - kt} \right) - gt + v_0   }
+$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

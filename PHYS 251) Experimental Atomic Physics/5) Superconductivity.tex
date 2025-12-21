@@ -1,0 +1,121 @@
+\documentclass[letterpaper,12pt]{article}
+\usepackage{tabularx} % extra features for tabular environment
+\usepackage{amsmath}  % improve math presentation
+\usepackage{graphicx} % takes care of graphic including machinery
+\usepackage[margin=2.2cm, top=1.8cm, letterpaper]{geometry} % this shaves off default margins which are too big
+\usepackage{cite}
+\usepackage[final]{hyperref} % adds hyper links inside the generated pdf file
+\hypersetup{
+	colorlinks=true,       % false: boxed links; true: colored links
+	linkcolor=blue,        % color of internal links
+	citecolor=blue,        % color of links to bibliography
+	filecolor=magenta,     % color of file links
+	urlcolor=blue         
+}
+\usepackage{subcaption} % for subfigures
+
+
+\begin{document}
+
+\title{Properties of Superconductivity:\\ The Meissner Effect and Zero Resistance}
+\author{Jack Stawasz, partner:  Alex Nguyen}
+\date{\vspace{-0.3cm} November 21, 2024}
+\maketitle
+
+\vspace{-1cm}
+\begin{abstract}
+In this experiment, we observed the Meissner Effect and zero resistance property of a high temperature superconductor. By chilling a large YBCO sample with liquid nitrogen, we levitated a small magnet with the Meissner Effect. With a small YBCO sample, we measured resistance for many temperatures to find an experimental value for the critical temperature to be $T_C = 106 \pm 26 \, \text{K}$ where resistance drops to zero. We accept our results, however acknowledge that our temperature calibration needs further data for increased precision. The error comes from the DMMs and power supply measurements.
+\end{abstract}
+
+
+\section{Introduction}
+Superconductivity is still a strange phenomena to even modern theories. It was discovered in mercury by Kamerlingh-Onnes in 1911, a microscopic theory, BSC theory, was found in 1957, and high temperature superconductors (those that perform at liquid nitrogen temperature) were revealed in 1986~\cite{sc_history}. It is a shame for physicists that no new theory has been developed in decades for such a useful and fundamental physical property. However, it is known that superconductors have electrons that form Cooper pairs that travel through a medium much faster than conventional current. Our experiment aims to observe the Meissner Effect and find the critical temperature, where resistance drops to zero, of a YBCO superconducting sample.
+
+\section{Theory overview}
+
+The Meissner Effect allows superconductors to develop induced magnetic dipoles to ``repel" magnetic field lines which produces a repelling force that is able to counteract gravity and allow a magnet to levitate~\cite{lab_instructions}. The induced dipoles are parallel to the plane of the superconductor, and as such the magnet is free to rotate without friction along any axis within this plane.
+
+To find the critical temperature, we plot resistance vs temperature and identify when the superconductor no longer has zero resistance. Converting the superconductor amperage $I$ and voltage $V$ to resistance is performed with Ohm's law $R=\frac{V}{I}$, while converting thermocouple resistance to temperature is calculated with
+
+\begin{equation} \label{eq:temperature_conversion}
+T = \left( \frac{T_r - T_n}{R_r - R_n} \right) (R - R_r) + T_r
+\end{equation}
+where $T$ is the superconductor's temperature, $T_r$ and $R_r$ are room temperature and resistance of the thermocouple, and $T_n$ and $R_n$ are liquid nitrogen temperature and resistance of the thermocouple.
+
+
+\section{Experimental setup and procedures}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Experimental Atomic Physics/5) Superconductivity/Superconductivity Diagram.pdf}
+    \caption{Liquid nitrogen cools the YBCO sample. The right DMM measures voltage in-between the contacts of the power supply to prevent reading contact resistance. The left DMM measures the resistance on the thermocouple beneath the YBCO.}
+    \label{fig:diagram}
+\end{figure}
+
+The Meissner Effect setup is simply a dish containing a large YBCO disk with a permanent magnet placed on top. Liquid nitrogen is poured into the dish and levitation is observed. The critical temperature setup is shown in Fig.~\ref{fig:diagram}, and a video of the DMMs is taken so that their measurements may be used to calculate a resistance vs temperature graph using conversions Eq.~\ref{eq:temperature_conversion} and Ohm's law.
+
+
+\section{Experimental data and the data analysis}
+
+We successfully observed how the Meissner Effect levitated a permanent magnet and allowed it to rotate without friction in Fig.~\ref{fig:meissner}. Our experimental critical temperature measurement $T_C = 106 \pm 26 \, \text{K}$ is found from the point which the resistance in Fig.~\ref{fig:resistance} drops to zero.
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[h!]{0.49\textwidth}
+        \includegraphics[width=\linewidth]{Experimental Atomic Physics/5) Superconductivity/Meissner Effect Picture.jpg}
+        \-\vspace{-0.6cm}
+        \caption{Meissner Effect}
+        \label{fig:meissner}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.49\textwidth}
+        \includegraphics[width=\linewidth]{Experimental Atomic Physics/5) Superconductivity/R vs T Plot.pdf}
+        \-\vspace{-0.6cm}
+        \caption{Critical Temperature}
+        \label{fig:resistance}
+    \end{subfigure}
+    %
+    \-\vspace{-0.28cm}
+    \caption{Fig.~\ref{fig:meissner} shows the levitation cause by the Meissner Effect while Fig.~\ref{fig:resistance} shows how resistance suddenly drops to zero for a superconductor at the critical temperature.}
+    \label{fig:error_propagation}
+\end{figure}
+
+\newpage
+\subsection{Error analysis}
+
+The error $\sigma_R$ on the resistance $R$ of the superconductor is given by
+
+\begin{equation}
+\sigma_R = R \sqrt{\left(  \frac{\sigma_I}{I}  \right)^2 + \left(  \frac{\sigma_V}{V}  \right)^2}
+\end{equation}
+where $\sigma_I$ and $\sigma_V$ are the errors on superconductor amperage and voltage respectively. The error $\sigma_T$ of superconductor temperature has a linear relationship in Eq.~\ref{eq:temperature_conversion} for error calculation.
+
+
+\section{Discussion}
+
+Although the levitation from the Meissner Effect was only effective for a short distance, it was still distinctive and within our expectations. The liquid nitrogen proved to be difficult to pour, as it would often spill out of its container, but once it filled the container it cooled the superconductor very well for several minutes. Our critical temperature measurement is higher than literature values, but we attribute this to our poor temperature calibration leading to such a large error bar.
+
+
+\section{Conclusions}
+
+We successfully observed the Meissner Effect in action and measured an experimental value for the YBCO critical temperature to be $T_C = 106 \pm 26 \, \text{K}$. The Meissner Effect levitated a permanent magnet and allowed for free rotation. Our temperature calibration needs more data points other than just room temperature and liquid nitrogen temperature to provide a more precise critical temperature value. We accept our results as sound within the existing knowledge of superconductors.
+
+
+
+\begin{thebibliography}{99}
+%
+%
+\bibitem{lab_instructions}
+Experimental Atomic Physics. ``Superconductivity." \textit{PHYS 251}
+
+\bibitem{sc_history}
+ Hoffman, Jennifer E. ``Superconductivity." \textit{Harvard Physics}, available at \href{https://hoffman.physics.harvard.edu/materials/SCintro.php}{https://hoffman.physics.harvard.edu/materials/SCintro.php}
+
+ \bibitem{literature_tc}
+ \href{https://www.phy.olemiss.edu/~cremaldi/PHYS417/Lab5-HighTC.pdf}{https://www.phy.olemiss.edu/~cremaldi/PHYS417/Lab5-HighTC.pdf}
+%
+%
+\end{thebibliography}
+
+
+\end{document}

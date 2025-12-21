@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+
+\usepackage{exscale}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{latexsym}
+\usepackage{times,mathptm}
+\usepackage{epsfig}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{mathpazo}
+\usepackage{amssymb}
+
+\textwidth 6.5truein          
+\textheight 9.5truein
+\oddsidemargin 0.0in
+\topmargin -0.5in
+\thispagestyle{empty} 
+
+\parindent 0pt          
+\parskip 0pt
+
+\begin{document}
+
+\begin{large}
+\centerline {\bf CSCI 243 -- Section 3 MWF}
+\centerline {\bf Homework 5}
+\centerline {\bf Jack Stawasz}
+\vskip .7cm
+
+\bf Due: beginning of class, Wednesday, 2/28/24
+\end{large}
+\vskip 0.5cm
+Answer the following questions and show your work.  Your final submission must be completely your own work.
+
+\begin{enumerate}
+
+\item Prove or disprove the following, where the domain consists of all sets: \\
+\hspace*{1cm}$\exists S$ $(P(S) = \{S\})$ \\
+that is, there exists a set, $S$, whose powerset is equal to $\{S\}$.
+\\
+\\ Let $S=\{\}$
+\\ $P(S) = \{ \{\} \}$
+\\ $\{S\} = \{ \{\} \}$
+\\ $P(S) = \{S\}$
+\\ For this $S$ the statement proves true, therefore there exists an $S$ such that $P(S) = \{S\}$
+\\
+
+\vskip 0.5cm
+\item State whether each function below is (i) one-to-one and (ii) onto.  Provide reasoning for your answers.  
+The domain for each function is the set of students in our CS 243 class.
+
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item The function that assigns a W\&M ID number to a student (codomain: W\&M ID numbers)
+\vspace{0.2cm}
+\\ Assumption: only students have ID numbers, not faculty
+\begin{enumerate}
+    \item one-to-one: {\bf True} $\rightarrow$ Every student's ID number is unique, no two students hold the same ID number.
+    \item onto: {\bf True} $\rightarrow$ Every ID number that has been created has been assigned to a student, no ID number in the database is unassigned.
+\end{enumerate}
+\vspace{0.5cm}
+
+
+\item The function that matches students with their HW 1 papers (codomain: HW 1 papers in our CS 243 class)
+\vspace{0.2cm}
+\\ Given assumption: everyone has turned in their HW 1.
+\begin{enumerate}
+    \item one-to-one: {\bf True} $\rightarrow$ Every student's HW 1 is unique, no two students have turned in the same HW 1 (hoping that nobody cheated).
+    \item onto: {\bf True} $\rightarrow$ Every HW 1 submitted can be traced back to a student, there is no submitted HW 1 that was turned in by a non-student.
+\end{enumerate}
+\vspace{0.5cm}
+
+
+\item The function that assigns to a student a final letter grade, assuming an equal distribution of grades across
+10-point intervals from 50 to 100 (codomain: \{A, B, C, D, F\})
+\vspace{0.2cm}
+\\ Given assumption: the class size is greater than five
+\begin{enumerate}
+    \item one-to-one: {\bf False} $\rightarrow$ A student's grade is not unique, due to equal distribution and the class size there will inevitably be two or more students with the same grade.
+    \item onto: {\bf True} $\rightarrow$ Since there is an equal distribution of grades and the class size is greater than the size of the grade codomain, every grade will have been assigned to at least one student.
+\end{enumerate}
+
+\end{enumerate}
+
+
+\vskip 0.5cm
+\item For each of the functions below, determine its inverse, 
+or show that it is not invertible (i.e., it is not a bijection). Assume a domain and codomain of integers.
+\begin{enumerate}[label=\alph*.]
+\itemsep-1mm
+\item $f(x) = 2x - 10$
+\\ $x = 2y - 10$
+\\ $x + 10 = 2y$
+\\ $\frac{x + 10}{2} = y$
+\\ $f^{-1}(x) = \frac{x + 10}{2}$
+\\
+
+\item $f(x) = \pm \sqrt{x}$
+\\ The function $f(x)$ is not a bijection because it is not onto due to some inputs having more than one output (ex: $f(4) = +2, -2$). Therefore, $f(x)$ is not invertible.
+\\
+
+\item $f(x) = \frac {2} {x + 3}$
+\\ $x = \frac {2} {y + 3}$
+\\ $x(y+3) = 2$
+\\ $y+3 = \frac{2}{x}$
+\\ $y = \frac{2}{x} - 3$
+\\ $f^{-1}(x) = \frac{2}{x} - 3$
+\\
+
+\end{enumerate}
+
+
+\vskip 0.5cm
+\item Compute the value of each of the following:
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item $\lfloor 2.8 \rfloor = 2$
+\item $\lceil 2.8 \rceil = 3$
+\item $\lfloor -3.2 \rfloor = -4$
+\item $\lceil -3.2 \rceil = -3$
+\item $\lfloor 4 \rfloor = 4$
+\item $\lceil 4 \rceil = 4$
+\\
+\item $\lfloor 3/2 + \lceil (1/2) \rceil \rfloor$
+\\ $\lfloor 3/2 + 1 \rfloor$
+\\ $\lfloor 5/2 \rfloor$
+\\ $2$
+\\
+\item $\lceil 3/2 + \lfloor (1/2) \rfloor \rceil$
+\\ $\lceil 3/2 + 0 \rceil$
+\\ $2$
+\end{enumerate}
+
+
+% newpage
+\newpage
+% newpage
+
+
+\vskip 0.5cm
+\item What are the first 6 terms ($n = 0, 1, .., 5$) of the following sequences ($n \ge 0$)?
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item $a_n = (-2)^n$
+\\ $\{   (-2)^0, (-2)^1, (-2)^2, (-2)^3, (-2)^4, (-2)^5   \}$
+\\ $\{   1,\quad -2,\quad 4,\quad -8,\quad 16,\quad -32   \}$
+\\
+
+\item $a_n = na_{n-1} + (a_{n-2})^2, a_0 = 0, a_1 = 1$
+\\ $\{   0,\quad 1,\quad 2(a_1) + (a_0)^2,\quad 3(a_2) + (a_1)^2,\quad 4(a_3) + (a_2)^2,\quad 5(a_4) + (a_3)^2   \}$
+\\ $\{   0,\quad 1,\quad 2(1) + (0)^2,\quad 3(2) + (1)^2,\quad 4(7) + (2)^2,\quad 5(32) + (7)^2   \}$
+\\ $\{   0,\quad 1,\quad 2,\quad 7,\quad 32,\quad 209   \}$
+\\
+
+\end{enumerate}
+
+
+\vskip 0.5cm
+\item Compute the following:
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item $\displaystyle \sum_{i=1}^{4} (5i - 2)$
+\\ $(5(1)-2)+(5(2)-2)+(5(3)-2)+(5(4)-2)$
+\\ $(5-2)+(10-2)+(15-2)+(20-2)$
+\\ $3+8+13+18$
+\\ $42$
+\\
+
+\item $\displaystyle \sum_{i=1}^{3} \sum_{j=0}^{2}(3i + 2)$
+\\ $\displaystyle \sum_{i=1}^{3} (3i+2)+(3i+2)+(3i+2)$
+\\ $\displaystyle \sum_{i=1}^{3} (9i+6)$
+\\ $(9(1)+6)+(9(2)+6)+(9(3)+6)$
+\\ $(9+6)+(18+6)+(27+6)$
+\\ $15+24+33$
+\\ $72$
+\\
+
+\item $\displaystyle \sum_{i=2}^{5} \sum_{j=1}^{2}j^2$
+\\ $\displaystyle \sum_{i=2}^{5} ((1)^2+(2)^2)$
+\\ $\displaystyle \sum_{i=2}^{5} (5)$
+\\ $5+5+5+5$
+\\ $20$
+\\
+
+\end{enumerate}
+
+\end{enumerate}
+
+\end{document}

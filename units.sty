@@ -1,0 +1,105 @@
+\ProvidesPackage{units}[2025/03/06 Custom LaTeX package]
+
+%%% ~~~ Electronics ~~~ %%%
+%
+% Ohms
+\newcommand{\ohm}{\, \ensuremath{\Omega}}
+\newcommand{\kohm}{\text{ k}\ensuremath{\Omega}}
+% Volts
+\newcommand{\uvolt}{\ensuremath{\, \mu\text{V}}}
+\newcommand{\mvolt}{\text{ mV}}
+\newcommand{\volt}{\text{ V}}
+% Amps
+\newcommand{\uamp}{\ensuremath{\, \mu\text{A}}}
+\newcommand{\mamp}{\text{ mA}}
+\newcommand{\amp}{\text{ A}}
+% Slew Rate
+\newcommand{\srunit}{\ensuremath{\, \frac{\text{V}}{\mu\text{s}}}}
+% Decibel
+\newcommand{\dB}{\, \text{dB}}
+
+
+%%% ~~~ Classical Mechanics ~~~ %%%
+%
+% Weight
+\newcommand{\gram}{\text{g}}
+\newcommand{\kgram}{\text{kg}}
+% Distance
+\newcommand{\mmeter}{\text{mm}}
+\newcommand{\cmeter}{\text{cm}}
+\newcommand{\meter}{\text{m}}
+\newcommand{\kmeter}{\text{km}}
+\newcommand{\radian}{\text{rad}}
+% Time
+\newcommand{\usecond}{\ensuremath{\, \mu\text{s}}}
+\newcommand{\msecond}{\text{ms}}
+\newcommand{\second}{\text{s}}
+\newcommand{\minute}{\text{min}}
+\newcommand{\hour}{\text{hr}}
+\newcommand{\hertz}{\text{Hz}}
+\newcommand{\khertz}{\text{kHz}}
+\newcommand{\Mhertz}{\text{MHz}}
+% Force
+\newcommand{\newton}{\text{N}}
+\newcommand{\dyne}{\text{dyn}}
+% Energy / Power
+\newcommand{\joule}{\text{J}}
+\newcommand{\watt}{\text{W}}
+
+%%% ~~~ Thermodynamics ~~~ %%%
+%
+% Temperature
+\newcommand{\kelvin}{\text{K}}
+\newcommand{\celsius}{\ensuremath{\phantom{}^\circ\text{C}}}
+\newcommand{\degC}{\ensuremath{\phantom{}^\circ\text{C}}} % alias
+\newcommand{\fahrenheit}{\ensuremath{\phantom{}^\circ\text{F}}}
+\newcommand{\degF}{\ensuremath{\phantom{}^\circ\text{F}}} % alias
+% Number
+\newcommand{\mol}{\text{mol}}
+% Pressure
+\newcommand{\pascal}{\text{Pa}}
+\newcommand{\Mpascal}{\text{MPa}}
+% Compound
+\newcommand{\entropyunit}{\ensuremath{\frac{\joule}{\kelvin}}}
+% Liquid
+\newcommand{\liter}{\text{liter}}
+
+
+
+
+
+
+
+
+%%%%% ~~~~~~~~ Fundamental Constants ~~~~~~~~ %%%%%
+% https://physics.nist.gov/cuu/pdf/all_2002.pdf
+%
+%
+% Gravity
+\newcommand{\gval}{\ensuremath{9.807 \,\frac{\meter}{\second^2}}}
+\newcommand{\gmarsval}{\ensuremath{3.728 \,\frac{\meter}{\second^2}}}
+\newcommand{\Gval}{\ensuremath{6.674 \cdot 10^{-11} \,\frac{\meter^3}{\kgram \,\second^2}}}
+\newcommand{\meval}{\ensuremath{9.109 \cdot 10^{-31} \,\kgram}}
+\newcommand{\mnval}{\ensuremath{1.675 \cdot 10^{-27} \,\kgram}}
+\newcommand{\mpval}{\ensuremath{1.673 \cdot 10^{-27} \,\kgram}}
+\newcommand{\Msolarval}{\ensuremath{2 \cdot 10^{30} \,\kgram}}
+
+% Electricity & Magnetism
+\newcommand{\eval}{\ensuremath{1.602 \cdot 10^{-19} \, \text{C}}}
+\newcommand{\enaughtval}{\ensuremath{8.854 \cdot 10^{-12} \, \frac{\text{F}}{\text{m}}}}
+
+% Distance / Speed
+\newcommand{\cval}{\ensuremath{2.998 \cdot 10^{8} \, \frac{\text{m}}{\text{s}}}}
+
+% Thermodynamics
+\newcommand{\boltzmannval}{\ensuremath{1.381 \cdot 10^{-23} \, \frac{\text{J}}{\text{K}}}} % symbol: 'k'
+\newcommand{\idealgasval}{\ensuremath{8.314 \, \frac{\text{J}}{\text{K}\cdot\text{mol}}}} % symbol: 'R'
+\newcommand{\molval}{\ensuremath{6.022 \cdot 10^{23}}}
+
+% Other
+\newcommand{\planckval}{\ensuremath{6.626 \cdot 10^{-34} \, \text{Js}}}
+\newcommand{\hbarval}{\ensuremath{1.055 \cdot 10^{-34} \, \text{Js}}}
+
+
+
+\endinput

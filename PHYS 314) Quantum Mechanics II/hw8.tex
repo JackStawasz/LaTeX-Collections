@@ -1,0 +1,186 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{siunitx} % Units in math mode \SI{number}{\units}
+%\usepackage{amsmath} % Math, this document uses its determinant notation for the cross product, and for piecewise functions
+\usepackage{ifthen} % For defining commands with different cases
+\usepackage{mathtools} % For \tiny
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{}
+\titlespacing*{\section}{0pt}{0pt}{-0.3cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.3cm}
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 314 (Homework 8)}
+\vskip 0.6cm
+
+\section*{\underline{Problem 1}}
+$\Bra{f} \hat{\textbf{H}}_1(t) \Ket{i} = \Bra{f} e\vec{E}(t) \cdot \vec{r} \Ket{i}
+= eE_0 \cos(\omega t) \Bra{f} (\hat{z} \cdot \vec{r}) \Ket{i}
+= eE_0 \cos(\omega t) \Bra{f} z \Ket{i}
+\\ \step eE_0 \cos(\omega t) \Bra{f} r\cos(\theta) \Ket{i}
+\step \Bra{f} \hat{\textbf{H}}_1(t) \Ket{i} = \Int{}{} \psi_b(r, \theta, \phi) r\cos(\theta) \psi_i(r, \theta, \phi) \, d^3 r
+%
+\\ \Ket{\psi_i} = \Ket{1,0,0}
+\hfill \Ket{\psi_f} = \big\{   \Ket{a}=\Ket{2,0,0}, \Ket{b}=\Ket{2,1,0}, \Ket{c}=\Ket{2,1,-1}, \Ket{d}=\Ket{2,1,1}   \big\}
+%
+%
+% State a
+\-\vspace{0.7cm}
+\\ \-\hspace{-0.1cm} \text{\uline{State a}}
+\\ \Expect{a}{r\cos(\theta)}{i} = \Int{0}{2\pi} d\phi \Int{0}{\pi} \Int{0}{\infty} \sin(\theta)\cos(\theta) \left(  \frac{1}{4\sqrt{2\pi a_0^3}}\left( 2 - \frac{r}{a_0} \right)e^{-\frac{r}{2a_0}}  \right) r^3 \left(  \frac{1}{\sqrt{\pi a_0^3}}e^{-\frac{r}{a_0}}  \right) \, dr d\theta
+\\ \step \frac{2\pi}{4\sqrt{2} \pi a_0^3}
+\cancelto{\text{\small{0}}}{\Int{0}{\pi} \sin(\theta)\cos(\theta) \, d\theta} \Int{0}{\infty}  \left( 2r^3 - \frac{r^4}{a_0} \right)e^{-\frac{3r}{2a_0}} \, dr
+= 0
+%
+%
+% State b
+\\ \-\hspace{-0.1cm} \text{\uline{State b}}
+\\\Expect{b}{r\cos(\theta)}{i} = \Int{0}{2\pi} d\phi \Int{0}{\pi} \Int{0}{\infty} \sin(\theta)\cos(\theta) \left(  \frac{1}{4\sqrt{2\pi a_0^3}}\left( \frac{r}{a_0} \right)e^{-\frac{r}{2a_0}} \cos(\theta)  \right) r^3 \left(  \frac{1}{\sqrt{\pi a_0^3}}e^{-\frac{r}{a_0}}  \right) \, dr d\theta
+\\ \step \frac{2\pi}{4\sqrt{2} \pi a_0^3}
+\Int{0}{\pi} \sin(\theta)\cos^2(\theta) \, d\theta \Int{0}{\infty} \frac{r^4}{a_0}e^{-\frac{3r}{2a_0}} \, dr
+% u-sub & x-sub
+\\ \xrightarrow[\text{Let } u=\cos(\theta)]{\text{Let} x=\frac{3r}{2a_0}} \frac{1}{2\sqrt{2} a_0^3}
+\Int{1}{-1} u^2 \, (-du) \Int{0}{\infty}  \frac{16a_0^4}{81a_0}x^4 e^{-x} \, \left( \frac{2a_0}{3} dx \right)
+\\ \-\hspace{-1cm} \hstep \frac{1}{2\sqrt{2} a_0^3} \left(  \frac{u^3}{3}  \right) \Big|_{-1}^1 \left(   \frac{32a_0^4}{243}\Int{0}{\infty} x^{5-1} e^{-x} \, dx  \right)
+= \frac{1}{2\sqrt{2} a_0^3} \left(  \frac{2}{3}  \right) \frac{32a_0^4}{243} \Gamma(5)
+= \frac{32a_0}{243(3)\sqrt{2}} (4!)
+= \frac{128\sqrt{2} a_0}{243}
+%
+%
+% State c/d
+\\ \-\hspace{-0.1cm} \text{\uline{State $\alpha$ (state c or d)}}
+\\ \Expect{\alpha}{r\cos(\theta)}{i} = \Int{0}{2\pi} d\phi \Int{0}{\pi} \Int{0}{\infty} \sin(\theta)\cos(\theta) \left(  \frac{1}{8\sqrt{\pi a_0^3}}\left( \frac{r}{a_0} \right)e^{-\frac{r}{2a_0}} \sin(\theta) e^{\pm i\phi}  \right) r^3 \left(  \frac{1}{\sqrt{\pi a_0^3}}e^{-\frac{r}{a_0}}  \right) \, dr d\theta
+\\ \step \frac{1}{8\sqrt{\pi a_0^3}} \frac{1}{\sqrt{\pi a_0^3}} \cancelto{0}{\Int{0}{2\pi} e^{\pm i\phi} d\phi}
+\Int{0}{\pi} \sin^2(\theta)\cos(\theta) d\theta
+\Int{0}{\infty} \frac{r^4}{a_0} e^{-\frac{3r}{2a_0}} \, dr$
+\\ The above integrals agree with selection rules for an electric field along the z-axis:
+\\ $\Ket{i} \rightarrow \Ket{f}$ requires $\Delta l = \pm 1$ and $\Delta m = 0$
+%
+%
+%
+%
+% Probability Amplitude
+\newpage
+$c_f = \delta_{fi} - \frac{i}{\hbar} \Int{-\infty}{t} e^{i \frac{E_f - E_i}{\hbar} t'} \Bra{f} \hat{\textbf{H}}_1(t') \Ket{i} \, dt'
+= 0 - \frac{eE_0 i}{\hbar} \Int{0}{t} e^{i \omega_{fi} t'} \left(  \frac{e^{i\omega t'} + e^{-i\omega t'}}{2}  \right) \Expect{f}{z}{i} \, dt
+\\ \hstep -\frac{eE_0 i}{2\hbar} \Expect{f}{z}{i} \Int{0}{t} e^{i(\omega_{fi}+\omega) t} + e^{i(\omega_{fi} - \omega) t} \, dt
+% Integrate
+= -\frac{eE_0 i}{2\hbar} \Expect{f}{z}{i} \left(   \frac{e^{i(\omega_{fi} + \omega) t}}{i(\omega_{fi} + \omega)} + \frac{e^{i(\omega_{fi} - \omega) t}}{i(\omega_{fi} - \omega)}   \right) \Big|_0^t
+\\ \hstep -\frac{eE_0 i}{2\hbar} \frac{128\sqrt{2} a_0}{243} \left(   \frac{e^{i(\omega_{fi} + \omega) t} - 1}{i(\omega_{fi} + \omega)} + \frac{e^{i(\omega_{fi} - \omega) t} - 1}{i(\omega_{fi} - \omega)}   \right)
+\approx -\frac{64\sqrt{2} a_0 e E_0 i}{243\hbar} e^{i\left( \frac{\omega_{fi} - \omega}{2} \right) t} \left(   \frac{e^{i\left( \frac{\omega_{fi} - \omega}{2} \right) t} - e^{-i\left( \frac{\omega_{fi} - \omega}{2} \right) t}}{i(\omega_{fi} - \omega)}   \right)
+\\ \hstep -\frac{128\sqrt{2} a_0 e E_0 i}{243\hbar} e^{i\left( \frac{\omega_{fi} - \omega}{2} \right) t} \left(   \frac{\sin\left( \frac{\omega_{fi} - \omega}{2} t \right)}{i(\omega_{fi} - \omega)}   \right)
+\xrightarrow[]{\text{Let } \Delta\omega = \omega_{fi} - \omega}
+c_f = -\frac{128\sqrt{2} a_0 e E_0 i}{243\hbar} e^{i\left( \frac{\Delta\omega}{2} \right) t} \left(   \frac{\sin\left( \frac{\Delta\omega}{2} t \right)}{i\Delta\omega}   \right)
+%
+\\ P_f(t) = |c_f|^2
+= \left|   -\frac{128\sqrt{2} a_0 e E_0 i}{243\hbar} e^{i\left( \frac{\Delta\omega}{2} \right) t} \left(   \frac{\sin\left( \frac{\Delta\omega}{2} t \right)}{i\Delta\omega}   \right)   \right|^2
+\step \boxed{   P_f(t) = \frac{32768 a_0^2 e^2 E_0^2}{59049\hbar^2} \left(   \frac{\sin\left( \frac{\Delta\omega}{2} t \right)}{\Delta\omega}   \right)^2   }$
+%
+% Calculated numbers
+\\ \phantom{} \hfill Note that $\frac{32768}{59049} = \frac{2^{15}}{3^{10}} \approx 0.555$
+
+
+
+
+
+
+
+
+
+\-\vspace{0.7cm}
+\section*{\underline{Problem 2}}
+Using the state $\Ket{a} = \Ket{2,0,0}$ results in the term $\Bra{a}\hat{\textbf{H}}_1(t)\Ket{i}$ being zero due to the selection rules stated in Problem 1. Therefore, it is impossible for the state transition $\Ket{a} \rightarrow \Ket{i}$ to occur according to first-order time-dependent perturbation theory.
+
+
+
+
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 3}}
+\subsection{\underline{Part a)}}
+$\Bra{b} \hat{\textbf{H}}_1(t) \Ket{a} = 
+\begin{bmatrix}
+0 \\ 1
+\end{bmatrix} % \Bra{b}
+\begin{bmatrix}
+0 & \frac{\alpha}{\sqrt{\pi} \tau} e^{-\left( \frac{t}{\tau} \right)^2} \\
+\frac{\alpha}{\sqrt{\pi} \tau} e^{-\left( \frac{t}{\tau} \right)^2} & 0 \\
+\end{bmatrix} % \hat{\textbf{H}}_1(t)
+\begin{bmatrix}
+1 \\ 0
+\end{bmatrix} % \Ket{a}
+= \frac{\alpha}{\sqrt{\pi} \tau} e^{-\left( \frac{t}{\tau} \right)^2}
+%
+% Probability Amplitude
+\\ c_b = \delta_{ba} - \frac{i}{\hbar} \Int{-\infty}{t} e^{i \frac{E_b - E_a}{\hbar} t'} \Bra{b} \hat{\textbf{H}}_1(t') \Ket{a} \, dt'
+= 0 - \frac{i}{\hbar} \frac{\alpha}{\sqrt{\pi} \tau} \Int{-\infty}{\infty} e^{i \omega_{ba} t'} e^{-\left( \frac{t'}{\tau} \right)^2} \, dt'
+\\ \step -\frac{i\alpha}{\sqrt{\pi}\hbar\tau} \Int{-\infty}{\infty} e^{-\frac{1}{\tau^2} \left(  t'^2 - i\omega_{ba}\tau^2 t' + \left( \frac{i\omega_{ba}\tau^2}{2} \right)^2 - \left( \frac{i\omega_{ba}\tau^2}{2} \right)^2  \right)} \, dt'
+= -\frac{i\alpha}{\sqrt{\pi}\hbar\tau} e^{\frac{1}{\tau^2}\left( \frac{i\omega_{ba}\tau^2}{2} \right)^2} \Int{-\infty}{\infty} e^{-\frac{1}{\tau^2}\left(  t' - \frac{i\omega_{ba}\tau^2}{2}  \right)^2} \, dt'
+\\ \xrightarrow[du = dt']{\text{Let } u = t' - \frac{i\omega_{ba}\tau^2}{2}}
+-\frac{i\alpha}{\sqrt{\pi}\hbar\tau} e^{-\frac{\omega_{ba}^2\tau^2}{4}} \Int{-\infty}{\infty} e^{-\frac{u^2}{\tau^2}} \, dt'
+\xrightarrow[\text{Integral}]{\text{Gaussian}}
+-\frac{i\alpha}{\sqrt{\pi}\hbar\tau} e^{-\frac{\omega_{ba}^2\tau^2}{4}} \sqrt{\frac{\pi}{\left( \frac{1}{\tau^2} \right)}}
+= -\frac{i\alpha}{\hbar} e^{-\frac{i\omega_{ba}}{2}}
+%
+%
+\\ P_b(t \rightarrow \infty) = |c_b|^2
+= \left|   -\frac{i\alpha}{\hbar} e^{-\frac{\omega_{ba}^2\tau^2}{4}}   \right|^2
+= \frac{\alpha^2}{\hbar^2} e^{-\frac{\omega_{ba}^2\tau^2}{2}}$
+
+\subsection{\underline{Part b)}}
+$\Lim{\tau}{0} P_b(t) = \frac{\alpha^2}{\hbar^2} e^{0}
+\step \boxed{   P_b(t) = \frac{\alpha^2}{\hbar^2}   }$
+
+\subsection{\underline{Part c)}}
+$\displaystyle \lim_{\omega_0 \tau \gg 1} P_b(t) \approx \frac{\alpha^2}{\hbar^2} e^{-\infty}
+\step \boxed{   P_b(t) = 0   }$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

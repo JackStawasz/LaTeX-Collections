@@ -1,0 +1,468 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{}
+\titlespacing*{\section}{0pt}{0pt}{-0.3cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.3cm}
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 303 (Homework 6)}
+\vskip 0.6cm
+
+\section*{\underline{Problem 1}}
+\-\hspace{-0.5cm} Let $\rho \in \mathds{R}^2$ be the distance from the axis of radial symmetry and $p$ be the cylinder's density.
+$
+\\ \mathds{I}_{ij} = \Int{}{} dV p(\vec{r}) \p{\delta_{ij} r^2 - r_i r_j}
+= p \Int{0}{L} \Int{0}{2\pi} \Int{0}{R} \p{\delta_{ij} r^2 - r_i r_j} (\rho\,d\rho d\phi dz)
+\\ \step \mathds{I}_{xy} = \mathds{I}_{yx} = \mathds{I}_{xz} = \mathds{I}_{zx} = \mathds{I}_{yz} = \mathds{I}_{zy} = 0
+%
+\\ \step \mathds{I}_{xx} = p \Int{-\frac{L}{2}}{\frac{L}{2}} \Int{0}{2\pi} \Int{0}{R} \p{y^2 + z^2} (\rho\,d\rho d\phi dz)
+\\ \step \mathds{I}_{xx} = p \left(   \Int{-\frac{L}{2}}{\frac{L}{2}} z^2 \,dz \Int{0}{2\pi} d\phi \Int{0}{R} \rho\,d\rho   \right)
++ p \left(   \Int{-\frac{L}{2}}{\frac{L}{2}} dz \Int{0}{2\pi} \sin^2(\phi) d\phi \Int{0}{R} \rho^3 \,d\rho   \right)
+\\ \step \mathds{I}_{xx} = p \left(   \p{\frac{\p{\frac{L}{2}}^3}{3} - \frac{\p{-\frac{L}{2}}^3}{3}} \p{2\pi} \p{\frac{R^2}{2}}
++ L \p{\frac{\phi}{2} - \frac{\sin(2\phi)}{4}} \Big|_0^{2\pi} \p{\frac{R^4}{4}}   \right)
+\\ \step \mathds{I}_{xx} = \frac{M}{\pi R^2 L} \left(   \frac{\pi R^2 L^3}{12} + \p{\frac{2\pi}{2} - 0} \p{\frac{L R^4}{4}}   \right)
+\step \mathds{I}_{xx} = \mathds{I}_{yy} = M \left(   \frac{L^2}{12} + \frac{R^2}{4}   \right)
+%
+\\ \mathds{I}_{zz} = p\Int{-\frac{L}{2}}{\frac{L}{2}} \Int{0}{2\pi} \Int{0}{R} \p{x^2 + y^2} (\rho\,d\rho d\phi dz)
+= p\Int{-\frac{L}{2}}{\frac{L}{2}} dz \Int{0}{2\pi} d\phi \Int{0}{R} \rho^3 \,d\rho
+\\ \step \mathds{I}_{zz} = \p{\frac{M}{\pi R^2 L}} (L) (2\pi) \p{\frac{R^4}{4}}
+\step \mathds{I}_{zz} = \frac{1}{2} M R^2
+$
+
+
+\subsection*{\underline{Part a)}}
+$
+I_{\hat{n}} = \hat{n} \cdot \mathds{I} \hat{n}
+= \hat{z} \cdot \mathds{I} \hat{z}
+= \mathds{I}_{zx} + \mathds{I}_{zy} + \mathds{I}_{zz}
+\step \boxed{   I_{\hat{n}} = \frac{1}{2} M R^2   }
+$
+
+\subsection*{\underline{Part b)}}
+$
+I_{\hat{n}} = \hat{n} \cdot \mathds{I} \hat{n}
+= \hat{x} \cdot \mathds{I} \hat{x}
+= \mathds{I}_{xx} + \mathds{I}_{xy} + \mathds{I}_{xz}
+\step \boxed{   I_{\hat{n}} = M \left(   \frac{L^2}{12} + \frac{R^2}{4}   \right)   }
+$
+
+
+\subsection*{\underline{Part c)}}
+Let $d=\frac{L}{2}$ be the distance from the axis of rotation to the CM.
+$
+\\ I_{\hat{n}} = \hat{n} \cdot \mathds{I} \hat{n} + Md^2
+= \hat{x} \cdot \mathds{I} \hat{x} + M\p{\frac{L}{2}}^2
+= \left(   \mathds{I}_{xx} + \mathds{I}_{xy} + \mathds{I}_{xz}   \right) + \frac{1}{4}ML^2
+\step \boxed{   I_{\hat{n}} = M \left(   \frac{L^2}{3} + \frac{R^2}{4}   \right)   }
+$
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 2}}
+Note that spherical symmetry leads to all CM axes being virtually identical.
+
+\subsection*{\underline{Part a)}}
+$
+I = \Int{}{} \rho^2 \, dm
+= p \Int{0}{\pi} \Int{0}{2\pi} \Int{0}{R} (r \sin(\theta))^2 \, (r^2\,dr \, d\phi \, \sin(\theta)d\theta)
+= p \Int{0}{\pi} (1 - \cos^2(\theta))\sin(\theta) d\theta \Int{0}{2\pi} d\phi \Int{0}{R} r^5 \, dr
+\\ \hstep I = \frac{M}{\frac{4}{3}\pi R^3} (\frac{1}{3}\cos^3(\theta) - \cos(\theta))\big|_0^\pi (2\pi) \p{\frac{R^5}{5}}
+= \frac{3}{10} M R^2 \left(   \frac{1}{3}\cos^3(\pi) - \cos(\pi) - \frac{1}{3}\cos^3(0) + \cos(0)   \right)
+\\ \step \boxed{   I = \frac{2}{5} M R^2   }
+$
+
+\subsection*{\underline{Part b)}}
+$
+I = \Int{}{} \rho^2 \, dm
+= p \Int{0}{\pi} \Int{0}{2\pi} \Int{a}{b} (r \sin(\theta))^2 \, (r^2\,dr \, d\phi \, \sin(\theta)d\theta)
+\\ \step I = p \Int{0}{\pi} (1 - \cos^2(\theta))\sin(\theta) d\theta \Int{0}{2\pi} d\phi \Int{a}{b} r^5 \, dr
+= \frac{M}{\frac{4}{3}\pi (b^3 - a^3)} (\frac{1}{3}\cos^3(\theta) - \cos(\theta))\big|_0^\pi (2\pi) \p{\frac{b^5}{5} - \frac{a^5}{5}}
+\\ \step I = \frac{3M}{10} \frac{b^5 - a^5}{b^3 - a^3} \left(   \frac{1}{3}\cos^3(\pi) - \cos(\pi) - \frac{1}{3}\cos^3(0) + \cos(0)   \right)
+\step \boxed{   I = \frac{2M}{5} \frac{b^5 - a^5}{b^3 - a^3}   }
+$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\vspace{0.5cm}
+\section*{\underline{Problem 3}}
+\subsection*{\underline{Part a)}}
+$
+\mathds{I}_{ij} = \Sum{\alpha}{} m_{\alpha} \left(   \vec{r}_\alpha^2 \delta_{ij} - r_{\alpha \, i} r_{\alpha \, j}   \right)
+\step \mathds{I} = m \begin{Mx}{ccc}
+a^2 - a \cdot a & -a \cdot 0 & -a \cdot 0 \\
+-0 \cdot a & a^2 - 0 & 0 \\
+-0 \cdot a & 0 & a^2 - 0 \\
+\end{Mx}
+\\ 
++ 2m \begin{Mx}{ccc}
+2a^2 - 0 \cdot 0 & -0 \cdot a & -0 \cdot a \\
+-a \cdot 0 & 2a^2 - a \cdot a & -a \cdot a \\
+-a \cdot 0 & -a \cdot a & 2a^2 - a \cdot a \\
+\end{Mx}
++ 3m \begin{Mx}{ccc}
+2a^2 - 0 \cdot 0 & -0 \cdot a & -0 \cdot (-a) \\
+-a \cdot 0 & 2a^2 - a \cdot a & -a \cdot (-a) \\
+-(-a) \cdot 0 & -(-a) \cdot a & 2a^2 - (-a) \cdot (-a) \\
+\end{Mx}
+%
+\\ \hstep m \begin{Mx}{ccc}
+0 & 0 & 0 \\
+0 & a^2 & 0 \\
+0 & 0 & a^2 \\
+\end{Mx}
++ 2m \begin{Mx}{ccc}
+2a^2 & 0 & 0 \\
+0 & a^2 & -a^2 \\
+0 & -a^2 & a^2 \\
+\end{Mx}
++ 3m \begin{Mx}{ccc}
+2a^2 & 0 & 0 \\
+0 & a^2 & a^2 \\
+0 & a^2 & a^2 \\
+\end{Mx}
+\hstep \boxed{   \mathds{I} = ma^2 \begin{Mx}{ccc}
+10 & 0 & 0 \\
+0 & 6 & 1 \\
+0 & 1 & 6 \\
+\end{Mx}   }
+$
+
+\newpage
+\subsection*{\underline{Part b)}}
+$
+0 = \det(\mathds{I} - \lambda \mathds{1})
+= (19ma^2 - \lambda)((6ma^2 - \lambda)(6ma^2 - \lambda) - (ma^2)(ma^2)) - 0 + 0
+\\ \step 0 = (10ma^2 - \lambda)(\lambda^2 - 12(ma^2)\lambda + 35(ma^2)^2)
+= \lambda^3 - 17(ma^2)\lambda^2 + 95(ma^2)^2\lambda - 175(ma^2)^3
+\\ \step 0 = (\lambda - 5ma^2)^2(\lambda - 7ma^2)
+\step \lambda = 5ma^2, 7ma^2, 10ma^2
+%
+%
+%
+\\ \mathds{I} - 5ma^2 \mathds{1} = \vec{0}
+\step \begin{Mx}{ccc|c}
+0 & 0 & 0 & 0 \\
+0 & 1 & 1 & 0 \\
+0 & 1 & 1 & 0 \\
+\end{Mx}
+\step \omega = \begin{Mx}{c}   1 \\ 0 \\ 0   \end{Mx}, \frac{1}{\sqrt{2}}\begin{Mx}{c}   0 \\ 1 \\ -1   \end{Mx}
+%
+\\ \mathds{I} - 7ma^2 \mathds{1} = \vec{0}
+\step \begin{Mx}{ccc|c}
+-2 & 0 & 0 & 0 \\
+0 & -1 & 1 & 0 \\
+0 & 1 & -1 & 0 \\
+\end{Mx}
+\step \omega = \frac{1}{\sqrt{2}}\begin{Mx}{c}   0 \\ 1 \\ 1   \end{Mx}
+%
+%
+%
+\\ \boxed{   \lambda_1 = \lambda_2 = 5ma^2 ,\,\, \lambda_3 = 7ma^2 ,\,\, \omega_1 = (1,0,0) ,\,\, \omega_2 = \frac{1}{\sqrt{2}}(0, 1, -1) ,\,\, \omega_ 3 = \frac{1}{\sqrt{2}}(0,1,1)   }
+$
+\\ \ubh FIX THE ISSUE WHERE Izz USED TO BE 5 BY ACCIDENT AND NOW THERE'S LAMBDA=10 TO EIGENSOLVE!!!
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 4}}
+\subsection*{\underline{Part a)}}
+$
+\mathds{I}_{ij} = \Int{}{} p \, dV \left(   \vec{r}\,^2 \delta_{ij} - r_i r_j   \right)
+= \sigma \Int{0}{1} dx \Int{0}{-x+1} dy \left(   \vec{r}\,^2 \delta_{ij} - r_i r_j   \right)
+%
+\\ \mathds{I}_{xx} = \sigma \Int{0}{1} dx \Int{0}{-x+1} dy \left(   x^2 + y^2 - x \cdot x   \right)
+= \sigma \Int{0}{1} dx \Int{0}{-x+1} y^2 dy
+= \sigma \Int{0}{1} \p{\frac{(-x+1)^3}{3}} \,dx
+\\ \step \frac{\sigma}{3} \Int{0}{1} \p{-x^3 + 3x^2 - 3x + 1} \,dx
+= \frac{\sigma}{3} \Int{0}{1} -x^3 + 3x^2 - 3x + 1 \,dx
+\\ \step \frac{\sigma}{3} \p{-\frac{1}{4}(1)^4 + (1)^3 - \frac{3}{2}(1^2) + (1)}
+\step \mathds{I}_{xx} = \frac{\sigma}{12}
+%
+\\ \mathds{I}_{yy} = \sigma \Int{0}{1} dx \Int{0}{-x+1} dy \left(   x^2 + y^2 - y \cdot y   \right)
+= \sigma \Int{0}{1} x^2 dx \Int{0}{-x+1} dy
+= \sigma \Int{0}{1} \p{-x^3 + x^2} \, dx
+\\ \step \sigma \p{-\frac{1}{4}(1)^4 + \frac{1}{3}(1)^3}
+\step \mathds{I}_{yy} = \frac{\sigma}{12}
+%
+\\ \mathds{I}_{xy} = \mathds{I}_{yx} = \sigma \Int{0}{1} dx \Int{0}{-x+1} dy \left(   0 - x \cdot y   \right)
+= -\sigma \Int{0}{1} x \,dx \Int{0}{-x+1} y \,dy
+= -\sigma \Int{0}{1} x \p{\frac{(-x+1)^2}{2}} \,dx
+\\ \step -\frac{\sigma}{2} \Int{0}{1} \p{x^3 - 2x^2 + x} \,dx
+= -\frac{\sigma}{2} \p{\frac{1}{4}(1)^4 - \frac{2}{3}(1)^3 + \frac{1}{2}(1)^2}
+\step \mathds{I}_{xy} = \mathds{I}_{yx} = -\frac{\sigma}{24}
+%
+\\ \mathds{I} = \frac{\sigma}{24} \begin{Mx}{cc}
+2 & -1 \\
+-1 & 2 \\
+\end{Mx}
+\step \boxed{   \mathds{I} = \begin{Mx}{cc}
+2 & -1 \\
+-1 & 2 \\
+\end{Mx}   }
+$
+
+
+
+\subsection*{\underline{Part b)}}
+$
+0 = \det(\mathds{I} - \lambda \mathds{1})
+= (\frac{\sigma}{12} - \lambda)(\frac{\sigma}{12} - \lambda) - (-\frac{\sigma}{24})(-\frac{\sigma}{24})
+= \frac{\sigma^2}{144} - \frac{\sigma}{6}\lambda + \lambda^2 - \frac{\sigma^2}{4(144)}
+\\ \hstep 0 = 6\lambda^2 - \sigma\lambda + \frac{1}{32}\sigma^2
+\hstep \lambda = \frac{\sigma \pm \sqrt{\sigma^2 - 4(6)(\frac{1}{32}\sigma^2)}}{2(6)}
+= \frac{\sigma \pm \sqrt{\sigma^2 - \frac{3}{4} \sigma^2}}{12}
+= \frac{1}{12}\sigma \pm \frac{1}{24}\sigma
+\hstep \lambda = \frac{1}{24}\sigma, \frac{1}{8}\sigma
+%
+%
+%
+\\ \mathds{I} - \frac{1}{24}\sigma \mathds{1} = \vec{0}
+\step \begin{Mx}{cc|c}
+\frac{\sigma}{24} & -\frac{\sigma}{24} & 0 \\
+-\frac{\sigma}{24} & \frac{\sigma}{24} & 0 \\
+\end{Mx}
+\step \omega_x - \omega_y = 0
+\step \omega = \frac{1}{\sqrt{2}}(1, 1)
+%
+\\ \mathds{I} - \frac{1}{8}\sigma \mathds{1} = \vec{0}
+\step \begin{Mx}{cc|c}
+-\frac{\sigma}{24} & -\frac{\sigma}{24} & 0 \\
+-\frac{\sigma}{24} & -\frac{\sigma}{24} & 0 \\
+\end{Mx}
+\step \omega_x + \omega_y = 0
+\step \omega = \frac{1}{\sqrt{2}}(1, -1)
+%
+%
+%
+\\ \boxed{   \lambda_1 = 1 ,\,\, \lambda_2 = 3 ,\,\, \omega_1 = \frac{1}{\sqrt{2}}(1,1) ,\,\, \omega_2 = \frac{1}{\sqrt{2}}(1,-1)   }
+$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 5}}
+\subsection*{\underline{Part a)}}
+$
+\vec{L} = \mathds{I} \vec{\Omega}
+= \begin{Mx}{ccc}
+\mathds{I}_{xx} & \mathds{I}_{xy} & \mathds{I}_{xz} \\
+\mathds{I}_{yx} & \mathds{I}_{yy} & \mathds{I}_{yz} \\
+\mathds{I}_{zx} & \mathds{I}_{zy} & \mathds{I}_{zz} \\
+\end{Mx}
+\begin{Mx}{c}
+0 \\ 0 \\ \Omega
+\end{Mx}
+= (2m)\Omega \begin{Mx}{c}
+0 - \p{\frac{\ell}{2}\sin(\theta)}\p{\frac{\ell}{2}\cos(\theta)} \\
+0 - 0 \\
+\p{\frac{\ell}{2}}^2 - \p{\frac{\ell}{2} \cos(\theta)}^2 \\
+\end{Mx}
+= \frac{1}{2} m\ell^2 \Omega \begin{Mx}{c}
+- \sin(\theta)\cos(\theta) \\
+0 \\
+\sin^2(\theta) \\
+\end{Mx}
+%
+\\ \left| \vec{L} \right| = \frac{1}{2} m\ell^2 \Omega \sqrt{\p{-\sin(\theta)\cos(\theta)}^2 + 0^2 + \p{\sin^2(\theta)}^2}
+= \frac{1}{2} m\ell^2 \Omega \sqrt{\sin^2(\theta) \left(  \cos^2(\theta) + \sin^2(\theta)  \right)}
+\\ \step \boxed{   \left| \vec{L} \right| = \frac{1}{2} m\ell^2 \Omega \sin(\theta)   }
+%
+\hfill \text{Let $\phi$ describe the angle of $\vec{L}$ wrt the vertical (aka $\hat{\Omega}$)}
+\\ \step \tan(\phi) = \frac{|L_x|}{|L_z|}
+= \frac{\sin(\theta)\cos(\theta)}{\sin^2(\theta)}
+= \cot(\theta)
+\step \boxed{   \phi = \frac{\pi}{2} - \theta   }
+$
+
+
+\subsection*{\underline{Part b)}}
+Note that $\dot{\vec{L}}$ has no contribution because $\theta=\text{const} \hstep \dot{\theta} = 0$
+$
+\\ \vec{\Gamma} = \dot{\vec{L}} + \vec{\Omega} \times \vec{L}
+= \frac{1}{2} m\ell^2 \Omega \der{}{t} \begin{Mx}{c}   -\sin(\theta)\cos(\theta) \\ 0 \\ \sin^2(\theta)   \end{Mx}
++ \begin{Mx}{c}   0 \\ 0 \\ \Omega   \end{Mx}
+\times \frac{1}{2} m\ell^2 \Omega \begin{Mx}{c}   -\sin(\theta)\cos(\theta) \\ 0 \\ \sin^2(\theta)   \end{Mx}
+%
+\\ \step \frac{1}{2} m\ell^2 \Omega \left(   \begin{Mx}{c}   -\dot{\theta}(\cos^2(\theta) - \sin^2(\theta)) \\ 0 \\ 2\sin(\theta)\cos(\theta) \dot{\theta}   \end{Mx}
+- \Omega \sin(\theta)\cos(\theta) \hat{y}   \right)
+= \frac{1}{2} m\Omega^2 \ell^2 \left(   \begin{Mx}{c}   0 \\ -\sin(\theta)\cos(\theta) \\ 0   \end{Mx}   \right)
+%
+%
+\\ \left| \vec{\Gamma} \right| = \frac{1}{2} m\ell^2 \Omega^2 \sqrt{0^2 + \p{-\sin(\theta)\cos(\theta)}^2 + 0^2}
+= \frac{1}{2} m\ell^2 \Omega^2 \sqrt{\sin^2(\theta)\cos^2(\theta)}
+\\ \step \frac{1}{2} m\ell^2 \Omega^2 \sqrt{\p{\frac{1 - \cos(2\theta)}{2}}\p{\frac{1 - \cos(2\theta)}{2}}}
+= \frac{1}{4} m\ell^2 \Omega^2 \sqrt{1^2 - \cos^2(2\theta)}
+\step \boxed{   \left| \vec{\Gamma} \right| = \frac{1}{4} m\ell^2 \Omega^2 \sin(2\theta)   }
+$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 6}}
+$
+\-\hspace{-0.5cm} \text{Gravitational torque is perpendicular to $\hat{e}_3$ axis of rotation } \therefore \Gamma_3 = \lambda_3 \dot{\omega}_3 = 0
+\hstep \omega_3 = \text{const}
+\\ v_{CM} = r\omega_3 = R\Omega
+\step \omega_3 = \frac{R}{r} \Omega
+%
+\\ \vec{\Gamma} = \dot{\vec{L}} + \vec{\Omega} \times \vec{L}
+= 0 + \p{\Omega\hat{z}} \times \p{\mathds{I} \vec{\omega}}
+= \Omega \left(   \hat{z} \times \p{\mathds{I} \p{\Omega \hat{z} - \vec{\omega}_3 \hat{e}_3}}   \right)
+%
+\\ \step \Omega \Big(   \hat{z} \times \p{\mathds{I} \p{\Omega(\cos(\theta)\hat{e}_2 + \sin(\theta)\hat{e}_3) - \frac{R}{r} \Omega \hat{e}_3}}   \Big)
+= \Omega^2 \left(   \hat{z} \times \p{\lambda_2 \cos(\theta)\hat{e}_2 + \lambda_3 \p{\sin(\theta) - \frac{R}{r}} \hat{e}_3}   \right)
+%
+\\ \step \Omega^2 \left(   \begin{Mx}{c}
+0 \\
+\cos(\theta) \\
+\sin(\theta) \\
+\end{Mx}
+\times \begin{Mx}{c}
+0 \\
+\lambda_2 \cos(\theta) \\
+\lambda_3 \p{\sin(\theta) - \frac{R}{r}} \\
+\end{Mx}   \right)
+= \Omega^2 \Big(   \cos(\theta) \lambda_3 \p{\sin(\theta) - \frac{R}{r}} - \sin(\theta) \lambda_2 \cos(\theta)   \Big) \hat{e}_1
+%
+%
+%
+\\ \vec{\Gamma} = \vec{r} \times (\vec{F}_N + \vec{F_\mu})
+= 0 + (r \hat{e}_2) \times \Big(   Mg\hat{z} - M((\Omega \times \vec{R}) \times \vec{\Omega})   \Big)
+= Mr \left(     \hat{e}_2 \times \left(   g\hat{z} - \p{R \Omega \hat{y}) \times \vec{\Omega}}   \right)     \right)
+\\ \step Mr \left(   \hat{e}_2 \times \big(   g\hat{z} - R \Omega^2 \hat{x}   \big)   \right)
+= Mr \left(   \begin{Mx}{c}   0 \\ 1 \\ 0   \end{Mx}
+\times \begin{Mx}{c}
+0 \\
+g\cos(\theta) - R \Omega^2 (-\sin(\theta)) \\
+g\sin(\theta) - R \Omega^2 (\cos(\theta)) \\
+\end{Mx}   \right)
+%
+\\ \step \vec{\Gamma} = Mr \p{g\sin(\theta) - R \Omega^2 \cos(\theta)}\hat{e}_1
+%
+%
+%
+\\ \text{Compare two forms of torque:} \quad
+\vec{\Gamma} = \vec{r} \times \vec{F} = \dot{\vec{L}} + \vec{\Omega} \times \vec{L}
+\\ \step Mr \p{g\sin(\theta) - R \Omega^2 \cos(\theta)} \hat{e}_1
+= \Omega^2 \left(   \cos(\theta) \lambda_3 \p{\sin(\theta) - \frac{R}{r}} - \sin(\theta) \lambda_2 \cos(\theta)   \right) \hat{e}_1
+%
+\\ \xstep{\lambda_3 = \frac{1}{2}Mr^2}{\lambda_2 = \frac{1}{4}Mr^2}
+\frac{g}{\Omega^2}\sin(\theta) - Mr \p{R \cos(\theta)}
+= \frac{1}{2}Mr^2 \cos(\theta) \p{\sin(\theta) - \frac{R}{r}} - \frac{1}{4}Mr^2 \sin(\theta) \cos(\theta)
+%
+\\ \step \frac{g}{\Omega^2}\sin(\theta) - R \cos(\theta)
+= \frac{1}{2}r \cos(\theta) \p{\sin(\theta) - \frac{R}{r}} - \frac{1}{4}r \sin(\theta) \cos(\theta)
+%
+\\ \step \frac{g}{\Omega^2}\sin(\theta)
+= \frac{1}{2} R \cos(\theta) + \frac{1}{4} r\sin(\theta) \cos(\theta)
+\\ \step \Omega = \sqrt{\frac{g\tan(\theta)}{\frac{1}{2} R + \frac{1}{4} r\sin(\theta)}}
+%
+%
+\step \tau = \frac{2\pi}{\Omega}
+\step \boxed{   \tau = 2\pi \sqrt{\frac{\frac{1}{2} R + \frac{1}{4} r\sin(\theta)}{g\tan(\theta)}}   }
+\\ \tau = 2\pi \sqrt{\frac{\frac{1}{2} (0.04 \,\meter) + \frac{1}{4} (0.012 \,\meter)\sin(45^\circ)}{(9.807 \,\frac{\meter}{\second^2})\tan(45^\circ)}}
+\step \boxed{   \tau = 0.298 \,\second   }
+$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

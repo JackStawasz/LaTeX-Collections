@@ -1,0 +1,259 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{}
+\titlespacing*{\section}{0pt}{0pt}{-0.3cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.3cm}
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 403 (Homework 1)}
+\vskip 0.3cm
+
+\section*{\underline{Problem 1}}
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\subsection*{\underline{Part a)}}
+$
+\parder{}{x}\left( x^3 - 3xy + 7y^2 x \right)
+= \boxed{3x^2 - 3y + 7y^2}
+$
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\subsection*{\underline{Part b)}}
+$
+\parder{}{y}\left( x^3 - 3xy + 7y^2 x \right)
+= \boxed{-3x + 14yx}
+$
+\end{minipage}
+
+
+
+
+\section*{\underline{Problem 2}} \vspace{-0.25cm}
+\subsection{\underline{Part a)}}
+\vspace{-0.15cm}
+\begin{table}[h!]
+\centering
+{\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|}
+\hline
+Physical Constant & Time-Reversal Invariant & Explanation \\
+\hline
+Mass & True & $m$ scalar independent of time \\
+Position & True & $\vec{r}$ vector independent of time \\
+Velocity & False & $\vec{v} = \der{\vec{r}}{t} = \der{(\text{even})}{(\text{odd})}$ \\
+Acceleration & True & $\vec{a} = \secder{(\text{even})}{(\text{odd})}$ flips sign twice (leaving unchanged) \\
+\multirow{2}{*}{\centering Force} & \multirow{2}{*}{\centering (often) True} & \multirow{2}{*}{\shortstack{$F=ma = \text{even}\times\text{even}$ \\ (unless dissipative force like $F_{drag}=-bv$)}} \\
+ & & \\
+Energy & True & $dE=F\cdot dx=\text{even}\times\text{even}$ \\
+Momentum & False & $\rho=mv=\text{even}\times\text{odd}$ \\
+Angular Momentum & False & $L = r \times \rho = \text{even}\times\text{odd}$ \\
+Pressure & True & $P=\frac{F}{A}=\frac{\text{even}}{\text{even}}$ \\
+Temperature & True & $T$ scalar independent of time \\
+Electric Charge & True & $q$ scalar independent of time \\
+Electric Potential & True & $V = \frac{KQ}{r} = \frac{\text{const}\times\text{even}}{\text{even}}$ \\
+Electric Current & False & $j=\der{Q}{t}=\der{(\text{even})}{(\text{odd})}$ \\
+Electric Field & True & $E = \frac{KQ}{r^2} = \frac{\text{const}\times\text{even}}{\text{even}^2}$ \\
+Magnetic Field & False & $B = qvB = \text{even}\times\text{odd}\times\text{even}$ \\
+\hline
+\end{tabular}
+}
+\caption{Physical variables and whether they are time-reversal invariant or not. Many explanations use simple equations where time-reversal invariance is treated as a sign operation because $t \rightarrow -t$ (same as determining even/odd functions).}
+\label{tab:placeholder}
+\end{table}
+
+
+\vspace{-0.5cm}
+\subsection{\underline{Part b)}}
+Faraday's Law: $\nabla \times \vec{E} = -\parder{\vec{B}}{t}
+\step \nabla \times \text{even} = -\parder{(\text{odd})}{(\text{odd})}
+\\ \step \text{even = even}
+\step \boxed{   \therefore \text{time-reversal invariant}   }
+$
+%
+\\ Amp\`ere's Law: $\nabla \times \vec{B} = \mu_0 \vec{J} + \mu_0 \epsilon_0 \parder{\vec{E}}{t}
+\step \nabla \times \text{odd} = \text{const}\cdot\text{odd} + \text{const}\cdot\text{const}\cdot\parder{(\text{even})}{(\text{odd})}
+%
+\\ \step \text{odd = odd + odd}
+\step \boxed{   \therefore \text{time-reversal invariant}   }
+$
+
+
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 3}}
+Let $T_f$ be the final, equilibrium temperature and subscript $0$ represent the initial temperature. Let subscripts $H_2 O$ and $Cu$ identify properties of the water and copper respectively.
+$
+\\ 0 = \Delta E_{Cu} + \Delta E_{H_2 O}
+= m_{Cu} c_{Cu} \left( T_f - T_{0, Cu} \right) + m_{H_2 O} c_{H_2 O} \left( T_f - T_{0, H_2 O} \right)
+\\ \step m_{Cu} c_{Cu} T_f + m_{H_2 O} c_{H_2 O} T_f = m_{Cu} c_{Cu} T_{0, Cu} + m_{H_2 O} c_{H_2 O} T_{0, H_2 O}
+\\ \step T_f = \frac{m_{Cu} c_{Cu} T_{0, Cu} + m_{H_2 O} c_{H_2 O} T_{0, H_2 O}}{m_{Cu} c_{Cu} + m_{H_2 O} c_{H_2 O}}
+% Plug in values
+= \frac{(0.5 \,\kgram) \left(  386 \,\frac{\joule}{\kgram\cdot\kelvin}  \right) (80 \,\degC) + (1 \,\kgram) \left(  4184 \,\frac{\joule}{\kgram\cdot\kelvin}  \right) (10 \,\degC)}{(0.5 \,\kgram) \left(  386 \,\frac{\joule}{\kgram\cdot\kelvin}  \right) + (1 \,\kgram) \left(  4184 \,\frac{\joule}{\kgram\cdot\kelvin}  \right)}
+%
+\\ \step \boxed{   T_f = 13.087 \,\degC   }
+$
+
+
+
+
+
+\section*{\underline{Problem 4 (aka 2.51)}}
+\vspace{0.2cm}
+$
+P = \frac{W}{\Delta t}
+= \frac{1}{\Delta t} \left(   -\Int{V_1}{V_2} \frac{NkT}{V} \,dV   \right)
+= -\frac{NkT}{\Delta t} \ln\left( \frac{V_2}{V_1} \right)
+= -\frac{(2 \,\mol)(\idealgasval)(300 \,\kelvin)}{120 \,\second} \ln\left( \frac{0.01 \,\meter^3}{0.1 \,\meter^3} \right)
+\\ \step \boxed{   P = 95.718 \,\watt   }
+$
+
+
+
+
+\section*{\underline{Problem 5 (aka 2.52)}}
+$\Delta T > 0$ \& $Q=0$ (aka adiabatic not isothermal)
+\step An insulated box of ideal gas is compressed. Explanation: without external contact heat will not flow, but since the work done on the gas increases its internal energy the temperature will increase.
+%
+%
+%
+\\ $\Delta T = 0$ \& $Q > 0$ (aka isothermal not adiabatic)
+\step An ideal gas is compressed while placed in contact with a heat sink. Explanation: compression tends to increase the gas’s temperature, however the heat sink will allow heat to flow out of the system and allow the temperature to remain constant.
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 6 (aka 2.53)}}
+\subsection{\underline{Part a)}}
+$
+\Delta E = W + Q
+\step \Delta W = 0 - 0
+\\ \step \boxed{   W = 0   }
+$
+because there is no heat flow $Q$ or external exchange of energy $\Delta E$
+
+\subsection{\underline{Part b)}}
+$
+\Delta E = 0
+\step E_1 = E_2
+\step \frac{3}{2}NkT_1 - N \frac{N}{V_1} a = \frac{3}{2}NkT_2 - N \frac{N}{V_2} a
+\\ \step \frac{3}{2}Nk \left(   T_1 - T_2   \right) = N^2 a \left(   \frac{1}{V_1} - \frac{1}{V_2}   \right)
+\step \boxed{   T_2 = T_1 - \frac{2Na}{3k} \left(   \frac{1}{V_1} - \frac{1}{V_2}   \right)   }
+$
+
+
+
+
+
+
+
+\section*{\underline{Problem 7 (aka 2.56)}}
+\subsection{\underline{Part a)}}
+$
+\Delta E = W + Q
+\step
+W = \Delta E - 0
+= \frac{3}{2}Nk \Delta T
+= \frac{3}{2} \Delta (P V)
+\\ \step W = \frac{3}{2} (P_3 V_3 - P_1 V_1)
+= \frac{3}{2} ((32 \,\pascal) (1 \,\meter^3) - (1 \,\pascal) (8 \,\meter^3))
+\step \boxed{   W = 36 \,\joule \,\&\, Q = 0 \,\joule   }
+$
+
+\subsection{\underline{Part b)}}
+\vspace{0.1cm}
+$
+W = \left(  -\Int{V_1}{V_2} P \,dV  \right) + \left(  -\Int{V_2}{V_3} P \,dV  \right)
+\xtstep{Area}{under curve} W = -(1 \,\pascal)\cdot(1 \,\meter^3 - 8 \,\meter^3) - 0 = 7 \,\joule
+$
+\vspace{0.1cm}
+$
+Q = \Delta E - W
+\xstep{\Delta E \text{ is path independent}}{\therefore \text{ part a) solution applies here}} Q = 36 \,\joule - 7 \,\joule = 29 \,\joule
+$
+\hfill $\boxed{   W = 7 \,\joule \,\&\, Q = 29 \,\joule   }$
+
+\subsection{\underline{Part c)}}
+\vspace{0.1cm}
+$
+W = \left(  -\Int{V_1}{V_4} P \,dV  \right) + \left(  -\Int{V_4}{V_3} P \,dV  \right)
+\xtstep{Area}{under curve} W = 0 - (32 \,\pascal)\cdot(1 \,\meter^3 - 8 \,\meter^3) = 224 \,\joule
+$
+\vspace{0.1cm}
+$
+Q = \Delta E - W
+\xstep{\Delta E \text{ is path independent}}{\therefore \text{ part a) solution applies here}} Q = 36 \,\joule - 224 \,\joule = -188 \,\joule
+$
+\hfill $\boxed{   W = 224 \,\joule \,\&\, Q = -188 \,\joule   }$
+
+\subsection{\underline{Part d)}}
+\vspace{0.1cm}
+$
+W = -\Int{V_1}{V_3} P \,dV
+= -\Int{8 \,\meter^3}{1 \,\meter^3} \left(   -\frac{31 \,\pascal}{7 \,\meter^3} V - \frac{255}{7} \,\pascal   \right) \,dV
+\\ \step W = \left(   \frac{1}{2}\left( \frac{31 \,\pascal}{7 \,\meter^3} \right) (1 \,\meter^3)^2 + \left( \frac{255}{7} \,\pascal \right) (1 \,\meter^3)   \right)
+- \left(   \frac{1}{2}\left( \frac{31 \,\pascal}{7 \,\meter^3} \right) (8 \,\meter^3)^2 + \left( \frac{255}{7} \,\pascal \right)(8 \,\meter^3)   \right)
+\\ \step W = 115.5 \,\joule
+$
+%
+$
+\\ Q = \Delta E - W
+\xstep{\Delta E \text{ is path independent}}{\therefore \text{ part a) solution applies here}} Q = 36 \,\joule - 115.5 \,\joule = -79.5 \,\joule
+$
+\hfill $\boxed{   W = 115.5 \,\joule \,\&\, Q = -79.5 \,\joule   }$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

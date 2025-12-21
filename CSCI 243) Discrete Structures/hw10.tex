@@ -1,0 +1,426 @@
+\documentclass[11pt]{article}
+
+\usepackage{exscale}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{latexsym}
+\usepackage{times,mathptm}
+\usepackage{epsfig}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{mathpazo}
+\usepackage{amssymb}
+\usepackage{mathtools}
+
+\textwidth 6.5truein          
+\textheight 9.5truein
+\oddsidemargin 0.0in
+\topmargin -0.5in
+\thispagestyle{empty} 
+\newcommand{\tab}{\-\hspace{0.5cm}}
+\newcommand{\step}{$\quad \rightarrow \quad$} % My own custom rightarrow
+
+\parindent 0pt          
+\parskip 0pt
+
+\begin{document}
+
+\begin{large}
+\centerline {\bf CSCI 243 -- Section 3 MWF}
+\centerline {\bf Homework 10}
+\centerline {\bf Jack Stawasz}
+\vskip .7cm
+
+\bf Due: 5:00 p.m., Friday, 4/19/24
+\end{large}
+\vskip 0.5cm
+Answer the following questions and show your work.  Your final submission must be completely your own work.
+
+\begin{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+
+\vskip 0.5cm
+\item {[3 points each]}  Answer the following:
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item What is the probability that when two dice are rolled, the sum of the numbers on the two dice is 6?
+\\ \tab Total Cases $= 6^2 = 36$, Total Sums to Six $= 5$
+\\ \tab Probability: $\frac{5}{36} = \boxed{  0.13888  }$
+\\
+\item In a lottery, what is the probability that a player picks the correct five numbers out of fifty (no replacement -- see Chapter 7, slide 8)?
+\\ \tab Chances: $\binom{50}{5} = \frac{50!}{5!(50-5)!} = \frac{50 \cdot 49 \cdot 48 \cdot 47 \cdot 46}{120} = 2,118,760$
+\\ \tab Probability: $1/2,118,760 = 0.0000004719 = \boxed{  4.719 \cdot 10^{-7}  }$
+\\
+\item A sequence of 8 bits is chosen randomly. What is the probability that at least one of these bits is 0?
+\\ \tab Cases: $2^8 - 1 = 255$
+\\ \tab Probability: $\frac{255}{256} = \boxed{  0.996  }$
+\\
+\item What is the probability that a positive integer selected at random from the set of positive integers not exceeding 100 is divisible by either 3 or 7?
+\\ \tab Nums divisible by 3 or 7: $\lfloor \frac{100}{3} \rfloor + \lfloor \frac{100}{7} \rfloor - \lfloor \frac{100}{(3)(7)} \rfloor = 33 + 14 - 4 = 43$
+\\ \tab Probability: $\frac{43}{100} = \boxed{  0.43  }$
+\\
+\item A bit string of length five is generated at random so that each of the 32 bit strings of length 5 is equally likely. What is the probability that 
+it contains at least two consecutive 0s, given that its first bit is a 0?
+\\ \tab Probability: $\frac{14}{16} = \boxed{  0.875  }$
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+
+
+\item {[3 points each]}  Answer the following:
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item What is the conditional probability that a family with two children has one boy and one girl, given that they have at least one boy. 
+Assume that each of the possibilities BB, BG, GB, and GG is equally likely where B represents a boy and G represents a girl.
+\\ \tab Probability: $\frac{2}{3} = \boxed{  0.666  }$
+\\
+\item Suppose $E$ is the event that a randomly generated bit string of length four begins with a 1 and $F$ is the event that this bit string contains exactly three 1s. Are $E$ and $F$ independent if the 16 bit strings of length four are equally likely?
+\\ \tab $P(E \cap F) = P(E) P(F)$ is true because:
+\qquad $\frac{2}{16} = \left( \frac{8}{16} \right) \left( \frac{3}{16} \right)$
+\step $\frac{1}{8} = \left( \frac{1}{2} \right) \left( \frac{1}{4} \right)$
+\\ \tab Therefore events $E$ and $F$ are independent
+\\
+\item A coin is biased so that the probability of heads is 3/4. What is the probability that exactly three heads occur when the coin is flipped five times?
+\\ \tab $P(X = k) = \binom{5}{3} (\frac{3}{4})^3 (1-\frac{3}{4})^{5 - 3}
+= \frac{5!}{3!2!} (\frac{27}{64}) (\frac{1}{4})^2
+= \frac{120}{12} (\frac{27}{64}) (\frac{1}{16})
+= \frac{270}{1024}
+= \boxed{  0.26367  }$
+\\
+\item Suppose that a coin is flipped four times. Let $X(t)$ be the random variable that equals the number of heads that appear when $t$ is the outcome. What is the distribution of $X(t)$?
+\\ \tab This is known as a \textbf{binomial distribution}
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\vskip 0.5cm
+\item {[10 points]}  Use a proof by induction to show that the recurrence relation for the Tower of Hanoi, 
+$H_n = 2H_{n-1} + 1$ with $H_1 = 1$, is equal to its closed-form solution, $H_n = 2^n - 1$.
+\vspace{0.15cm}
+\\ \tab Basis: $n=2
+\quad \rightarrow \quad   H_2 = 2H_{2-1} + 1 = 2^2 - 1
+\quad \rightarrow \quad   2(1) + 1 = 4 - 1
+\quad \rightarrow \quad   3=3$
+\\ \tab Inductive Hypothesis: Assume $H_k = 2H_{k-1} + 1 = 2^k - 1$ for some arbitrary $k$
+\\ \tab Inductive Step: Show $H_{k+1} = 2H_{k} + 1 = 2^{k+1} - 1$ for some arbitrary $k$
+\\ \tab \tab $2H_{k} + 1$
+\\ \tab \tab $= 2(2^k - 1) + 1$  \quad by I.H.
+\\ \tab \tab $= 2(2^k) - 2 + 1$
+\\ \tab \tab $= 2^{k+1} - 1$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\vskip 0.5cm
+\item {[7 points]}  Answer the following.  Show all work to receive full credit.
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item {[5 points]} Find a recurrence relation and initial conditions for the number of bit strings of length $n$ that contain 2 consecutive 1's. 
+\\ \tab $a_n = a_{n-2} + a_{n-1} + 2^{n-2}$  \,\, where $a_0 = 0$ and $a_1 = 0$
+\\
+\item {[2 points]} How many bit strings of length 8 contain 2 consecutive 1's?
+\\ \tab $a_n = \{    0, 0, 1, 3, 8, 19, 43, 94, 201, ...      \}$
+\\ \tab $\boxed{  a_8 = 201  }$
+\\
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+
+\item {[10 points each]}  Answer the following.  Show all work to receive full credit. 
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item Find a closed-form solution for the linear homogeneous recurrence relation: \\
+\hspace*{2cm} $a_n = 7a_{n-1} - 10a_{n-2}$ \hspace*{0.5cm} for $n \ge 2$, where $a_0 = 2$, $a_1 = 1$
+\vspace{0.1cm}
+\\ $r^2 = 7r - 10$ \step $r^2 - 2r - 5r + 10 = 0$ \step $(r-5)(r-2) = 0$ \step $r=2,5$
+\\ $a_n = \alpha_1 (2)^n + \alpha_2 (5)^n$
+\\ $a_0 = 2 = \alpha_1 + \alpha_2$ \step $\alpha_1 = 2 - \alpha_2$
+\\ AND \quad $a_1 = 1 = 2\alpha_1 + 5\alpha_2$
+\step $1 = 2(2 - \alpha_2) + 5\alpha_2 = 4 + 3\alpha_2$
+\step $\alpha_2 = -1$
+\\ $\alpha_1 = 2 - (-1) = 3$
+\\ $a_n = 3(2)^n - (5)^n$
+\item Prove the solution to (a) is correct using strong induction.
+\vspace{0.1cm}
+\\ Basis 1: $n=2$
+\step $a_2 = 7a_1 - 10a_0 = 3(2)^2 - (5)^2$
+\step $7(1) - 10(2) = 3(4) - (25)$
+\step $7 - 20 = 12 - 25$
+\step $-13 = -13$
+\\ Basis 2: $n=3$
+\step $a_3 = 7a_2 - 10a_1 = 3(2)^3 - (5)^3$
+\step $7(-13) - 10(1) = 3(8) - (125)$
+\step $-91 - 10 = 24 - 125$
+\step $-101 = -101$
+\\ Inductive Hypothesis (I.H.): Assume $a_k = 3(2)^k - (5)^k$ for some arbitrary $k$
+\\ Inductive Step: Show $7a_{k} - 10a_{k-1} = 3(2)^{k+1} - (5)^{k+1}$
+\\ \tab $7a_{k} - 10a_{k-1}$
+\\ \tab $=7(3(2)^k - (5)^k) - 10(3(2)^{k-1} - (5)^{k-1})$ \quad by I.H.
+\\ \tab $=21(2)^k - 7(5)^k - 30(2)^{k-1} + 10(5)^{k-1}$
+\\ \tab $=21(2)^k - 7(5)^k - 15(2)^k + 2(5)^k$
+\\ \tab $=6(2)^k - 5(5)^k$
+\\ \tab $=3(2)^{k+1} - (5)^{k+1}$
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\vskip 0.5cm
+\item {[10 points each]}  Answer the following.  Show all work to receive full credit. 
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item Find a closed-form solution for the linear homogeneous recurrence relation: \\
+\hspace*{2cm} $a_n = 2a_{n-1} - a_{n-2}$ \hspace*{0.5cm} for $n \ge 2$, where $a_0 = 4$, $a_1 = 1$
+\vspace{0.1cm}
+\\ $r^2 = 2r - 1$ \step $r^2 - r - r + 1 = 0$ \step $(r-1)(r-1) = 0$ \step $r=1$
+\\ $a_n = \alpha_1 (1)^n + \alpha_2 n (1)^n = \alpha_1 + \alpha_2 n$
+\\ $a_0 = 4 = \alpha_1 + \alpha_2 (0)$ \step $\alpha_1 = 4$
+\\ AND \quad $a_1 = 1 = \alpha_1 + \alpha_2 (1)$ \step $1 = 4 + \alpha_2$ \step $\alpha_2 = -3$
+\\ $a_n = 4 - 3n$
+\item Prove the solution to (a) is correct using strong induction.
+\vspace{0.1cm}
+\\ Basis 1: $n=2$
+\step $a_2 = 2a_1 - a_0 = 4 - 3(2)$
+\step $2(1) - (4) = 4 - 6$
+\step $-2 = -2$
+\\ Basis 2: $n=3$
+\step $a_3 = 2a_2 - a_1 = 4 - 3(3)$
+\step $2(-2) - 1 = 4 - 9$
+\step $-5 = -5$
+\\ Inductive Hypothesis (I.H.): Assume $a_k = 4 - 3k$ for some arbitrary $k$
+\\ Inductive Step: Show $2a_{k} - a_{k-1} = 4 - 3(k+1)$ for some arbitrary $k$
+\\ \tab $2a_{k} - a_{k-1}$
+\\ \tab $=2(4 - 3k) - (4 - 3(k-1))$ \quad by I.H.
+\\ \tab $=8 - 6k - 4 + 3k - 3$
+\\ \tab $=4 - 3k - 3$
+\\ \tab $=4 - 3(k + 1)$
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+
+\item {[2 points each]}  Suppose that $f(n) = 2 f(n/2) + 3$ when $n$ is a positive integer power of $2$ and $f(1) = 3$.
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item Find $f(8)$, and $f(32)$.
+\\ $f(2) = 2 f(1) + 3 = 2(3) + 3 = 9$
+\\ $f(4) = 2 f(2) + 3 = 2(9) + 3 = 21$
+\\ $\boxed{  f(8) = 2 f(4) + 3 = 2(21) + 3 = 45  }$
+\\ $f(16) = 2 f(8) + 3 = 2(45) + 3 = 93$
+\\ $\boxed{  f(32) = 2 f(16) + 3 = 2(93) + 3 = 189  }$
+\\
+\item Give a big-O estimate for $f(n)$.
+\vspace{0.1cm}
+\\ \tab $a=2, b=2, c=3, d=0$ \quad and $a>b^d$
+\\ \tab Master Theorem Estimate: $\boxed{  O(n^{\log_{2}(2)})  }$
+\\
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\vskip 0.5cm
+\item {[2 points each]}  Suppose that $f(n) = 2 f(n/3) + 4$ when $n$ is a positive integer power of $3$ and $f(1) = 1$.
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item Find $f(9)$, and $f(27)$.
+\\ $f(3) = 2 f(1) + 4 = 2(1) + 4 = 6$
+\\ $\boxed{  f(9) = 2 f(3) + 4 = 2(6) + 4 = 16  }$
+\\ $\boxed{  f(27) = 2 f(9) + 4 = 2(16) + 4 = 36  }$
+\\
+\item Give a big-O estimate for $f(n)$.
+\vspace{0.1cm}
+\\ \tab $a=2, b=3, c=4, d=0$ \quad and $a>b^d$
+\\ \tab Master Theorem Estimate: $\boxed{  O(n^{\log_{3}(2)})  }$
+\\
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\vskip 0.5cm
+\item {[4 points each]}  Answer the following.  Show all work to receive full credit. 
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item Use the inclusion-exclusion principle to find the number of positive integers not exceeding 100 that are not divisible by 3, 5, or 7.
+\\ $|A| = \lfloor \frac{100}{3} \rfloor = 33$
+ $\qquad |B| = \lfloor \frac{100}{5} \rfloor = 20$
+$\qquad |C| = \lfloor \frac{100}{7} \rfloor = 14$
+\\ $|A \cap B| = \lfloor \frac{100}{(3)(5)} \rfloor = 6$
+$\quad |A \cap C| = \lfloor \frac{100}{(3)(7)} \rfloor = 4$
+$\quad \qquad |B \cap C| = \lfloor \frac{100}{(5)(7)} \rfloor = 2$
+\\ $|A \cap B \cap C| = \lfloor \frac{100}{(3)(5)(7)} \rfloor = 0$
+\\ $|A \cup B \cup C| = 100 - ((33 + 20 + 14) - (6 + 4 + 2) + 0) = 100 - 55 = \boxed{45}$
+\\ 
+\\
+\item How many elements are in the union of four sets if each of the sets has 100 elements, each pair of the sets shares 36 elements, each three of the sets share 17 elements, and there are 4 elements in all four sets?
+\\ $|A \cup B \cup C \cup D|
+\\ =   (\, |A|+|B|+|C|+|D| \,)
+- (\, |A \cap B|+|A \cap C|+|A \cap D|+|B \cap C| +|B \cap D|+|C \cap D| \,)
++ (\, |A \cap B \cap C|+|A \cap B \cap D|+|A \cap C \cap D|+|B \cap C \cap D| \,)
+- (\, |A \cap B \cap C \cap D| \,)
+\\ = 4|A| - 6|A \cap B| + 4|A \cap B \cap C| - |A \cap B \cap C \cap D|
+\\ = 4(100) - 6(36) + 4(17) - 4
+\\ = \boxed{   248   }$ unique elements across the sets
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{enumerate}
+
+\end{document}

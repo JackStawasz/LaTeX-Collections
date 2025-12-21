@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{siunitx} % Units in math mode \SI{number}{\units}
+\usepackage{amsmath} % Math, this document uses its determinant notation for the cross product
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{1.6} % Adjust the value to inc/dec line spacing
+
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+{\bf Problem 4.8}
+\\ $F_g - F_n = F_c$
+\\ $mg\cos(\theta) - 0 = \frac{mv^2}{R}$
+\\ $gR\cos(\theta) = v^2$
+\\ $U_{g0} = U_{gf} + K$
+\\ $2mgR = mgh + \frac{1}{2}mv^2$
+\\ $2g(2R - h) = v^2$
+\\ $2g(2R - h) = gR\cos(\theta)$
+
+
+
+
+% newpage
+\newpage
+% newpage
+
+{\bf Problem 4.21}
+\\ $\vec{F_g} = -\frac{GMm}{r^2}\hat{r}$
+\\ $\Delta W = -\displaystyle \int_0^f$ $\frac{GMm}{r^2}\hat{r} \, d\vec{r}$
+\\ $\Delta W = -GMm \displaystyle \int_0^f$ $\frac{1}{r^2} \, dr$
+\\ $\Delta W = -GMm \left(   -\frac{1}{r}   \right)_0^f$
+\\ $\Delta W = GMm \left(   \frac{1}{r_f} - \frac{1}{r_0}   \right)$
+\\ Only initial and final position determine change in energy, not path dependent
+\\ $U = \frac{GMm}{r}$
+
+
+
+
+% newpage
+\newpage
+% newpage
+
+{\bf Problem 4.28}
+\\ \underline{Part a)}
+\\ $E = U_k + K$
+\\ $E = \frac{1}{2}kx^2 + \frac{1}{2}m\dot{x}^2$
+\\ $2E - kx^2 = m\dot{x}^2$
+\\ $\dot{x} = \sqrt{\frac{2E - kx^2}{m}}$
+\\ \underline{Part b)}
+\\ $E = U_k + 0 = \frac{1}{2}kA^2$ \, when $x=A$
+\\ $\dot{x} = \sqrt{\frac{kA^2 - kx^2}{m}}$
+\\ $t = \displaystyle \int_0^x$ $\frac{1}{\dot{x}} \, dx$
+\\ $t = \displaystyle \int_0^x$ $\sqrt{\frac{m}{kA^2 - kx^2}} \, dx$
+\\ $t = \sqrt{\frac{m}{k}} \displaystyle \int_0^x$ $\frac{1}{\sqrt{A^2 - x^2}} \, dx$
+\\ $t = \sqrt{\frac{m}{k}} \arcsin\left(   \frac{x}{A}   \right)$
+\\ \underline{Part c)}
+\\ $\sqrt{\frac{k}{m}}t = \arcsin\left(   \frac{x}{A}   \right)$
+\\ $x = A \sin\left(   \sqrt{\frac{k}{m}} t   \right)$
+\\ 1 rotation $= 2\pi = \sqrt{\frac{k}{m}} T$
+\\ $T = 2\pi \sqrt{\frac{m}{k}}$
+
+
+
+% newpage
+\newpage
+% newpage
+
+{\bf Problem 4.30}
+\\ \underline{Part a)}
+\\ $U_g = U_{hemi} + U_{cyl}$
+\\ $U_g = mgR + mg(h-R)\cos(\theta)$
+\\ $U_g = mg(R + (h-R)\cos(\theta))$
+\\ \underline{Part b)}
+\\ $\frac{\partial U}{\partial \theta} = -mg(h-R)\sin(\theta)$
+\\ $\frac{\partial^2 U}{\partial \theta^2} = 0 = -mg(h-R)\cos(\theta)$
+\\ $\frac{\partial^2 U}{\partial \theta^2} |_{\theta=0} = -mg(h-R)\cos(0^\circ) \leq 0$
+\\ $h \leq R$ \quad is stable
+
+
+
+
+% newpage
+\newpage
+% newpage
+
+{\bf Problem 4.31}
+\\ \underline{Part a)}
+\\ $E_{sys} = E_1 + E_2$
+\\ $E = U_1 + T_1 + U_2 + T_2$
+\\ $E = -m_1gx_1 + \frac{1}{2}m_1\dot{x_1}^2 - m_2gx_2 + \frac{1}{2}m_2\dot{x_2}^2$
+\\ $E = \frac{1}{2}(m_1\dot{x_1}^2 + m_2\dot{x_2}^2) - g(m_1x_1 + m_2x_2)$
+\\ $E = \frac{1}{2}(m_1 + m_2)\dot{x}^2 + g(m_2 - m_1)x$
+\\ \underline{Part b)}
+\\ $\frac{dE}{dt} = 0 = \frac{1}{2}(m_1 + m_2)(2 \dot{x} \ddot{x}) + g(m_2 - m_1)\dot{x}$
+\\ $g(m_1 - m_2)\dot{x} = (m_1 + m_2)\dot{x} \ddot{x}$
+\\ $\ddot{x} = \frac{g(m_1 - m_2)}{m_1 + m_2}$
+\\ $F_{net} = F_1 + F_2$
+\\ $m_1\ddot{x_1} + m_2\ddot{x_2} = (m_1g - F_t) + (F_t - m_2g)$
+\\ $m_1\ddot{x} + m_2\ddot{x} = m_1g - m_2g$
+\\ $\ddot{x} = \frac{g(m_1 - m_2)}{m_1 + m_2}$
+
+
+
+
+
+% newpage
+\newpage
+% newpage
+
+{\bf Problem 4.35}
+\\ \underline{Part a)}
+\\ $E_{sys} = E_1 + E_2 + E_p$
+\\ $E = -m_1gx_1 + \frac{1}{2}m_1\dot{x_1}^2 - m_2gx_2 + \frac{1}{2}m_2\dot{x_2}^2 + \frac{1}{2} I \omega^2$
+\\ $E = \frac{1}{2}(m_1\dot{x_1}^2 + m_2\dot{x_2}^2) - g(m_1x_1 + m_2x_2) + \frac{1}{2} I \frac{\dot{x_p}^2}{R^2}$
+\\ $E = \frac{1}{2}(m_1 + m_2)\dot{x}^2 + g(m_2 - m_1)x + \frac{I \dot{x}^2}{2R^2}$
+\\ \underline{Part b)}
+\\ $\frac{dE}{dt} = 0 = \frac{1}{2}(m_1 + m_2)(2 \dot{x} \ddot{x}) + g(m_2 - m_1)\dot{x} + \frac{I (2 \dot{x} \ddot{x})}{2R^2}$
+\\ $g(m_1 - m_2)\dot{x} = (m_1 + m_2 + \frac{I}{R^2})\dot{x} \ddot{x}$
+\\ $g(m_1 - m_2) = (m_1 + m_2 + \frac{I}{R^2})\ddot{x}$
+\\ $\ddot{x} = \frac{g(m_1 - m_2)}{m_1 + m_2 + \frac{I}{R^2}}$
+\\ $F_{net} = F_1 + F_2 + \frac{\Gamma}{R}$
+\\ $m_1\ddot{x_1} + m_2\ddot{x_2} = m_1g - m_2g - \frac{I \ddot{x}}{R^2}$
+\\ $m_1\ddot{x} + m_2\ddot{x} + \frac{I \ddot{x}}{R^2} = g(m_1 - m_2)$
+\\ $\ddot{x} = \frac{g(m_1 - m_2)}{m_1 + m_2 + \frac{I}{R^2}}$
+
+
+
+
+% newpage
+\newpage
+% newpage
+
+{\bf Problem 4.43}
+\\ Symmetry: $F_x = F_y = F_z = F$
+\\ $\nabla \times \vec{F} =$
+$\begin{vmatrix}
+\hat{x} & \hat{y} & \hat{z} \\ 
+\frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\ 
+F & F & F \notag
+\end{vmatrix}$
+$= \hat{x}(\frac{\partial F}{\partial y} - \frac{\partial F}{\partial z})
+- \hat{y}(\frac{\partial F}{\partial x} - \frac{\partial F}{\partial z})
++ \hat{z}(\frac{\partial F}{\partial x} - \frac{\partial F}{\partial y})
+= 0\hat{x} + 0\hat{y} + 0\hat{z} = 0$
+\vspace{1cm}
+\\ Symmetry: $F_\phi = F_\theta = 0$ \quad and \quad $\frac{\partial \theta}{\partial t} = \frac{\partial \phi}{\partial t} = 0$
+\\ $\nabla \times \vec{F} = \frac{1}{r\sin\theta} \left(  \frac{\partial (F_\phi \sin\theta)}{\partial \theta} - \frac{\partial F_\theta}{\partial \phi}  \right)\hat{r} + \frac{1}{r} \left(  \frac{1}{\sin\theta} \frac{\partial F_r}{\partial \phi} - \frac{\partial (rF_\phi)}{\partial r}  \right)\hat{\theta} + \frac{1}{r} \left(  \frac{\partial (rF_\theta)}{\partial r} - \frac{\partial F_r}{\partial \theta}  \right)\hat{\phi} = 0$
+
+
+
+% newpage
+\newpage
+% newpage
+
+{\bf Problem 4.53}
+\\ \underline{Part a)}
+\\ $T = \frac{1}{2}mv^2   \quad \& \quad   U_E = -\frac{KQq}{r}$
+\\ $F_c = F_E   \quad \rightarrow \quad   \frac{mv^2}{r} = \frac{KQq}{r^2}    \quad \rightarrow \quad   \frac{1}{2}mv^2 = \frac{1}{2}\frac{KQq}{r}    \quad \rightarrow \quad   T = -\frac{1}{2}U_E$
+\\ \underline{Part b)}
+\\ $E_{sys} = E_p + E_{e1} + E_{e2}$
+\\ $E = U_p + T_{e1} + U_{e1} + T_{e2} + U_{e2}$
+\\ $E = \left(  \frac{ke^2}{r}  \right) + \left(  \frac{1}{2}mv_1^2 - \frac{ke^2}{r_1}  \right) + \left(  \frac{1}{2}mv_2^2 - \frac{ke^2}{r_2}  \right)$
+\\ \underline{Part c)}
+\\ $E_0 = E_f$
+\\ $U_p + T_{1i} + U_{1i} + T_{2i} + U_{2i} = U_p + T_{1f} + U_{1f} + T_{2f} + U_{2f}$
+\\ $0 - \frac{1}{2} U_{1i} + U_{1i} + T_2 + 0 = 0 + T_{1f} + 0 - \frac{1}{2} U_{2f} + U_{2f}$
+\\ $\frac{1}{2} U_{1i} + T_2 = T + \frac{1}{2} U_{2f}$
+\\ $T = T_2 + \frac{1}{2} U_{1i} - \frac{1}{2} U_{2f}$
+\\ $T = T_2 + \frac{1}{2}\left(   \frac{KQq}{r'} -  \frac{KQq}{r}   \right)$
+
+
+
+% newpage
+\newpage
+% newpage
+
+
+\end{document}
+% END DOCUMENT

@@ -1,0 +1,480 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+\usepackage{array} % For \newcolumntype
+\usepackage{adjustbox}
+
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{}
+\titlespacing*{\section}{0pt}{0pt}{-0.3cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.3cm}
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, CSCI 420 (Homework 2)}
+\vskip 0.3cm
+
+
+\section*{\underline{Problem 1}}
+\subsection{\underline{Part 1)}}
+$
+P(\Ket{\phi} = \Ket{000}) = \left| \Inner{000}{\phi} \right|^2
+= \left| \frac{\sqrt{3}}{4}\Inner{000}{000} + 0 \right|^2
+\step \boxed{   P(\Ket{\phi} = \Ket{000}) = \frac{3}{16} = 18.75\%   }
+$
+\\ Final State: $\boxed{   \Ket{\phi'} = \Ket{000}   }$
+
+
+\subsection{\underline{Part 2)}}
+$
+P(\Ket{\phi_1} = \Ket{1}) = \Sum{a,b}{} \left| \Inner{1 \otimes a \otimes b}{\phi} \right|^2
+\\ \step \left| \frac{1}{4}\Inner{100}{100} \right|^2
++ \left| \frac{\sqrt{3}}{4}\Inner{101}{101} \right|^2
++ \left| \frac{1}{2\sqrt{2}}\Inner{110}{110} \right|^2
++ \left| \frac{1}{2\sqrt{2}}\Inner{111}{111} \right|^2
+\\ \step \frac{1}{16} + \frac{3}{16} + \frac{1}{8} + \frac{1}{8}
+\step \boxed{   P(\Ket{\phi_1} = \Ket{1}) = \frac{1}{2} = 50\%   }
+%
+\\ \text{Final (normalized) State: } \boxed{   \Ket{\phi'} = 
+\frac{1}{2\sqrt{2}}\Ket{100}
++ \frac{\sqrt{6}}{4}\Ket{101}
++ \frac{1}{2}\Ket{110}
++ \frac{1}{2}\Ket{111}   }
+$
+
+
+
+
+
+
+
+\section*{\underline{Problem 2}}
+\subsection{\underline{Part 1)}}
+$
+P(\Ket{\psi} = \Ket{0}) = \left| \Inner{0}{\psi} \right|^2
+= \left|
+\begin{Mx}{cc} 1 & 0 \end{Mx}
+\begin{Mx}{cc} \frac{1}{2} \\ \frac{1 - \sqrt{2}i}{2} \end{Mx}
+\right|^2
+= \left| \frac{1}{2} \right|^2
+\step \boxed{   P(\Ket{\psi} = \Ket{0}) = \frac{1}{4} = 25\%   }
+%
+\\ P(\Ket{\psi} = \Ket{1}) = 1 - P(\Ket{\psi} = \Ket{0})
+\step \boxed{   P(\Ket{\psi} = \Ket{1}) = \frac{3}{4} = 75\%   }
+$
+
+\subsection{\underline{Part 2)}}
+$
+P(\Ket{\psi} = \Ket{+}) = \left| \Inner{+}{\psi} \right|^2
+= \left|
+\frac{1}{\sqrt{2}} \begin{Mx}{cc} 1 & 1 \end{Mx}
+\begin{Mx}{cc} \frac{1}{2} \\ \frac{1 - \sqrt{2}i}{2} \end{Mx}
+\right|^2
+= \frac{1}{2} \left| \frac{1}{2} + \frac{1}{2} - \frac{\sqrt{2}i}{2} \right|^2
+= \frac{1}{2} \left(  1 + \frac{1}{2}  \right)
+\\ \step \boxed{   P(\Ket{\psi} = \Ket{i}) = \frac{3}{4} = 75\%   }
+%
+\\ P(\Ket{\psi} = \Ket{-}) = 1 - P(\Ket{\psi} = \Ket{+})
+\step \boxed{   P(\Ket{\psi} = \Ket{-}) = \frac{1}{4} = 25\%   }
+$
+
+
+\subsection{\underline{Part 3)}}
+Note that the bra vector must be complex conjugated: $\Bra{i} = \Ket{i}^\dag = \Ket{i}^{*T}$
+$
+\\ P(\Ket{\psi} = \Ket{i}) = \left| \Inner{i}{\psi} \right|^2
+= \left|
+\frac{1}{\sqrt{2}} \begin{Mx}{cc} 1 & -i \end{Mx}
+\begin{Mx}{cc} \frac{1}{2} \\ \frac{1 - \sqrt{2}i}{2} \end{Mx}
+\right|^2
+= \frac{1}{2} \left| \frac{1}{2} - \frac{i}{2} - \frac{\sqrt{2}}{2} \right|^2
+= \frac{1}{2} \left(  \frac{1 + 2 - 2\sqrt{2}}{4} + \frac{1}{4}  \right)
+\\ \step \boxed{   P(\Ket{\psi} = \Ket{+}) = \frac{2 - \sqrt{2}}{4} = 14.644\%   }
+%
+\\ P(\Ket{\psi} = \Ket{-i}) = 1 - P(\Ket{\psi} = \Ket{i})
+\step \boxed{   P(\Ket{\psi} = \Ket{-i}) = \frac{2 + \sqrt{2}}{4} = 85.355\%   }
+$
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 3}}
+Parts 1 \& 2 Strategy: show that $\Ket{\psi}$ is unentangled by showing it can be rewritten as a tensor product of state vectors.
+\subsection{\underline{Part 1)}}
+$
+\-\hspace{-0.5cm} \Ket{\psi} = \frac{1}{2} \left(
+\Ket{00} - \Ket{01} + \Ket{10} + \Ket{11}
+\right)
+= \frac{1}{\sqrt{2}}\p{\Ket{0} + \Ket{1}} \otimes \frac{1}{\sqrt{2}}\p{\Ket{0} - \Ket{1}}
+= \Ket{+} \otimes \Ket{-}
+\hstep \boxed{\text{unentangled}}
+$
+
+
+\subsection{\underline{Part 2)}}
+$
+\-\hspace{-0.5cm} \Ket{\psi} = \frac{1}{2}\Ket{00} + \frac{1}{2}\Ket{01} + \frac{1}{2}\Ket{10} + \frac{1}{2}\Ket{11}
+= \frac{1}{\sqrt{2}}\p{\Ket{0} + \Ket{1}} \otimes \frac{1}{\sqrt{2}}\p{\Ket{0} + \Ket{1}}
+= \Ket{+} \otimes \Ket{+}
+\hstep \boxed{\text{unentangled}}
+$
+
+
+\subsection{\underline{Part 3)}}
+Strategy (recommended in class): simulate measurements and if $P(a,b) = P(a) \cdot P(b)$ then qubits $a \,\&\, b$ are unentangled, or in other words all probabilities are independent of qubit measurement order.
+
+\begin{table}[h!]
+\centering
+\begin{adjustbox}{width=0.9\paperwidth,center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\multicolumn{4}{|c|}{Original State} \\
+\multicolumn{4}{|c|}{$
+\Ket{\psi} = -\sqrt{\frac{1}{8}} \Ket{00} + \sqrt{\frac{1}{24}}\Ket{01} + \sqrt{\frac{13}{24}}\Ket{10} - \sqrt{\frac{7}{24}}\Ket{11}
+$} \\
+\hline
+\multicolumn{2}{|c|}{$P = \left| \Inner{0}{Q_0} \right|^2 = \frac{1}{6}$}
+& \multicolumn{2}{|c|}{$P = \left| \Inner{1}{Q_0} \right|^2 = \frac{5}{6}$} \\
+\multicolumn{2}{|c|}{$\Ket{\psi} = -\sqrt{\frac{3}{4}} \Ket{00} + \sqrt{\frac{1}{4}}\Ket{01}$} & 
+\multicolumn{2}{|c|}{$\Ket{\psi} = \sqrt{\frac{13}{20}}\Ket{10} - \sqrt{\frac{7}{20}}\Ket{11}$} \\
+\hline
+$P = \left| \Inner{0}{Q_1} \right|^2 = \frac{3}{4}$
+& $P = \left| \Inner{1}{Q_1} \right|^2 = \frac{1}{4}$
+& $P = \left| \Inner{0}{Q_1} \right|^2 = \frac{13}{20}$
+& $P = \left| \Inner{1}{Q_1} \right|^2 = \frac{7}{20}$ \\
+%
+$\Ket{\psi} = \Ket{00}$
+& $\Ket{\psi} = \Ket{01}$
+& $\Ket{\psi} = \Ket{10}$
+& $\Ket{\psi} = \Ket{11}$ \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\label{tab:4-1}
+\caption{The measurement of one qubit changes the probabilities for the other qubit $\boxed{   \therefore \Ket{Q_0} \text{ and } \Ket{Q_1} \text{ are entangled}   }$}
+\end{table}
+
+
+
+
+\newpage
+\section*{\underline{Problem 4}}
+\begin{Explain}
+Let each state of $\Ket{\psi}$ be a collection of qubits $\Ket{Q_0 Q_1 Q_2}$ where $Q_i$ is the i-th qubit with probability $P = \left|  \Inner{x}{Q_i}   \right|^2$ to be measured as state $x$. Strategy: same as prob 3 part 3.
+\end{Explain}
+
+\subsection{\underline{Part 1)}}
+
+\begin{table}[h!]
+\centering
+\begin{adjustbox}{width=0.9\paperwidth,center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\multicolumn{4}{|c|}{Original State} \\
+\multicolumn{4}{|c|}{$
+\Ket{\psi} = \frac{1}{\sqrt{8}} \left(
+\Ket{000} - \Ket{001} + \Ket{010} - \Ket{011}
++ \Ket{100} - \Ket{101} + \Ket{110} - \Ket{111}
+\right)
+$} \\
+\hline
+\multicolumn{2}{|c|}{$P = \left| \Inner{0}{Q_0} \right|^2 = \frac{1}{2}$}
+& \multicolumn{2}{|c|}{$P = \left| \Inner{1}{Q_0} \right|^2 = \frac{1}{2}$} \\
+\multicolumn{2}{|c|}{$\Ket{\psi} = \frac{1}{2} \left(   \Ket{000} - \Ket{001} + \Ket{010} - \Ket{011}   \right)$} & 
+\multicolumn{2}{|c|}{$\Ket{\psi} = \frac{1}{2} \left(   \Ket{100} - \Ket{101} + \Ket{110} - \Ket{111}   \right)$} \\
+\hline
+$P = \left| \Inner{0}{Q_1} \right|^2 = \frac{1}{2}$
+& $P = \left| \Inner{1}{Q_1} \right|^2 = \frac{1}{2}$
+& $P = \left| \Inner{0}{Q_1} \right|^2 = \frac{1}{2}$
+& $P = \left| \Inner{1}{Q_1} \right|^2 = \frac{1}{2}$ \\
+%
+$\Ket{\psi} = \frac{1}{\sqrt{2}} \left(   \Ket{000} - \Ket{001}   \right)$
+& $\Ket{\psi} = \frac{1}{\sqrt{2}} \left(   \Ket{010} - \Ket{011}   \right)$
+& $\Ket{\psi} = \frac{1}{\sqrt{2}} \left(   \Ket{100} - \Ket{101}   \right)$
+& $\Ket{\psi} = \frac{1}{\sqrt{2}} \left(   \Ket{110} - \Ket{111}   \right)$ \\
+\hline
+$P = \left| \Inner{0}{Q_2} \right|^2 = \frac{1}{2}$
+& $P = \left| \Inner{0}{Q_2} \right|^2 = \frac{1}{2}$
+& $P = \left| \Inner{0}{Q_2} \right|^2 = \frac{1}{2}$
+& $P = \left| \Inner{0}{Q_2} \right|^2 = \frac{1}{2}$ \\
+%
+$P = \left| \Inner{1}{Q_2} \right|^2 = \frac{1}{2}$
+& $P = \left| \Inner{1}{Q_2} \right|^2 = \frac{1}{2}$
+& $P = \left| \Inner{1}{Q_2} \right|^2 = \frac{1}{2}$
+& $P = \left| \Inner{1}{Q_2} \right|^2 = \frac{1}{2}$ \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\label{tab:4-1}
+\caption{Each qubit can have all of its  $\boxed{   \therefore \text{all qubits in } \Ket{\psi} \text{ are \textbf{un}entangled}   }$}
+\end{table}
+
+
+
+
+\subsection{\underline{Part 2)}}
+\begin{table}[h!]
+\centering
+\begin{adjustbox}{width=0.9\paperwidth,center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\multicolumn{4}{|c|}{Original State} \\
+\multicolumn{4}{|c|}{$
+\Ket{\psi} = \frac{1}{\sqrt{2}} \left(   \Ket{000} + \Ket{111}   \right)
+$} \\
+\hline
+\multicolumn{2}{|c|}{$P = \left| \Inner{0}{Q_0} \right|^2 = \frac{1}{2}$}
+& \multicolumn{2}{|c|}{$P = \left| \Inner{1}{Q_0} \right|^2 = \frac{1}{2}$} \\
+\multicolumn{2}{|c|}{$\Ket{\psi} = \Ket{000}$} & 
+\multicolumn{2}{|c|}{$\Ket{\psi} = \Ket{111}$} \\
+\hline
+$P = \left| \Inner{0}{Q_1} \right|^2 = 1$
+& $P = \left| \Inner{1}{Q_1} \right|^2 = 0$
+& $P = \left| \Inner{0}{Q_1} \right|^2 = 0$
+& $P = \left| \Inner{1}{Q_1} \right|^2 = 1$ \\
+%
+$\Ket{\psi} = \Ket{000}$
+& $\Ket{\psi} = \Ket{000}$
+& $\Ket{\psi} = \Ket{111}$
+& $\Ket{\psi} = \Ket{111}$ \\
+\hline
+$P = \left| \Inner{0}{Q_2} \right|^2 = 1$
+& $P = \left| \Inner{0}{Q_2} \right|^2 = 1$
+& $P = \left| \Inner{0}{Q_2} \right|^2 = 0$
+& $P = \left| \Inner{0}{Q_2} \right|^2 = 0$ \\
+%
+$P = \left| \Inner{1}{Q_2} \right|^2 = 0$
+& $P = \left| \Inner{1}{Q_2} \right|^2 = 0$
+& $P = \left| \Inner{1}{Q_2} \right|^2 = 1$
+& $P = \left| \Inner{1}{Q_2} \right|^2 = 1$ \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\label{tab:4-1}
+\caption{Measuring any one qubit determines the state of the other two qubits $\boxed{   \therefore \text{all qubits in } \Ket{\psi} \text{ are entangled}   }$}
+\end{table}
+
+
+
+
+\newpage
+\subsection{\underline{Part 3)}}
+
+\begin{table}[h!]
+\centering
+\begin{adjustbox}{width=0.9\paperwidth,center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\multicolumn{4}{|c|}{Original State} \\
+\multicolumn{4}{|c|}{$
+\Ket{\psi} = \frac{1}{\sqrt{2}} \left(   \Ket{000} + \Ket{110}   \right)
+$} \\
+\hline
+\multicolumn{2}{|c|}{$P = \left| \Inner{0}{Q_0} \right|^2 = \frac{1}{2}$}
+& \multicolumn{2}{|c|}{$P = \left| \Inner{1}{Q_0} \right|^2 = \frac{1}{2}$} \\
+\multicolumn{2}{|c|}{$\Ket{\psi} = \Ket{000}$} & 
+\multicolumn{2}{|c|}{$\Ket{\psi} = \Ket{110}$} \\
+\hline
+$P = \left| \Inner{0}{Q_1} \right|^2 = 1$
+& $P = \left| \Inner{1}{Q_1} \right|^2 = 0$
+& $P = \left| \Inner{0}{Q_1} \right|^2 = 0$
+& $P = \left| \Inner{1}{Q_1} \right|^2 = 1$ \\
+%
+$\Ket{\psi} = \Ket{000}$
+& $\Ket{\psi} = \Ket{000}$
+& $\Ket{\psi} = \Ket{110}$
+& $\Ket{\psi} = \Ket{110}$ \\
+\hline
+$P = \left| \Inner{0}{Q_2} \right|^2 = 1$
+& $P = \left| \Inner{0}{Q_2} \right|^2 = 1$
+& $P = \left| \Inner{0}{Q_2} \right|^2 = 1$
+& $P = \left| \Inner{0}{Q_2} \right|^2 = 1$ \\
+%
+$P = \left| \Inner{1}{Q_2} \right|^2 = 0$
+& $P = \left| \Inner{1}{Q_2} \right|^2 = 0$
+& $P = \left| \Inner{1}{Q_2} \right|^2 = 0$
+& $P = \left| \Inner{1}{Q_2} \right|^2 = 0$ \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\label{tab:4-1}
+\caption{While measuring $Q_2$ is independent of the other qubits' measurements, measuring $Q_0$ or $Q_1$ will affect the other qubit's final state $\boxed{   \therefore \Ket{Q_0} \text{ and } \Ket{Q_1} \text{ are entangled}   }$}
+\end{table}
+
+
+
+
+\subsection{\underline{Part 4)}}
+
+\begin{table}[h!]
+\centering
+\begin{adjustbox}{width=0.9\paperwidth,center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\multicolumn{4}{|c|}{Original State} \\
+\multicolumn{4}{|c|}{$
+\Ket{\psi} = \frac{1}{2} \left(   \Ket{000} + \Ket{010} - \Ket{101} - \Ket{111}   \right)
+$} \\
+\hline
+\multicolumn{2}{|c|}{$P = \left| \Inner{0}{Q_0} \right|^2 = \frac{1}{2}$}
+& \multicolumn{2}{|c|}{$P = \left| \Inner{1}{Q_0} \right|^2 = \frac{1}{2}$} \\
+\multicolumn{2}{|c|}{$\Ket{\psi} = \frac{1}{\sqrt{2}} \p{   \Ket{000} + \Ket{010}   }$} & 
+\multicolumn{2}{|c|}{$\Ket{\psi} = -\frac{1}{\sqrt{2}} \p{   \Ket{101} + \Ket{111}   }$} \\
+\hline
+$P = \left| \Inner{0}{Q_1} \right|^2 = \frac{1}{2}$
+& $P = \left| \Inner{1}{Q_1} \right|^2 = \frac{1}{2}$
+& $P = \left| \Inner{0}{Q_1} \right|^2 = \frac{1}{2}$
+& $P = \left| \Inner{1}{Q_1} \right|^2 = \frac{1}{2}$ \\
+%
+$\Ket{\psi} = \Ket{000}$
+& $\Ket{\psi} = \Ket{010}$
+& $\Ket{\psi} = -\Ket{101}$
+& $\Ket{\psi} = -\Ket{111}$ \\
+\hline
+$P = \left| \Inner{0}{Q_2} \right|^2 = 1$
+& $P = \left| \Inner{0}{Q_2} \right|^2 = 1$
+& $P = \left| \Inner{0}{Q_2} \right|^2 = 0$
+& $P = \left| \Inner{0}{Q_2} \right|^2 = 0$ \\
+%
+$P = \left| \Inner{1}{Q_2} \right|^2 = 0$
+& $P = \left| \Inner{1}{Q_2} \right|^2 = 0$
+& $P = \left| \Inner{1}{Q_2} \right|^2 = 1$
+& $P = \left| \Inner{1}{Q_2} \right|^2 = 1$ \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\label{tab:4-1}
+\caption{Measuring both qubits $Q_0$ and $Q_1$ will determine the output of $Q_3$ and vice versa $\boxed{   \therefore \Ket{Q_0 Q_1} \text{ is entangled with } \Ket{Q_2}   }$}
+\end{table}
+
+
+
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 5}}
+$
+\Ket{\psi_0} = \Ket{\psi 00}
+\step \boxed{   \Ket{\psi_0} = \alpha\Ket{000} + \beta\Ket{100}   }
+%
+\\ \Ket{\psi_1} = \hat{H}_2 \Ket{\psi_0}
+= \Ket{\psi + 0}
+\step \boxed{   \Ket{\psi_1} = \frac{1}{\sqrt{2}}\left(   \alpha\Ket{000} + \alpha\Ket{010} + \beta\Ket{100} + \beta\Ket{110}   \right)   }
+%
+\\ \Ket{\psi_2} = \hat{C}^\text{NOT}_{2\rightarrow3} \Ket{\psi_1}
+\step \boxed{   \Ket{\psi_2} = \frac{1}{\sqrt{2}}\left(   \alpha\Ket{000} + \alpha\Ket{011} + \beta\Ket{100} + \beta\Ket{111}   \right)   }
+%
+\\ \Ket{\psi_3} = \hat{C}^\text{NOT}_{1\rightarrow2} \Ket{\psi_2}
+\step \boxed{   \Ket{\psi_3} = \frac{1}{\sqrt{2}}\left(   \alpha\Ket{000} + \alpha\Ket{011} + \beta\Ket{110} + \beta\Ket{101}   \right)   }
+%
+\\ \-\hspace{-0.5cm} \Ket{\psi_4} = \hat{H}_1 \Ket{\psi_3}
+\hstep \boxed{   \Ket{\psi_4} = \frac{1}{2}\left(   \alpha\Ket{000} + \alpha\Ket{100} + \alpha\Ket{011} + \alpha\Ket{111} + \beta\Ket{010} - \beta\Ket{110} + \beta\Ket{001} - \beta\Ket{101}   \right)   }
+%
+\\ \text{Final State: }\Ket{\psi_f} = \hat{Z}^{m_0} \hat{X}^{m_1} \Ket{\psi_4} = \Ket{\psi}
+$
+\\ \begin{Explain}
+Summary: the quantum teleportation circuit uses the bell state entanglement to transfer the psi quantum state from the first (top) qubit to the third (bottom) qubit.
+\end{Explain}
+
+
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 6}}
+$
+\Ket{\psi_0} = \Ket{Q_0 Q_1 Q_2 Q_3}
+\step \boxed{   \Ket{\psi_0} = \Ket{0000}   }
+%
+\\ \Ket{\psi_1} = \hat{X}_0 \hat{H}_1 \hat{H}_2 \hat{H}_3 \Ket{\psi_0}
+= \Ket{1+++}
+\\ \step \boxed{   \Ket{\psi_1} = \frac{1}{2\sqrt{2}}\Big(   \Ket{1000} + \Ket{1001} + \Ket{1010} + \Ket{1011} + \Ket{1100} + \Ket{1101} + \Ket{1110} + \Ket{1111}   \Big)   }
+%
+\\ \Ket{\psi_2} = \hat{C}^\text{NOT}_{1\rightarrow2} \hat{C}^\text{NOT}_{3\rightarrow4} \Ket{\psi_1}
+\\ \step \boxed{   \Ket{\psi_2} = \frac{1}{2\sqrt{2}}\Big(   \Ket{1100} + \Ket{1101} + \Ket{1111} + \Ket{1110} + \Ket{1000} + \Ket{1001} + \Ket{1011} + \Ket{1010}   \Big)   }
+%
+\\ \Ket{\psi_3} = \hat{C}^\text{NOT}_{1\rightarrow3} \Ket{\psi_2}
+\\ \step \boxed{   \Ket{\psi_3} = \frac{1}{2\sqrt{2}}\Big(   \Ket{1110} + \Ket{1111} + \Ket{1101} + \Ket{1100} + \Ket{1010} + \Ket{1011} + \Ket{1001} + \Ket{1000}   \Big)   }
+%
+\\ \Ket{\psi_4} = \hat{C}^\text{NOT}_{3\rightarrow4} \Ket{\psi_3}
+\\ \step \boxed{   \Ket{\psi_4} = \frac{1}{2\sqrt{2}}\Big(   \Ket{1111} + \Ket{1110} + \Ket{1101} + \Ket{1100} + \Ket{1011} + \Ket{1010} + \Ket{1001} + \Ket{1000}   \Big)   }
+%
+%
+%
+%
+%
+\\ \text{Strategy for $\Ket{\psi_5}$: factor out common tensors and use identity } \Ket{+} + \Ket{-} = \sqrt{2}\Ket{0}
+\\ \Ket{\psi_5} = \hat{H}_0 \hat{H}_1 \hat{H}_2 \hat{H}_3 \Ket{\psi_4}
+= \frac{1}{2\sqrt{2}} \Big(   \Ket{----} + \Ket{---+} + \Ket{--+-} + \Ket{--++} + \Ket{-+--}
+\\ \phantom{na} \hfill + \Ket{-+-+} + \Ket{-++-} + \Ket{-+++}   \Big)
+%
+\\ \Ket{\psi_5} = \frac{1}{2\sqrt{2}} \Ket{-} \otimes \left(
+\Ket{---} + \Ket{--+} + \Ket{-+-} + \Ket{-++} + \Ket{+--} + \Ket{+-+} + \Ket{++-} + \Ket{+++}
+\right)
+%
+\\ \Ket{\psi_5} = \frac{1}{2\sqrt{2}} \Ket{-} \otimes \left(
+\Ket{--} \otimes \p{\Ket{-} + \Ket{+}}
++ \Ket{-+} \otimes \p{\Ket{-} + \Ket{+}}
++ \Ket{+-} \otimes \p{\Ket{-} + \Ket{+}}
++ \Ket{++} \otimes \p{\Ket{-} + \Ket{+}}
+\right)
+\\ \Ket{\psi_5} = \frac{1}{2\sqrt{2}} \Ket{-} \otimes \Big[
+\Big(   \Ket{-} \otimes \left(   \Ket{-} + \Ket{+}   \right)   \Big)
++ \Big(   \Ket{+} \otimes \left(   \Ket{-} + \Ket{+}   \right)   \Big)
+\Big] \otimes \p{\Ket{-} + \Ket{+}}
+\\ \Ket{\psi_5} = \frac{1}{2\sqrt{2}} \Ket{-} \otimes \Big[
+\p{\Ket{-} + \Ket{+}} \otimes \p{\Ket{-} + \Ket{+}}
+\Big] \otimes \p{\Ket{-} + \Ket{+}} 
+%
+\\ \Ket{\psi_5} = \frac{1}{2\sqrt{2}} \Ket{-} \otimes \p{\sqrt{2}\Ket{0}} \p{\sqrt{2}\Ket{0}} \otimes \p{\sqrt{2}\Ket{0}}
+\step \boxed{   \Ket{\psi_5} = \frac{1}{\sqrt{2}}\p{\Ket{0000} - \Ket{1000}}   }
+$
+\\ \begin{Explain}
+Final Measurement Probabilities: the first qubit $Q_0$ will have 50/50 percent chances to either be $\Ket{0}$ or $\Ket{1}$ while all other qubits $Q \in \{ Q_1, Q_2, Q_3 \}$ are guaranteed (aka 100\%) to be $\Ket{0}$.
+\end{Explain}
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

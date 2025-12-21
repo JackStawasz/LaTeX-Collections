@@ -1,0 +1,357 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+\usepackage{array} % For \newcolumntype
+\usepackage{adjustbox}
+
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{\underline}
+\titlespacing*{\section}{0pt}{0pt}{-0.1cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.1cm}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsubsection}{0pt}{0pt}{-0.1cm}
+
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, CSCI 420 (Homework 5)}
+\vskip 0.3cm
+
+
+
+
+
+
+\section*{Error Correction Code}
+\subsection*{Problem 1}
+\begin{Explain}
+We assume for classical error correction that the majority of the physical bits are correct because bit-flip errors should be inherently rare. For one physical bit, a single bit flip results in all bits being incorrect, violating this assumption. For two physical bits, a single bit flip results in 50\% incorrect bits and 50\% correct, leaving no majority to be assumed correct. Therefore, there must be three or more physical bits to detect and correct errors.
+\end{Explain}
+
+
+
+\vspace{1cm}
+\subsection*{Problem 2}
+\begin{Explain}
+Compute the XOR between the two classical signals. If the output is 1 then an error has certainly occurred because the two physical bits should always match. If the output is 0 then it is likely that there has been no error because the two physical qubits are the same. Note that this method fails in the rare instance of a double bit-flip error.
+\end{Explain}
+
+
+
+\vspace{1cm}
+\subsection*{Problem 3}
+\vspace{-0.9cm}
+$
+\phantom{na}\hfill
+\Ket{0}_L = \frac{\Ket{00} + \Ket{11}}{\sqrt{2}}
+\qquad\quad \Ket{1}_L = \frac{\Ket{00} - \Ket{11}}{\sqrt{2}}
+\hfill\phantom{na}
+$
+\\ \begin{Explain}
+Quantum phase-flip error-detection circuit (code) for 2-to-1 physical to logical qubits. To detect an error, the two physical qubits are then compared pairwise with the quantum interpretation of the process in Problem 2 using an ancilla qubit.
+\end{Explain}
+
+
+
+
+\vspace{1cm}
+\subsection*{Problem 4}
+\vspace{-0.82cm}
+$
+\phantom{na}\hfill
+\Ket{0}_L = \p{\frac{\Ket{00} + \Ket{11}}{\sqrt{2}}}^{\otimes 2}
+\qquad\quad \Ket{1}_L = \p{\frac{\Ket{00} - \Ket{11}}{\sqrt{2}}}^{\otimes 2}
+\hfill\phantom{na}
+$
+\\ \begin{Explain}
+Bit-flip \& phase-flip detection code for $n=4$ qubits.
+\end{Explain}
+
+
+
+\newpage
+\subsection*{Problem 5}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Quantum Computing/resources/hw5p1.4.png}
+    \caption{Circuit implementation for [[4, 1, 2]] Code for encoding one state $\Ket{\psi}_L = \alpha\Ket{0}_L + \beta\Ket{1}_L$ into four qubits $\Ket{\psi} = \alpha\p{\frac{\Ket{00} + \Ket{11}}{\sqrt{2}}}^{\otimes 2} + \beta\p{\frac{\Ket{00} - \Ket{11}}{\sqrt{2}}}^{\otimes 2}$. Errors are detected via pairwise comparisons (similarly to Shor's error detection code).}
+    \label{fig:1.4}
+\end{figure}
+
+
+
+\vspace{1cm}
+\subsection*{Problem 6}
+\begin{Explain}
+Consider the state $\Ket{+}_L = \frac{1}{\sqrt{2}} \p{\Ket{0}_L + \Ket{1}_L} = \frac{1}{\sqrt{2}} \p{\Ket{00} + \Ket{11}}$. Should a \textit{phase} flip occur on either of the physical qubits, the resulting state becomes $\frac{1}{\sqrt{2}} \p{\Ket{00} - \Ket{11}}$. This error goes undetected by the quantum code because the error state is still within the code space of $\{ \Ket{00}, \Ket{11} \}$. The 2 physical qubit scheme in this problem simply is not designed to detect phase flip; therefore, it goes undetected.
+\end{Explain}
+
+
+
+\vspace{1cm}
+\subsection*{Problem 7}
+\begin{Explain}
+Shor's [[9,1,3]] code contains one phase-flip $\hat{Z}$ detection block that splits into three bit-flip $\hat{X}$ detection blocks. Each of these blocks contains a one-to-three logical to physical qubit deconstruction capable of detecting a single error. This means that the maximum detectable errors is possible when each of the four blocks contain one error (one $\hat{Z}$ detection and three $\hat{X}$ detections). Example state for maximum error detection:
+\\ $
+\Ket{\psi} = \Ket{0}_L
+\xtstep{Errors}{} \hat{Z}_1 \hat{X}_1 \hat{X}_4 \hat{X}_9 \Ket{\psi} = \p{\frac{\Ket{100} - \Ket{011}}{\sqrt{2}}} \p{\frac{\Ket{100} + \Ket{011}}{\sqrt{2}}} \p{\frac{\Ket{100} + \Ket{011}}{\sqrt{2}}}
+$
+\end{Explain}
+
+
+
+\newpage
+\subsection*{Problem 8} \-\vspace{-0.5cm}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Quantum Computing/resources/hw5p1-8a.png}
+    \caption{Reversed Shor's code encoding scheme. The first ``block" detects bit flip errors between 3 physical qubits while the next 3 blocks detect phase flip errors between 9 physical qubits. Errors are assumed to be generated during transmission. Implementation for entanglement and correction circuits are displayed in Fig.~\ref{fig:1.4} and Fig.~\ref{fig:1-8b} respectively.}
+    \label{fig:1-8a}
+\end{figure}
+
+\vspace{-0.6cm}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\linewidth]{Quantum Computing/resources/hw5p1-8b.png}
+    \caption{Shor's code bit flip error correction circuit. Note that phase-flip correction is implemented in Fig.~\ref{fig:1-8a} by performing bit-flip correction in the hadamard basis.}
+    \label{fig:1-8b}
+\end{figure}
+
+
+
+\subsection*{Problem 9}
+\begin{Explain}
+The maximum detectable errors has been explained in Problem 7, however for the new scheme the four detectable errors are three $\hat{Z}$ detections and one $\hat{X}$ detection.
+\end{Explain}
+
+
+
+
+
+%================================================================
+\newpage
+\section*{Steane [[7,1,3]] Code}
+\subsection*{Problem 1}
+$
+\alpha\Ket{0_L} + \beta\Ket{1_L}
+= \frac{\alpha}{\sqrt{8}} \left(
+\Ket{0000000} + \Ket{1010101} + \Ket{0110011} + \Ket{1100110} + \Ket{0001111} + \Ket{1011010} + \Ket{0111100} + \Ket{1101001}
+\right)
++ \frac{\beta}{\sqrt{8}} \left(
+\Ket{1111111} + \Ket{0101010} + \Ket{1001100} + \Ket{0011001} + \Ket{1110000} + \Ket{0100101} + \Ket{1000011} + \Ket{0010110}
+\right)
+$
+
+
+
+
+\subsection*{Problem 2}
+\begin{Explain}
+The following stabilizer transformations only permute the order that states are written in (ex: $\hat{g}_i (\Ket{a} + \Ket{b}) = \Ket{b} + \Ket{a}$). Since the addition is associative, however, this proves the input and output states will be identical. This solution process is used below to prove $\Ket{0_L}$ and $\Ket{1_L}$ are eigenvectors of the $\hat{g}_3$ and $\hat{g}_6$ stabilizers.
+\end{Explain}
+\subsubsection*{Part a)}
+$
+\hat{g}_3 \Ket{0_L} = \hat{X}_1 \hat{I}_2 \hat{X}_3 \hat{I}_4 \hat{X}_5 \hat{I}_6 \hat{X}_7 \Ket{0_L}
+\\ \-\hspace{-1.7cm} \hstep \frac{1}{\sqrt{8}} \Big(
+\Ket{1010101} + \Ket{0000000} + \Ket{1100110} + \Ket{0110011} + \Ket{1011010} + \Ket{0001111} + \Ket{1101001} + \Ket{0111100}
+\Big)
+\\ \-\hspace{-1.7cm} \hstep \frac{1}{\sqrt{8}} \Big(
+\Ket{0000000} + \Ket{1010101} + \Ket{0110011} + \Ket{1100110} + \Ket{0001111} + \Ket{1011010} + \Ket{0111100} + \Ket{1101001}
+\Big)
+$
+
+\subsubsection*{Part b)}
+$
+\hat{g}_3 \Ket{1_L} = \hat{X}_1 \hat{I}_2 \hat{X}_3 \hat{I}_4 \hat{X}_5 \hat{I}_6 \hat{X}_7 \Ket{1_L}
+\\ \-\hspace{-1.7cm} \hstep \frac{1}{\sqrt{8}} \Big(
+\Ket{0101010} + \Ket{1111111} + \Ket{0011001} + \Ket{1001100} + \Ket{0100101} + \Ket{1110000} + \Ket{0010110} + \Ket{1000011}
+\Big)
+\\ \-\hspace{-1.7cm} \hstep \frac{1}{\sqrt{8}} \Big(
+\Ket{1111111} + \Ket{0101010} + \Ket{1001100} + \Ket{0011001} + \Ket{1110000} + \Ket{0100101} + \Ket{1000011} + \Ket{0010110}
+\Big)
+$
+
+
+\subsubsection*{Part c)}
+$
+\hat{g}_6 \Ket{0_L} = \hat{Z}_1 \hat{I}_2 \hat{Z}_3 \hat{I}_4 \hat{Z}_5 \hat{I}_6 \hat{Z}_7 \Ket{0_L}
+\\ \-\hspace{-1.7cm} \hstep \frac{1}{\sqrt{8}} \Big(
+(-1)^{0}\Ket{0000000} + (-1)^{4}\Ket{1010101} + (-1)^{2}\Ket{0110011} + (-1)^{2}\Ket{1100110}
+\\\phantom{na}\hfill + (-1)^{2}\Ket{0001111} + (-1)^{2}\Ket{1011010} + (-1)^{2}\Ket{0111100} + (-1)^{2}\Ket{1101001}
+\Big)
+\\ \-\hspace{-1.7cm} \hstep \frac{1}{\sqrt{8}} \Big(
+\Ket{0000000} + \Ket{1010101} + \Ket{0110011} + \Ket{1100110} + \Ket{0001111} + \Ket{1011010} + \Ket{0111100} + \Ket{1101001}
+\Big)
+$
+
+
+\subsubsection*{Part d)}
+$
+\hat{g}_6 \Ket{1_L} = \hat{Z}_1 \hat{I}_2 \hat{Z}_3 \hat{I}_4 \hat{Z}_5 \hat{I}_6 \hat{Z}_7 \Ket{1_L}
+\\ \-\hspace{-1.7cm} \hstep \frac{1}{\sqrt{8}} \Big(
+(-1)^{4}\Ket{1111111} + (-1)^{0}\Ket{0101010} + (-1)^{2}\Ket{1001100} + (-1)^{2}\Ket{0011001}
+\\\phantom{na}\hfill + (-1)^{2}\Ket{1110000} + (-1)^{2}\Ket{0100101} + (-1)^{2}\Ket{1000011} + (-1)^{2}\Ket{0010110}
+\Big)
+\\ \-\hspace{-1.7cm} \hstep \frac{-1}{\sqrt{8}} \Big(
+\Ket{1111111} + \Ket{0101010} + \Ket{1001100} + \Ket{0011001} + \Ket{1110000} + \Ket{0100101} + \Ket{1000011} + \Ket{0010110}
+\Big)
+$
+\vspace{0.1cm}
+
+
+
+\vspace{-0.6cm}
+\subsection*{Problem 3} \-\vspace{-1.2cm}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.95\linewidth]{Quantum Computing/resources/hw5p2-3.png}
+    \caption{Proof of distance $d=3$ for Steane [[7,1,3]] code. Each ``hop" represents a qubit error where the dashed line at the halfway point marks the separation between $\Ket{0}$ and $\Ket{1}$ identification. To remain within a majority class, only 3 errors are allowed to be made. I apologize for the simplicity of this explanation, but this is the extent for which proving distance has been covered in class.}
+    \label{fig:p2-3}
+\end{figure}
+
+
+
+\subsection*{Problem 4}
+\subsubsection*{Part a)}
+$
+\hat{g}_3 \Ket{0_L} = \hat{X}_1 \hat{X}_2 \hat{X}_3 \hat{X}_4 \hat{X}_5 \hat{X}_6 \hat{X}_7 \Ket{0_L}
+\\ \-\hspace{-1.7cm} \hstep \frac{1}{\sqrt{8}} \Big(
+\Ket{1111111} + \Ket{0101010} + \Ket{1001100} + \Ket{0011001} + \Ket{1110000} + \Ket{0100101} + \Ket{1000011} + \Ket{0010110}
+\Big)
+$
+
+\subsubsection*{Part b)}
+$
+\hat{g}_3 \Ket{1_L} = \hat{X}_1 \hat{X}_2 \hat{X}_3 \hat{X}_4 \hat{X}_5 \hat{X}_6 \hat{X}_7 \Ket{1_L}
+\\ \-\hspace{-1.7cm} \hstep \frac{1}{\sqrt{8}} \Big(
+\Ket{0000000} + \Ket{1010101} + \Ket{0110011} + \Ket{1100110} + \Ket{0001111} + \Ket{1011010} + \Ket{0111100} + \Ket{1101001}
+\Big)
+$
+
+
+\subsubsection*{Part c)}
+$
+\hat{g}_6 \Ket{0_L} = \hat{Z}_1 \hat{Z}_2 \hat{Z}_3 \hat{Z}_4 \hat{Z}_5 \hat{Z}_6 \hat{Z}_7 \Ket{0_L}
+\\ \-\hspace{-1.7cm} \hstep \frac{1}{\sqrt{8}} \Big(
+(-1)^{0}\Ket{0000000} + (-1)^{4}\Ket{1010101} + (-1)^{4}\Ket{0110011} + (-1)^{4}\Ket{1100110}
+\\\phantom{na}\hfill + (-1)^{4}\Ket{0001111} + (-1)^{4}\Ket{1011010} + (-1)^{4}\Ket{0111100} + (-1)^{4}\Ket{1101001}
+\Big)
+\\ \-\hspace{-1.7cm} \hstep \frac{1}{\sqrt{8}} \Big(
+\Ket{0000000} + \Ket{1010101} + \Ket{0110011} + \Ket{1100110} + \Ket{0001111} + \Ket{1011010} + \Ket{0111100} + \Ket{1101001}
+\Big)
+$
+
+
+\subsubsection*{Part d)}
+$
+\hat{g}_6 \Ket{1_L} = \hat{Z}_1 \hat{Z}_2 \hat{Z}_3 \hat{Z}_4 \hat{Z}_5 \hat{Z}_6 \hat{Z}_7 \Ket{1_L}
+\\ \-\hspace{-1.7cm} \hstep \frac{1}{\sqrt{8}} \Big(
+(-1)^{7}\Ket{1111111} + (-1)^{3}\Ket{0101010} + (-1)^{3}\Ket{1001100} + (-1)^{3}\Ket{0011001}
+\\\phantom{na}\hfill + (-1)^{3}\Ket{1110000} + (-1)^{3}\Ket{0100101} + (-1)^{3}\Ket{1000011} + (-1)^{3}\Ket{0010110}
+\Big)
+\\ \-\hspace{-1.7cm} \hstep \frac{-1}{\sqrt{8}} \Big(
+\Ket{1111111} + \Ket{0101010} + \Ket{1001100} + \Ket{0011001} + \Ket{1110000} + \Ket{0100101} + \Ket{1000011} + \Ket{0010110}
+\Big)
+$
+
+
+
+
+\subsection*{Problem 5}
+\begin{Explain}
+Let $[\hat{A}, \hat{B}] = \hat{A}\hat{B} - \hat{B}\hat{A}$ be the commutator between operators $\hat{A}$ and $\hat{B}$.
+\\ $[\hat{X}_i, \hat{X}_j] = 0 \quad\&\quad [\hat{Z}_i, \hat{Z}_j] = 0$ \quad when $i \neq j$ (meaning operations on different qubits act independent of one another). $[\hat{X}_i, \hat{Z}_i] = 2\hat{X}_i \hat{Z}_i$ (aka anticommutes). Therefore the stabilizer(s) which do not commute with bit $i$ are those which contain the gate of the opposite bit flip type. For a bit-flip on qubit 3 ($\hat{X}_3$), stabilizers $\boxed{   \hat{g}_5 \text{ and } \hat{g}_6   }$ both measure $\Ket{1}$ because each of these stabilizers contain $\hat{Z}_3$ in their code.
+\end{Explain}
+
+
+
+
+\subsection*{Problem 6}
+Stabilizers $\boxed{   \hat{g}_2 \text{ and } \hat{g}_3   }$ both measure $\Ket{1}$ (see Problem 5 for details).
+
+
+
+
+
+
+
+
+
+
+
+
+%================================================================
+\newpage
+\section*{Grover's Algorithm} \-\vspace{-1.2cm}
+\subsection*{Problem 1} \-\vspace{-1.2cm}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Quantum Computing/resources/hw5p3-1.png}
+    \caption{Oracle for $f(x) = \left\{ \begin{array}{cc} 1, & \text{for } x=z \\ 0, & \text{otherwise}\end{array} \right.$. The circuit performs the bitwise XOR between $x$ and $z$ and ensures the result is a string of all 1s. In quantum terms, the oracle compares the input $\Ket{x}$ to the internally known value $\Ket{z}$ via pairwise CNOT onto ancilla $\Ket{0}$ qubits. A multi-controlled CNOT gate between all ancillas requires that $x_i = z_i$ for all $i$ in order to flip the output from $\Ket{0}$ to $\Ket{1}$. In the broader context of the Grover's Algorithm Circuit, the input $\Ket{x}$ is all bit strings ($\hat{H}^{\otimes 2} \Ket{0}^{\otimes 2}$) and the oracle output $\Ket{f(x)}$ is used as a controlled $\hat{Z}$ gate onto each $\Ket{x_i}$ bit.}
+    \label{fig:p3-1}
+\end{figure}
+
+
+
+\subsection*{Problem 2}
+$
+\Ket{\psi_0} = \Ket{0}^{\otimes 2} = \Ket{00}
+\step \Ket{\psi_1} = \hat{H}^{\otimes 2}\Ket{\psi_0}
+= \frac{1}{2}\p{\Ket{00} + \Ket{01} + \Ket{10} + \Ket{11}}
+\\ \step \Ket{\psi_2} = \hat{U}_{\omega}\Ket{\psi_1}
+= \frac{1}{2}\p{\Ket{00} + \Ket{01} + \Ket{10} - \Ket{11}}
+%
+\\ \step \Ket{\psi_3} = \hat{H}^{\otimes 2} \hat{P} \hat{H}^{\otimes 2}\Ket{\psi_2}
+= \hat{H}^{\otimes 2} \hat{P} \frac{1}{4}\p{2\Ket{00} + 2\Ket{01} + 2\Ket{10} - 2\Ket{11}}
+\\ \step \Ket{\psi_3} = \hat{H}^{\otimes 2} \frac{1}{2}\p{\Ket{00} - \Ket{01} - \Ket{10} + \Ket{11}}
+= \frac{1}{4}\p{4\Ket{11}}
+= \Ket{11}
+\step \boxed{   \hat{G}\hat{H}^{\otimes 2}\Ket{0}^{\otimes 2} = \Ket{z}   }
+$
+
+
+
+\vspace{0.3cm}
+\subsection*{Problem 3}
+\begin{Explain}
+Measuring the result of Problem 2 in the computational basis will always yield measurement $\Ket{z} = \Ket{11}$. 
+\end{Explain}
+
+
+
+\vspace{0.3cm}
+\subsection*{Problem 4}
+\begin{Explain}
+Operation $\hat{G}$ need only be repeated once in the search space of $N=4$. Typically, $\hat{G}$ must be repeated $O(\sqrt{N})$ times (on average) to obtain the measurement $\Ket{z}$. However, in such as small search space, the behavior for large $N$ (denoted with big $O$ time complexity) becomes inaccurate.
+\end{Explain}
+
+
+
+
+
+
+
+\end{document}

@@ -1,0 +1,177 @@
+\documentclass[12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{inconsolata}
+\usepackage{amsmath}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+
+\parindent 0pt          
+\parskip 0pt
+
+\begin{document}
+
+\centerline {\bf MATH 150}
+\centerline {\bf Spring 2024}
+\centerline {\bf Homework 2}
+\centerline{\bf Jack Stawasz}
+\vskip .7cm
+
+{\bf Exercise 4.8} First the pattern of the numbers loops from 1 to 4 four times but becomes one step larger each time. Although it would be preferred to create the vector using only one  rep() function, the pattern of incrementing for every cycle would did not seem possible. Therefore, the 1:4 repetition must be put in one rep() function and a separate function that uses a times=4 must be put in a separate rep() function. The two rep() functions are able to cycle in synchronization to create the pattern of the original vector.
+
+\begin{verbatim}
+rep(1:4, each = 4) + rep(0:3, times = 4)
+[1] 1 2 3 4 2 3 4 5 3 4 5 6 4 5 6 7
+\end{verbatim}
+
+{\bf Exercise 4.9} Since the ":" operator only outputs integers, in order to get the decimal places the first step is to multiply both 1 and 4 by twenty to get the new vector 20:80. Then after dividing the vector by 20, because steps of 0.05 are each one twentieth of an integer step, the resulting vector will have both the correct number of indices and be scaled to the proper size.
+
+\begin{verbatim}
+(20:80) / 20
+[1] 1.00 1.05 1.10 1.15 1.20 1.25 1.30 1.35 1.40 1.45 1.50
+    1.55 1.60 1.65 1.70 1.75 1.80 1.85 1.90
+[20] 1.95 2.00 2.05 2.10 2.15 2.20 2.25 2.30 2.35 2.40 2.45 2.50
+     2.55 2.60 2.65 2.70 2.75 2.80 2.85
+[39] 2.90 2.95 3.00 3.05 3.10 3.15 3.20 3.25 3.30 3.35 3.40 3.45 3.50
+     3.55 3.60 3.65 3.70 3.75 3.80
+[58] 3.85 3.90 3.95 4.00
+\end{verbatim}
+
+{\bf Exercise 4.10} There are three given ways of accessing indices six, seven, and eight for vector $x$. Using x[6:8] creates a new vector of the integers between six and eight as the input to find the indices of $x$. Next, $x$[c(6:8)] creates the same new vector as the last example but also uses c() for clarity. Finally, $x$[-c(-6:-8)] creates a vector -6 -7 -8, but then the negative in front of c() flips all the signs to result in the same indices as the other formats.
+
+\begin{verbatim}
+> x[6:8]
+[1] 6 7 8
+> x[c(6:8)]
+[1] 6 7 8
+> x[-c(-6:-8)]
+[1] 6 7 8
+\end{verbatim}
+
+\newpage
+
+{\bf Exercise 5.1} The elements in the matrix are patterned by row, making rbind() more useful. The first row is a vector of numbers five through nine, making the ":" operator the most effective. The second row only contains the number 12, so putting 12 into the rbind() command will force R to recycle the number into every element in the second row. The third row contains perfect squares in descending order, so taking the square of a 9:5 vector will perform the square operation on every element in the vector. Finally, the last row has no simple pattern, so it is necessary to create the vector for the last row using c().
+\begin{verbatim}
+rbind(5:9, 12, (9:5)^2, c(2, 8, 4, 7, 3))
+     [,1] [,2] [,3] [,4] [,5]
+[1,]    5    6    7    8    9
+[2,]   12   12   12   12   12
+[3,]   81   64   49   36   25
+[4,]    2    8    4    7    3
+\end{verbatim}
+
+{\bf Exercise 5.3} Since the matrix being made is ordered column-wise, the default matrix() function will work best because its default setting is to sort column-wise. The first subscript on $x$ selects the row and the second selects the column, so to exclude the first row a negative one will be placed in the first subscript and to include the first and fourth columns a vector with one and four will be placed in the second subscript.
+
+\begin{verbatim}
+> x = matrix(11:18, nrow = 2, ncol = 4)
+> x
+     [,1] [,2] [,3] [,4]
+[1,]   11   13   15   17
+[2,]   12   14   16   18
+> x[-1, c(1,4)]
+[1] 12 18
+\end{verbatim}
+
+{\bf Exercise 5.4} This matrix is set up by inserting the numbers column-wise then setting the number of rows and columns to two each.
+
+\begin{verbatim}
+x = matrix(c(0.8, 0.3, 0.2, 0.7), nrow = 2, ncol = 2)
+     [,1] [,2]
+[1,]  0.8  0.2
+[2,]  0.3  0.7
+\end{verbatim}
+
+{\bf 5.4 Instructed Paragraph} Dear supervisor, although the work of timing traffic lights already accounts for the flow of traffic and deterministic factors, it would be beneficial to consider a factor of randomness in the  equation as well. Markov chains could allow you to consider the probability of when drivers are set to enter and exit the road. By tracking driver behavior at certain intersections, probabilities can be gathered for which traffic directions hold the most flow, and by inserting these probabilities into a Markov chain it will allow you to make a more informed decision on how long each traffic light should stay green. This will not only reduce the average time that drivers will spend on the road but also in turn reduce carbon emissions, and publicizing this positive environmental impact can have a great impact with the company's public image.
+
+{\bf Exercise 6.1} To create the array $x$, the first input is a vector 1:18 for the elements for the array and the second input is a vector c(3, 3, 2) for the dimensions of the array. Then, using a subscript for $x$, the rows, columns, and layers are selected or excluded using c(2,3) to get the second and third rows, -2 to exclude the second column, and 2 to include the second layer.
+
+\begin{verbatim}
+> x = array(1:18, c(3,3,2))
+> x
+, , 1
+     [,1] [,2] [,3]
+[1,]    1    4    7
+[2,]    2    5    8
+[3,]    3    6    9
+
+, , 2
+     [,1] [,2] [,3]
+[1,]   10   13   16
+[2,]   11   14   17
+[3,]   12   15   18
+
+> x[c(2,3), -2, 2]
+     [,1] [,2]
+[1,]   11   17
+[2,]   12   18
+\end{verbatim}
+
+{\bf Exercise 6.3} The row selection can be shortened by choosing to emit a single row rather than selecting multiple rows using c(). The column selection can be shortened first by selecting columns rather than emitting them, and then furthermore by using the colon operator rather than c(). The layer selection cannot be shortened using taught vector techniques.
+
+\begin{verbatim}
+b = a[-2, 2:3, 3:5]
+\end{verbatim}
+
+{\bf Exercise 6.6} In the large 4-dimensional array "photos", to select a single element a subscript for photos will need to take in four parameters. The sixth photo is the first parameter, the bottom right corner at the largest values of the length and width vectors are the second and third parameters, and the second color, green, is the fourth and final parameter.
+
+\begin{verbatim}
+photos[6, 1000, 1500, 2]
+\end{verbatim}
+
+{\bf Exercise 7.9} First, finding the smallest and largest element in the vector $x$ is done by using the min() and max() functions. Then, to find the indices of these elements the which() function checks all the items in the vector $x$ for either the min or max value. Finally, a vector of these indices is made using c() to be excluded from x through a subscript.
+
+\begin{verbatim}
+x[c(-which(x == max(x)), -which(x == min(x)))]
+\end{verbatim}
+
+\newpage
+
+{\bf Exercise 7.10} To reformat matrix $x$ from 2x3 to 3x2, the dim() function sets the new dimensions of $x$ using a vector input.
+
+\begin{verbatim}
+> x = matrix(1:6, nrow = 2, byrow = TRUE)
+> x
+     [,1] [,2] [,3]
+[1,]    1    2    3
+[2,]    4    5    6
+> x = matrix(x, nrow = 3, byrow = TRUE)
+> x
+     [,1] [,2]
+[1,]    1    5
+[2,]    4    3
+[3,]    2    6
+\end{verbatim}
+
+{\bf Exercise 7.11} The math functions and operators used to replicate the given function are sum(), exponentiation, factorial(), subtraction, and cos(). In order to input the numbers between one and fifteen a vector 1:15 is used as input.
+
+\begin{verbatim}
+i = 1:15
+sum(((2^i) / factorial(i)) - ((cos(3i)) / (i^4)))
+[1] 7.327847
+\end{verbatim}
+
+{\bf Exercise 7.14} The exp() function takes the number $e$, or Euler's number, and raises it to the power of the parameter for the function. To get $e$ by itself, all that is needed is to raise $e$ to the power of one by using exp(1). Then to get $e^e$, pass exp(1) into the function exp() to get exp(exp(1))
+
+\begin{verbatim}
+exp(exp(1))
+[1] 15.15426
+\end{verbatim}
+
+{\bf Exercise 7.15} The first step is to create a vector with numbers one to one hundred. Then, cube each number in the vector individually. Finally, sum all the values in the vector. The R code for this process is provided below.
+
+\begin{verbatim}
+sum((1:100)^3)
+[1] 25502500
+\end{verbatim}
+
+{\bf Exercise 7.35} Since the vector $x$ is unsorted, it is difficult to use any index-by-index approach because there is no order to what number goes in which index. However, since only one number is missing, the sum() function will be useful because it takes in a vector and returns a scalar quantity, regardless of the order that the terms are added. Therefore, the difference between the sum of a new vector that has no missing values and the vector $x$ should result in only the missing number.
+
+\begin{verbatim}
+sum(1:100) - sum(x)
+\end{verbatim}
+
+\end{document}

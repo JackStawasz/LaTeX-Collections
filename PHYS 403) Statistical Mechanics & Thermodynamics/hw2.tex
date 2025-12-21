@@ -1,0 +1,381 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{}
+\titlespacing*{\section}{0pt}{0pt}{-0.1cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.1cm}
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 403 (Homework 2)}
+\vskip 0.3cm
+
+
+
+\section*{\underline{Problem 1 (aka 2.21)}}
+\begin{Explain}
+Subscripts: $A$ represents the water's initial state, $B$ and $C$ represent the states of the first and second heat baths, and $1\rightarrow2$ and $2\rightarrow3$ represent the first and second processes.
+\end{Explain}
+%
+$
+\Delta S = \Delta S_{1\rightarrow2} + \Delta S_{2\rightarrow3}
+= \Delta S_{A, 1\rightarrow2} + \Delta S_{B, 1\rightarrow2} + \Delta S_{A, 2\rightarrow3} + \Delta S_{C, 2\rightarrow3}
+\\ \step \Delta S = C \ln\left( \frac{T_B}{T_A} \right) + \frac{-Q_{1\rightarrow2}}{T_B} + C \ln\left( \frac{T_C}{T_B} \right) + \frac{-Q_{2\rightarrow3}}{T_C}
+= C \left(
+\ln\left( \frac{T_B}{T_A} \right)
+- \frac{T_B - T_A}{T_B}
++ \ln\left( \frac{T_C}{T_B} \right)
+- \frac{T_C - T_B}{T_C}
+\right)
+%
+\\ \step \Delta S = (4184 \,\frac{\joule}{\kelvin}) \left(
+\ln\left( \frac{298 \,\kelvin}{273 \,\kelvin} \right)
+- \frac{298 \,\kelvin - 273 \,\kelvin}{298 \,\kelvin}
++ \ln\left( \frac{323 \,\kelvin}{298 \,\kelvin} \right)
+- \frac{323 \,\kelvin - 298 \,\kelvin}{323 \,\kelvin}
+\right)
+\step \boxed{   \Delta S = 28.822 \,\frac{\joule}{\kelvin}   }
+$
+\begin{Explain}
+\\ Comparison to Example 2.15: by increasing the amount of incremental temperature changes, the change in entropy of the system decreased.
+\end{Explain}
+
+
+
+
+\vspace{0.5cm}
+\section*{\underline{Problem 2 (aka 2.24)}}
+\subsection*{\underline{Part a)}}
+$
+\Delta S = \frac{3}{2}Nk \ln\left( \frac{T_2}{T_1} \right) + Nk \ln\left( \frac{V_2}{V_1} \right)
+\xstep{\text{Quasistatic \& Adiabatic}}{\Delta S \,\rightarrow\, 0}
+0 = \ln\left( \frac{T_2}{T_1} \right) + \frac{2}{3}\ln\left( \frac{V_2}{V_1} \right)
+\\ \step e^0 = e^{\ln\left( \frac{T_2}{T_1} \right)} \cdot e^{\frac{2}{3}\ln\left( \frac{V_2}{V_1} \right)}
+\step 1 = \left( \frac{V_2}{V_1} \right)^\frac{2}{3} \left( \frac{T_2}{T_1} \right)
+\xstep{\text{Let } V = V_2}{\text{Let } T = T_2} TV^{\frac{5}{3} - 1} = T_1 V_1^\frac{2}{3}
+\\ \step \boxed{   TV^{\gamma - 1} = \text{const \quad where } \gamma=\frac{5}{3}   }
+$
+
+\subsection*{\underline{Part b)}}
+$
+\Delta S = \frac{3}{2}Nk \ln\left( \frac{T}{T} \right) + Nk \ln\left( \frac{V_2}{V_1} \right)
+\step \boxed{   \Delta S = Nk \ln\left( \frac{V_2}{V_1} \right)   }
+$
+
+
+\subsection*{\underline{Part c)}}
+$
+\Delta S(T, V) = \frac{3}{2}Nk \ln\left( \frac{T_2}{T_1} \right) + Nk \ln\left( \frac{V_2}{V_1} \right)
+= Nk \left(   \frac{3}{2}\ln\left( \frac{T_2}{T_1} \right) + \ln\left( \frac{\left( \frac{NkT_2}{P_2} \right)}{\left( \frac{NkT_1}{P_1} \right)} \right)   \right)
+= Nk \left(   \ln\left( \frac{T_2^\frac{3}{2}}{T_1^\frac{3}{2}} \right) + \ln\left( \frac{T_2}{T_1} \frac{P_1}{P_2} \right)   \right)
+\\ \step \Delta S = Nk \ln\left( \frac{T_2^\frac{5}{2}}{T_1^\frac{5}{2}} \frac{P_1}{P_2} \right)
+\step \boxed{   \Delta S(T, P) = \frac{5}{2} Nk \ln\left( \frac{T_2}{T_1} \right) + Nk \ln\left( \frac{P_1}{P_2} \right)}
+$
+
+
+
+
+\newpage
+\section*{\underline{Problem 3 (aka 2.54)}}
+\subsection*{\underline{Part a)}}
+Let $x$, $y$, and $z$ be integer powers to satisfy the following dimensional analysis.
+$
+\\ R = G^x M^y c^z
+\step \meter = (\meter^3 \kgram^{-1} \second^{-2})^x (\kgram)^y (\meter \cdot \second^{-1})^z
+%
+%
+\\ \step \left[ \begin{tabular}{ccc}
+3 & 0 & 1 \\
+-1 & 1 & 0 \\
+-2 & 0 & -1 \\
+\end{tabular} \right]
+\left[ \begin{tabular}{ccc}
+x \\ y \\ z \\
+\end{tabular} \right]
+=
+\left[ \begin{tabular}{ccc}
+1 \\ 0 \\ 0 \\
+\end{tabular} \right]
+\step
+\left[ \begin{tabular}{ccc|c}
+3 & 0 & 1 & 1 \\
+-1 & 1 & 0 & 0 \\
+-2 & 0 & -1 & 0 \\
+\end{tabular} \right]
+\xtstep{\,rref\,}{}
+\left[ \begin{tabular}{ccc|c}
+1 & 0 & 0 & 1 \\
+0 & 1 & 0 & 1 \\
+0 & 0 & 1 & -2 \\
+\end{tabular} \right]
+%
+%
+%
+\\ \step \{ x,y,z \} = \{ 1,1,-2 \}
+\step \boxed{   R = \frac{G M}{c^2}   }
+$
+
+\subsection*{\underline{Part b)}}
+$
+S = Nk
+= k\frac{\text{total energy}}{\text{energy per photon}}
+= k\frac{Mc^2}{\left( \frac{hc}{\lambda} \right)}
+= k\frac{Mc^2 (2R)}{hc}
+\step \boxed{   \Delta S = k\frac{2 GM^2}{hc}   }
+%
+%
+\\ \Delta S = \left( \boltzmannval \right) \frac{8\pi^2 \left( \Gval \right)(\Msolarval)^2}{(\planckval)\left( \cval \right)}
+\step \boxed{   S = 1.465 \cdot 10^{54} \,\frac{\joule}{\kelvin}   }
+$
+
+\subsection*{\underline{Part c)}}
+Note: at this point, factors of 2 may get lost due to disagreement between the given equation and self-derived approximation for the radius $R$ (the problem does not specify which to use).
+$
+\text{Assume spherical black hole: } A = 4\pi R^2
+= 4\pi \left( \frac{GM}{c^2} \right)^2
+\step M = \sqrt{\frac{c^4}{4\pi G^2} A}
+%
+\\ S = k\frac{8\pi^2 GM^2}{hc}
+= k\frac{8\pi^2 G \left(  \frac{c^4}{4\pi G^2} A  \right)}{hc}
+\step \boxed{   S = k\frac{2\pi c^3}{G h} A   }
+$
+\\ Black Hole Coalescence: $\boxed{   \text{increases entropy}   }$ \quad b/c \quad $\Delta S \,\Tilde{\propto}\, (A_1 + A_2)$
+
+
+\subsection*{\underline{Part d)}}
+$
+\frac{1}{T} = \parder{S}{E}
+\step T = \left(   \parder{}{E}\left(   k\frac{8\pi^2 G M^2}{hc}   \right)   \right)^{-1}
+= \left(   \parder{}{E}\left(   k\frac{8\pi^2 G}{hc^5} E^2   \right)   \right)^{-1}
+= \left(   \frac{16\pi^2 Gk}{hc^5} E   \right)^{-1}
+= \frac{hc^3}{16\pi^2 G k M_\odot}
+\\ \step T = \frac{\left( \planckval \right)\left( \cval \right)^3}{16\pi^2 \left( \Gval \right)\left( \boltzmannval \right) \left( \Msolarval \right)}
+\step \boxed{   T = 6.134 \cdot 10^{-8} \,\kelvin   }
+%
+%
+\\ T = \frac{hc^3}{16\pi^2 G k M}
+= \frac{hc^3}{16\pi^2 \left( \frac{gR^2}{M} \right) k M}
+\step \boxed{   T = \frac{hc^3}{16\pi^2 k} \frac{1}{gR^2}   }
+$
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 4 (aka 2.55)}} \vspace{-0.25cm}
+\subsection*{\underline{Part a)}}
+$
+P_1 V_1^\gamma = P_2 V_2^\gamma
+\step P_2 = P_1 \left( \frac{V_1}{V_2} \right)^\gamma
+= (1 \,\pascal) \left( \frac{1 \,\meter^3}{8 \,\meter^3} \right)^\frac{5}{3}
+\step \boxed{   P_2 = 3.125 \cdot 10^{-2} \,\pascal   }
+$
+\vspace{-0.2cm}
+\\ Quasistatic \& Adiabatic $\therefore \boxed{\Delta S = 0}$
+
+\subsection*{\underline{Part b)}} \vspace{-0.1cm}
+$
+T_1 = \frac{P_1 V_1}{nR}
+= \frac{(1 \,\pascal) (1 \,\meter^3)}{(1 \,\mol)(\idealgasval)}
+\step \boxed{   T_1 = 0.120 \,\kelvin   }
+%
+\\ T_2 = \frac{P_2 V_2}{nR}
+= \frac{(3.125 \cdot 10^{-2} \,\pascal) (8 \,\meter^3)}{(1 \,\mol)(\idealgasval)}
+\step \boxed{   T_2 = 0.030 \,\kelvin   }
+$
+
+\subsection*{\underline{Part c)}} \vspace{-0.1cm}
+$
+dS = \frac{dE}{T} + \frac{P}{T} dV - \frac{\mu}{T} dN
+\step \Delta S = \Int{E_0}{E_f} \frac{1}{T} dE + 0 + 0
+= \Int{T_1}{T_2} \frac{1}{T} \left( \frac{3}{2}nR \,dT \right)
+= \frac{3}{2} nR \ln\left( \frac{T_2}{T_1} \right)
+%
+\\ \Delta S = \frac{3}{2} (1 \,\mol) \left( \idealgasval \right) \ln\left( \frac{0.030 \,\kelvin}{0.120 \,\kelvin} \right)
+\step \boxed{   \Delta S = -17.288 \,\entropyunit   }
+$
+\vspace{-0.1cm}
+\\ Since the system was cooled, entropy has left the \underline{system} $\therefore \, \Delta S$ is negative.
+
+\subsection*{\underline{Part d)}}
+$
+dS = \frac{dE}{T} + \frac{P}{T} dV - \frac{\mu}{T} dN
+\step \Delta S = 0 + \Int{V_1}{V_2} \frac{nRT_2}{V} \frac{1}{T_2} dV + 0
+= nR \ln\left(  \frac{V_2}{V_1}  \right)
+%
+\\ \step \Delta S = (1 \,\mol)\left( \idealgasval \right) \ln\left(  \frac{8 \,\meter^3}{1 \,\meter^3}  \right)
+\step \boxed{   \Delta S = 17.288 \,\entropyunit   }
+$
+
+\subsection*{\underline{Part e)}}
+\begin{Explain}
+No, entropy changes do not depend on the path taken. While part (a) required the application of external work, parts (c) and (d) additionally required heat flow $\Delta Q$ into and out of the system. Regardless, they both produce the same net change in entropy.
+\end{Explain}
+
+
+
+
+
+
+
+\section*{\underline{Problem 5 (aka 2.57)}}
+\subsection*{\underline{Part a)}}
+$
+\left(   P + \frac{N^2}{V^2}a   \right)(V - Nb) = NkT
+\step P = \frac{NkT}{V}\left( 1 - \frac{N}{V} b \right)^{-1} - \frac{N^2}{V^2}a
+\\ \xstep{\text{Binomial approx}}{\rho = \frac{N}{V} \ll 1}
+P \approx \frac{NkT}{V} + \frac{N^2 k T b}{V^2} - \frac{N^2}{V^2}a
+%
+\\ W_{\text{vdw}} = -\Int{V_1}{V_2} P \,dV
+= -\Int{V_1}{V_2} \left(   \frac{NkT}{V} + \frac{N^2 k T b}{V^2} - \frac{N^2}{V^2}a   \right) \,dV
+\\ \step \boxed{   W_{\text{vdw}} = -NkT\ln\left( \frac{V_2}{V_1} \right) + N^2 (k T b - a) \left( \frac{1}{V_2} - \frac{1}{V_1} \right)   }
+$
+
+\subsection*{\underline{Part b)}}
+$
+W_{\text{ideal}} = -\Int{V_1}{V_2} P \,dV
+= -\Int{V_1}{V_2} \left( \frac{NkT}{V} \right) \,dV
+\step \boxed{   W_{\text{ideal}} = -NkT\ln\left( \frac{V_2}{V_1} \right)   }
+$
+
+\subsection*{\underline{Part c)}}
+$
+W_{\text{vdw}} - W_{\text{ideal}}
+= -NkT\ln\left( \frac{V_2}{V_1} \right) + N^2 (k T b - a) \left( \frac{1}{V_2} - \frac{1}{V_1} \right)
+- \left(   -NkT\ln\left( \frac{V_2}{V_1} \right)   \right)
+\\ \step \boxed{   W_{\text{vdw}} - W_{\text{ideal}} = N^2 (k T b - a) \left( \frac{1}{V_2} - \frac{1}{V_1} \right)   }
+$
+\\ Analysis: the Van der Waals requires more work (positive difference) at hot temperatures when $k T b > a$ and less work (negative difference) at cold temperatures when $k T b < a$.
+
+
+
+
+
+
+\section*{\underline{Problem 6 (aka 2.62)}}
+\subsection*{\underline{Part a)}}
+\vspace{0.1cm}
+$
+\Delta S = \Int{Q_1}{Q_2} \frac{1}{T} \,dQ
+= \Int{T_1}{T_2} \frac{1}{T} (C \, dT)
+= mc \ln\left( \frac{T_2}{T_1} \right)
+\\ \step \Delta S_{H_2 O} = (1 \,\kgram)\left( 4184 \,\frac{\joule}{\kelvin \cdot \kgram} \right) \ln\left( \frac{363 \,\kelvin}{273 \,\kelvin} \right)
+\step \boxed{   \Delta S_{H_2 O} = 1192.151 \,\frac{\joule}{\kelvin}   }
+%
+\\ \Delta S_{bath} = -\frac{Q}{T_f}
+= -\frac{mc(T_2 - T_1)}{T_2}
+= -\frac{(1 \,\kgram)\left( 4184 \,\frac{\joule}{\kelvin \cdot \kgram} \right)(363 \,\kelvin - 273 \,\kelvin)}{363 \,\kelvin}
+\step \boxed{   \Delta S_{bath} = -1037.355 \,\frac{\joule}{\kelvin}   }
+%
+\\ \Delta S_{total} = \Delta S_{H_2 O} + \Delta S_{bath}
+= 1192.151 \,\frac{\joule}{\kelvin} - 1037.355 \,\frac{\joule}{\kelvin}
+\step \boxed{   \Delta S_{total} = 154.796 \,\frac{\joule}{\kelvin}   }
+$
+
+\subsection*{\underline{Part b)}}
+$
+\Delta S_{total} = \Delta S_{H_2 O} + \Delta S_{bath}
+= mc \left(   \ln\left( \frac{T_2}{T_1} \right) + \ln\left( \frac{T_3}{T_2} \right)
+- \frac{mc(T_2 - T_1)}{T_2} - \frac{mc(T_3 - T_2)}{T_3}   \right)
+\\ \step (1 \,\kgram)\left( 4184 \,\frac{\joule}{\kelvin \cdot \kgram} \right) \left(
+\ln\left( \frac{318 \,\kelvin}{273 \,\kelvin} \right)
++ \ln\left( \frac{363 \,\kelvin}{318 \,\kelvin} \right)
+- \frac{318 \,\kelvin - 273 \,\kelvin}{318 \,\kelvin}
+- \frac{363 \,\kelvin - 318 \,\kelvin}{363 \,\kelvin}
+\right)
+\step \boxed{   \Delta S_{total} = 81.398   }
+$
+
+
+\subsection*{\underline{Part c)}}
+\begin{Explain}
+Bring the water in contact with infinite successive baths of temperature $T_{bath} = T_{H_2 O} + dT$ where $dT$ is a small change in temperature. This way, the quasistatic process will not increase the entropy $\therefore \Delta S = 0$.
+\end{Explain}
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 7}}
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|c|}
+\hline
+\multicolumn{4}{|c|}{Processes}  \\
+\hline
+1$\rightarrow$2 & 2$\rightarrow$3 & 3$\rightarrow$4 & 4$\rightarrow$1 \\
+Isothermal Expansion & Isochoric Heating & Isothermal Compression & Isochoric Cooling \\
+\hline
+\end{tabular}
+\caption{Processes during a Carnot cycle and their subscripts for this problem.}
+\label{tab:7states}
+\end{table}
+
+$
+dS = 0 = \frac{dE}{T} + \frac{P}{T} dV + \frac{\mu}{T} dN
+= \frac{C_V}{T} dT + \frac{nR}{V-bn} dV
+\step \Int{T_{low}}{T_{high}} \frac{C_V}{T} dT = -\Int{V_2}{V_3} \frac{nR}{V-bn} dV
+\\ \step \frac{C_V}{nR}\ln\left( \frac{T_{high}}{T_{low}} \right) = -\ln\left( \frac{V_3 - bn}{V_2 - bn} \right)
+\quad \text{and} \quad
+\frac{C_V}{nR}\ln\left( \frac{T_{low}}{T_{high}} \right) = -\ln\left( \frac{V_1 - bn}{V_4 - bn} \right)
+\\ \hstep \ln\left( \frac{V_1 - bn}{V_4 - bn} \right) = -\ln\left( \frac{V_3 - bn}{V_2 - bn} \right)
+\hstep \frac{V_1 - bn}{V_4 - bn} = \frac{V_2 - bn}{V_3 - bn}
+\hstep \frac{V_3 - bn}{V_4 - bn} = \frac{V_2 - bn}{V_1 - bn}
+%
+%
+\\ \eta = 1 - \frac{Q_{low}}{Q_{high}}
+= 1 - \frac{\Int{V_1}{V_2} P \,dV}{\Int{V_1}{V_2} P \,dV}
+= 1 - \frac{\Int{V_1}{V_2} \frac{nRT_{low}}{V - bn} \,dV}{\Int{V_3}{V_4} \frac{nRT_{high}}{V - bn} \,dV}
+= 1 - \frac{T_{low} \ln\left( \frac{V_2 - bn}{V_1 - bn} \right)}{T_{high} \ln\left( \frac{V_4 - bn}{V_3 - bn} \right)}
+\\ \xtstep{Use volume relation}{derived above} \boxed{   \eta = 1 - \frac{T_{low}}{T_{high}}   } \,\,\text{(same efficiency as an ideal gas)}
+$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

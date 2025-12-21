@@ -1,0 +1,280 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{siunitx} % Units in math mode \SI{number}{\units}
+\usepackage{amsmath} % Math, this document uses its determinant notation for the cross product, and for piecewise functions
+\usepackage{amssymb} % For the \therefore symbol
+\usepackage{dsfont} % For the identity operator \mathds{1}
+\usepackage{ifthen} % For defining commands with different cases
+\usepackage{mathtools} % For \tiny
+
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\newcommand{\step}{\ensuremath{\quad \rightarrow \quad}} % My own custom rightarrow
+\newcommand{\hstep}{\ensuremath{\, \rightarrow \,}} % Less spacing for \step
+\newcommand{\lincombo}[2]{\left\{   \genfrac{}{}{0pt}{}{#1}{#2}   \right\}} % Function over function curly bracket linear combo
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+
+% Custom Quantum
+\newcommand{\Bra}[1]{\ensuremath{\langle#1|}}
+\newcommand{\Ket}[1]{\ensuremath{|#1\rangle}}
+\newcommand{\Inner}[2]{\ensuremath{\langle#1|#2\rangle}}
+\newcommand{\Outer}[2]{\ensuremath{\Ket{#1}\Bra{#2}}}
+\newcommand{\Brabf}[1]{\ensuremath{\langle#1|}}
+\newcommand{\Ketbf}[1]{\ensuremath{|\mathbf{#1}\rangle}}
+\newcommand{\Innerbf}[2]{\ensuremath{\langle\bold{#1}|\bold{#2}\rangle}}
+\newcommand{\Outerbf}[2]{\ensuremath{\Ket{#1}\Bra{#2}}}
+\newcommand{\Commutator}[2]{\ensuremath{   \left[   #1, #2   \right]   }}
+
+% Pauli Matrices
+\newcommand{\PauliX}{\ensuremath{   \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}   }}
+\newcommand{\PauliY}{\ensuremath{   \begin{bmatrix} 0 & -i \\ i & 0 \end{bmatrix}   }}
+\newcommand{\PauliZ}{\ensuremath{   \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}   }}
+
+% Angular Momentum Operators
+\newcommand{\Jx}[1]{
+    \ifthenelse{\equal{#1}{1/2}}{   \frac{\hbar}{2}\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{1}}{   \frac{\hbar}{\sqrt{2}}\begin{bmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{-1}}{   \begin{bmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{bmatrix}   }
+    {\text{Invalid Input}}    }}}
+\newcommand{\Jy}[1]{
+    \ifthenelse{\equal{#1}{1/2}}{   \frac{\hbar}{2}\begin{bmatrix} 0 & -i \\ i & 0 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{1}}{   \frac{\hbar}{\sqrt{2}}\begin{bmatrix} 0 & -i & 0 \\ i & 0 & -i \\ 0 & i & 0 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{-1}}{   \begin{bmatrix} 0 & -i & 0 \\ i & 0 & -i \\ 0 & i & 0 \end{bmatrix}   }
+    {\text{Invalid Input}}    }}}
+\newcommand{\Jz}[1]{
+    \ifthenelse{\equal{#1}{1/2}}{   \frac{\hbar}{2}\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{1}}{   \hbar\begin{bmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{-1}}{   \begin{bmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{bmatrix}   }
+    {\text{Invalid Input}}    }}}
+\newcommand\SmallMatrix[1]{{%
+\renewcommand{\arraystretch}{0.8} % Decrease row spacing
+  \tiny\arraycolsep=0.3\arraycolsep\ensuremath{\begin{bmatrix}#1\end{bmatrix}}}
+  \renewcommand{\arraystretch}{1.0}}
+\newcommand{\expect}[1]{\ensuremath{\langle #1 \rangle}}
+
+% Custom Calculus
+\newcommand{\parder}[2]{\ensuremath{  \frac{\partial #1}{\partial #2}  }}
+\newcommand{\secparder}[2]{\ensuremath{  \frac{\partial^2 #1}{\partial #2^2}  }}
+\newcommand{\der}[2]{\ensuremath{  \frac{d#1}{d#2}  }}
+\newcommand{\secder}[2]{\ensuremath{  \frac{d^2#1}{d#2^2}  }}
+\newcommand{\Sum}[2]{\ensuremath{\displaystyle \sum_{#1}^{#2}}}
+\newcommand{\Int}[2]{$\ensuremath{\displaystyle \int_{#1}^{#2}}$}
+\newcommand{\Lim}[2]{$\ensuremath{\displaystyle \lim_{#1 \rightarrow #2}}$}
+
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 313 (Homework 7 / Chapter 7)}
+\vskip 0.6cm
+
+{\bf Problem 7.7}
+\\ $E_n = \hbar\omega \left( n + \frac{1}{2} \right) = \frac{\hbar\omega}{2}, \frac{3\hbar\omega}{2}
+\step n=0,1
+\step \psi(x) = \frac{1}{\sqrt{2}}\psi_0(x) + \frac{e^{i\theta}}{\sqrt{2}}\psi_1(x)
+%
+%
+\\ \sqrt{\frac{m\omega\hbar}{2}} = \langle p_x(0) \rangle = \Bra{\psi} \hat{p}_x \Ket{\psi}
+= \left(   \frac{1}{\sqrt{2}}\Bra{0} + \frac{e^{i\theta}}{\sqrt{2}}\Bra{1}   \right)
+\left(   -i\sqrt{\frac{m\omega\hbar}{2}}(\hat{a} - \hat{a}^\dag)   \right)
+\left(   \frac{1}{\sqrt{2}}\Ket{0} + \frac{e^{i\theta}}{\sqrt{2}}\Ket{1}   \right)
+%
+\\ \step -i\sqrt{\frac{m\omega\hbar}{2}} \left(   \frac{1}{\sqrt{2}}\Bra{0} + \frac{e^{i\theta}}{\sqrt{2}}\Bra{1}   \right)
+\left(   -\frac{e^{i\theta}}{\sqrt{2}}\Ket{0} - \frac{e^{-i\theta}}{\sqrt{2}}\Ket{1} + e^{i\theta}\Ket{2}   \right)
+= -i\sqrt{\frac{m\omega\hbar}{2}} \left(   -\frac{e^{i\theta}}{2} - \frac{e^{-i\theta}}{2}  
+ \right)
+= \sqrt{\frac{m\omega\hbar}{2}}
+\\ \step \sin\theta = 1
+\step \theta = \frac{\pi}{2}
+\step \psi(x, 0) = \frac{1}{\sqrt{2}}\psi_0(x) + \frac{i}{\sqrt{2}}\psi_1(x)
+%
+%
+\\ \psi(x,t) = \frac{e^{-iE_0 t / \hbar}}{\sqrt{2}}\psi_0(x) + \frac{ie^{-iE_1 t / \hbar}}{\sqrt{2}}\psi_1(x)
+\step \langle p_x \rangle (t) = \Bra{\psi(x,t)} \hat{p_x} \Ket{\psi(x,t)}
+\\ \step \langle p_x \rangle (t) = -i\sqrt{\frac{m\omega\hbar}{2}} \Ket{\psi(x,t)} \left(
+\frac{ie^{-iE_1 t / \hbar}}{\sqrt{2}}\Ket{0}
++ \frac{e^{-iE_0 t / \hbar}}{\sqrt{2}}\Ket{1} + ie^{-iE_1 t / \hbar}\Ket{2}
+\right)
+\\ \step -i\sqrt{\frac{m\omega\hbar}{2}} \left(
+\frac{ie^{-iE_1 t / \hbar}e^{+iE_0 t / \hbar}}{\sqrt{2}\sqrt{2}}
++ \frac{ie^{-iE_0 t / \hbar}e^{+iE_1 t / \hbar}}{\sqrt{2}\sqrt{2}}
+\right)
+= \sqrt{\frac{m\omega\hbar}{2}} \left(
+\frac{ie^{-i(E_1-E_0) t / \hbar} + ie^{-i(E_1-E_0) t / \hbar}}{2i}
+\right)
+\\ \step \sqrt{\frac{m\omega\hbar}{2}}\cos\left(   \frac{(E_1-E_0)t}{\hbar}   \right)
+\step \boxed{   \langle p_x \rangle (t) = \sqrt{\frac{m\omega\hbar}{2}}\cos\left(   \omega t   \right)   }$
+
+
+
+
+
+
+
+{\bf Problem 7.9}
+\\ Eq 7.63: $\Ket{\psi} = e^{i\left( n+\frac{1}{2} \right)\omega t} \left(   c_n\Ket{n} + c_{n+1}e^{-i\omega t}\Ket{n+1}   \right)$,
+\,\,\, $\hat{x} = \sqrt{\frac{\hbar}{2m\omega}} (\hat{a} + \hat{a}^\dag)$,
+\,\,\, $\hat{p} = i\sqrt{\frac{\hbar}{2m\omega}} (\hat{a} - \hat{a}^\dag)$
+%
+% Position
+\\ $\langle x \rangle = \Bra{\psi} \hat{x} \Ket{\psi}
+= \Bra{\psi} \sqrt{\frac{\hbar}{2m\omega}} (\hat{a} + \hat{a}^\dag) \left(     e^{i\left( n+\frac{1}{2} \right)\omega t} \left(   c_n\Ket{n} + c_{n+1}e^{-i\omega t}\Ket{n+1}   \right)     \right)
+% Operators act on states
+\\ \-\hspace{-2cm} \step \sqrt{\frac{\hbar}{2m\omega}} e^{i\left( n+\frac{1}{2} \right)\omega t} \Bra{\psi}
+\left(
+\left(   c_n\sqrt{n}\Ket{n-1} + c_{n+1}\sqrt{n+1}e^{-i\omega t}\Ket{n}   \right)
++ \left(   c_n\sqrt{n+1}\Ket{n+1} + c_{n+1}\sqrt{n+2}e^{-i\omega t}\Ket{n+2}   \right)
+\right)
+% Bra interaction
+\\ \-\hspace{-2cm}  \sqrt{\frac{\hbar}{2m\omega}}
+\left(   c_n\Ket{n} + c_{n+1}e^{i\omega t}\Ket{n+1}   \right)
+\left(
+c_n\sqrt{n}\Ket{n-1} + c_{n+1}\sqrt{n+1}e^{-i\omega t}\Ket{n}
++ c_n\sqrt{n+1}\Ket{n+1} + c_{n+1}\sqrt{n+2}e^{-i\omega t}\Ket{n+2}
+\right)
+%
+\\ \step \sqrt{\frac{\hbar}{2m\omega}} \left(   c_n c_{n+1}\sqrt{n+1}e^{-i\omega t}\Inner{n}{n} + c_{n+1}e^{i\omega t} c_n\sqrt{n+1}\Inner{n+1}{n+1} 
+  \right)
+\\ \step \sqrt{\frac{\hbar}{2m\omega}} c_n c_{n+1} \sqrt{n+1} \left( e^{-i\omega t} + e^{i\omega t} \right)
+= \sqrt{\frac{2\hbar}{m\omega}} c_n c_{n+1} \sqrt{n+1} \cos(\omega t + \delta)
+\step \boxed{   \langle x \rangle = A\cos(\omega t + \delta)   }$
+%
+%
+% Momentum
+\\ $\langle p \rangle = \Bra{\psi} \hat{p} \Ket{\psi}
+= \Bra{\psi} i\sqrt{\frac{\hbar m\omega}{2}} (\hat{a} - \hat{a}^\dag) \left(     e^{i\left( n+\frac{1}{2} \right)\omega t} \left(   c_n\Ket{n} + c_{n+1}e^{-i\omega t}\Ket{n+1}   \right)     \right)
+% Operators act on states
+\\ \-\hspace{-2cm} \step i\sqrt{\frac{\hbar m\omega}{2}} e^{i\left( n+\frac{1}{2} \right)\omega t} \Bra{\psi}
+\left(
+\left(   c_n\sqrt{n}\Ket{n-1} + c_{n+1}\sqrt{n+1}e^{-i\omega t}\Ket{n}   \right)
+- \left(   c_n\sqrt{n+1}\Ket{n+1} + c_{n+1}\sqrt{n+2}e^{-i\omega t}\Ket{n+2}   \right)
+\right)
+% Bra interaction
+\\ \-\hspace{-2cm}  i\sqrt{\frac{\hbar m\omega}{2}}
+\left(   c_n\Ket{n} + c_{n+1}e^{i\omega t}\Ket{n+1}   \right)
+\left(
+c_n\sqrt{n}\Ket{n-1} + c_{n+1}\sqrt{n+1}e^{-i\omega t}\Ket{n}
+- c_n\sqrt{n+1}\Ket{n+1} - c_{n+1}\sqrt{n+2}e^{-i\omega t}\Ket{n+2}
+\right)
+%
+\\ \step i\sqrt{\frac{\hbar m\omega}{2}} \left(   c_n c_{n+1}\sqrt{n+1}e^{-i\omega t}\Inner{n}{n} - c_{n+1}e^{i\omega t} c_n\sqrt{n+1}\Inner{n+1}{n+1} 
+  \right)
+\\ \step i^2 \sqrt{\frac{\hbar m\omega}{2}} c_n c_{n+1} \sqrt{n+1} \left( \frac{e^{i\omega t} - e^{-i\omega t}}{i} \right)
+= \sqrt{2\hbar m\omega} c_n c_{n+1} \sqrt{n+1} \sin(\omega t + \delta)
+\step \boxed{   \langle p \rangle = -m\omega A\sin(\omega t + \delta)   }$
+%
+\\ Note: $A = \sqrt{\frac{2\hbar}{m\omega}} c_n c_{n+1} \sqrt{n+1}$
+
+
+
+
+
+{\bf Problem 7.13}
+\\ $\psi = \left(  \frac{m\omega}{\pi\hbar}  \right)^{\frac{1}{4}} e^{-m\omega x^2 / 2\hbar}$
+\\ $V(x) = E_0
+\step \frac{1}{2}m\omega^2 x_c^2 = \hbar\omega\left(  n_0 + \frac{1}{2}  \right)
+\step m\omega^2 x_c^2 = \hbar\omega
+\step x_c = \sqrt{\frac{\hbar}{m\omega}}$
+\\ $P = \Int{x_c}{\infty} |\psi(x)|^2 \, dx \,\, + \,\, \Int{-\infty}{-x_c} |\psi(x)|^2 \, dx
+\, = 2\Int{x_c}{\infty} |\psi(x)|^2 \, dx
+\, = 2\sqrt{\frac{m\omega}{\pi\hbar}} \Int{x_c}{\infty} e^{-m\omega x^2 / \hbar} \, dx
+\\ \xrightarrow[\text{let } u=\sqrt{\frac{m\omega}{\hbar}} x]{} \frac{2}{\sqrt{\pi}} \Int{1}{\infty} e^{-u^2} \, du
+= 1 - \text{erf}(1)
+\step \boxed{   P = 0.157   }$
+
+
+
+
+
+
+{\bf Problem 7.14}
+\\ $\psi_f^*(x)\psi_0(x)
+= \left(  \left(  \frac{m\omega_0}{\pi\hbar}  \right)^{\frac{1}{4}} e^{-m\omega_0 x^2 / 2\hbar}  \right)
+\left(  \left(  \frac{m\omega_f}{\pi\hbar}  \right)^{\frac{1}{4}} e^{-m\omega_f x^2 / 2\hbar}  \right)
+= \sqrt{\frac{m}{\pi\hbar}} (\omega_0\omega_f)^{\frac{1}{4}} e^{\frac{-m x^2}{2\hbar} (\omega_0 + \omega_f)}
+\\ \omega_0 = \sqrt{\frac{g}{L}},
+\,\, \omega_f = \sqrt{\frac{g}{4L}},
+\,\, \omega_f = \frac{\omega_0}{2}
+\step \sqrt{\frac{m}{\pi\hbar} \sqrt{\omega_0\left( \frac{\omega_0}{2} \right)}}
+e^{\frac{-m x^2}{2\hbar} (\omega_0 + \frac{\omega_0}{2})}
+= \sqrt{\frac{m\omega_0}{\sqrt{2}\pi\hbar}} e^{\frac{-3m\omega_0 x^2}{4\hbar}}
+% Probability
+\\ P = |\Inner{\psi_{0f}}{\psi_{0i}}|^2
+= \Big|     \Int{-\infty}{\infty} \psi_f^*(x)\psi_0(x) \, dx \Big|^2
+= \frac{m\omega_0}{\sqrt{2}\pi\hbar} \Big| \Int{-\infty}{\infty} e^{\frac{-3m\omega_0 x^2}{4\hbar}} \, dx      \Big|^2
+= \frac{m\omega_0}{\sqrt{2}\pi\hbar} \Big| \sqrt{\frac{\pi}{\alpha}} \Big|^2
+\hfill  \alpha = \frac{4\hbar}{3m\omega_0}
+\\ \step \frac{m\omega_0}{\sqrt{2}\pi\hbar} \left( \frac{4\pi\hbar}{3m\omega_0} \right)
+= \frac{4}{3\sqrt{2}}
+\step \boxed{   P = 0.942   }$
+
+
+
+
+
+
+{\bf Assigned Problem Q1}
+% Part a
+\\ \underline{Part a)}
+\\ $1 = \Int{-\infty}{\infty} |\psi(x)|^2 \, dx
+= C^2 \Int{-\infty}{\infty} \left|   \left(  1 + \sqrt{\frac{4m\omega}{\hbar}}x  \right) e^{-\frac{m\omega}{2\hbar} x^2}  \right|^2 \, dx
+\\ \step 1 = C^2 \Int{-\infty}{\infty} e^{-\frac{m\omega}{\hbar} x^2} \, dx
++ 0 %Imaginary components cancel out
++ C^2\frac{4m\omega}{\hbar} \Int{-\infty}{\infty} x^2e^{-\frac{m\omega}{\hbar} x^2} \, dx
+= C^2 \left(   \sqrt{\frac{\pi}{\left( \frac{m\omega}{\hbar} \right)}} + \frac{4m\omega}{\hbar}\frac{\sqrt{\pi}}{2\left( \frac{m\omega}{\hbar} \right)^{\frac{3}{2}}}   \right)
+\\ \step C^2 \left(   \sqrt{\frac{\pi\hbar}{m\omega}} + 2\sqrt{\frac{\pi\hbar}{m\omega}}   \right)
+\step \boxed{   C = \left(  \frac{m\omega}{9\pi\hbar}  \right)^{\frac{1}{4}}   }$
+% Part b
+\\ \underline{Part b)}
+\\ $\psi(x) = C \left(  1 + \sqrt{2}\sqrt{\frac{2m\omega}{\hbar}}x  \right) e^{-\frac{m\omega}{2\hbar} x^2}
+= \frac{C}{\left(  \frac{m\omega}{\pi\hbar}  \right)^{\frac{1}{4}}}(c_0\psi_0(x) + c_1\psi_1(x))
+= \frac{c_0}{\sqrt{3}}\psi_0 + \frac{c_1}{\sqrt{3}}\psi_1$
+\\ Ground \& First State \step $\boxed{   E=\frac{\hbar\omega}{2}, \frac{3\hbar\omega}{2}   }$
+\\ $P_0 = |c_0|^2 = |\frac{1}{\sqrt{3}} \cdot 1|^2
+\step \boxed{   P_0 = \frac{1}{3}   }$
+\hfill $P_1 = |c_1|^2 = |\frac{1}{\sqrt{3}} \cdot \sqrt{2}|^2
+\step \boxed{   P_1 = \frac{2}{3}   }$
+% Part c
+\\ \underline{Part c)}
+\\ $\psi(x,T) = e^{-i\hat{H}t / \hbar} \psi(x,0)
+= e^{-iE_0t / \hbar}\frac{c_0}{\sqrt{3}}\psi_0 + e^{-iE_1t / \hbar}\frac{c_1}{\sqrt{3}}\psi_1
+= e^{-i\omega t / 2}\frac{c_0}{\sqrt{3}}\psi_0 + e^{-3i\omega t / 2}\frac{c_1}{\sqrt{3}}\psi_1
+\\ \step \Delta \phi = \frac{\pi}{2} = \omega T
+\step \boxed{   T = \frac{\pi}{2\omega}   }
+\\ \frac{C_1}{C} = 1$ \quad because the phase factor at this time has not altered the normalization
+
+
+
+
+
+
+
+{\bf Assigned Problem Q2}
+\\ Boundary Condition: $\psi(0)=0$ because of infinite potential, \, $\therefore \psi(x)$ is an odd function
+\\ $\psi(x) = \left\{ \begin{array}{cc}
+0     &  x<0\\
+\sqrt[4]{\frac{m\omega}{\pi\hbar}} \frac{1}{\sqrt{2^n n!}} H_n\left( \sqrt{\frac{m\omega}{\hbar}} x \right) e^{-\frac{m\omega}{2\hbar}x^2}     & x\geq 0
+\end{array} \right.$
+\hfill $\begin{array}{c}
+E = \hbar\omega \left(   n + \frac{1}{2}   \right)  \\
+\boxed{   \text{where } n \text{ is odd}   }
+\end{array}$
+
+
+
+
+
+
+\end{document}
+% END DOCUMENT

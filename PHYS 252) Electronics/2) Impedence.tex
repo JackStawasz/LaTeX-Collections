@@ -1,0 +1,466 @@
+\documentclass[letterpaper,12pt]{article}
+\usepackage{tabularx} % extra features for tabular environment
+\usepackage{amsmath}  % improve math presentation
+\usepackage{graphicx} % takes care of graphic including machinery
+\usepackage[hmargin=2.2cm, top=1.8cm, bottom=2.2cm, letterpaper]{geometry} % reduces default margins
+\usepackage{cite}
+\usepackage[final]{hyperref} % adds hyper links inside the generated pdf file
+\hypersetup{
+	colorlinks=true,       % false: boxed links; true: colored links
+	linkcolor=blue,        % color of internal links
+	citecolor=blue,        % color of links to bibliography
+	filecolor=magenta,     % color of file links
+	urlcolor=blue         
+}
+\usepackage{subcaption} % for subfigures
+\usepackage{makecell} % For multiline cells
+\usepackage[toc,page]{appendix} % Appendix
+\usepackage{afterpage} % Page formatting
+
+% Self Commands
+\newcommand{\step}{\ensuremath{\quad \rightarrow \quad}} % My own custom rightarrow
+\newcommand{\hstep}{\ensuremath{\,\, \rightarrow \,\,}} % Half spacing for \step
+\newcommand{\lincombo}[2]{\left\{   \genfrac{}{}{0pt}{}{#1}{#2}   \right\}} % Function over function curly bracket linear combo
+
+% Electronics Commands
+\newcommand{\ohm}{\ensuremath{\Omega}} % Ohms
+\newcommand{\kohm}{k\ensuremath{\Omega}} % Kilo-Ohms
+
+
+
+\begin{document}
+
+\title{Electronics Lab \#2: Thevenin Resistance, Power Optimization, and Scope Triggering}
+\author{Jack Stawasz, Section 02 (Thursday)}
+\date{Feb 13, 2025}
+\maketitle
+
+\vspace{-0.9cm}
+
+
+
+\section{Task \#1}
+The goals for Task 1 are to understand a complex series-parallel circuit by using Thevenin's Theorem to decompose the network into a series of voltage dividers and to compare calculations for the setup with real measurements. First, the resistor values are measured and the described network is set up (Fig.~\ref{fig:1-1M}). Then, voltage is measured at the labeled nodes (Tab.~\ref{tab:1}). The voltages are similar to the homework calculations for nodes 1-3 (see Jack Stawasz Homework 2 on gradescope), but nodes 4-6 show significant difference from expected values. In conclusion, the voltage measurements for task 1 became significantly different than expected values, however it is not unreasonable due to the use of slightly different resistor values, which compound their effect as more altered resistor values are accounted. In the future, multiple resistors should be used instead of singular resistors to achieve desired resistance to prevent divergence from simulated values.
+
+
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c||c|c|c|}
+\hline
+Node & Measurement & Homework Calculation & \% Difference from Calculation to Measurement \\
+\hline
+1 & $4.97$ V (Fig.~\ref{fig:1-1}) & $5$ V & $0.60$ \% \\
+2 & $0.906$ V (Fig.~\ref{fig:1-2}) & $0.931$ V & $2.69$ \% \\
+3 & $283.9$ mV (Fig.~\ref{fig:1-3}) & $291.8$ mV & $2.71$ \% \\
+4 & $98.1$ mV (Fig.~\ref{fig:1-4}) & $90.8$ mV & $8.04$ \% \\
+5 & $43.0$ mV (Fig.~\ref{fig:1-5}) & $25.9$ mV & $66$ \% \\
+6 & $43.0$ mV (Fig.~\ref{fig:1-6}) & $25.9$ mV & $66$ \% \\
+\hline
+\end{tabular}
+\caption{Voltage measured at nodes 1-6 compared to homework calculations.}
+\label{tab:1}
+\end{table}
+
+
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Electronics/Lab 2/Pictures/Task 1-1M.png}
+    \caption{Multisim representation of setup. Resistor values show measurements for Task 1-1.}
+    \label{fig:1-1M}
+\end{figure}
+
+
+
+\afterpage{
+\clearpage
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[h!]{0.31\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 2/Pictures/Task 1-1.jpg}
+        \caption{Node 1}
+        \label{fig:1-1}  
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.31\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 2/Pictures/Task 1-2.jpg}
+        \caption{Node 2}
+        \label{fig:1-2}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.31\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 2/Pictures/Task 1-3.jpg}
+        \caption{Node 3}
+        \label{fig:1-3}
+    \end{subfigure}
+\\
+    \begin{subfigure}[h!]{0.31\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 2/Pictures/Task 1-4.jpg}
+        \caption{Node 4}
+        \label{fig:1-4}  
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.31\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 2/Pictures/Task 1-5.jpg}
+        \caption{Node 5}
+        \label{fig:1-5}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.31\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 2/Pictures/Task 1-6.jpg}
+        \caption{Node 6}
+        \label{fig:1-6}
+    \end{subfigure}
+\caption{Recorded measurement photos for Task 1 where voltage is measured at nodes 1-6.}
+\label{fig:1}
+\end{figure}
+
+\clearpage
+}
+
+\newpage
+\section{Task \#2} \label{task2}
+The goal for Task 2 is to experimentally measure the Thevenin resistance by using a potentiometer as the load. Task 2 uses the process of load-matching, where the pot's resistance is adjusted until the voltage drop across its terminals matches the voltage drop of the preceding circuit, meaning $V_{pot}=\frac{1}{2}V_{th}$ (see Fig.~\ref{fig:2-2}). Theoretically, this is when $R_{pot}=R_{th}$, therefore measuring $R_{pot}$ (see Fig.~\ref{fig:2-2}) should represent $R_{th}$, where $R_{th}$ is the Thevenin voltage as described by ref~\cite{thevenin}. When comparing the expected $R_{th}$ and measured $R_{th}$ (see Fig.~\ref{tab:2}), it is clear that this method worked properly. In conclusion, the matched-load method proved to be a simple and efficient way to measure Thevenin resistance and should be considered for future $R_{th}$ measurements.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|}
+\hline
+Expected $R_{th}$ & Measured $R_{th}$ \\
+4.37 k$\Omega$    & 4.31 k$\Omega$ \\
+\hline
+\end{tabular}
+\caption{Comparing expected vs measured $R_{th}$}
+\label{tab:2}
+\end{table}
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[h!]{0.45\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 2/Pictures/Task 2-1.jpg}
+        \caption{$\frac{1}{2}V_{th}$ Measurement}
+        \label{fig:2-1}  
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.45\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 2/Pictures/Task 2-2.jpg}
+        \caption{Potentiometer Load Resistance}
+        \label{fig:2-2}
+    \end{subfigure}
+\caption{Measurement photos for Task 2 where the potentiometer is placed as a load and load-matching is performed as described in section~\ref{task2}.}
+\label{fig:2}
+\end{figure}
+
+\newpage
+\section{Task \#3}
+The goals for Task 3 are to analyze how the magnitude of the load resistance $R_L$ affects power depletion and to see which load maximizes said power depletion. Four different resistors are used as the the load in the Fig.~\ref{fig:1} circuit and their voltages are measured (see Fig.~\ref{fig:3}). With this information, the power may be found with
+
+\begin{equation}
+P = \frac{V_{out}^2}{R_L}
+\end{equation}
+which is calculated and shown in Tab.~\ref{tab:3}. The data is then plotted and fitted in Fig.~\ref{fig:3P}, which reveals that the max attainable power of 100 nW occurs when the load resistance is just less than 4 k$\Omega$. The curve fitting could greatly benefit from more data points, because the fit does not visibly pass through any of the collected values. In conclusion, the resistances used for this task display the trend of power depletion having a global maximum when plotted against load resistance (at $R_L=3920 \Omega$), however there should ideally be more data points (load resistances) used for the curve fit in the future.
+
+
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+Load Resistance $R_L$ & Voltage Drop $V_{out}$ & Power Transfer $P$ \\
+\hline
+$0.98 \text{k}\Omega$ (Fig.~\ref{fig:3-1}) & 7.2 mV & 52.90 nW    \\
+$2.16 \text{k}\Omega$ (Fig.~\ref{fig:3-2}) & 13.1 mV & 79.45 nW    \\
+$4.70 \text{k}\Omega$ (Fig.~\ref{fig:3-3}) & 20.5 mV & 89.41 nW    \\
+$9.98 \text{k}\Omega$ (Fig.~\ref{fig:3-4}) & 27.7 mV & 76.88 nW    \\
+\hline
+\end{tabular}
+\caption{Power Transfer for varying load resistances.}
+\label{tab:3}
+\end{table}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Electronics/Lab 2/Pictures/Task 3P.png}
+    \caption{Plot of $P$ vs $R_L$, where the max power is marked by the orange line.}
+    \label{fig:3P}
+\end{figure}
+
+
+\afterpage{
+\clearpage
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[h!]{0.45\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 2/Pictures/Task 3-1.jpg}
+        \caption{$R_L = 0.98 \text{k}\Omega$}
+        \label{fig:3-1}  
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.45\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 2/Pictures/Task 3-2.jpg}
+        \caption{$R_L = 2.16 \text{k}\Omega$}
+        \label{fig:3-2}
+    \end{subfigure}
+\\
+    \begin{subfigure}[h!]{0.45\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 2/Pictures/Task 3-3.jpg}
+        \caption{$R_L = 4.70 \text{k}\Omega$}
+        \label{fig:3-4}  
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.45\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 2/Pictures/Task 3-4.jpg}
+        \caption{$R_L = 9.98 \text{k}\Omega$}
+        \label{fig:3-5}
+    \end{subfigure}
+\caption{Recorded measurement photos for Task 3 where the load in Fig.~\ref{fig:1} is replaced with each of resistors in this figure (one at a time).}
+\label{fig:3}
+\end{figure}
+
+\clearpage
+}
+
+
+\newpage
+\section{Task \#4}
+The goal for Task 4 is to vary the load resistance $R_L$ while measuring out voltage $V_{out}$ to ultimately determine the source impedance $R_s$ from the function generator. To acquire measurements, the function generator is set to an arbitrary frequency with $V_{p-p}=2$ V and connected in series with the load resistor, and the scope measures the voltage $V_{out}$ across the resistor (see Fig.~\ref{fig:4}). By rearranging the voltage divider formula Eq.~\ref{eq:4-1} into Eq.~\ref{eq:4-2}, $R_s$ may be found via linear regression by plotting $y=\frac{1}{V_{out}}$ vs $x=\frac{1}{V_{in} R_L}$ (see Fig.~\ref{fig:4P}). The slope of the fitted line is $R_s = 35.79 \ohm$, which is expected because the function generator should have a small resistance without being a short (zero resistance wire). In conclusion, linear regression proved useful for finding the source impedance due to the linear relationships in the voltage divider formula, and using 10+ data points to calculate an unknown resistance ($R_s$) proves to be a useful method for future experiments.
+
+
+
+
+\begin{equation} \label{eq:4-1}
+V_{out} = V_{in} \frac{R_L}{R_L + R_s}
+\end{equation}
+
+
+\begin{equation} \label{eq:4-2}
+\frac{1}{V_{out}} = R_s \left(\frac{1}{V_{in} R_L}\right) + \frac{1}{V_{in}}
+\step
+y = R_s x + b
+\end{equation}
+
+\begin{figure}[h!]
+    \centering
+    \begin{minipage}{0.4\textwidth}
+        \centering
+        \begin{tabular}{|c|c|}
+            \hline
+            Load Resistance & $V_{out}$ \\
+            \hline
+            Unloaded (Fig.~\ref{fig:4-0})  & $2.00$ V \\
+            $9.8 \Omega$ (Fig.~\ref{fig:4-1}) & $0.44$ V \\
+            $15.2 \Omega$ (Fig.~\ref{fig:4-2}) & $0.52$ V \\
+            $22.1 \Omega$ (Fig.~\ref{fig:4-3}) & $0.68$ V \\
+            $32.8 \Omega$ (Fig.~\ref{fig:4-4}) & $0.84$ V \\
+            $46.5 \Omega$ (Fig.~\ref{fig:4-5}) & $1.04$ V \\
+            $67.0 \Omega$ (Fig.~\ref{fig:4-6}) & $1.20$ V \\
+            $99.2 \Omega$ (Fig.~\ref{fig:4-7}) & $1.32$ V \\
+            $148.1 \Omega$ (Fig.~\ref{fig:4-8}) & $1.48$ V \\
+            $219.4 \Omega$ (Fig.~\ref{fig:4-9}) & $1.64$ V \\
+            $330.4 \Omega$ (Fig.~\ref{fig:4-10}) & $1.72$ V \\
+            \hline
+        \end{tabular}
+        \captionof{table}{Scope measurements of peak-to-peak voltage ($V_{out}$) for varying load resistance.}
+        \label{tab:4}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.57\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Electronics/Lab 2/Pictures/Task 4P.pdf}
+        \captionof{figure}{Linear Regression to solve for source impedance.}
+        \label{fig:4P}
+    \end{minipage}
+\end{figure}
+
+\afterpage{
+\clearpage
+
+\begin{figure}[h!]
+\centering
+    \begin{subfigure}[h!]{0.7\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 2/Pictures/Task 4-0.png}
+        \caption{Unloaded}
+        \label{fig:4-0}  
+    \end{subfigure}
+\\
+    \begin{subfigure}[h!]{0.7\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 2/Pictures/Task 4-1.png}
+        \caption{$R_L = 9.8 \Omega$}
+        \label{fig:4-1}  
+    \end{subfigure}
+\\
+    \begin{subfigure}[h!]{0.7\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 2/Pictures/Task 4-2.png}
+        \caption{$R_L = 15.2 \Omega$}
+        \label{fig:4-2}  
+    \end{subfigure}
+\end{figure}
+%
+%
+%
+\begin{figure}\ContinuedFloat
+\centering
+    \begin{subfigure}[h!]{0.7\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 2/Pictures/Task 4-3.png}
+        \caption{$R_L = 22.1 \Omega$}
+        \label{fig:4-3}  
+    \end{subfigure}
+\\
+    \begin{subfigure}[h!]{0.7\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 2/Pictures/Task 4-4.png}
+        \caption{$R_L = 32.8 \Omega$}
+        \label{fig:4-4}  
+    \end{subfigure}
+\\
+    \begin{subfigure}[h!]{0.7\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 2/Pictures/Task 4-5.png}
+        \caption{$R_L = 46.5 \Omega$}
+        \label{fig:4-5}  
+    \end{subfigure}
+\end{figure}
+%
+%
+%
+\begin{figure}\ContinuedFloat
+\centering
+    \begin{subfigure}[h!]{0.7\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 2/Pictures/Task 4-6.png}
+        \caption{$R_L = 67.0 \Omega$}
+        \label{fig:4-6}  
+    \end{subfigure}
+\\
+    \begin{subfigure}[h!]{0.7\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 2/Pictures/Task 4-7.png}
+        \caption{$R_L = 99.2 \Omega$}
+        \label{fig:4-7}  
+    \end{subfigure}
+\\
+    \begin{subfigure}[h!]{0.7\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 2/Pictures/Task 4-8.png}
+        \caption{$R_L = 148.1 \Omega$}
+        \label{fig:4-8}  
+    \end{subfigure}
+\end{figure}
+%
+%
+%
+\begin{figure}\ContinuedFloat
+\centering
+    \begin{subfigure}[h!]{0.7\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 2/Pictures/Task 4-9.png}
+        \caption{$R_L = 219.4 \Omega$}
+        \label{fig:4-9}  
+    \end{subfigure}
+\\
+    \begin{subfigure}[h!]{0.7\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 2/Pictures/Task 4-10.png}
+        \caption{$R_L = 330.4 \Omega$}
+        \label{fig:4-10}  
+    \end{subfigure}
+
+\caption{Recorded measurement photos for Task 4 where the peak-to-peak voltage is recorded for varying load resistance.}
+\label{fig:4}
+\end{figure}
+
+\clearpage
+}
+
+
+
+
+
+
+
+
+\newpage
+\section{Task \#5}
+The goal for Task 5 is to trigger a square wave to ensure stable scope display. The trigger tells the scope where the alternating voltage lies so that it can maintain a constant phase of the wave on the time-axis. By connecting the function generator to the scope, three different square waves with offsets 0V, +0.5V, and +1V are triggered by placing the triggering cursor within the peak-to-peak zone of each wave (see Fig.~\ref{fig:5}). The peak-to-peak voltage, min voltage, and max voltage are recorded in Tab.~\ref{tab:5} In conclusion, triggering is an important process to be able to stabilize scope display and is useful for viewing AC voltage.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|c|}
+\hline
+Voltage Offset & Peak-to-Peak $\Delta V$ & Min $V$ & Max $V$ \\
+\hline
+0 V (Fig.~\ref{fig:5-1}) & 2.00 V & -1.00V & 1.00 V \\
++0.5 V (Fig.~\ref{fig:5-3}) & 2.00 V & -500 mV & 1.50 V \\
++1.0 V  (Fig.~\ref{fig:5-2}) & 2.00 V & 0.00 V & 2.00 V \\
+\hline
+\end{tabular}
+\caption{Voltage measurements obtained from Fig.~\ref{fig:5}.}
+\label{tab:5}
+\end{table}
+
+
+\afterpage{
+\clearpage
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[h!]{0.67\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 2/Pictures/Task 5-1.png}
+        \caption{Centered at 0V}
+        \label{fig:5-1}  
+    \end{subfigure}
+\\
+    \begin{subfigure}[h!]{0.67\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 2/Pictures/Task 5-2.png}
+        \caption{Minimum at 0V}
+        \label{fig:5-2}
+    \end{subfigure}
+\\
+    \begin{subfigure}[h!]{0.67\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 2/Pictures/Task 5-3.png}
+        \caption{+0.5V offset}
+        \label{fig:5-3}
+    \end{subfigure}
+\caption{Recorded measurement photos for Task 5 where the effective voltage offsets are set to 0V, +0.5V, and +1V. Note that the lab instructions for Fig.~\ref{fig:5-3} would be mathematically identical to Fig.~\ref{fig:5-2}, so an offset of +0.5V is used for that problem.}
+\label{fig:5}
+\end{figure}
+
+\clearpage
+}
+
+
+
+
+
+
+
+\newpage
+\begin{thebibliography}{99}
+%
+%
+\bibitem{lab_instructions}
+Electronics. ``Lab Assignments 02" \textit{PHYS 252}
+
+\bibitem{thevenin}
+Cleaver, Thomas. ``Thevenin's Theorem." University of Louisiana, available at \href{https://engineering.louisville.edu/raise/ECE252/L6.htm}{https://engineering.louisville.edu/raise/ECE252/L6.htm}. Accessed February 12, 2025.
+%
+%
+\end{thebibliography}
+
+\newpage
+\begin{appendices}
+\section{Signatures for Proof of Completion}
+\label{A}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Electronics/Lab 2/Pictures/Signatures.png}
+    \caption{TA Signatures. Note that all signatures were obtained February 6th.}
+    \label{fig:sigs}
+\end{figure}
+
+
+
+
+\end{appendices}
+
+
+
+
+\end{document}

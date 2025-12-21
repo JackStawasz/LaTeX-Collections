@@ -1,0 +1,219 @@
+\documentclass[12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{inconsolata}
+\usepackage{amsmath}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+
+\parindent 0pt          
+\parskip 0pt
+
+\begin{document}
+
+\centerline {\bf MATH 150}
+\centerline {\bf Spring 2024}
+\centerline {\bf Homework 4}
+\centerline{\bf Jack Stawasz}
+\vskip .7cm
+
+{\bf Exercise 12.1} To access the elements in odd-numbered positions in vector $x$, a subscript containing a vector of odd numbers will be used to search for the desired values of $x$. This vector is created by starting with the first odd index (1), skipping the even numbers (by=2), and continuing until reaching the end of the length of $x$.
+
+\begin{verbatim}
+oddjob = function(x) {return(x[seq(1, length(x), by=2)])}
+\end{verbatim}
+
+
+{\bf Exercise 12.2} The \texttt{xor} function is a comparison between two logical inputs. The function returns \texttt{TRUE} if and only if only one of the inputs is true, and it returns \texttt{FALSE} when the two inputs are of the same logical value (meaning true/true or false/false). This is useful for determining whether an input is unique, where it is necessary to determine if there is only a single true input in a dataset or if there are multiple truths.
+
+\begin{verbatim}
+xor(c(FALSE, FALSE, TRUE, TRUE), c(FALSE, TRUE, FALSE, TRUE))
+[1] FALSE  TRUE  TRUE FALSE
+\end{verbatim}
+
+
+{\bf Exercise 12.3} It is best to keep the number of reserved words to a minimum, and to have them be as functional and specific as possible. Therefore, spelling out \texttt{TRUE} and \texttt{FALSE} leaves the letters \texttt{T} and \texttt{F} available to use as variables and makes the reserved logical words as being more specific. Additionally, spelling out the full word makes it clear what its purpose is inside the code, whereas a single letter may be easily lost in a large chunk of code.
+\\
+
+
+{\bf Exercise 12.5} To create a checkerboard of true and false values, first a matrix must be made with the correct dimensions of the checkerboard. Then, the matrix will recycle a vector of length equal to twice the length of a column to fill up the entire matrix. This rercycled vector will first have alternating true/false values starting with true, then after one column length it will have alternating true/false values starting with false.
+
+\begin{verbatim}
+checkerboard = matrix(c(rep(c(TRUE, FALSE), 4), rep(c(FALSE, TRUE), 4)), nrow=8, ncol=8)
+> checkerboard
+      [,1]  [,2]  [,3]  [,4]  [,5]  [,6]  [,7]  [,8]
+[1,]  TRUE FALSE  TRUE FALSE  TRUE FALSE  TRUE FALSE
+[2,] FALSE  TRUE FALSE  TRUE FALSE  TRUE FALSE  TRUE
+[3,]  TRUE FALSE  TRUE FALSE  TRUE FALSE  TRUE FALSE
+[4,] FALSE  TRUE FALSE  TRUE FALSE  TRUE FALSE  TRUE
+[5,]  TRUE FALSE  TRUE FALSE  TRUE FALSE  TRUE FALSE
+[6,] FALSE  TRUE FALSE  TRUE FALSE  TRUE FALSE  TRUE
+[7,]  TRUE FALSE  TRUE FALSE  TRUE FALSE  TRUE FALSE
+[8,] FALSE  TRUE FALSE  TRUE FALSE  TRUE FALSE  TRUE
+\end{verbatim}
+
+
+{\bf Exercise 13.1} A subscript holding a logical statement is used to access the perfect squares of $x$. The logical statement takes the square root of an element of $x$ and then checks if is an integer by ensuring that the value has a remainder of zero after being applied to the \%\% operator of one. Once the perfect squares are  found, these values are set to zero and therefore rewriting vector $x$.
+
+\begin{verbatim}
+x[sqrt(x) %% 1 == 0] = 0
+\end{verbatim}
+
+
+{\bf Exercise 13.5} To find the vector containing only positive values from vector $x$, a logical statement checking for positive numbers is inserted into a subscript of $x$. Checking for positives is done by ensuring that the absolute value of an element is equal to the element itself, otherwise if the \texttt{abs} function changed the element then that element must have been negative. Finally, the mean is taken from this new vector to return the mean of positive values of the vector $x$.
+
+\begin{verbatim}
+mean(x[x == abs(x)])
+\end{verbatim}
+
+
+{\bf Exercise 13.6} The \texttt{which} function acts similar to vector subscripts such as \texttt{x[x == abs(x)]}, although instead of returning the values that hold true to the logical statement it returns the indices of those values. A sample vector is provided as example of functionality.
+
+\begin{verbatim}
+x = c(2, -6, 5, 6, 1, -5, 9, -8, -7, -4, -2, 4, 1)
+which(x == abs(x))
+[1]  1  3  4  5  7 12 13
+\end{verbatim}
+
+
+{\bf Exercise 13.7} Odd numbers can be identified by how they have a remainder of one when divided by two, and even numbers can be identified by how they do not have a remainder when divided by two. By this logic, searching the matrix \texttt{mx} via a subscript containing these statements as logicals will allow for finding the odd and even numbers of the matrix. Then, to alter these values, the element is overwritten by the element times its respective constant (2 for odds and 3 for evens). Finally, the altered matrix is returned once the proper changes have been made.
+
+\begin{verbatim}
+DoubleTriple = function(mx){
+  mx[mx %% 2 == 1] = 2 * mx[mx %% 2 == 1]
+  mx[mx %% 2 == 0] = 3 * mx[mx %% 2 == 0]
+  return(mx)
+}
+\end{verbatim}
+
+
+{\bf Exercise 13.16} The \texttt{all} function works as a way to recycle the boolean operation \texttt{\&}, meaning that every element of vector \texttt{A} will be compared to see if it is greater than or equal to zero. If a single value of A fails this comparison, then the \texttt{all} function will return \texttt{FALSE}. Therefore, this function returns \texttt{TRUE} if \texttt{A} is positive and \texttt{FALSE} if it contains a negative.
+
+\begin{verbatim}
+is.positive = function(A) {
+  return(all(A >= 0))
+}
+\end{verbatim}
+
+
+{\bf Exercise 14.1} The input vector holds strings that hold a single number each. To merge these numbers into one string, the function \texttt{paste0} concatenates each vector element and leaves no space in-between the elements in the new single string. Finally, the string is coerced into a numeric type using \texttt{as.numeric} and returned from the function \texttt{Str2Num}.
+
+\begin{verbatim}
+Str2Num = function(nums) {
+  cat_nums = paste0(nums, collapse = "")
+  return(as.numeric(cat_nums))
+}
+> Str2Num(c("3", "6", "5"))
+[1] 365
+\end{verbatim}
+
+
+{\bf Exercise 14.4} It is easier to compare individual digits of a number if the number is stored as a string, therefore the first and last step of finding the leading non-zero digit is to convert from numeric to string and then from string back to numeric. While the number is a string, each digit can be turned into a vector element by using \texttt{strsplit}, which creates a list out of each inputed string and turns each character into a vector element. Since there is only one string, the \texttt{[[1]]} subscript takes the vector of digits out of the list. Finally, the vector is searched for the first character that is not a zero or period (for the decimal point), therefore finding the leading non-zero digit.
+
+\begin{verbatim}
+benford = function(num) {
+  str_num = as.character(num)
+  char_list = strsplit(str_num, "")[[1]]
+  lead_digit = char_list[char_list != "0" & char_list != "."][1]
+  return(as.numeric(lead_digit))
+}
+> benford(365)
+[1] 3
+> benford(0.0243)
+[1] 2
+\end{verbatim}
+
+
+{\bf Exercise 14.11} First, the given dates (July 4, 1776 and April 9, 1865) are stored as the "Date" type in R by using \texttt{as.Date}. Then the time distance between these dates from the second parameter to the first parameter is calculated using \texttt{difftime}. This function's default unit of time is in days. For the provided two dates, the time difference is close to a century, so the expected result is just below 365000 days.
+
+\begin{verbatim}
+declaration = as.Date("07-04-1776")
+surrender = as.Date("04-09-1865")
+dt = difftime(declaration, surrender)
+> dt
+Time difference of 32420 days
+\end{verbatim}
+
+
+\newpage
+
+{\bf Exercise 15.2} Elements of a list are created by separating commas within the \texttt{list} function. To access a list element, double brackets are used. To access a vector element inside the list element, single brackets are added after the double brackets, signifying that the subscript is not referring to the list but rather the vector inside the list.
+
+\begin{verbatim}
+x = list("gnu", 3:7, month.abb)
+> x
+[[1]]
+[1] "gnu"
+
+[[2]]
+[1] 3 4 5 6 7
+
+[[3]]
+ [1] "Jan" "Feb" "Mar" "Apr" "May" "Jun" "Jul" "Aug" "Sep" "Oct" "Nov" "Dec"
+
+> x[[3]][4]
+[1] "Apr"
+\end{verbatim}
+
+
+{\bf Exercise 15.6} The \texttt{circle} function takes in a numeric radius and outputs a two element list of the area and circumference. The variables $a$ and $c$ are created for clarity within the function to separate the calculations from the function's \texttt{return}.
+
+\begin{verbatim}
+circle = function(radius) {
+  a = pi * radius^2
+  c = 2 * pi * radius
+  return(list(area = a, circumference = c))
+}
+\end{verbatim}
+
+
+{\bf Exercise 15.9} The outputs for the given commands of the problem are shown below. To assign the $p$-value to an R variable, the \texttt{t.test} is searched via the list subscript symbol \$. This allows R to search a list for an element by name rather than by an index as one would do when using subscripts to search a vector. The \texttt{t.test} list stores the $p$-value as "\texttt{p.value}", so this can be assigned to a variable $p$ with the command \texttt{t.test(1:10)\$p.value}. (15.9 Code and instructed paragraph on next page)
+
+\newpage
+
+\begin{verbatim}
+> t.test(1:10)
+
+	One Sample t-test
+
+data:  1:10
+t = 5.7446, df = 9, p-value = 0.0002782
+alternative hypothesis: true mean is not equal to 0
+95 percent confidence interval:
+ 3.334149 7.665851
+sample estimates:
+mean of x 
+      5.5 
+
+> str(t.test(1:10))
+List of 10
+ $ statistic  : Named num 5.74
+  ..- attr(*, "names")= chr "t"
+ $ parameter  : Named num 9
+  ..- attr(*, "names")= chr "df"
+ $ p.value    : num 0.000278
+ $ conf.int   : num [1:2] 3.33 7.67
+  ..- attr(*, "conf.level")= num 0.95
+ $ estimate   : Named num 5.5
+  ..- attr(*, "names")= chr "mean of x"
+ $ null.value : Named num 0
+  ..- attr(*, "names")= chr "mean"
+ $ stderr     : num 0.957
+ $ alternative: chr "two.sided"
+ $ method     : chr "One Sample t-test"
+ $ data.name  : chr "1:10"
+ - attr(*, "class")= chr "htest"
+> p = t.test(1:10)$p.value
+> p
+[1] 0.000278196
+\end{verbatim}
+
+
+{\bf 15.9 Instructed Paragraph} The t-test takes in numerous factors such as sample size, variance, and ordinal data to determine whether or not there exists a significant difference in the means of two sample sets. This means that the t-test can determine if the difference between the two means is due to a significant cause or if it is more likely to be purely an influence of random chance. The p-value threshold determines the leniency to deter the cause of the difference to randomness, and this number is typically 0.05-0.08 for samples of high expected randomness and 0.0002-0.0005 for samples that are more likely to keep consistent. The information from a t-test may often be used for inferencing an experiment's validity, because if the effects of randomness hold a greater influence on the experiment then it will become clear that there may be extraneous exterior forces that are not accounted for during calculation, beyond which the randomness prescribes.
+
+
+\end{document}

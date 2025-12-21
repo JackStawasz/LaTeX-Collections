@@ -1,0 +1,381 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.6} % Array/Matrix row spacing
+\usepackage{multirow}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{}
+\titlespacing*{\section}{0pt}{0pt}{-0.3cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.3cm}
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 303 (Homework 4)}
+\vskip 0.6cm
+
+\section*{\underline{Problem 1}}
+$
+\hspace{-0.5cm} \textbf{R}(\hat{\textbf{n}}, \phi) \hat{\textbf{n}}
+= \Sum{i}{} \left(   \Sum{j}{} R_{ij}(\hat{\textbf{n}}, \phi) n_j   \right) \hat{e}_i
+= \Sum{i}{} \left(   \Sum{j}{} \left( \delta_{ij}\cos(\phi) + (1-\cos(\phi)) n_i n_j - \Sum{k}{} \epsilon_{ijk} n_k \sin(\phi) \right) n_j   \right) \hat{e}_i
+%
+\\ \step \Sum{i, j}{} \delta_{ij}\cos(\phi) n_j \hat{e}_i
++ \Sum{i, j}{} (1-\cos(\phi)) n_i n_j^2 \hat{e}_i
+- \Sum{i, j, k}{} \epsilon_{ijk} n_k n_j \sin(\phi) \hat{e}_i
+\\ \step \cos(\phi) \Sum{i}{} n_i \hat{e}_i
++ (1-\cos(\phi)) \Sum{i}{} n_i \left( \Sum{j}{} n_j^2 \right) \hat{e}_i
+- \sin(\phi) \Sum{i, j, k}{} \epsilon_{ijk} n_k n_j \hat{e}_i
+\\ \step \hat{\textbf{n}} \cos(\phi)
++ (1-\cos(\phi)) \Sum{i}{} n_i (1) \hat{e}_i
+- \sin(\phi) \Sum{i, j, k}{} (n_k n_j - n_j n_k) \hat{e}_i
+\\ \step \hat{\textbf{n}} \cos(\phi) + (1-\cos(\phi)) \hat{\textbf{n}} - 0
+= \hat{\textbf{n}} \cos(\phi) + \hat{\textbf{n}} - \hat{\textbf{n}}\cos(\phi)
+%
+\step \boxed{   \textbf{R}(\hat{\textbf{n}}, \phi) \hat{\textbf{n}} = \hat{\textbf{n}}   }
+$
+
+
+
+
+
+
+
+\vspace{0.7cm}
+\section*{\underline{Problem 2}}
+$
+\vec{r}\,' = \textbf{R}(\hat{\textbf{n}}, \phi) \vec{r}
+= \Sum{i}{} \left(   \Sum{j}{} R_{ij}(\hat{\textbf{n}}, \phi) r_j   \right) \hat{e}_i
+\\ \step \vec{r}\,' = \Sum{i}{} \left(   \Sum{j}{} \left( \delta_{ij}\cos\left( \frac{\pi}{4} \right) + \left( 1-\cos\left( \frac{\pi}{4} \right) \right) n_i n_j - \Sum{k}{} \epsilon_{ijk} n_k \sin\left( \frac{\pi}{4} \right) \right) r_j   \right) \hat{e}_i
+%
+\\ \step \vec{r}\,' = \vec{r} \cdot \left(   \frac{\sqrt{2}}{2} \Sum{i, j}{} \delta_{ij} r_j \hat{e}_i +  \frac{2 - \sqrt{2}}{2} \Sum{i, j}{} n_i n_j r_j \hat{e}_i - \frac{\sqrt{2}}{2} \Sum{i, j, k}{} \epsilon_{ijk} n_k r_j \hat{e}_i   \right)
+%
+\\ \step \vec{r}\,' = \frac{\sqrt{2}}{2} \vec{r}
++ \frac{2 - \sqrt{2}}{2} (n_1^2 r_1 \hat{e}_1 + n_1 n_3 r_1 \hat{e}_1 + n_3 n_1 r_3 \hat{e}_3 + n_3^2 r_3 \hat{e}_3)
+\\ \phantom{na}\hfill - \frac{\sqrt{2}}{2} (n_3 r_2 \hat{e}_1 - n_3 r_1 \hat{e}_2 - n_1 r_2 \hat{e}_3 + n_1 r_3 \hat{e}_2)
+%
+\\ \xstep{\text{Plug in } \hat{n}}{} \vec{r}\,' = \frac{\sqrt{2}}{2} \left(   r_1 \hat{e}_1 + r_2 \hat{e}_2 + r_3 \hat{e}_3   \right)
++ \frac{2 - \sqrt{2}}{2} \left(   r_1 \hat{e}_1 + r_3 \hat{e}_3   \right)
+- \frac{1}{2} (r_2 \hat{e}_1 + (r_3 - r_1) \hat{e}_2 - r_2 \hat{e}_3)
+%
+\\ \xstep{\text{Plug in } \vec{r}}{} \vec{r}\,' = \frac{\sqrt{2}}{2} \left(   2 \hat{e}_1 - \hat{e}_2 + 3 \hat{e}_3   \right)
++ \frac{2 - \sqrt{2}}{2} \left(   2 \hat{e}_1 + 3 \hat{e}_3   \right)
+- \frac{1}{2} (- \hat{e}_1 + (3 - 2) \hat{e}_2 - \hat{e}_3)
+%
+\\ \step \vec{r}\,' = \sqrt{2}\hat{e}_1 - \frac{\sqrt{2}}{2}\hat{e}_2 + \frac{3\sqrt{2}}{2}\hat{e}_3
++ (2 - \sqrt{2}) \hat{e}_1 + \frac{6 - 3\sqrt{2}}{2} \hat{e}_3
++ \frac{1}{2} \hat{e}_1 - \frac{1}{2} \hat{e}_2 - \frac{1}{2} \hat{e}_3
+%
+\\ \xtstep{Group like terms}{} \vec{r}\,' = \left(   \sqrt{2} + (2 - \sqrt{2}) + \frac{1}{2}   \right)\hat{e}_1
++ \left(   -\frac{\sqrt{2}}{2} - \frac{1}{2}   \right)\hat{e}_2
++ \left(   \frac{3\sqrt{2}}{2} + \frac{6 - 3\sqrt{2}}{2} - \frac{1}{2}   \right)\hat{e}_3
+%
+\\ \step \vec{r}\,' = \frac{5}{2}\hat{e}_1 + \frac{5 - \sqrt{2}}{2}\hat{e}_2 + \frac{7}{2}\hat{e}_3
+\step \boxed{   \vec{r}\,' = \left(   \frac{5}{2}, \frac{-1 - \sqrt{2}}{2}, \frac{5}{2}   \right)   }
+$
+
+
+
+
+
+
+
+\newpage
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\linewidth]{Classical II Mechanics/resources/Hw4.png}
+    \caption{Earth coordinate systems used for problems 3, 4, and 6. Directions: $\hat{x}$ points eastwards, $\hat{y}$ points north, and both $\hat{z}$ and $\hat{r}$ point radially upwards from Earth's surface. Colatitude $\theta$ is the angle between the $\vec{\Omega}$ and $\vec{r}$.}
+    \label{fig:hw4}
+\end{figure}
+
+
+
+\section*{\underline{Problem 3}}
+\vspace{-0.71cm}
+\phantom{na} \hspace{2.8cm}
+Coriolis: $
+\vec{F}_{cor} = 2m \left( \dot{\vec{r}} \times \vec{\Omega} \right)
+\hfill \text{Centrifugal: } \vec{F}_{cf} = m \left( \vec{\Omega} \times \vec{r} \right) \times \vec{\Omega}
+$
+
+
+\subsection*{\underline{Part a)}}
+\vspace{-0.71cm}
+\phantom{na} \qquad \qquad $\boxed{   \vec{F}_{cf} \rightarrow \vec{0} \,(\text{no effect}) \quad\&\quad   \vec{F}_{cor} \rightarrow -\hat{x} \,(\text{west})   }$
+
+\subsection*{\underline{Part b)}}
+\vspace{-0.71cm}
+\phantom{na} \qquad \qquad $\boxed{   \vec{F}_{cf} \rightarrow \hat{z} \,(\text{up}) \quad\&\quad   \vec{F}_{cor} \rightarrow \hat{z} \,(\text{up})   }$
+
+\subsection*{\underline{Part c)}}
+\vspace{-0.71cm}
+\phantom{na} \qquad \qquad $\boxed{   \vec{F}_{cf} \rightarrow \hat{z} \,(\text{up}) \quad\&\quad   \vec{F}_{cor} \rightarrow \vec{0} \,(\text{no effect})   }$
+
+
+
+
+
+\vspace{1cm}
+\section*{\underline{Problem 4}}
+$
+\vec{F}_{cor} = 2m \left( \dot{\vec{r}} \times \vec{\Omega} \right)
+= 2m \begin{Mx}{c}
+\dot{r}_y \Omega_z - \dot{r}_z \Omega_y \\
+\dot{r}_x \Omega_y - 0 \\
+\dot{r}_x \Omega_z - 0 \\
+\end{Mx}
+= 2m \Omega \begin{Mx}{c}
+\dot{y} \cos(\theta) - \dot{z} \sin(\theta) \\
+\dot{x} \sin(\theta) \\
+\dot{x} \cos(\theta) \\
+\end{Mx}
+= 2m \Omega \begin{Mx}{c}
+v_0 \cos(\theta) \\ 0 \\ 0 \\
+\end{Mx}
+%
+\\ \step \boxed{   \vec{F}_{cor} = 2m v_0 \Omega \cos(\theta) \hat{x}   }
+%
+\step F_{cor} = 2m \p{1000 \,\frac{\meter}{\second}} \p{\frac{1 \,\frac{\text{rotation}}{\text{day}}}{60 \,\frac{\second}{\minute} \cdot 60 \,\frac{\minute}{\hour} \cdot 24 \,\frac{\hour}{\text{day}}}} \cos(40^\circ)
+\\ \step \boxed{   F_{cor} = \p{1.773 \,\frac{\cmeter}{\second^2}}m\hat{x}   }
+\quad \text{Aside: without much airtime, $F_{cor}$ likely won't have time to ``kick in"}
+$
+
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 5}}
+Let all derivative dot notations (ex: $\ddot{\vec{r}}$) represent time derivatives in frame $S$.
+\\ Let $\vec{F}_{Euler}$ be the fictitious ``Euler force" depending on $\dot{\vec{\Omega}}$.
+$
+\\ \vec{r} = \Sum{i=1}{3} r_i \hat{e}_i
+\step \p{\der{\vec{r}}{t}}_{S_0} = \left(  \der{\vec{r}}{t}  \right)_{S_0}
+= \Sum{i=1}{3} \der{r_i}{t} \hat{e}_i + \Sum{i=1}{3} r_i \der{\hat{e}_i}{t}
+= \p{   \der{\vec{r}}{t}   }_S + \vec{\Omega} \times \vec{r}
+%
+\\ \p{\secder{\vec{r}}{t}}_{S_0} = \p{\der{}{t}}_{S_0} \p{   \p{   \der{\vec{r}}{t}   }_S + \vec{\Omega} \times \vec{r}   }
+= \p{\der{}{t}}_{S} \p{   \p{   \der{\vec{r}}{t}   }_S + \vec{\Omega} \times \vec{r}   }
++ \Omega \times \p{   \p{   \der{\vec{r}}{t}   }_S + \vec{\Omega} \times \vec{r}   }
+\vspace{0.1cm}
+%
+\\ \step \p{\secder{\vec{r}}{t}}_{S_0} = \p{   \secder{\vec{r}}{t}   }_S + \p{\der{}{t}}_{S} \p{\vec{\Omega} \times \vec{r}}
++ \Omega \times \p{   \der{\vec{r}}{t}   }_S + \Omega \times \p{\vec{\Omega} \times \vec{r}}
+\\ \step \p{\secder{\vec{r}}{t}}_{S_0} = \ddot{\vec{r}} + \left(   \p{\der{\vec{\Omega}}{t}}_S \times \vec{r} + \vec{\Omega} \times \p{\der{\vec{r}}{t}}_S   \right)
+- \dot{\vec{r}} \times \Omega - \p{\vec{\Omega} \times \vec{r}} \times \Omega
+\\ \step m\p{\secder{\vec{r}}{t}}_{S_0} = m\ddot{\vec{r}} - m \p{\vec{r} \times \dot{\vec{\Omega}}} - 2m\p{\dot{\vec{r}} \times \Omega} - m\p{\p{\vec{\Omega} \times \vec{r}} \times \Omega}
+%
+\\ \step \vec{F} = m\ddot{\vec{r}} - m \p{\vec{r} \times \dot{\vec{\Omega}}} - \vec{F}_{cor} - F_{cf}
+\step \boxed{   \vec{F}_{Euler} = m \p{\vec{r} \times \dot{\vec{\Omega}}}   }
+$
+
+
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 6}}
+Use Cartesian $\{ \hat{x}, \hat{y}, \hat{z} \}$ frame (displayed in Fig.~\ref{fig:hw4}).
+\vspace{-0.2cm}
+\\ Conditions: $
+\,\,\, \vec{r}(0) = \vec{0}
+\hfill \dot{\vec{r}}(0) = \vec{v}_0
+\hfill \vec{\Omega} = \{ 0, \Omega\sin(\theta), \Omega\cos(\theta) \}
+\hfill \Omega \ll 1
+\hfill \der{\theta}{t} = 0
+%
+%
+\\ m\ddot{\vec{r}} = \vec{F}_g + \vec{F}_{cf} + \vec{F}_{cor}
+= m\vec{g}_0 + m\p{\p{\vec{\Omega} \times \vec{r}} \times \vec{\Omega}} + 2m \p{\dot{\vec{r}} \times \vec{\Omega}}
+\\ \ddot{\vec{r}} = -g\hat{z} + \begin{Mx}{c}
+\Omega_y r_z - \Omega_z r_y \\
+- (0 - \Omega_z r_x) \\
+0 - \Omega_y r_x \\
+\end{Mx} \times \vec{\Omega}
++ 2 \begin{Mx}{c}
+\dot{r}_y \Omega_z - \dot{r}_z \Omega_y \\
+-\p{\dot{r}_x \Omega_z - 0} \\
+\dot{r}_x \Omega_y - 0 \\
+\end{Mx}
+%
+\\ \step \ddot{\vec{r}} = \begin{Mx}{c}
+0 \\ 0 \\ -g
+\end{Mx}
++ \begin{Mx}{c}
+\Omega_z^2 r_x - (-\Omega_y^2 r_x) \\
+\Omega_y\Omega_z r_z - \Omega_z^2 r_y - 0 \\
+\Omega_y^2 \dot{r}_z - \Omega_y\Omega_z \dot{r}_y - 0 \\
+\end{Mx}
++ \begin{Mx}{c}
+2\Omega_z \dot{r}_y - 2\Omega_y \dot{r}_z \\
+-2\Omega_z \dot{r}_x \\
+2\Omega_y \dot{r}_x \\
+\end{Mx}
+=
+\begin{Mx}{c}
+\Omega_z^2 r_x + \Omega_y^2 r_x - 2\Omega_y \dot{r}_z + 2\Omega_z \dot{r}_y \\
+\Omega_y\Omega_z r_z - \Omega_z^2 r_y - 2\Omega_z \dot{r}_x \\
+\Omega_y^2 \dot{r}_z - \Omega_y\Omega_z \dot{r}_y + 2\Omega_y \dot{r}_x - g \\
+\end{Mx}
+%
+\\ \ddot{\vec{r}} = \begin{Mx}{c}  \ddot{x} \\ \ddot{y} \\ \ddot{z}  \end{Mx}
+= \begin{Mx}{c}
+\Omega^2 x - 2\Omega\sin(\theta) \dot{z} + 2\Omega\cos(\theta) \dot{y} \\
+\Omega\cos(\theta) \left(   \Omega\sin(\theta) z - \Omega\cos(\theta) y - 2 \dot{x}   \right) \\
+\Omega\sin(\theta) \left(   \Omega\sin(\theta) \dot{z} - \Omega\cos(\theta) \dot{y} + 2 \dot{x}   \right) - g \\
+\end{Mx}
+= \begin{Mx}{c}
+2\Omega\cos(\theta) \dot{y} - 2\Omega\sin(\theta) \dot{z} + O(\Omega^2) \\
+-2\Omega\cos(\theta) \dot{x} + O(\Omega^2) \\
+2\Omega\sin(\theta) \dot{x} - g + O(\Omega^2) \\
+\end{Mx}
+%
+\vspace{0.3cm}
+\\ \text{Apply perturbation theory where } \Omega \ll 1 \text{ and } \vec{r} = \vec{r}_0 + \Omega\vec{r}_1 + O(\Omega^2)
+\vspace{-0.4cm}
+\\ \text{Note that the Coriolis force is of order } O(\Omega^2) \therefore \text{is not considered for small } \Omega
+\vspace{0.2cm}
+%
+\\ \begin{Mx}{c}
+\ddot{x}_0 + \Omega\ddot{x}_1 + O(\Omega^2) \\
+\ddot{y}_0 + \Omega\ddot{y}_1 + O(\Omega^2) \\
+\ddot{z}_0 + \Omega\ddot{z}_1 + O(\Omega^2) \\
+\end{Mx} = \begin{Mx}{c}
+2\Omega\cos(\theta) \p{\dot{y}_0 + \Omega\dot{y}_1} - 2\Omega\sin(\theta) \p{\dot{z}_0 + \Omega\dot{z}_1} + O(\Omega^2) \\
+-2\Omega\cos(\theta) \p{\dot{x}_0 + \Omega\dot{x}_1} + O(\Omega^2) \\
+2\Omega\sin(\theta) \p{\dot{x}_0 + \Omega\dot{x}_1} - g + O(\Omega^2) \\
+\end{Mx}
+%
+\\ \begin{Mx}{c}
+\ddot{x}_0 + \Omega\ddot{x}_1 \\
+\ddot{y}_0 + \Omega\ddot{y}_1 \\
+\ddot{z}_0 + \Omega\ddot{z}_1 \\
+\end{Mx} = \begin{Mx}{c}
+2\Omega\cos(\theta) \dot{y}_0 - 2\Omega\sin(\theta) \dot{z}_0 + O(\Omega^2) \\
+-2\Omega\cos(\theta) \dot{x}_0 + O(\Omega^2) \\
+2\Omega\sin(\theta) \dot{x}_0 - g + O(\Omega^2) \\
+\end{Mx}
+%
+\vspace{0.2cm}
+\\ \xstep{\Omega^0 \text{ terms}}{}
+\ddot{\vec{r}}_0 = 0\hat{x} + 0\hat{y} - g\hat{z} 
+\hstep \dot{\vec{r}}_0 = \vec{v}_0 - gt\hat{z}
+\hstep \vec{r}_0 = \p{v_{0,x}t}\hat{x} + \p{v_{0,y}t}\hat{y} + \p{v_{0,z}t - \frac{1}{2}gt^2}\hat{z}
+\vspace{0.2cm}
+%
+\\ \xstep{\Omega^1 \text{ terms}}{}
+\begin{Mx}{c}
+\ddot{x}_1 \\ \ddot{y}_1 \\ \ddot{z}_1
+\end{Mx} = 2\begin{Mx}{c}
+\cos(\theta) \dot{y}_0 - \sin(\theta) \dot{z}_0 \\
+-\cos(\theta) \dot{x}_0 \\
+\sin(\theta) \dot{x}_0 \\
+\end{Mx}
+= 2\begin{Mx}{c}
+\cos(\theta) v_{0,y} - \sin(\theta) \p{v_{0,z} - gt} \\
+-\cos(\theta) v_{0,x} \\
+\sin(\theta) v_{0,x} \\
+\end{Mx}
+%
+\\ \-\hspace{-0.8cm} \hstep \vec{r}_1 = \begin{Mx}{c}
+2\Int{0}{t}\Int{0}{t} \left(   \cos(\theta) v_{0,y} - v_{0,z} \sin(\theta) + gt \sin(\theta)   \right) \, dtdt \\
+2\Int{0}{t}\Int{0}{t} \left(   -\cos(\theta) v_{0,x}   \right) \, dtdt \\
+2\Int{0}{t}\Int{0}{t} \left(   \sin(\theta) v_{0,x}   \right) \, dtdt \\
+\end{Mx}
+= \begin{Mx}{c}
+\cos(\theta) v_{0,y} t^2 - \sin(\theta) v_{0,z} t^2 + \frac{1}{3} \sin(\theta) gt^3 \\
+-\cos(\theta) v_{0,x} t^2 \\
+\sin(\theta) v_{0,x} t^2 \\
+\end{Mx}
+%
+%
+\\ \vec{r} = \vec{r}_0 + \Omega\vec{r}_1 + O(\Omega^2)
+\hstep \boxed{   \left\{ \begin{array}{c}
+x = v_{0,x}t + \Omega\p{v_{0,y}\cos(\theta) - v_{0,z}\sin(\theta)} t^2 + \frac{1}{3} \Omega \sin(\theta) gt^3 + O(\Omega^2) \\
+%
+y = v_{0,y}t - \Omega \p{v_{0,x} \cos(\theta)} t^2 + O(\Omega^2) \\
+%
+z = v_{0,z}t - \frac{1}{2}gt^2 + \Omega \p{v_{0,x} \sin(\theta)} t^2 + O(\Omega^2)
+\end{array}
+\right.   }
+$
+
+
+
+
+
+
+\vspace{0.6cm}
+\section*{\underline{Problem 7}}
+\subsection*{\underline{Part a)}}
+Let $t_f$ be the time at which the object has returned to the ground at a distance $d = \left| x(t_f) \right|$ from its starting position.
+$
+\\ z(t_f) = 0 = v_{z,0} t_f - \frac{1}{2}gt_f^2 + \Omega (v_{x,0}\sin(\theta))t_f^2
+\step \left(   \frac{1}{2}g - \Omega \cdot 0 \cdot \sin(\theta)   \right)t_f^2 = v_0 t_f
+\\ \step t_f = \frac{2v_0}{g}
+\quad \text{(Note that the $t=0$ root is discarded)}
+%
+\\ x(t_f) = v_{x,0}t_f + \Omega (v_{y,0}\cos(\theta) - v_{z,0}\sin(\theta))t_f^2 + \frac{1}{3}\Omega gt_f^3 \sin(\theta)
+\\ \step x(t_f) = 0 + \Omega(0 -v_0\sin(\theta))\p{\frac{2v_0}{g}}^2 + \frac{1}{3}\Omega g\p{\frac{2v_0}{g}}^3 \sin(\theta)
+\\ \step x(t_f) = \Omega \sin(\theta) \left(   \frac{1}{3} g\frac{8v_0^3}{g^3} - v_0 \frac{4v_0^2}{g^2}   \right)
+= \Omega \sin(\theta) \left(   \frac{8v_0^3}{3g^2} - \frac{4v_0^3}{g^2}   \right)
+\step \boxed{   d = \frac{4 \Omega v_0^3 \sin(\theta)}{3g^2}   }
+$
+
+\subsection*{\underline{Part b)}}
+$
+\left| x(t_f) \right| = \frac{4 \Omega v_0^3 \sin(\theta)}{3g^2}
+= \frac{4 \p{\frac{1 \,\frac{\text{rotation}}{\text{day}}}{60 \,\frac{\second}{\minute} \cdot 60 \,\frac{\minute}{\hour} \cdot 24 \,\frac{\hour}{\text{day}}}} \p{40 \,\frac{\meter}{\second}}^3 \sin(90^\circ)}{3\p{\gval}^2}
+%
+\step \boxed{   d = 1.027 \,\cmeter   }
+$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

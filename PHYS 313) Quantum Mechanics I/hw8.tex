@@ -1,0 +1,347 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{siunitx} % Units in math mode \SI{number}{\units}
+\usepackage{amsmath} % Math, this document uses its determinant notation for the cross product, and for piecewise functions
+\usepackage{amssymb} % For the \therefore symbol
+\usepackage{dsfont} % For the identity operator \mathds{1}
+\usepackage{ifthen} % For defining commands with different cases
+\usepackage{mathtools} % For \tiny
+
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\newcommand{\step}{\ensuremath{\quad \rightarrow \quad}} % My own custom rightarrow
+\newcommand{\hstep}{\ensuremath{\, \rightarrow \,}} % Less spacing for \step
+\newcommand{\lincombo}[2]{\left\{   \genfrac{}{}{0pt}{}{#1}{#2}   \right\}} % Function over function curly bracket linear combo
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+
+% Custom Quantum
+\newcommand{\Bra}[1]{\ensuremath{\langle#1|}}
+\newcommand{\Ket}[1]{\ensuremath{|#1\rangle}}
+\newcommand{\Inner}[2]{\ensuremath{\langle#1|#2\rangle}}
+\newcommand{\Outer}[2]{\ensuremath{\Ket{#1}\Bra{#2}}}
+\newcommand{\Brabf}[1]{\ensuremath{\langle#1|}}
+\newcommand{\Ketbf}[1]{\ensuremath{|\mathbf{#1}\rangle}}
+\newcommand{\Innerbf}[2]{\ensuremath{\langle\bold{#1}|\bold{#2}\rangle}}
+\newcommand{\Outerbf}[2]{\ensuremath{\Ket{#1}\Bra{#2}}}
+\newcommand{\Commutator}[2]{\ensuremath{   \left[   #1, #2   \right]   }}
+
+% Pauli Matrices
+\newcommand{\PauliX}{\ensuremath{   \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}   }}
+\newcommand{\PauliY}{\ensuremath{   \begin{bmatrix} 0 & -i \\ i & 0 \end{bmatrix}   }}
+\newcommand{\PauliZ}{\ensuremath{   \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}   }}
+
+% Angular Momentum Operators
+\newcommand{\Jx}[1]{
+    \ifthenelse{\equal{#1}{1/2}}{   \frac{\hbar}{2}\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{1}}{   \frac{\hbar}{\sqrt{2}}\begin{bmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{-1}}{   \begin{bmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{bmatrix}   }
+    {\text{Invalid Input}}    }}}
+\newcommand{\Jy}[1]{
+    \ifthenelse{\equal{#1}{1/2}}{   \frac{\hbar}{2}\begin{bmatrix} 0 & -i \\ i & 0 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{1}}{   \frac{\hbar}{\sqrt{2}}\begin{bmatrix} 0 & -i & 0 \\ i & 0 & -i \\ 0 & i & 0 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{-1}}{   \begin{bmatrix} 0 & -i & 0 \\ i & 0 & -i \\ 0 & i & 0 \end{bmatrix}   }
+    {\text{Invalid Input}}    }}}
+\newcommand{\Jz}[1]{
+    \ifthenelse{\equal{#1}{1/2}}{   \frac{\hbar}{2}\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{1}}{   \hbar\begin{bmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{-1}}{   \begin{bmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{bmatrix}   }
+    {\text{Invalid Input}}    }}}
+\newcommand\SmallMatrix[1]{{%
+\renewcommand{\arraystretch}{0.8} % Decrease row spacing
+  \tiny\arraycolsep=0.3\arraycolsep\ensuremath{\begin{bmatrix}#1\end{bmatrix}}}
+  \renewcommand{\arraystretch}{1.0}}
+\newcommand{\expect}[1]{\ensuremath{\langle #1 \rangle}}
+
+% Custom Calculus
+\newcommand{\parder}[2]{\ensuremath{  \frac{\partial #1}{\partial #2}  }}
+\newcommand{\secparder}[2]{\ensuremath{  \frac{\partial^2 #1}{\partial #2^2}  }}
+\newcommand{\der}[2]{\ensuremath{  \frac{d#1}{d#2}  }}
+\newcommand{\secder}[2]{\ensuremath{  \frac{d^2#1}{d#2^2}  }}
+\newcommand{\Sum}[2]{\ensuremath{\displaystyle \sum_{#1}^{#2}}}
+\newcommand{\Int}[2]{$\ensuremath{\displaystyle \int_{#1}^{#2}}$}
+\newcommand{\Lim}[2]{$\ensuremath{\displaystyle \lim_{#1 \rightarrow #2}}$}
+
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 313 (Homework 8 / Chapter 9)}
+\vskip 0.6cm
+
+
+
+{\bf Problem 9.9}
+\\ $\Delta E_l = h\nu
+\xrightarrow[\text{eq 9.108}]{} \frac{l\hbar^2}{I} = h\nu
+\step I = \frac{l\hbar^2}{h\nu} = \mu r_0^2
+\step r_0 = \sqrt{\frac{l\hbar^2}{h\nu\mu}}
+= \sqrt{\frac{l\hbar}{2\pi\nu} \frac{m_C + m_O}{m_C m_O}}
+\\ \step r_0 = \sqrt{\frac{(1)(1.055 \cdot 10^{-34} \, \text{Js})}{2\pi(1.15 \cdot 10^{11} \, \text{Hz})} \left(  \frac{12 + 16}{(12)(16)}\frac{1}{1.661 \cdot 10^{-27} \, \text{Kg}}  \right)}
+\step \boxed{   r_0 = 1.132 \cdot 10^{-10} \, \text{m}   }$
+
+
+
+
+
+
+
+{\bf Problem 9.11} % Use information in Table 9.1 to find HCl moment of inertia
+\\ \underline{Part a)}
+\\ $\frac{n_l}{n_0} = (2l+1)e^{\frac{-(E_l - E_0)}{k_B T}}
+= (2l+1)e^{\frac{-l\hbar}{I k_B T}}$
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Quantum Mechanics/resources/Quantum Problem 9.11.png}
+    \caption{Plot of population ratio $\frac{n_l}{n_0}$ versus rotational level $l$. Let $\hbar, I, k_B,$ and $T$ equal one. Note that population level superpositions briefly increase before becoming less prominent.}
+    \label{fig:enter-label}
+\end{figure}
+\-\vspace{-0.6cm}
+\\ \underline{Part b)}
+\\ Max Population: $\frac{d}{dl} \left(  \frac{n_l}{n_0}  \right) = 0
+\step 2e^{\frac{-l\hbar}{I k_B T}} - \frac{l\hbar}{I k_B T}(2l+1)e^{\frac{-l\hbar}{I k_B T}}
+= 2 - \frac{\hbar}{I k_B T}(2l^2+l) = 0
+\\ \step 2l^2 + l - \frac{2 I k_B T}{\hbar}  = 0
+\step l = \frac{-1 \pm \sqrt{1^2 - 4(2)\left( -\frac{2 I k_B T}{\hbar} \right)}}{2(2)}
+\step l = \frac{1 \pm \sqrt{1 + \frac{16 I k_B T}{\hbar}}}{4}$
+\\ UNFINISHED BUSINESS HERE!!!! PLUG IN FIND L AND COMPARE TO TABLE 9.9!!! CHECK SOLUTION KEY!!!
+
+
+
+
+
+
+\newpage
+{\bf Problem 9.19}
+\\ \underline{Part a)}
+\\ Rigid Rotator Hamiltonian: $\hat{H} = \frac{\hat{L}^2}{2I}$
+\\ Energy Eigenstates: $\hat{L}^2 Y_{l,m}(\theta,\phi) = \hbar^2 l(l+1) Y_{l,m}(\theta,\phi)$
+\hfill Energy Eigenvalues: $E_l = \frac{\hbar^2 l(l+1)}{2I}$
+\\ $\frac{E_l - E_{l-1}}{E_l}
+= \frac{\frac{l(l+1)\hbar}{2I} - \frac{(l-1)l\hbar}{2I}}{\frac{l(l+1)\hbar}{2I}}
+= \frac{l\hbar}{I} \left( \frac{2I}{l(l+1)\hbar} \right)
+= \frac{2}{l+1}$
+\step In the limit $l >> 1$ energy $E_l \rightarrow 0$
+% Part b
+\\ \underline{Part b)}
+\\ $\Delta E_l = \frac{l\hbar^2}{I} = h\nu
+\step \boxed{   \nu = \frac{l\hbar}{2\pi I}   }$
+% Part c
+\\ \underline{Part c)}
+\\ Classical: $L = I\omega = I(2\pi\nu)
+\step \nu_{Classical} = \frac{L}{2\pi I}$
+\\ Quantum: $L = \sqrt{l(l+1)}\hbar \approx l\hbar$ \, (for large $l$)
+\\ Insert Quantized $L$ into Classical Prediction: $\nu = \frac{l\hbar}{2\pi I}$
+
+
+
+
+
+
+{\bf Problem 9.20} % Ignore parts c & d
+% Hint: this is a superposition problem, use the known expressions for Y(l,m) from (9.152a)
+\\ \underline{Part a)}
+\\ $\Inner{\theta, \phi}{\psi(0)} = \sqrt{\frac{3}{4\pi}} \sin\theta \sin\phi
+= \sqrt{\frac{3}{4\pi}} \left(   \frac{e^{i\phi} - e^{-i\phi}}{2i}   \right) \sin\theta
+= \frac{i}{\sqrt{2}}\left(   -\sqrt{\frac{3}{8\pi}} e^{i\phi} \sin\theta + \sqrt{\frac{3}{8\pi}} e^{-i\phi} \sin\theta   \right)
+\\ \step \Inner{\theta, \phi}{\psi(0)} = \frac{i}{\sqrt{2}}(Y_{1,1} + Y_{1,-1})$
+\\ $\Inner{\theta, \phi}{\psi(t)} = \hat{U}(t)\Inner{\theta, \phi}{\psi(0)}
+\hfill \hat{U}(t) = e^{-i\hat{H}t / \hbar}
+= e^{-i\hat{L}^2t / 2I\hbar}
+= e^{-il(l+1) \hbar t / 2I}
+%
+\\ \Inner{\theta, \phi}{\psi(t)} = \frac{i}{\sqrt{2}} e^{-il(l+1) \hbar t / 2I}(Y_{1,1} + Y_{1,-1})
+\step \boxed{   \Inner{\theta, \phi}{\psi(t)} = \frac{i}{\sqrt{2}} e^{\frac{-i\hbar t}{I}}Y_{1,1} + \frac{i}{\sqrt{2}}e^{\frac{-i\hbar t}{I}}Y_{1,-1}   }$
+%
+% Part b
+\\ \underline{Part b)}
+\\ $\hat{L}_z \Ket{\psi(t)} = m\hbar \Ket{\psi(t)} = +\hbar\Ket{\psi_{1,1}} - \hbar\Ket{\psi_{1,-1}}
+\hfill P(\hat{L}_z = +\hbar) = P(\hat{L}_z = -\hbar) = |c_\psi|^2 = \frac{1}{2}
+\\ \boxed{   \text{Measurement } L_z \text{ yeilds values } \pm\hbar \text{ each with a probability of 50\%}   }$
+
+
+\newpage
+{\bf Problem 9.21}
+\\ $\Inner{\theta, \phi}{\psi(t)} = \hat{U}(t)\Inner{\theta, \phi}{\psi(0)}
+\hfill \hat{U}(t) = e^{-i\hat{H}t / \hbar}
+= e^{\frac{-it}{\hbar}\left(   \frac{\hat{L}^2}{2I} + \omega_0\hat{L}_z   \right)}
+= e^{-il(l+1) \hbar t / 2I}e^{-im\omega_0 t}
+%
+\\ \Inner{\theta, \phi}{\psi(t)} = \frac{i}{\sqrt{2}} e^{-il(l+1) \hbar t / 2I}e^{-im\omega_0 t}(Y_{1,1} + Y_{1,-1})
+= \frac{i}{\sqrt{2}} e^{-i \hbar t / I}(e^{-i\omega_0 t}Y_{1,1} + e^{i\omega_0 t}Y_{1,-1})
+\\ \step \boxed{   \Inner{\theta, \phi}{\psi(t)} =
+\frac{i}{\sqrt{2}} e^{-it\left(   \frac{\hbar}{I} + \omega_0   \right)}Y_{1,1}
++ \frac{i}{\sqrt{2}}e^{-it\left(   \frac{\hbar}{I} - \omega_0   \right)}Y_{1,-1}   }
+%
+%
+%
+\\ \hat{L}_x Y_{l,m}
+= \frac{1}{2}(\hat{L}_+ + \hat{L}_-) Y_{l,m}
+= \frac{1}{2}\sqrt{(l-m)(l+m+1)}Y_{l,m+1} + \frac{1}{2}\sqrt{(l+m)(l-m+1)}Y_{l,m-1}
+\\ \langle L_x \rangle = \Bra{\psi(t)} \hat{L}_x \Ket{\psi(t)}
+= \frac{1}{2} \Bra{\psi(t)} \left(  \hat{L}_+ \Ket{\psi(t)} + \hat{L}_- \Ket{\psi(t)}  \right)
+\\ \step \frac{1}{2} \Bra{\psi(t)} \left(  
+0 + \sqrt{2}e^{-it\left(  \frac{\hbar}{I} + \omega_0   \right)}Y_{1,0}
++ \sqrt{2}e^{-it\left(   \frac{\hbar}{I} - \omega_0   \right)}Y_{1,0} + 0    \right)
+= \frac{1}{\sqrt{2}} \Bra{\psi(t)} \left(  
+e^{-it\left(  \frac{\hbar}{I} + \omega_0   \right)}Y_{1,0}
++ e^{-it\left(   \frac{\hbar}{I} - \omega_0   \right)}Y_{1,0}    \right)
+%
+\\ \step \frac{i}{2} \left(
+e^{-it\left(   \frac{\hbar}{I} + \omega_0   \right)}Y_{1,1}
++ e^{-it\left(   \frac{\hbar}{I} - \omega_0   \right)}Y_{1,-1}
+\right)     \left(  
+e^{-it\left(  \frac{\hbar}{I} + \omega_0   \right)}
++ e^{-it\left(   \frac{\hbar}{I} - \omega_0   \right)}
+\right) Y_{1,0}
+\\ \step \boxed{   \langle L_x \rangle = \frac{i}{2} \left(
+e^{-2it\left(   \frac{\hbar}{I} + \omega_0   \right)}Y_{1,1}
++ e^{-2it\left(   \frac{\hbar}{I}   \right)}Y_{1,1}
++ e^{-2it\left(   \frac{\hbar}{I}   \right)}Y_{1,-1}
++ e^{-2it\left(   \frac{\hbar}{I} - \omega_0   \right)}Y_{1,-1}
+\right) Y_{1,0}   }$
+
+
+
+
+
+
+{\bf Assigned Problem Q1}
+\\ \underline{Part a)}
+\\ $E_{n,s,j} = \frac{\pi^2\hbar^2}{2m} \left(   \frac{n_x^2}{L_x^2} + \frac{n_y^2}{L_y^2} + \frac{n_z^2}{L_z^2}   \right)
+= \varepsilon_0 \left(   n^2 + s^2 + j^2   \right)$
+\\ First 20 Lowest Eigenenergies of 3D Infinite Square Well (Ignoring Degeneracies)
+\begin{table}[h!]
+\begin{center}
+\label{tbl:Q1}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+$n,s,j$ Indices & 1,1,1 & 1,1,2 & 1,2,2 & 1,1,3 & 2,2,2 & 1,2,3 & 2,2,3 & 1,1,4 & 1,3,3 & 1,2,4 \\
+\hline
+Energy
+& 3$\varepsilon_0$
+& 6$\varepsilon_0$
+& 9$\varepsilon_0$
+& 11$\varepsilon_0$
+& 12$\varepsilon_0$
+& 14$\varepsilon_0$
+& 17$\varepsilon_0$
+& 18$\varepsilon_0$
+& 19$\varepsilon_0$
+& 21$\varepsilon_0$\\
+\hline
+\end{tabular}
+%
+\\[0.5cm] % This inserts a vertical space by using an empty row
+%
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+$n,s,j$ Indices & 2,3,3 & 2,2,4 & 1,3,4 & 1,1,5 & 2,3,4 & 1,2,5 & 1,4,4 & 3,3,4 & 1,3,5 & 2,2,4 \\
+\hline
+Energy
+& 22$\varepsilon_0$
+& 24$\varepsilon_0$
+& 26$\varepsilon_0$
+& 27$\varepsilon_0$
+& 29$\varepsilon_0$
+& 30$\varepsilon_0$
+& 33$\varepsilon_0$
+& 34$\varepsilon_0$
+& 35$\varepsilon_0$
+& 36$\varepsilon_0$\\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+%
+%
+%
+\\ \underline{Part b)}
+\\ You will need $\boxed{   \text{11 quantum numbers}   }$ to describe a 11D square well
+\begin{table}[h!]
+\begin{center}
+\label{tbl:Q1}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+Number of Excited Dimensions & 0 (Ground) & 1 & 2 & 3 & 4 & 5 \\
+\hline
+Energy
+& 11$\varepsilon_0$
+& 14$\varepsilon_0$
+& 17$\varepsilon_0$
+& 19$\varepsilon_0$
+& 20$\varepsilon_0$
+& 23$\varepsilon_0$ \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+
+
+
+\newpage
+{\bf Assigned Problem Q2}
+% Part a
+\\ \underline{Part a)}
+\\ $\hat{B}\Ket{1} = b\Ket{1}
+\hfill \hat{B}\Ket{2} = ib\Ket{3}
+\hfill \hat{B}\Ket{3} = -ib\Ket{2}$
+\\ $\boxed{   \therefore \text{ Yes, } \hat{B} \text{ does have a degeneracy}   }$ because it only has 2 eigenvalues across three orthogonal bases (see part c for eigenvalues)
+%
+% Part b
+\\ \underline{Part b)}
+\\ $\Commutator{\hat{A}}{\hat{B}} = \hat{A}\hat{B} - \hat{B}\hat{A}
+= \begin{bmatrix}
+ab & 0 & 0 \\
+0 & 0 & iab \\
+0 & -iab & 0 \\
+\end{bmatrix}
+-
+\begin{bmatrix}
+ab & 0 & 0 \\
+0 & 0 & iab \\
+0 & -iab & 0 \\
+\end{bmatrix}
+= 0$
+\hfill $\boxed{   \therefore \hat{A} \text{ and } \hat{B} \text{ commute}   }$
+%
+% Part c
+\\ \underline{Part c)}
+\\ $0 = \det(\hat{B} - \lambda\hat{\mathds{1}})
+= (b-\lambda)((-\lambda)(-\lambda) - (-ib)(ib)) - 0 + 0 = (b-\lambda)(\lambda^2 - b^2)
+\step \lambda = b, -b$
+\\ $\hat{B} \pm b\hat{\mathds{1}} = \vec{0}
+\step \left[  \begin{array}{ccc|c}
+0 & 0 & 0 & 0 \\
+0 & \pm b & -ib & 0 \\
+0 & ib & \pm b & 0
+\end{array}  \right]
+\step \lincombo{\pm b\Ket{2} - ib\Ket{3} = 0}{ib\Ket{2} \pm b\Ket{3} = 0}
+\\ \step i\Ket{2} = \pm \Ket{3}
+\step \Ket{\lambda} = \frac{1}{\sqrt{2}}\left( \Ket{2} \pm i\Ket{3} \right)$
+\\ Eigenkets $\frac{1}{\sqrt{2}}\left( \Ket{2} + i\Ket{3} \right)$ and $\Ket{1}$ have eigenvalue $b$,
+\\ Eigenket $\frac{1}{\sqrt{2}}\left( \Ket{2} - i\Ket{3} \right)$ has eigenvalue $-b$
+\\ Yes there is freedom due to the eigenstate solution relationship
+
+
+
+
+
+
+
+
+
+
+\end{document}
+% END DOCUMENT

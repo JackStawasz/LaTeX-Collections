@@ -1,0 +1,483 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{}
+\titlespacing*{\section}{0pt}{0pt}{-0.3cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.1cm}
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 403 (Homework 5)}
+\vskip 0.3cm
+
+
+
+\section*{\underline{Problem 1 (aka 4.6)}}
+$
+\Omega_A = \frac{(E_A + N_A - 1)!}{E_A!(N_A-1)!}
+= \frac{(10 + 4 - 1)!}{10!(4 - 1)!}
+= \frac{13 \cdot 12  \cdot 11}{3!}
+\step \boxed{   \Omega_A = 286   }
+%
+\\ \Omega_B = \frac{(E_B + N_B - 1)!}{E_B!(N_B-1)!}
+= \frac{(2 + 4 - 1)!}{2!(4 - 1)!}
+= \frac{5 \cdot 4 \cdot 3}{3!}
+\step \boxed{   \Omega_B = 10   }
+%
+\\ \Omega = \Omega_A \cdot \Omega_B = 286 \cdot 10
+\step \boxed{   \Omega = 2860   }
+$
+
+\subsection*{\underline{Part a)}} \vspace{-0.3cm}
+$
+P_A(E_A) = \frac{\Omega_A(E_A) \cdot \Omega_B(E_{tot} - E_A)}{\Sum{E_A}{} \Omega_A(E_A) \cdot \Omega_B(E_{tot} - E_A)}
+= \frac{\choose{E_A + N_A - 1}{E_A} \choose{E_{tot} - E_A + N_B - 1}{E_{tot} - E_A}}{\Sum{E_A = 0}{12} \choose{E_A + N_A - 1}{E_A} \choose{E_{tot} - E_A + N_B - 1}{E_{tot} - E_A}}
+\\ \step \frac{1}{49933} \frac{(E_A + 4 - 1)! (12 - E_A + 4 - 1)!}{E_A! (12 - E_A)! (4 - 1)!(4 - 1)!}
+\step \boxed{   P_A(E_A) = \frac{1}{1797588} \frac{(E_A + 3)! (15 - E_A)!}{E_A! (12 - E_A)!}   }
+$
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[b]{\linewidth}
+        \includegraphics[width=\linewidth]{Statistical Mechanics/resources/hw5p1a1.png}
+        \label{fig:p1a1}
+    \end{subfigure}
+    %
+    \begin{subfigure}[b]{\linewidth}
+        \includegraphics[width=\linewidth]{Statistical Mechanics/resources/hw5p1a2.png}
+        \label{fig:p1a2}
+    \end{subfigure}
+    \vspace{-1cm}
+    \caption{Plot of $P_A(E_A)$ vs $E_A$ with (top) and without (bottom) probabilities for integer energies listed.}
+    \label{fig:p1}
+\end{figure}
+
+
+\vspace{-0.2cm}
+\subsection*{\underline{Part b)}}
+\begin{Explain}
+Problem Interpretation: calculate the probabilities for \textit{one} unit of energy to either transfer out of ($P_{A \rightarrow B}$) or into ($P_{B \rightarrow A}$) system $A$ with starting value $E_A = 10$. See Fig.~\ref{fig:p1} data points for resulting probability calculations.
+\end{Explain}
+$
+P_{A \rightarrow B} = \Int{0}{E_{A, 0}} P_A(E_A) \,dE_A
+= \frac{1}{1797588} \Int{0}{10} \frac{(E_A + 3)! (15 - E_A)!}{E_A! (12 - E_A)!} \,dE_A
+\step \boxed{   P_{A \rightarrow B} = 94.143 \%   }
+%
+\\ P_{B \rightarrow A} = 1 - P_{A \rightarrow B}
+= 1 - 94.143
+\step \boxed{   P_{B \rightarrow A} = 6.104 \%   }
+$
+\\ \begin{Explain}
+Analysis: it is more probable for energy to flow from the hotter system (system $A$ in this case) to the colder system. This effect is even more probable for this case than that of textbook Table 4.3 because problem 4.6 involves more particles.
+\end{Explain}
+
+
+
+\subsection*{\underline{Part c)}}
+Let subscripts $0$ and $f$ be the states before and after thermal equilibrium.
+$
+\\ \Omega_f = \Sum{E_A}{} \Omega_A(E_A) \cdot \Omega_B(E_{tot} - E_A)
+= \Sum{0}{12} \choose{E_A + N_A - 1}{E_A} \choose{E_{tot} - E_A + N_B - 1}{E_{tot} - E_A}
+\\ \step \Sum{0}{12} \frac{(E_A + 3)! (15 - E_A)!}{E_A! (12 - E_A)! (3!)^2}
+\step \boxed{   \Omega_f = 50388   }
+%
+\\ \Delta S = S_f - S_0
+= k\ln(\Omega_f) - k\ln(\Omega_0)
+= k\ln\p{\frac{\Omega_f}{\Omega}}
+= (1) \ln\p{\frac{50388}{2860}}
+\step \boxed{   \Delta S = 2.869   }
+$
+
+
+\subsection*{\underline{Part d)}} \vspace{-0.4cm}
+$
+\bar{E}_A = \Sum{E_A}{} P_A(E_A) \cdot E_A
+= \frac{\Sum{E_A=0}{12} E_A \cdot \choose{E_A + N_A - 1}{E_A} \choose{E_{tot} - E_A + N_B - 1}{E_{tot} - E_A}}{\Sum{E_A=0}{12} \choose{E_A + N_A - 1}{E_A} \choose{E_{tot} - E_A + N_B - 1}{E_{tot} - E_A}}
+\\ \step \frac{1}{49933} \Sum{E_A=0}{12} \frac{(E_A + 3)! (15 - E_A)!}{E_A! (12 - E_A)! (3!)^2} E_A
+\step \boxed{   \bar{E}_A = 6.055   }
+%
+\\ \Tilde{E} = \text{arg}_{E_A} \text{max} \p{P_A(E_A)}
+\step \boxed{   \Tilde{E} = 6   }
+%
+\\ \sigma_A = \sqrt{\overline{E_A^2} - \overline{E}_A^2}
+= \sqrt{\p{\frac{1}{50388} \Sum{E_A=0}{12} \frac{(E_A + 3)! (15 - E_A)!}{E_A! (12 - E_A)! (3!)^2} E_A^2} - \p{\frac{1}{50388} \Sum{E_A=0}{12} \frac{(E_A + 3)! (15 - E_A)!}{E_A! (12 - E_A)! (3!)^2} E_A}^2}
+\\ \step \sqrt{42.667 - 36}
+\step \boxed{   \sigma_A = 2.582   }
+%
+\\ \sigma_B = \sqrt{\overline{(E_{tot} - E_A)^2} - \overline{(E_{tot} - E_A)}^2}
+= \sqrt{\p{\frac{1}{50388} \Sum{E_A=0}{12} \frac{(15 - E_A)! (3 + E_A)!}{(12 - E_A)! E_A! (3!)^2} (12 - E_A)^2} - \p{\frac{1}{50388} \Sum{E_A=0}{12} \frac{(15 - E_A)! (E_A + 3)!}{(12 - E_A)! E_A! (3!)^2} (12 - E_A)}^2}
+\\ \step \sqrt{42.667 - 36}
+\step \boxed{   \sigma_B = 2.582   }
+%
+\hfill \frac{\sigma_A}{\overline{E_A}} = \frac{2.582}{6.055}
+\step \boxed{   \frac{\sigma_A}{\overline{E_A}} = 0.430   }
+$
+
+
+
+\subsection*{\underline{Part e)}}
+$
+\text{Most Likely State: }
+S_i = \ln\p{\Omega_A(\Tilde{E}_A) \Omega_B(E_{tot} - \Tilde{E}_A)}
+= k\ln\p{\choose{E_A + N_A - 1}{E_A} \choose{E_{tot} - E_A + N_B - 1}{E_{tot} - E_A}}
+\\ \step (1)\ln\p{\choose{6 + 4 - 1}{6} \choose{12 - 6 + 4 - 1}{12 - 6}}
+= \ln\p{\p{\choose{9}{6}}^2}
+= 2\ln\p{\frac{9!}{6! \cdot 3!}}
+\step \boxed{   S_i = 8.862   }
+%
+\\ S_f = k\ln\p{\Sum{1}{12} \choose{E_A + N_A - 1}{E_A} \choose{E_{tot} - E_A + N_B - 1}{E_{tot} - E_A}}
+= (1)\ln\p{49933}
+\hstep \boxed{   S_f = 10.818   }
+$
+\\ Comparison: the most likely state makes up roughly 80\% of the total entropy.
+
+
+\subsection*{\underline{Part f)}}
+\begin{Explain}
+As shown in part (d), larger $N$ values decrease the standard deviation in energy. As shown in part (e), as systems approach equilibrium (the most probable outcome) their value of entropy increases, aka 2nd law of thermodynamics $\Delta S_{isolated} \geq 0$
+\end{Explain}
+
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 2 (aka 4.10)}}
+% Note: for part a) you don’t have to consider any value larger than E = 103. Hint: Stirling’s approximation may come in handy. For part b): Give more than a simple “yes” or “no” answer; explain briefly how you know whether or not it is rapidly varying.
+\subsection*{\underline{Part a)}}
+$
+\Omega(E) = \frac{(E + N - 1)!}{E!(N-1)!}
+\xstep{\text{Stirling Approx}}{\text{For } E \gg (N-1)}
+\ln{\Omega(E)} \approx (E + N - 1)\ln(E + N - 1) - (E + N - 1)
+\\ \phantom{na}\hfill - \Big( E\ln(E) - E + (N-1)\ln(N-1) - (N-1) \Big)
+\\ \step \ln{\Omega(E)} \approx (E + N - 1)\ln(E) - E\ln(E) - (N-1)\ln(N-1)
+\\ \hstep \ln{\Omega(E)} \approx (N-1)\ln(E) - (N-1)\ln(N-1)
+= \ln\p{\p{\frac{E}{N-1}}^{N-1}}
+\hstep \Omega(E) \approx \p{\frac{E}{(N-1)}}^{N-1}
+%
+%
+%
+\\ \Omega(10) = \frac{(10 + 20 - 1)!}{10!(20-1)!}
+= \frac{29!}{10! \, 19!}
+= 20030010
+\hfill \Omega(10^2) = \frac{(10^2 + 20 - 1)!}{(10^2)!(20-1)!}
+= \frac{119!}{100! \, 19!}
+= 4.910 \cdot 10^{21}
+\\ \Omega(10^3) \approx \p{\frac{10^3}{(20-1)}}^{20-1}
+= 5.055 \cdot 10^{32}
+\hfill \Omega(10^4) = \p{\frac{10^4}{(20-1)}}^{20-1}
+= 5.055 \cdot 10^{51}
+$
+\begin{Explain}
+\\ Yes, $\Omega(E)$ rapidly grows with $E$ at fixed $N$ analytically. Physically, this means particles have more available energy levels to occupy.
+\end{Explain}
+
+
+\subsection*{\underline{Part b)}}
+\begin{Explain}
+No, $\Omega(E)$ does \textbf{NOT} grow rapidly with $N$ at fixed $E$, it actually decreases at a certain point. This represents the reduction of microstates when more available energy levels get filled.
+\end{Explain}
+
+
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 3}}
+% Consider a single quantum particle of mass m in a one-dimensional box of length L. Derive the number of microstates with energy less than or equal to E. How would you count the number of microstates when two quantum particles are in the box if the particles are (i) distinguishable and (ii) indistinguishable?
+$
+E_n \leq E
+\step \frac{n^2 \pi^2 \hbar^2}{2mL^2} \leq E
+\step n \leq \frac{L\sqrt{2mE}}{\pi \hbar}
+\step \boxed{   \Gamma(E) = \frac{L\sqrt{2mE}}{\pi \hbar}   }
+$
+
+
+\subsection*{\underline{Part (i)}}
+\vspace{-0.85cm} \phantom{na} \hspace{2cm} distinguishable
+$
+\\ \Gamma \approx \frac{\pi}{4} R^2
+= \frac{\pi}{4} \p{\frac{L\sqrt{2mE}}{\pi \hbar}}^2
+\step \boxed{   \Gamma(E) = \frac{mE L^2}{2\pi \hbar^2}   }
+$
+
+
+\subsection*{\underline{Part (ii)}}
+\vspace{-0.55cm} \phantom{na} \hspace{2cm} \textbf{in}distinguishable
+\vspace{0.4cm}
+\\ \begin{Explain}
+$(n_1, n_2) \leftrightarrow (n_2, n_1)$ are interchangeable permutations leading to half the distinguishable microstates. Note that the difference between fermions and bosons in counting $n_1 = n_2$ cases is ignored because both $n$s are large (this means diagonal points in $n_2$ vs $n_1$ space are not counted).
+\end{Explain}
+\vspace{-0.15cm}
+$
+\Gamma \approx \frac{1}{2}\p{\frac{\pi}{4} R^2}
+= \frac{\pi}{8} \p{\frac{L\sqrt{2mE}}{\pi \hbar}}^2
+\step \boxed{   \Gamma(E) = \frac{mE L^2}{4\pi \hbar^2}   }
+$
+
+
+
+
+
+
+
+\section*{\underline{Problem 4 (aka 4.14)}}
+$
+\-\hspace{-0.5cm} g(E) \Delta E \approx \der{\Gamma(E)}{E} \Delta E
+= \frac{1}{8} \Delta E \der{}{E} \left(   \frac{4}{3}\pi R^3   \right)
+= \frac{\pi \Delta E}{6} \der{}{E} \left(   \frac{2mL^2}{\pi^2 \hbar^2} E   \right)^\frac{3}{2}
+= \frac{\pi \Delta E L^3}{4} \sqrt{E} \left(   \frac{2mL^2}{\pi^2 \hbar^2}   \right)^\frac{3}{2}
+= \frac{\sqrt{8m^3} V}{4\pi^2 \hbar^3} \Delta E \sqrt{\frac{3}{2}kT}
+%
+\\ \xtstep{Assume gas}{is nitrogen}\-\hspace{-0.2cm}
+g(E) \Delta E = \frac{\pi \p{10^{-27} \,\joule} \p{1 \,\liter \,\cdot\, 10^{-3} \,\frac{\meter^3}{\liter}}}{4} \sqrt{\frac{3}{2}\p{\boltzmannval} (297 \,\kelvin)} \left(   \frac{2\p{4.652 \cdot 10^{-26} \,\kgram}}{\pi^2 \p{\hbarval}^2}   \right)^\frac{3}{2}
+%
+\\ \step \boxed{   g(E_{room}) = 4.802 \cdot 10^{49}   }
+\hfill \boxed{   g(E_{room}) \Delta E = 4.802 \cdot 10^{22}   }
+$
+
+
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 5 (aka 4.37)}}
+\subsection*{\underline{Part a}}
+$
+\-\hspace{-0.5cm} E_{tot} = -\vec{\mu}_{tot} \cdot \vec{B} = -3\mu B
+\hstep M_{tot} = \Sum{\mu \in \{ A, B \}}{} \mu = +3\mu
+$
+\quad (Note the sign is a net positive spin)
+
+\noindent
+\begin{minipage}[t]{0.6\textwidth}
+\centering
+\setstretch{1.4}
+\begin{tabular}{|*{5}{c}|}
+\hline
+\multicolumn{3}{|c|}{System $A$} & \multicolumn{2}{|c|}{System $B$} \\
+\hline
+\multicolumn{1}{|c|}{$M = \mu$} & \multicolumn{1}{|c|}{$M = \mu$} & \multicolumn{1}{|c|}{$M = \mu$} & \multicolumn{1}{|c|}{$M = 2\mu$} & \multicolumn{1}{|c|}{$M = 2\mu$} \\
+\hline
+$\downarrow$ & $\downarrow$ & $\uparrow$ & $\uparrow$ & $\uparrow$ \\ \hline
+$\downarrow$ & $\uparrow$ & $\downarrow$ & $\uparrow$ & $\uparrow$ \\ \hline
+$\uparrow$ & $\downarrow$ & $\downarrow$ & $\uparrow$ & $\uparrow$ \\ \hline
+$\uparrow$ & $\uparrow$ & $\uparrow$ & $\uparrow$ & $\downarrow$ \\ \hline
+$\uparrow$ & $\uparrow$ & $\uparrow$ & $\downarrow$ & $\uparrow$ \\ \hline
+\end{tabular}
+
+\vspace{4pt}
+\small Available spin microstates across two non-interacting systems $A$ and $B$ with total energy $E_{\text{tot}} = -3\mu B$.
+\label{tab:p5a}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.35\textwidth}
+\centering
+\-\vspace{-3cm}
+\[
+\begin{array}{c}
+P_A(M) = \frac{\Omega_M}{\Omega_{\text{tot}}} \\[4pt]
+P_A(+3\mu) = \tfrac{2}{5} \\[4pt]
+P_A(+\mu) = 0 \\[4pt]
+P_A(-\mu) = \tfrac{3}{5} \\[4pt]
+P_A(-3\mu) = 0
+\end{array}
+\]
+\end{minipage}
+
+
+
+
+\subsection*{\underline{Part b}}
+$
+M_{tot} = \Sum{\mu \in \{ A, B \}}{} \mu
+= -3\mu + 4\mu
+= +\mu
+$
+
+\noindent
+\begin{minipage}[t]{0.6\textwidth}
+\centering
+\setstretch{1.4}
+\begin{tabular}{|*{5}{c}|}
+\hline
+\multicolumn{3}{|c|}{System $A$} & \multicolumn{2}{|c|}{System $B$} \\
+\hline
+\multicolumn{1}{|c|}{$M = \mu$} & \multicolumn{1}{|c|}{$M = \mu$} & \multicolumn{1}{|c|}{$M = \mu$} & \multicolumn{1}{|c|}{$M = 2\mu$} & \multicolumn{1}{|c|}{$M = 2\mu$} \\
+\hline
+$\uparrow$ & $\uparrow$ & $\downarrow$ & $\uparrow$ & $\downarrow$ \\ \hline
+$\uparrow$ & $\downarrow$ & $\uparrow$ & $\uparrow$ & $\downarrow$ \\ \hline
+$\downarrow$ & $\uparrow$ & $\uparrow$ & $\uparrow$ & $\downarrow$ \\ \hline
+$\uparrow$ & $\uparrow$ & $\downarrow$ & $\downarrow$ & $\uparrow$ \\ \hline
+$\uparrow$ & $\downarrow$ & $\uparrow$ & $\downarrow$ & $\uparrow$ \\ \hline
+$\downarrow$ & $\uparrow$ & $\uparrow$ & $\downarrow$ & $\uparrow$ \\ \hline
+$\downarrow$ & $\downarrow$ & $\downarrow$ & $\uparrow$ & $\uparrow$ \\ \hline
+\end{tabular}
+
+\vspace{4pt}
+\small Available spin microstates across two non-interacting systems $A$ and $B$ with total magnetic moment $M_{\text{tot}} = +\mu$.
+\label{tab:p5a}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.35\textwidth}
+\centering
+\-\vspace{-3cm}
+\[
+\begin{array}{c}
+P_A(M) = \frac{\Omega_M}{\Omega_{\text{tot}}} \\[4pt]
+P_A(+3\mu) = 0 \\[4pt]
+P_A(+\mu) = \tfrac{6}{7} \\[4pt]
+P_A(-\mu) = 0 \\[4pt]
+P_A(-3\mu) = \frac{1}{7}
+\end{array}
+\]
+\end{minipage}
+
+$
+\overline{M}_A = \Sum{i}{} P_A(M_i) \cdot M_i
+= 0 + \frac{6}{7}\mu + 0 + \frac{1}{7}\p{-3\mu}
+\step \boxed{   \overline{M}_A = \frac{3}{7}\mu   }
+$
+
+
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 6 (aka 4.38)}}
+$
+\left\{   \begin{array}{c}
+E = -\mu B \p{N_\uparrow - N_\downarrow}   \\
+N = N_\uparrow + N_\downarrow
+\end{array}   \right.
+\step
+E = -\mu B \p{N - 2N_\uparrow}
+\step N_\uparrow = \frac{N - \frac{E}{-\mu B}}{2}
+$
+
+\subsection*{\underline{Part a}}
+$
+\Omega = \Omega_A \cdot \Omega_B
+= \choose{N_A}{N_{A \uparrow}} \cdot \choose{N_B}{N_{B \uparrow}}
+= \choose{4}{\p{\frac{4 - \frac{-2\mu B}{-\mu B}}{2}}} \cdot \choose{16}{\p{\frac{16 - \frac{-2\mu B}{-\mu B}}{2}}}
+= \choose{4}{1} \cdot \choose{16}{7}
+\\ \step \frac{4!}{1!(4-1)!} \cdot \frac{16!}{7!(16-7)!}
+= \frac{4!}{3!} \cdot \frac{16!}{7!9!}
+= 4 \cdot 11440
+\step \boxed{   \Omega = 45760   }
+$
+
+
+\subsection*{\underline{Part b}} \vspace{-0.7cm}
+$
+P_A(E_A) = \frac{\Omega_A(E_A) \cdot \Omega_B(E_{tot} - E_A)}{\Sum{E_A=0}{E_{tot}} \Omega_A(E_A) \cdot \Omega_B(E_{tot} - E_A)}
+= \frac{\choose{N_A}{\frac{N_A - \frac{E_A}{\mu B}}{2}} \cdot \choose{N_B}{\frac{N_B - \frac{E_{tot} - E_A}{\mu B}}{2}}}{\Sum{E_A=0}{-4\mu B} \choose{N_A}{\frac{N_A - \frac{E_A}{\mu B}}{2}} \cdot \choose{N_B}{\frac{N_B - \frac{E_{tot} - E_A}{\mu B}}{2}}}
+\\ \step \frac{1}{4.372 \cdot 10^{25}} \frac{N_A!}{\p{\frac{N_A - \frac{E_A}{\mu B}}{2}}! \p{\frac{N_A + \frac{E_A}{\mu B}}{2}}!} \frac{N_B!}{\p{\frac{N_B - \frac{E_{tot} - E_A}{\mu B}}{2}}! \p{\frac{N_B + \frac{E_{tot} - E_A}{\mu B}}{2}}!}
+%
+\\ \step \frac{4! \cdot 16!}{4.372 \cdot 10^{25}} \left(
+\left(\frac{4}{2} - \frac{E_A}{2\mu B}\right)!
+\left(\frac{4}{2} + \frac{E_A}{2\mu B}\right)!
+\left(\frac{16}{2} + \frac{E_A - (-4\mu B)}{2\mu B}\right)!
+\left(\frac{16}{2} + \frac{(-4\mu B) - E_A}{2\mu B}\right)!
+\right)^{-1}
+\\ \step \boxed{   P_A(E_A) = \frac{1}{8.707 \cdot 10^{10}} \left(
+\left(2 - \frac{E_A}{2\mu B}\right)!
+\left(2 + \frac{E_A}{2\mu B}\right)!
+\left(10 + \frac{E_A}{2\mu B}\right)!
+\left(6 - \frac{E_A}{2\mu B}\right)!
+\right)^{-1}   }
+$
+
+
+\subsection*{\underline{Part c}} \vspace{-0.3cm}
+$
+\overline{E_A} = \Sum{i}{} P_A(E_A) \cdot E_A
+\step \boxed{   \overline{E_A} = -4}
+\hfill \frac{\sigma_A}{\overline{E_A}}
+= \frac{\sqrt{\overline{E_A^2} - \overline{E_A}^2}}{\overline{E_A}}
+$
+
+
+\subsection*{\underline{Part d}} \vspace{-0.3cm}
+$
+\Tilde{E} = \text{arg}_{E_A}\text{max}(P_A(E_A) \cdot E_A)
+= \boxed{   -4\mu B   }
+$
+
+
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 7 (aka 4.20)}}
+$
+\frac{\mu}{T} = -\p{\parder{S}{N}}_{E, V}
+= -\p{\parder{}{N}}_{E, V} \left(   Nk\left(   \ln\p{\frac{V}{N}} +\frac{3}{2}\ln\p{\frac{mE}{3N \pi \hbar^2}} + \frac{5}{2}   \right)   \right)
+\\ \-\hspace{-1cm}\hstep -k \p{\parder{}{N}}_{E, V} \left(   -\frac{5}{2}N\ln(N) + N\ln\p{V\p{\frac{mE}{3\pi \hbar^2}}^\frac{3}{2} e^\frac{5}{2}}   \right)
+%
+\hstep \mu = -kT \left(   -\frac{5}{2}\ln(N) - \frac{5}{2}\p{\frac{N}{N}} + \ln\p{V\p{\frac{mE}{3\pi \hbar^2}}^\frac{3}{2} e^\frac{5}{2}}   \right)
+\\ \-\hspace{-1cm}\hstep \mu = -kT \left(   -\frac{5}{2}\ln(N) + \ln(V) + \frac{3}{2}\ln\p{\frac{mE}{3\pi \hbar^2}}   \right)
+\hstep \boxed{   \mu(E, V, N) = \frac{5}{2}kT \ln\p{N} - kT \ln\p{V \p{\frac{mE}{3\pi \hbar^2}}^\frac{3}{2}}   }
+%
+\\ \-\hspace{-1cm}\hstep \mu = \frac{5}{2}kT \ln\p{N} - kT \ln\p{V \p{\frac{m\p{\frac{3}{2}NkT}}{3\pi \hbar^2}}^\frac{3}{2}}
+\hstep \boxed{   \mu(T, V, N) = \frac{5}{2}kT \ln\p{N} - kT \ln\p{V \p{\frac{mNkT}{2\pi \hbar^2}}^\frac{3}{2}}   }
+$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

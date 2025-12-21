@@ -1,0 +1,181 @@
+\documentclass[letterpaper,12pt]{article}
+\usepackage{tabularx} % extra features for tabular environment
+\usepackage{amsmath}  % improve math presentation
+\usepackage{graphicx} % takes care of graphic including machinery
+\usepackage[margin=2.2cm, top=1.8cm, letterpaper]{geometry} % this shaves off default margins which are too big
+\usepackage{cite}
+\usepackage[final]{hyperref} % adds hyper links inside the generated pdf file
+\hypersetup{
+	colorlinks=true,       % false: boxed links; true: colored links
+	linkcolor=blue,        % color of internal links
+	citecolor=blue,        % color of links to bibliography
+	filecolor=magenta,     % color of file links
+	urlcolor=blue         
+}
+\usepackage{caption} % for subfigures
+\usepackage{subcaption} % for subfigures
+
+
+
+
+
+
+\begin{document}
+
+
+\title{Blackbody Radiation: Linear Temperature Dependence and Inverse Square Law}
+\author{Jack Stawasz, partner:  Alex Nguyen}
+\date{\today}
+\maketitle
+
+
+
+% The abstract is a summary of your results, i.e. an executive summary. It gives the main "take home" message of the document/report. The summary is NOT an introduction.
+
+
+% Should raw data go in appendices?
+% Is my wavelength uncertainty too small? Where do I address it?
+% Do appendices/figures/tables go in order of when they are referenced?
+
+\begin{abstract}
+In this experiment, we used a Stefan-Boltzmann lamp and a thermal sensor to create and detect blackbody radiation. By measuring the voltage of the lamp and sensor, we found a linear relation between the spectral radiance of the lamp and its temperature to the fourth power. Additionally, by incrementally distancing the lamp from the sensor, we found the spectral radiance to be related to the lamp's distance via the inverse square law. Analysis of plot residuals reveals significant systematic error in finding the linear relation, so further testing is required for more reliable results. The uncertainty comes from the digital multimeter and meter stick measurements.
+\end{abstract}
+
+
+\section{Introduction}
+
+An idealized blackbody is a theoretical object that perfectly absorbs and re-emits incident electromagnetic radiation by transitioning its atoms between higher and lower excited states. In the late 19th century, Wien's law was created to describe the inverse relation between a blackbody's peak emitted radiation frequency and its temperature. Soon after, Planck's law was created to describe how objects do not emit infinitely intense radiation for short wavelengths, as predicted by the Rayleigh-Jeans law, but rather a confined spectrum that agrees with Wien's law and the expected peak wavelength~\cite{radiation_laws}. Part one of our experiment focuses on finding a linear relationship between a blackbody's temperature to the fourth power and its spectral radiance. Part two examines how the inverse square law applies to the effect of blackbody distance on spectral radiance. Confirming these two relations is important for understanding blackbodies and how they transmit electromagnetic radiation.
+
+
+
+\section{Theory overview}
+Blackbody radiation is investigated in this experiment by measuring the emitted electromagnetic waves in the form of heat. For part one, the Stefann-Boltzmann law from ref~\cite{lab_instructions} displays the relation
+
+\begin{equation} \label{eq:stefan-bolzmann}
+S = \sigma T^4
+\end{equation}
+where $S$ is the blackbody's spectral radiance, $T$ is the blackbody's temperature, and $\sigma=5.670\cdot 10^{-8} \frac{\text{W}}{\text{m}^2\text{K}^4}$ is the Stefan-Bolzmann constant. Equation~\ref{eq:stefan-bolzmann} proposes that $S$ is linear with $T^4$, which is the main goal for part one. The temperature may be found by forming a modified ratio with the blackbody's resistance
+
+\begin{equation} \label{eq:temp_res_relation}
+T = T_{amb} \cdot \left(   \frac{R}{R_{amb}}   \right)^{\frac{5}{6}}
+\end{equation}
+where $T$ is the temperature of the tungsten filament, $R$ is the varying resistance of the filament, and $T_{amb} = 298.1 \, \text{K}$ and $R_{amb} = 0.317 \, \Omega$ are the ambient room temperature and the corresponding filament resistance. The filament resistance is found with Ohm's law $R = \frac{V}{I}$ where $V$ is voltage and $I$ is current passing through the filament. As for part two of the experiment, the inverse square relation from ref~\cite{lab_instructions} is given by
+
+\begin{equation} \label{eq:inverse_square_law}
+S = S_0 + \frac{C}{\Delta x^2}
+\end{equation}
+where $S$ is the blackbody's spectral radiance, $S_0$ is the ambient spectral radiance in the room, $C$ is the proportionality constant depending on the intensity of the blackbody's emission, and $\Delta x$ is the distance from the blackbody source. For both experiments, the spectral radiance may be calculated with
+
+\begin{equation} \label{eq:spectral_radiance}
+S = \frac{V_{det}}{22A}
+\end{equation}
+where $V_{det}$ is the detector voltage and $A = 4 \cdot 10^{-6} \, \text{m}$ is the area of the sensor.
+
+
+\section{Experimental setup and procedures}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\linewidth]{Experimental Atomic Physics/2) Blackbody Radiation/Blackbody_Diagram.pdf}
+    \caption{Stefan-Boltzmann lamp and thermopile thermal sensor. The power supply heats up the lamp, and its light is detected by the thermopile once the thermal insulation is removed.}
+    \label{fig:diagram}
+\end{figure}
+
+The blackbody apparatus is installed by first taping the thermal radiation sensor and meter stick to the table such that the meter stick's zero is set at the thermopile in the sensor. The Stefan-Boltzmann lamp is connected to a DC power source and not taped so that it may move freely along the meter stick. Multimeters connect to the sensor and lamp to get their voltage readings, where the connections to the lamp are made past the point of contact of the power supply to perform four point probing. Additionally, a thermal insulator is put in place between the bulb and thermal sensor to allow the sensor to cool off between tests.
+
+The part one experiment involves increasing amperage from the power supply to change temperature in the lamp in Fig.~\ref{fig:diagram}. The voltages $V$ and $V_{det}$ are measured twice per trial and averaged. $V_{det}$ is measured quickly as to not allow the sensor to pick up any external blackbodies once the thermal insulation is removed. Since the value of $R_{amb}$ cannot be measured directly--because resistance can only be measured with a current that alters the resistivity due to heat--it is calculated by extrapolating linear data for small currents to determine its value. Part two has the lamp slide along the meter stick at set intervals $\Delta x$, as shown in Fig.~\ref{fig:diagram}, where $V_{det}$ is measured for each distance.
+
+
+
+\section{Experimental data and the data analysis}
+
+Part one's goal is realized in Fig.~\ref{fig:exp1} which shows a linear relation. The chi squared value of $\chi^2 = 1.04$ supports this notion. However, the residuals in Fig.~\ref{fig:exp2} are far to regular for normal circumstances and therefore indicate systematic error.
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[h!]{0.52\textwidth}
+        \includegraphics[width=\linewidth]{Experimental Atomic Physics/2) Blackbody Radiation/Blackbody_T4slope.pdf}
+        \caption{Linear Relation}
+        \label{fig:exp1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.44\textwidth}
+        \includegraphics[width=\linewidth]{Experimental Atomic Physics/2) Blackbody Radiation/Blackbody_T4residuals.pdf}
+        \caption{Normalized Residuals}
+        \label{fig:exp2}
+    \end{subfigure}
+    %
+    \caption{Plot~\ref{fig:exp1} shows how the blackbody's spectral radiance is linearly proportional to its temperature to the fourth power. Plot~\ref{fig:exp2} presents the experimental residuals normalized by each point's respective error bar.}
+    \label{fig:part1_data}
+\end{figure}
+
+For part two, the slope of the line of Fig.~\ref{fig:exp3} negative two, indicates that the spectral radiance follows an inverse square relationship with $\Delta x$. This deduction is reinforced by the chi squared value of $\chi^2 = 1.68$. The residuals in Fig.~\ref{fig:exp4} are seemingly random and distributed well in terms of the number of points that do or do not contain the fit value in their error bar.
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[h!]{0.52\textwidth}
+        \includegraphics[width=\linewidth]{Experimental Atomic Physics/2) Blackbody Radiation/Blackbody_pt2slope.pdf}
+        \caption{Inverse Square Law}
+        \label{fig:exp3}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.44\textwidth}
+        \includegraphics[width=\linewidth]{Experimental Atomic Physics/2) Blackbody Radiation/Blackbody_pt2residuals.pdf}
+        \caption{Normalized Residuals}
+        \label{fig:exp4}
+    \end{subfigure}
+    %
+    \caption{Plot~\ref{fig:exp3} shows a log-log plot of the blackbody's spectral radiance against its distance $\Delta x$ from the sensor. The error bars are roughly the size of the data points. Plot~\ref{fig:exp2} presents the experimental residuals normalized by each point's respective error bar.}
+    \label{fig:part2_data}
+\end{figure}
+
+
+
+
+
+
+
+
+\newpage
+\section{Discussion}
+The plot fits for both experiments are excellent and reveal that there are very few physical factors involved that are unaccounted for. However, the residuals in Fig.~\ref{fig:exp2} imply systematic error, such as deviation in the outlined process during testing or interference of external factors. For both parts, there may have been other blackbodies in the room that emitted radiation picked up by the thermal sensor, which would raise the voltage reading beyond what is accounted for by the ambient spectral radiance.
+
+
+
+
+\section{Conclusions}
+The goals of this experiment have been achieved: there is a linear relationship between the tungsten filament's temperature to the fourth power and its spectral radiance, and an inverse square relationship between the lamp's distance from the sensor and the spectral radiance. We accept the results from part two as they properly resembles the literature expectation. However, analyzing the residuals for part one shows systematic error, and as such further testing should be performed for more reliable results.
+
+
+
+\begin{thebibliography}{99}
+%
+%
+\bibitem{lab_instructions}
+Experimental Atomic Physics. ``Blackbody Radiation." \textit{PHYS 251}
+
+\bibitem{radiation_laws}
+Steven Seman. ``The Four Laws of Radiation" (PennState Department of Meteorology and Atmospheric Science), available at \href{https://www.e-education.psu.edu/meteo3/l2_p3.html}{https://www.e-education.psu.edu/meteo3/l2\_p3.html}.
+%
+%
+\end{thebibliography}
+
+
+
+
+
+\end{document}
+
+Questions for Professor:
+--Is the raw data needed? (Too much space)
+--How large should figures be to save space? Can they be placed next to each other?
+--Are appendices page counted? Should they even be included?
+--How to keep track of two goals? Nicknames "T\^4 experiment" and "inverse square experiment"? Are they supposed to be considered one?
+--Is something as simple as Ohms law needed? Put in text rather than display eq?
+--Explanation of reduced chi\^2 needed or simply listing it good?
+--Recommend (ref[1]) or "as shown in ref[1]"
+
+Questions for Grader:
+--References in order of use in paper? Necessary or optional?
+--Appendices count for page limit?
+--Experimental caption describes experiment or in body paragraphs?

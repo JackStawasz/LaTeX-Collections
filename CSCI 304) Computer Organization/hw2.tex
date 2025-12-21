@@ -1,0 +1,374 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{ifthen} % For defining commands with different cases
+\usepackage{mathtools} % For \tiny
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{1.9} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{1} % Array/Matrix/Table row spacing
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{adjustbox}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{array}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{}
+\titlespacing*{\section}{0pt}{0pt}{-0.3cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.3cm}
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 5.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, CSCI 304 (Homework 2)}
+\vskip 0.3cm
+
+
+\section*{\underline{Problem 1)}}
+
+\begin{table}[h!]
+\begin{adjustbox}{width=1.25\textwidth,center}
+\begin{tabular}{|c|ccc|ccccc|}
+\hline
+Bit & CARRY\_IN & $A$ & $B$ & SUM & CARRY (gate \#2) & SUM\_OUT & CARRY (gate \#4) & CARRY\_OUT \\
+\hline
+First & 0 & 1 & 0 & 1 & 0 & 1 & 0 & 0 \\
+Second & 0 & 1 & 1 & 0 & 1 & 0 & 0 & 1 \\
+Third & 1 & 0 & 1 & 1 & 0 & 0 & 1 & 1 \\
+Fourth & 1 & 1 & 0 & 1 & 0 & 0 & 1 & 1 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\caption{The default first bit carry-in is 0. The values of $A$ and $B$ are given by the problem. The binary operation above computes the following: $A + B = (11)_{10} + (6)_{10} = (17)_{10} = (10001)_2$.}
+\label{tab:p1}
+\end{table}
+
+
+
+
+
+
+\section*{\underline{Problem 2)}}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|ccc|}
+\hline
+\# of Bits & Type & \# of Values & Min Value & Max Value \\
+\hline
+\multirow{2}{*}{n} & signed & $2^n$ & $0$ & $2^n - 1$ \\
+\cline{2-5}
+ & unsigned & $2^n$ & $-2^{n-1}$ & $2^{n-1} - 1$ \\
+\hline
+\multirow{2}{*}{6} & signed & 64 & 0 & 63 \\
+\cline{2-5}
+ & unsigned & 64 & -32 & 31 \\
+\hline
+\multirow{2}{*}{7} & signed & 128 & 0 & 127 \\
+\cline{2-5}
+ & unsigned & 128 & -64 & 63 \\
+\hline
+\multirow{2}{*}{10} & signed & 1024 & 0 & 1023 \\
+\cline{2-5}
+ & unsigned & 1024 & -512 & 511 \\
+\hline
+\multirow{2}{*}{20} & signed & 1048576 & 0 & 1048575 \\
+\cline{2-5}
+ & unsigned & 1048576 & -524288 & 524287 \\
+\hline
+\end{tabular}
+\caption{Both signed and unsigned integers have the same net range of values (for B2U and B2T), only their min/max values differ. Not that for signed integers max $\neq$ -min because 0 is counted only once within the range.}
+\label{tab:p2}
+\end{table}
+
+
+
+
+
+
+\section*{\underline{Problem 3)}}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|ccc|}
+\hline
+\# of Bits & Type & \# of Values & Min Value & Max Value \\
+\hline
+\multirow{3}{*}{n} & B2T & $2^n$ & $-2^{n-1}$ & $2^{n-1} - 1$ \\
+\cline{2-5}
+ & B2O & $2^n - 1$ & $-(2^{n-1} - 1)$ & $2^{n-1} - 1$ \\
+\cline{2-5}
+ & B2S & $2^n - 1$ & $-(2^{n-1} - 1)$ & $2^{n-1} - 1$ \\
+\hline
+\end{tabular}
+\caption{Both B2O and B2S have the same range and number of values, both of which have one less represented value than B2T. The advantage of B2T is that it doesn't double-count zero, allowing it one more representable number.}
+\label{tab:p3}
+\end{table}
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 4)}}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|ccc|}
+\hline
+\multirow{2}{*}{Operation} & \multicolumn{3}{|c|}{Overflow Type} \\
+\cline{2-4}
+ & Positive & Negative & Unsigned \\
+\noalign{\color{gray}\hrule height 4pt}
+carry: \texttt{0011 1100} & \multirow{3}{*}{0} & \multirow{3}{*}{0} & \multirow{3}{*}{0} \\ \cline{1-1}
+$\begin{array}{cc}
+ & a= \texttt{0101 1110}  \\
++ & b= \texttt{0001 0111} \\
+\end{array}$ & & & \\ \cline{1-1}
+result: \texttt{0111 0101} & & & \\ \noalign{\color{gray}\hrule height 4pt}
+%
+carry: \texttt{1000 0000} & \multirow{3}{*}{0} & \multirow{3}{*}{1} & \multirow{3}{*}{1} \\ \cline{1-1}
+$\begin{array}{cc}
+ & a= \texttt{1100 1010}  \\
++ & b= \texttt{1010 0101}  \\
+\end{array}$ & & & \\ \cline{1-1}
+result: \texttt{01101111} & & & \\ \noalign{\color{gray}\hrule height 4pt}
+%
+carry: \texttt{1010 0000} & \multirow{3}{*}{1} & \multirow{3}{*}{0} & \multirow{3}{*}{0} \\ \cline{1-1}
+$\begin{array}{cc}
+ & a= \texttt{0101 1010}  \\
++ & b= \texttt{0111 0001}  \\
+\end{array}$ & & & \\ \cline{1-1}
+result: \texttt{1100 1011} & & & \\ \noalign{\color{gray}\hrule height 4pt}
+%
+carry: \texttt{1010 0000} & \multirow{3}{*}{1} & \multirow{3}{*}{0} & \multirow{3}{*}{0} \\ \cline{1-1}
+$\begin{array}{cc}
+ & a= \texttt{0101 0110}  \\
++ & b= \texttt{1001 0110}  \\
+\end{array}$ & & & \\ \cline{1-1}
+result: \texttt{1110 1100} & & & \\ \hline
+\end{tabular}
+\caption{Binary addition where a flip in the MSB (most significant bit) signifies a positive overflow and an 8-bit + 8-bit integer becoming 9-bit (unallowed, MSB carry out is unused) signifies a negative or unsigned overflow.}
+\label{tab:p4}
+\end{table}
+
+
+
+
+
+
+\section*{\underline{Problem 5)}}
+
+\newcolumntype{V}{>{\ttfamily}c}
+\begin{table}[h!]
+\centering
+\begin{tabular}{|*{4}{V|}}
+\hline
+{\normalfont 8-bit Value} & {\normalfont Negate} & {\normalfont Truncate to 4-bit} & {\normalfont Sign Extend 12-bit} \\
+\hline
+0000 0000 & 0000 0000 & 0000 & 0000 0000 0000 \\
+0001 1101 & 1110 0011 & 1101 & 0000 0001 1101 \\
+1010 0010 & 0101 1110 & 0010 & 1111 1010 0010 \\
+1111 1111 & 0000 0001 & 1111 & 1111 1111 1111 \\
+\hline
+\end{tabular}
+\caption{For each given bit string, the negation, truncation, and extension are shown. Note that these operations are separate and not successive to one another.}
+\label{tab:p5}
+\end{table}
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 6)}}
+Note that $(10)_{10} = (1010)_2$ and $(60)_{10} = (111100)_2$
+\begin{table}[h!]
+\centering
+\begin{tabular}{*{10}{c}}
+\hline
+  &   &   &   &   &   & 1 & 0 & 1 & 0 \\
+  &   &   &   & 1 & 1 & 1 & 1 & 0 & 0 \\
+\hline
+  &   &   &   & 1 & 0 & 1 & 0 &   &   \\
+  &   &   & 1 & 0 & 1 & 0 &   &   &   \\
+  &   & 1 & 0 & 1 & 0 &   &   &   &   \\
+  & 1 & 0 & 1 & 0 &   &   &   &   &   \\
+\hline
+1 & 0 & 0 & 1 & 0 & 1 & 1 & 0 & 0 & 0 \\
+\hline
+\end{tabular}
+\caption{Method used: bit shift input number $(10)_{10}$ by the position of each binary 1 from the multiplying number $(60)_{10}$ and add all bit-shifted numbers together for a final result of $(600)_{10} = (1001011000)_2$. Had either number been negative, manually extract the negative via negating each negative number and keeping track of parity.}
+\label{tab:p6}
+\end{table}
+
+
+
+
+
+
+\section*{\underline{Problem 7)}}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|V|*{5}{c|}}
+\hline
+$k$ & $y$ & {\normalfont Binary $x$ right-shifted by $k$} & Decimal & $\frac{x}{y}$ & $\frac{x+y-1}{y}$ & $\frac{x}{y}$ round up & $\frac{x + y - 1}{y}$ round down \\
+\hline
+0 & 1 & 1 0 1 1 1 0 1 1 & -69 & -69.00000 & -69.00000 & -69 & -69 \\
+1 & 2 & 1 1 0 1 1 1 0 1 & -35 & -34.50000 & -34.00000 & -34 & -34 \\
+2 & 4 & 1 1 1 0 1 1 1 0 & -18 & -17.25000 & -16.50000 & -17 & -17 \\
+3 & 8 & 1 1 1 1 0 1 1 1 & -9 & -8.62500 & -7.75000 & -8 & -8 \\
+4 & 16 & 1 1 1 1 1 0 1 1 & -5 & -4.31250 & -3.37500 & -4 & -4 \\
+5 & 32 & 1 1 1 1 1 1 0 1 & -3 & -2.15625 & -1.18750 & -2 & -2 \\
+\hline
+\end{tabular}
+\caption{Various rounding for division of $(-69)_{10}$ by successive powers of 2. Note that the final two columns' versions of rounding result in the same answers.}
+\label{tab:p7}
+\end{table}
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 8)}}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|*{6}{c|}}
+\hline
+Value & Round Down & Round Up & Round towards zero & Round away from zero & Round to nearest \\
+\hline
+-64.75 & -65 & -64 & -64 & -65 & -65  \\
+\hline
+50.00 & 50 & 50 & 50 & 50 & 50  \\
+\hline
+-33.50 & -34 & -33 & -33 & -34 & -34  \\
+\hline
+11.37 & 11 & 12 & 11 & 12 & 11  \\
+\hline
+0.00 & 0 & 0 & 0 & 0 & 0  \\
+\hline
+25.50 & 25 & 26 & 25 & 26 & 26  \\
+\hline
+47.76 & 47 & 48 & 47 & 48 & 48  \\
+\hline
+60.00 & 60 & 60 & 60 & 60 & 60  \\
+\hline
+72.25 & 72 & 73 & 72 & 73 & 72  \\
+\hline
+\end{tabular}
+\caption{\ubh}
+\label{tab:p7}
+\end{table}
+
+
+
+
+
+
+\section*{\underline{Problem 9)}}
+Let $x \, Ry$ be a decimal number $(x)_{10}$ with remainder $(y)_b$ in base $b$. The final representation of the input number in basis $b$ will be the reversed concatenation of the remainders $y$.
+
+\subsection*{\underline{Part a)} $(1234.567)_{10}$}
+Sign bit: 0
+\\ Integer Part: $
+1234 \div 2 = 617 \, R0
+\step 617 \div 2 = 308 \, R1
+\step 308 \div 2 = 154 \, R0
+%
+\\ 154 \div 2 = 77 \, R0
+\step 77 \div 2 = 38 \, R1
+\step 38 \div 2 = 19 \, R0
+%
+\\ 19 \div 2 = 9 \, R1
+\step 9 \div 2 = 4 \, R1
+\step 4 \div 2 = 2 \, R0
+%
+\\ 2 \div 2 = 1 \, R0
+\step 1 \div 2 = 0 \, R1
+\step (1234)_{10} = (10011010010)_2
+$
+%
+\\ Fractional Part: $
+0.567 \times 2 = 0.134 \, R1
+\step 0.134 \times 2 = 0.268 \, R0
+\step 0.268 \times 2 = 0.536 \, R0
+%
+\\ 0.536 \times 2 = 0.072 \, R1
+\step 0.072 \times 2 = 0.144 \, R0
+\step 0.144 \times 2 = 0.288 \, R0
+%
+\\ 0.288 \times 2 = 0.576 \, R0
+\step 0.576 \times 2 = 0.152 \, R1
+\step 0.152 \times 2 = 0.304 \, R0
+%
+\\ 0.304 \times 2 = 0.608 \, R0
+\step 0.608 \times 2 = 0.216 \, R1
+\step 0.216 \times 2 = 0.432 \, R0
+%
+\\ 0.432 \times 2 = 0.864 \, R0
+\step 0.864 \times 2 = 0.728 \, R1
+\step 0.728 \times 2 = 0.456 \, R1
+%
+\\ 0.456 \times 2 = 0.912 \, R0
+\step 0.912 \times 2 = 0.824 \, R1
+\step 0.824 \times 2 = 0.648 \, R1
+%
+\\ 0.648 \times 2 = 0.296 \, R1
+\step 0.296 \times 2 = 0.592 \, R0
+\step 0.592 \times 2 = 0.184 \, R1
+%
+\\ 0.184 \times 2 = 0.368 \, R0
+\step 0.368 \times 2 = 0.736 \, R0
+\\ \step (0.567)_{10} \approx (0.10010001001001101110100)_2
+%
+$
+%
+\\ Combine Integer \& Fraction into Scientific Binary Notation:
+\\ $(1234.567)_{10} = 1.001101001010010001001001101110100 \cdot 2^{10}
+$
+%
+\\ Exponent Bit $ = \text{scientific exp} + \text{bias} = 10 + 127 = 137 = (10001001)_2$
+%
+\\ FINAL COMBINATION: $\boxed{   (1234.567)_{10} = \texttt{1 10001001 00110100101001000100100}   }$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

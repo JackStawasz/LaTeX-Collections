@@ -1,0 +1,291 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{}
+\titlespacing*{\section}{0pt}{0pt}{-0.3cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.3cm}
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 403 (Homework 3)}
+\vskip 0.3cm
+
+
+
+\section*{\underline{Problem 1 (aka 2.25)}}
+% Hint for part b): consider the system as being connected to a heat bath. Use Eq. 2.143 of the text.
+\subsection*{\underline{Part a)}}
+$
+H = E + PV
+\step dH = dE + (P\,dV + V\,dP)
+= (T\,dS \cancel{- P\,dV} + \mu\,dN) \cancel{+ P\,dV} + V\,dP
+\\ \step \boxed{   dH = T\,dS + V\,dP + \mu\,dN   }
+%
+%
+\\ \text{Apply definition of a total derivative: } dX(x_1,x_2,...,x_n) = \Sum{1}{n} \p{\parder{X}{x_i}} dx_i
+\\ dH = T\,dS + V\,dP + \mu\,dN = \p{\parder{H}{S}}_{P,N}\,dS + \p{\parder{H}{P}}_{S,N}\,dP + \p{\parder{H}{N}}_{S,P}\,dN
+\\ \xtstep{Relate}{Coefficients} \boxed{   T = \p{\parder{H}{S}}_{P,N} \quad V = \p{\parder{H}{P}}_{S,N} \quad \mu = \p{\parder{H}{N}}_{S,P}   }
+$
+
+\subsection*{\underline{Part b)}}
+$
+0 \leq \Delta S_{total}
+= \Delta S_{sys} + \Delta S_{bath}
+= \Delta S - \frac{Q_{in}}{T_{bath}}
+\step 0 \leq T_{bath} \Delta S - \p{\Delta E - \Delta \p{-P_{bath} V}}
+\\ \xtstep{Derived Eq. 2.143}{} 0 \geq \Delta E + P_{bath} \Delta V - T_{bath} \Delta S
+= \Delta H - \cancelto{0}{T_{bath} \Delta S}
+\step \boxed{   \Delta H  \leq 0   }
+%
+\\ \text{Enthalpy will only decrease when outside of equilibrium $\therefore$ $H$ is minimized at equilibrium.}
+$
+
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 2}}
+% Problem in homework assignment
+$
+dE = T\,dS - P\,dV + \mu\,dN
+\step dS = \p{\frac{1}{T}}\,dE + \p{\frac{P}{T}}\,dV - \p{\frac{\mu}{T}}\,dN
+\\ \text{AND}\qquad dS = \p{\parder{S}{E}}_{V,N}\,dE + \p{\parder{S}{V}}_{E,N}\,dV - \p{\parder{S}{N}}_{E,V}\,dN
+$
+
+\subsection*{\underline{Part a)}}
+$
+\hspace{-0.5cm} \xstep{\text{Relate coefficient}}{\text{for } dE \text{ term}}
+\frac{1}{T} = \p{\parder{S}{E}}_{V,N}
+= \p{\parder{}{E}}_{V,N} \p{A \p{NVE}^\frac{1}{3}}
+= \frac{A}{3} \p{\frac{NV}{E^2}}^\frac{1}{3}
+\step \boxed{   T = \frac{3}{A} \p{\frac{E^2}{NV}}^\frac{1}{3}   }
+$
+
+\subsection*{\underline{Part b)}}
+$
+\hspace{-0.5cm} \xstep{\text{Relate coefficient}}{\text{for } dV \text{ term}}
+\frac{P}{T} = \p{\parder{S}{V}}_{E,N}
+\step P = T \p{\parder{}{V}}_{E,N} \p{A \p{NVE}^\frac{1}{3}}
+\step \boxed{   P = \frac{AT}{3} \p{\frac{NE}{V^2}}^\frac{1}{3}   }
+$
+
+\subsection*{\underline{Part c)}}
+$
+\hspace{-0.5cm} \xstep{\text{Part a) result}}{}
+T = \frac{1}{A} \p{\frac{E^2}{NV}}^\frac{1}{3}
+\step E = \sqrt{NV\p{\frac{AT}{3}}^3}
+%
+\\ C_V = \p{\parder{E}{T}}_{V,N}
+= \p{\parder{}{T} \p{   \sqrt{NV\p{\frac{AT}{3}}^3}   }}_{V,N}
+\step \boxed{   C_V = \frac{A^\frac{3}{2}}{2\sqrt{3}} \sqrt{NV T}   }
+$
+
+\subsection*{\underline{Part d)}}
+$
+S = A \p{NVE}^\frac{1}{3}
+= A \p{NV\sqrt{NV\p{\frac{AT}{3}}^3}}^\frac{1}{3}
+= \sqrt{\frac{1}{3} A^3 N V T}
+%
+\\ \Delta S_{total} = 0
+= \Delta S_1 + \Delta S_2
+= \p{\sqrt{\frac{1}{3} A^3 N V T_f} - \sqrt{\frac{1}{3} A^3 N V T_1}} + \p{\sqrt{\frac{1}{3} A^3 N V T_f} - \sqrt{\frac{1}{3} A^3 N V T_2}}
+\\ \step 2\sqrt{\frac{1}{3} A^3 N V T_f} - \sqrt{\frac{1}{3} A^3 N V}\p{\sqrt{T_1} + \sqrt{T_2}} = 0
+\\ \step T_f = \p{\frac{1}{2}\p{\sqrt{T_1} + \sqrt{T_2}}}^2
+\step \boxed{   T_f = \frac{T_1 + T_2 + 2\sqrt{T_1 T_2}}{4}}
+$
+
+
+
+
+
+
+\vspace{0.4cm}
+\section*{\underline{Problem 3 (aka 2.27)}}
+% (we will do the first case in class). For the last two relations (when you allow the number of particles to vary), you can limit yourself to the isothermal processes.
+
+\subsection*{\underline{Eq 2.191)}}
+$
+\frac{\partial^2 F}{\partial V \partial T} = \frac{\partial^2 F}{\partial T \partial V}
+\hstep \frac{\partial^2}{\partial V \partial T}\p{-S\,dT - P\,dV} = \frac{\partial^2}{\partial T \partial V}\p{-S\,dT - P\,dV}
+\hstep \frac{\partial}{\partial V}\p{-S} = \frac{\partial}{\partial T}\p{-P}
+\\ \step \boxed{   \p{\parder{S}{V}}_T = \p{\parder{P}{T}}_V   }
+$
+
+
+\subsection*{\underline{Eq 2.192)}}
+$
+\frac{\partial^2 G}{\partial P \partial T} = \frac{\partial^2 G}{\partial T \partial P}
+\hstep \frac{\partial^2}{\partial P \partial T}\p{-S\,dT + V\,dP} = \frac{\partial^2}{\partial T \partial P}\p{-S\,dT + V\,dP}
+\hstep \frac{\partial}{\partial P}\p{-S} = \frac{\partial}{\partial T}\p{V}
+\\ \step \boxed{   \p{\parder{S}{P}}_T = -\p{\parder{V}{T}}_P   }
+$
+
+
+\subsection*{\underline{Eq 2.193)}}
+$
+\frac{\partial^2 H}{\partial P \partial S} = \frac{\partial^2 H}{\partial S \partial P}
+\hstep \frac{\partial^2}{\partial P \partial S}\p{T\,dS + V\,dP} = \frac{\partial^2}{\partial S \partial P}\p{T\,dS + V\,dP}
+\hstep \frac{\partial}{\partial P}\p{T} = \frac{\partial}{\partial S}\p{V}
+\\ \step \boxed{   \p{\parder{T}{P}}_S = \p{\parder{V}{S}}_P   }
+$
+
+
+
+
+
+\vspace{0.4cm}
+\section*{\underline{Problem 4 (aka 2.68)}}
+% a) (we will do the first case in class). Here you can assume that N=const for these relations
+\subsection*{\underline{Part a)}}
+$
+\text{Relations Used: }
+\qquad T = \p{\parder{E}{S}}_{V,N}
+\qquad \p{\parder{S}{V}}_{T,N} = \p{\parder{P}{T}}_{V,N}
+\qquad \p{\parder{S}{P}}_{V,N} = -\p{\parder{V}{T}}_{P,N}
+%
+%
+%
+\\ C_P = \p{\parder{H}{T}}_{P,N}
+= \p{\parder{H}{S}}_{P,N} \p{\parder{S}{T}}_{P,N}
+= T \p{\parder{S}{T}}_{P,N}
+\step \p{\parder{C_P}{P}}_T
+= \p{\parder{}{P}  \p{T \p{\parder{S}{T}}_{P,N}}  }_T
+\\ \step \p{\parder{C_P}{P}}_T = T \p{\parder{}{T}  \p{\parder{S}{P}}_{V,N}  }_T
+= T \p{\parder{}{T}  \p{-\p{\parder{V}{T}}_{P,N}}  }_T
+\step \boxed{   \p{\parder{C_P}{P}}_T = -T \p{\secparder{V}{T}}_P   }
+%
+%
+%
+\\ C_V = \p{\parder{E}{T}}_{V,N}
+= \p{\parder{E}{S}}_{V,N} \p{\parder{S}{T}}_{V,N}
+= T \p{\parder{S}{T}}_{V,N}
+\step \p{\parder{C_V}{V}}_T
+= \p{\parder{}{V}  \p{T \p{\parder{S}{T}}_{V,N}}  }_T
+\\ \step \p{\parder{C_V}{V}}_T = T \p{\parder{}{T}  \p{\parder{S}{V}}_{T,N}  }_V
+= T \p{\parder{}{T}  \p{\parder{P}{T}}_{V,N}  }_V
+\step \boxed{   \p{\parder{C_V}{V}}_T = T \p{\secparder{P}{T}}_V   }
+$
+
+\subsection*{\underline{Part b)}}
+$
+\text{Relations Used: }
+\qquad \p{\parder{S}{P}}_T = -\p{\parder{V}{T}}_P
+\\ dS = \p{\parder{S}{T}}_P dT + \p{\parder{S}{P}}_T dP
+= \frac{1}{T} \p{\parder{H}{T}}_P dT - \p{\parder{V}{T}}_P dP
+\step \p{\parder{V}{T}}_P dP = \frac{C_P}{T} dT
+\\ \xstep{\text{Adiabatic}}{\therefore S=0=\text{const}}
+\frac{dT}{dP} \Big|_{S=0} = \p{\parder{T}{P}}_S
+= \frac{T}{C_P} \p{\parder{V}{T}}_P
+%
+%
+\\ \p{\parder{V}{P}}_S = \p{\parder{V}{P}}_T + \p{\parder{V}{T}}_P \p{\parder{T}{P}}_S
+\step -\frac{1}{V} \p{\parder{V}{P}}_S = -\frac{1}{V} \p{\parder{V}{P}}_T - \frac{1}{V} \p{\parder{V}{T}}_P \p{\frac{T}{C_P} \p{\parder{V}{T}}_P}
+\\ \step \kappa_S = \kappa_T - \frac{T}{V C_P} \p{\parder{V}{T}}_P^2
+\step \boxed{   \kappa_T - \kappa_S = \frac{TV}{C_P} \alpha^2   \quad \text{where } \alpha = \frac{1}{V} \p{\parder{V}{T}}_P}
+%
+\\ \text{Eq 2.205: } C_P - C_V = V \frac{T}{\kappa} \alpha^2
+\hstep \alpha^2 = \frac{\kappa_T}{TV} (C_P - C_V) = \frac{C_P}{TV} (\kappa_T - \kappa_S)
+\hstep \frac{C_P - C_V}{C_P} = \frac{\kappa_T - \kappa_S}{\kappa_T}
+\\ \step 1 - \frac{C_V}{C_P} = 1 - \frac{\kappa_S}{\kappa_T}
+\step \boxed{   \frac{\kappa_T}{\kappa_S} = \frac{C_P}{C_V}   }
+$
+
+
+
+
+\vspace{0.5cm}
+\section*{\underline{Problem 5 (aka 2.29)}}
+$
+E = \frac{3}{2} Nk T - \frac{N^2}{V}a
+\step T = \frac{2}{3 Nk}\left(   E + \frac{N^2}{V}a   \right)
+\step \p{\parder{T}{V}}_E = \p{\parder{T}{V}}_E \left(   \frac{2}{3 Nk}\left(   E + \frac{N^2}{V}a   \right)   \right)
+\\ \step \boxed{   \p{\parder{T}{V}}_E = -\frac{2aN}{3k}\p{\frac{1}{V^2}}   }
+$
+\\ Given that $a$, $k$, and $N$ are all positive constants, as volume increases $\p{\parder{T}{V}}_E$ decreases meaning free expansion cools a van der waals gas.
+
+
+
+
+
+
+\vspace{0.5cm}
+\section*{\underline{Problem 6 (aka 2.26)}}
+The inequalities arise from the 2nd Law: \,\,$
+\Delta S_{total} = \Delta S_{bath} + \Delta S_{sys} \geq 0
+\hstep  S_{bath} \geq -\Delta S_{sys}
+$
+
+\subsection*{\underline{Part a)}}
+$
+\Delta E = Q - W_{total}
+= \p{-\Delta S_{bath} T} - \p{W_{useful} + \Int{V_1}{V_2} P\,dV}
+= -\Delta S_{bath} T - W_{useful} + 0
+\\ \step W_{useful} = -\p{\Delta S_{bath} T + \Delta E}
+\leq -\p{\Delta E - T \Delta S_{sys}}
+= -\Delta F
+\step \boxed{   \max\p{W_{useful}} = -\Delta F   }
+$
+
+
+
+\subsection*{\underline{Part b)}}
+$
+\Delta E = Q - W_{total}
+= \p{-\Delta S_{bath} T} - \p{W_{useful} - \Int{V_1}{V_2} P\,dV}
+= -\Delta S_{bath} T - W_{useful} - P_{bath} \Delta V
+\\ \step W_{useful} = -\left(   \Delta E + \Delta S_{bath} T + P_{bath} \Delta V   \right)
+\leq -\left(   \Delta E - \Delta S_{sys} T + P_{bath} \Delta V   \right)
+= -\Delta G
+\\ \step \boxed{   \max\p{W_{useful}} = -\Delta G   }
+$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

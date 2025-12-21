@@ -1,0 +1,245 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{\underline}
+\titlespacing*{\section}{0pt}{0pt}{0cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsection}{0pt}{0pt}{0cm}
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 403 (Homework 8)}
+\vskip 0.3cm
+
+
+
+\section*{Problem 1 (aka 6.27)} \vspace{-0.2cm}
+\subsection*{Part a)} \vspace{-0.5cm}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|c|}
+\hline
+Element & $\epsilon_F$ (eV) & $T_F = \frac{\epsilon_F}{k_B}$ & $T_F$ ($10^4 \,\kelvin$) \\
+\hline
+Li & 4.7 & $\frac{1.602 \cdot 10^{-19} \,\frac{\text{J}}{\text{eV}}}{\boltzmannval} (4.7 \,\text{eV})$ & 5.5 \\
+Na & 3.2 & $\frac{1.602 \cdot 10^{-19} \,\frac{\text{J}}{\text{eV}}}{\boltzmannval} (3.2 \,\text{eV})$ & 3.8 \\
+Al & 11.7 & $\frac{1.602 \cdot 10^{-19} \,\frac{\text{J}}{\text{eV}}}{\boltzmannval} (11.7 \,\text{eV})$ & 13.6 \\
+Cu & 7 & $\frac{1.602 \cdot 10^{-19} \,\frac{\text{J}}{\text{eV}}}{\boltzmannval} (7 \,\text{eV})$ & 8.2 \\
+Ag & 5.5 & $\frac{1.602 \cdot 10^{-19} \,\frac{\text{J}}{\text{eV}}}{\boltzmannval} (5.5 \,\text{eV})$ & 6.4 \\
+\hline
+\end{tabular}
+\caption{Verification of fermi temperatures for various elements given their fermi energies.}
+\label{tab:p1a}
+\end{table}
+
+
+\vspace{0.1cm}
+\subsection*{Part b)}
+\begin{Explain}
+The fermi temperatures for the provided element list are all much greater than room temperature ($297 \,\kelvin$) where $kT = \frac{\boltzmannval}{1.602 \cdot 10^{-19} \,\frac{\text{J}}{\text{eV}}}(297 \,\kelvin) = 0.0256 \,\text{eV}$.
+\end{Explain}
+
+
+
+\subsection*{Part c)} \vspace{-0.35cm}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|ccc|}
+\hline
+Element & \multicolumn{3}{|c|}{$
+% Solve for density given fermi energy
+\epsilon_F = \frac{\hbar^2}{2m} (3\pi^2 \rho)^\frac{2}{3}
+\hstep (3\pi^2 \rho)^\frac{2}{3} = \frac{2m}{\hbar^2} \epsilon_F
+\hstep \rho = \frac{1}{3\pi^2} \left(  \frac{2m}{\hbar^2} \epsilon_F  \right)^\frac{3}{2}
+$} \\
+\hline
+Li & $\rho = \frac{1}{3\pi^2} \left(  \frac{2\p{\meval}}{\p{\hbarval}^2} (4.7 \,\text{eV}) \p{1.602 \cdot 10^{-19} \,\frac{\text{J}}{\text{eV}}}  \right)^\frac{3}{2}$
+& $\rightarrow$ &  $\rho = 4.621 \cdot 10^{28} \,\meter^{-3}$ \\
+%
+Cu & $\rho = \frac{1}{3\pi^2} \left(  \frac{2\p{\meval}}{\p{\hbarval}^2} (7 \,\text{eV}) \p{1.602 \cdot 10^{-19} \,\frac{\text{J}}{\text{eV}}}  \right)^\frac{3}{2}$
+& $\rightarrow$ &  $\rho = 8.399 \cdot 10^{28} \,\meter^{-3}$ \\
+\hline
+\end{tabular}
+\caption{Density calculation verification for Li and Cu elements.}
+\label{tab:p1c}
+\end{table}
+
+
+\vspace{0.1cm}
+\subsection*{Part d)} \vspace{-0.35cm}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|ccc|}
+\hline
+Element & \multicolumn{3}{|c|}{$
+\overline{\lambda} \approx \rho^{-\frac{1}{3}}
+$} \\
+\hline
+Li & $\overline{\lambda} = \p{4.621 \cdot 10^{28} \,\meter^{-3}}^{-\frac{1}{3}}$
+& $\rightarrow$ &  $\rho = 2.787 \cdot 10^{-10} \,\meter$ \\
+%
+Cu & $\overline{\lambda} = \p{8.399 \cdot 10^{28} \,\meter^{-3}}^{-\frac{1}{3}}$
+& $\rightarrow$ &  $\rho = 2.283 \cdot 10^{-10} \,\meter$ \\
+\hline
+\end{tabular}
+\caption{Mean distance between electrons calculation for Li and Cu elements.}
+\label{tab:p1d}
+\end{table}
+
+
+
+\newpage
+\subsection*{Part e)} \vspace{-0.35cm}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|ccc|}
+\hline
+Element & \multicolumn{3}{|c|}{$
+\lambda = \frac{h}{p_F}
+= \frac{h}{(3\pi^2 \rho)^\frac{1}{3} \hbar}
+\step \lambda = 2\p{\frac{\pi}{3\p{4.621 \cdot 10^{28} \,\meter^{-3}}}}^\frac{1}{3}
+$} \\
+\hline
+Li & $\lambda = 2\p{\frac{\pi}{3\rho}}^\frac{1}{3}$
+& $\rightarrow$ &  $\lambda =  \,\meter$ \\
+%
+Cu & $\lambda = 2\p{\frac{\pi}{3\p{8.399 \cdot 10^{28} \,\meter^{-3}}}}^\frac{1}{3}$
+& $\rightarrow$ &  $\lambda =  \,\meter$ \\
+\hline
+\end{tabular}
+\caption{Electron de Broglie wavelength calculation for Li and Cu elements.}
+\label{tab:p1d}
+\end{table}
+
+
+
+
+\subsection*{Part f)}
+\begin{Explain}
+The mean distance is approximately twice the de Broglie wavelength ($\overline{\lambda} \approx 2\lambda$). This means that the electrons' wave functions overlap with one another and exhibit strong quantum properties.
+\end{Explain}
+
+
+
+
+
+
+
+
+\vspace{0.5cm}
+\section*{Problem 2 (aka 6.41)}
+\subsection*{Part a)} \vspace{-0.2cm}
+$
+T_c = \frac{2\pi \hbar^2}{km} \p{\frac{\rho}{2.612}}^\frac{2}{3}
+= \frac{2\pi \p{\hbarval}^2}{\p{\boltzmannval}\p{4 \cdot \mpval}} \p{\frac{125 \,\frac{\kgram}{\meter^3}}{2.612}}^\frac{2}{3}
+\step \boxed{   T_c = 9.975 \cdot 10^{-8} \,\kelvin   }
+$
+
+\vspace{0.2cm}
+\subsection*{Part b)} \vspace{-0.2cm}
+$
+T_c = \frac{2\pi \hbar^2}{km} \p{\frac{\rho}{2.612}}^\frac{2}{3}
+\xstep{\overline{\lambda} \approx \rho^{-\frac{1}{3}}}{}
+\p{\frac{\overline{\lambda}^{-3}}{2.612}}^\frac{2}{3} = \frac{km}{2\pi \hbar^2} T_c
+\step \overline{\lambda} = \left(   \frac{(2.612)^\frac{2}{3} km}{2\pi \hbar^2} T_c   \right)^{-\frac{1}{2}}
+%
+\\ \step \overline{\lambda} = \left(   \frac{(2.612)^\frac{2}{3} \p{\boltzmannval} \p{87 \cdot \mpval}}{2\pi \p{\hbarval}^2} \p{2.8 \cdot 10^{-7} \,\kelvin}   \right)^{-\frac{1}{2}}
+\step \boxed{   \overline{\lambda} = 1.354 \cdot 10^{-5} \,\meter   }
+$
+
+
+
+
+
+
+
+\vspace{0.5cm}
+\section*{Problem 3}
+$
+C_V = \p{\parder{E}{T}}_{V, N}
+= \p{\parder{E}{S}}_{V, N} \p{\parder{S}{T}}_{V, N}
+= T \p{\parder{S}{T}}_{V, N}
+\hfill \text{Eq. (6.158): } C_V \sim Nk\frac{T}{T_F}
+\hfill \phantom{na}
+%
+\\ \step \p{\parder{S}{T}}_{V, N} = \frac{Nk}{T_F}
+\step S = \Int{0}{T} \frac{Nk}{T_F} \,dT
+\step \boxed{   S = Nk\frac{T}{T_F}}
+$
+
+
+
+
+
+
+\newpage
+\section*{Problem 4}
+\subsection*{Part a)}
+\begin{Explain}
+Let $k_F = \vec{k} = \frac{\pi}{L} \sqrt{n_x^2 + n_y^2 + n_z^2}$ be the fermi wave number. Let $n_s = 2$ be the number of spin states per point in $k$-space.
+\end{Explain}
+$
+N = n_s \cdot \frac{k \text{ space vol of $N$ particles}}{k \text{ space vol of 1 particle}}
+= 2 \cdot \frac{\frac{4\pi}{3} k_F^3}{\p{\frac{2\pi}{L}}^3}
+= \frac{8\pi}{24\pi^3} (k_F^3 L^3)
+\hstep 3\pi^2 \p{\frac{N}{L^3}} = k_F^3
+\hstep k_F = \p{3\pi^2 \rho}^\frac{1}{3}
+%
+\\ \epsilon_F \approx p_F c
+= (\hbar k_F) c
+= \hbar c \p{3\pi^2 \rho}^\frac{1}{3}
+\step \boxed{   \epsilon_F = \pi\hbar c \p{\frac{3\rho}{\pi}}^\frac{1}{3}   }
+$
+
+
+
+\subsection*{Part b)}
+$
+E_{tot} = \Int{0}{N} E \,dN
+= \Int{0}{V_{tot}} (\hbar k c) \p{n_s \cdot \p{\frac{L}{2\pi}}^3 \,dV}
+= 2 \cdot \p{\frac{L}{2\pi}}^3 \Int{0}{k_F} (\hbar k c) \p{4\pi k^2} \,dk
+%
+\\ \hstep \frac{\hbar c L^3}{\pi^2} \Int{0}{k_F} k^3 \,dk
+= \frac{\hbar c L^3}{\pi^2} \p{\frac{k_F^4}{4}}
+= \frac{L^3}{4\pi^2} \p{3\pi^2 \frac{N}{L^3}} (\hbar c k_F)
+= \frac{1}{4} \p{3N} \epsilon_F
+\hstep \boxed{   E = \frac{3}{4} N\epsilon_F   }
+$
+
+
+
+
+
+
+
+
+
+\end{document}

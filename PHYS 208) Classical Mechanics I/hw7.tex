@@ -1,0 +1,205 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{siunitx} % Units in math mode \SI{number}{\units}
+\usepackage{amsmath} % Math, this document uses its determinant notation for the cross product
+\usepackage{graphics} % Using figures
+\usepackage{graphicx} % Using figures part 2
+\usepackage{amssymb} % For the \therefore symbol
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{1.6} % Adjust the value to inc/dec line spacing
+\newcommand{\step}{$\quad \rightarrow \quad$} % My own custom rightarrow
+
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+{\bf Problem 5.22}
+\\ \underline{Part a)}
+\\ Critical Damping Equation (proven in class): $x(t) = Ae^{-\omega t} + Bte^{-\omega t}$ \hfill where $\omega = \sqrt{\frac{k}{m}}$
+\\ $x(0) = 0 = Ae^{0} + B(0)e^{0}$
+\step $A=0$ \step $x(t) = Bte^{-\omega t}$
+\\ $\dot{x}(t) = Be^{-\omega t} - B \omega te^{-\omega t}$
+\\ $\dot{x}(0) = v_0 = Be^{0} - B \omega (0)e^{0}$ \step $B = v_0$
+\\ $\boxed{  x(t) = v_0te^{-\omega t}  }$
+\begin{figure}[h!]
+\begin{center}
+    \includegraphics[width=10cm]{Classical Mechanics/resources/5.22a.png}
+    \label{FIG:determ}    
+\end{center}
+\end{figure}
+\\ \underline{Part b)}
+\\ $x(t) = Ae^{-\omega t} + Bte^{-\omega t}$
+\\ $x(0) = x_0 = Ae^{0} + B(0)e^{0}$ \step $A = x_0$
+\\ $\dot{x}(t) = -A \omega e^{-\omega t} + Be^{-\omega t} - B \omega te^{-\omega t}$
+\\ $\dot{x}(0) = 0 = -x_0 \omega e^0 + Be^0 - B \omega (0)e^0$ \step $B = \omega x_0$
+\\ $\boxed{  x(t) = x_0 e^{-\omega t} + \omega x_0 t e^{-\omega t}  }$
+\begin{figure}
+\begin{center}
+    \includegraphics[width=10cm]{Classical Mechanics/resources/5.22.png}
+    \label{FIG:determ}    
+\end{center}
+\end{figure}
+\\ $x(\tau_0) = x_0 e^{-\omega \frac{2\pi}{\omega_0}} + \omega x_0 \left( 
+\frac{2\pi}{\omega_0}  \right) e^{-\omega \frac{2\pi}{\omega_0}}$
+\hfill Critical damping: $\omega = \omega_0$
+\\ $x(\tau_0) = x_0 e^{-2\pi} + 2\pi x_0 e^{-2\pi}$
+\\ $x(\tau_0) = x_0 \left(      e^{-2\pi} (1 + 2\pi)      \right)$
+\\ $\boxed{  x(\tau_0) = 0.0136 x_0  }$
+
+
+
+
+% newpage
+\newpage
+% newpage
+
+{\bf Problem 5.23}
+\\ $E = \frac{1}{2}m \dot{x}^2 + \frac{1}{2}kx^2$
+\\ $\frac{dE}{dt} = m \dot{x} \ddot{x} + k x \dot{x}$
+\\ $\frac{dE}{dt} = (m\ddot{x} + kx)\dot{x}$
+\\ Equation 5.24: $m\ddot{x} + b\dot{x} + kx = 0$
+\\ $m\ddot{x} + kx = -b\dot{x} = F_{dmp}$
+\\ $m\ddot{x} + kx = F_{dmp}$
+\\ $(m\ddot{x} + kx)\dot{x} = \boxed{  \frac{dE}{dt} = F_{dmp}\dot{x}  }$
+
+
+
+
+
+
+% newpage
+\newpage
+% newpage
+
+{\bf Problem 5.26}
+\\ $\omega = \sqrt{\omega_0^2 - \beta^2}$
+\\ $\beta = \sqrt{\omega_0^2 - \omega^2}$
+\\ $\beta = \sqrt{\left(  \frac{2\pi}{\tau_0} \right)^2 - \left(  \frac{2\pi}{\tau_1} \right)^2}$
+\\ $\beta = 2\pi \sqrt{\frac{1}{\tau_0^2} - \frac{1}{\tau_1^2}}$
+\\ $\beta = 2\pi \sqrt{\frac{1}{1 \text{s}} - \frac{1}{1.001 \text{s}}}$
+\\ $\boxed{  \beta = 0.281 \frac{1}{\text{s}}   }$
+\\ Solve for decreasing factor
+\\ $1 - e^{-\beta \delta t}$
+\\ $1 - e^{-(0.281 \frac{1}{\text{s}}) (10 \cdot 1.001 \text{s})}$
+\\ Decreasing factor: 0.940
+\\ The amplitude will decrease much more than the period
+
+
+
+
+
+
+% newpage
+\newpage
+% newpage
+
+{\bf Problem 5.28}
+\\ $F_g = F_k$ \step $mg = k\Delta x$ \step $k = \frac{mg}{\Delta x}$
+\\ $\beta = \omega_0 = \sqrt{\frac{k}{m}}$
+\step $\beta = \sqrt{\frac{g}{\Delta x}} = \sqrt{\frac{9.81 \frac{\text{m}}{\text{s}^2}}{0.5 \text{m}}} = 4.429 \, \frac{1}{\text{s}}$
+\\ $x(t) = Ae^{-\beta t} + Bte^{-\beta t}$
+\\ $x(0) = -0.5 = Ae^{0} + B(0)e^{0}$ \step $A=-0.5$
+\\ $\dot{x}(t) = -\beta Ae^{-\beta t} - \beta Bte^{-\beta t} + Be^{-\beta t}$
+\\ $\dot{x}(0) = 0 = -\beta (-0.5)e^{0} - \beta B(0)e^{0} + Be^{0}$ \step $B = -0.5\beta = -2.215$
+\\ $x(t) = -e^{-4.429 t}(0.5 + 2.215t)$
+\\ $x(1) = -e^{-4.429}(0.5 + 2.215)$
+\\ $x(1) = 0.03238 \, \text{m} = \boxed{  3.238 \, \text{cm}  }$
+
+
+
+
+
+
+% newpage
+\newpage
+% newpage
+
+{\bf Problem 5.40}
+\\ $A^2 = \frac{f_0^2}{(\omega_0^2 - \omega^2)^2 + 4\beta^2\omega^2}$
+\\ $A = f_0^2 \, [(\omega_0^2 - \omega^2)^2 + 4\beta^2\omega^2]^{-\frac{1}{2}}$
+\\ $\frac{dA}{d\omega} = 0 = f_0^2 \frac{d}{d\omega} [(\omega_0^2 - \omega^2)^2 + 4\beta^2\omega^2]^{-\frac{1}{2}}$
+\\ $0 = -\frac{1}{2}[(\omega_0^2 - \omega^2)^2 + 4\beta^2\omega^2]^{-\frac{3}{2}}    (2(\omega_0^2 - \omega^2)(-2\omega) + 8\beta^2\omega)$
+\\ $0 = [(\omega_0^2 - \omega^2)^2 + 4\beta^2\omega^2]^{-\frac{3}{2}}  \,\,  \omega (-4(\omega_0^2 - \omega^2) + 8\beta^2)$
+\\ $0 = -4\omega_0^2 + 4\omega^2 + 8\beta^2$
+\\ $-\omega^2 = -\omega_0^2 + 2\beta^2$
+\\ $\boxed{  \omega = \sqrt{\omega_0^2 - 2\beta^2}   }$
+
+
+
+
+
+
+% newpage
+\newpage
+% newpage
+
+{\bf Problem 5.41}
+\\ Note: solution to previous problem is used $\omega_{max} = \sqrt{\omega_0^2 - 2\beta^2}$
+\\ $A(\omega = \omega_{\frac{1}{2}max}) = \frac{1}{2} A(\omega_{max})$
+\\ $\frac{f_0^2}{(\omega_0^2 - \omega^2)^2 + 4\beta^2\omega^2}
+= \frac{1}{2} \frac{f_0^2}{(\omega_0^2 - (\sqrt{\omega_0^2 - 2\beta^2})^2)^2 + 4\beta^2(\sqrt{\omega_0^2 - 2\beta^2})^2}$
+\\ $\frac{2}{(\omega_0^2 - \omega^2)^2 + 4\beta^2\omega^2}
+= \frac{1}{(-2\beta^2)^2 + 4\beta^2(\omega_0^2 - 2\beta^2)}$
+\\ $2(-2\beta^2)^2 + 8\beta^2(\omega_0^2 - 2\beta^2) = (\omega_0^2 - \omega^2)^2 + 4\beta^2\omega^2$
+\\ $8\beta^4 + 8\beta^2\omega_0^2 - 16\beta^4 - 4\beta^2\omega^2 = (\omega_0^2 - \omega^2)^2$
+\\ $4\beta^2\omega_0^2 + 4\beta^2\omega_0^2 - 4\beta^2\omega^2 - 8\beta^4 = (\omega_0^2 - \omega^2)^2$
+\\ $-(\omega_0^2 - \omega^2)^2 + 4\beta^2(\omega_0^2 - \omega^2) + 4\beta^2\omega_0^2 = 8\beta^4$
+\\ Note: $\beta << \omega_0$ \qquad $\therefore \beta \rightarrow 0$ when compared to $\omega_0$
+\hfill Let $t=\omega_0^2 - \omega^2$
+\\ $-t^2 + 4\beta^2t + 4\beta^2\omega_0^2 = 0$
+\\ $t = \frac{-4\beta^2 \pm \sqrt{16\beta^4 - 4(-1)(4\beta^2\omega_0^2)}}{2(-1)}$
+\\ $t = \frac{-4\beta^2 \pm \sqrt{16\beta^4 + 16\beta^2\omega_0^2}}{-2}$
+\\ $t = 2\beta \pm 2\beta \sqrt{\beta^2 + \omega_0^2}$
+\\ $t = \pm 2\beta\omega_0 = \omega_0^2 - \omega^2$
+\\ $\pm 2\beta\omega_0 = (\omega_0 - \omega)(\omega_0 + \omega)$
+\\ $\pm 2\beta\omega_0 = 2\omega_0(\omega_0 - \omega)$
+\\ $\pm \beta = \omega_0 - \omega$ \quad (distance from max to $\omega$ serving as half max)
+\\ $\boxed{  \text{FWHM} = 2\beta  }$
+
+
+
+
+
+% newpage
+\newpage
+% newpage
+
+{\bf Problem 5.43}
+\\ \underline{Part a)}
+\\ Note: "a couple centimeters" is assumed to mean 3cm
+\\ $\Delta F_g = \Delta F_k$
+\\ $F_{car} - (F_{car} + F_{men}) = F_{men} = 4(kx_1 - kx_2)$
+\\ $F_{men} = 4mg = 4k\Delta x$
+\\ $k = \frac{mg}{\Delta x}$
+\\ $k = \frac{(80 \text{kg})(9.81 \frac{\text{m}}{\text{s}^2})}{3 \text{cm}}$
+\\ $\boxed{  k = 2.616 \cdot 10^4 \, \frac{\text{N}}{\text{m}}  }$
+\\ \underline{Part b)}
+\\ $\omega = \sqrt{\frac{k}{2m}}$
+\\ $\omega = \sqrt{\frac{2.616 \cdot 10^4 \, \frac{\text{N}}{\text{m}}}{2(50 \text{kg})}}$
+\\ $\boxed{  \omega = 51.147 \frac{\text{rad}}{\text{s}}  }$
+\\ \underline{Part c)}
+\\ $v = x \frac{\omega}{2\pi}$
+\\ $v = (0.8  \text{m}) \frac{51.147 \frac{\text{rad}}{\text{s}}}{2\pi}$
+\\ $\boxed{  v = 6.512 \frac{\text{m}}{\text{s}}  }$
+
+
+
+
+
+
+
+
+
+
+\end{document}
+% END DOCUMENT

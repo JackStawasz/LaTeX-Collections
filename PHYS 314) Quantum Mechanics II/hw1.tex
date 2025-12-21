@@ -1,0 +1,223 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{siunitx} % Units in math mode \SI{number}{\units}
+\usepackage{amsmath} % Math, this document uses its determinant notation for the cross product, and for piecewise functions
+\usepackage{amssymb} % For the \therefore symbol
+\usepackage{dsfont} % For the identity operator \mathds{1}
+\usepackage{ifthen} % For defining commands with different cases
+\usepackage{mathtools} % For \tiny
+\usepackage{subcaption} % for subfigures
+
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\newcommand{\step}{\ensuremath{\quad \rightarrow \quad}} % My own custom rightarrow
+\newcommand{\hstep}{\ensuremath{\, \rightarrow \,}} % Less spacing for \step
+\newcommand{\lincombo}[2]{\left\{   \genfrac{}{}{0pt}{}{#1}{#2}   \right\}} % Function over function curly bracket linear combo
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+
+
+% Custom Quantum
+\newcommand{\Bra}[1]{\ensuremath{\langle#1|}}
+\newcommand{\Ket}[1]{\ensuremath{|#1\rangle}}
+\newcommand{\Inner}[2]{\ensuremath{\langle#1|#2\rangle}}
+\newcommand{\Outer}[2]{\ensuremath{\Ket{#1}\Bra{#2}}}
+\newcommand{\Brabf}[1]{\ensuremath{\langle#1|}}
+\newcommand{\Ketbf}[1]{\ensuremath{|\mathbf{#1}\rangle}}
+\newcommand{\Innerbf}[2]{\ensuremath{\langle\bold{#1}|\bold{#2}\rangle}}
+\newcommand{\Outerbf}[2]{\ensuremath{\Ket{#1}\Bra{#2}}}
+\newcommand{\Commutator}[2]{\ensuremath{   \left[   #1, #2   \right]   }}
+
+% Pauli Matrices
+\newcommand{\PauliX}{\ensuremath{   \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}   }}
+\newcommand{\PauliY}{\ensuremath{   \begin{bmatrix} 0 & -i \\ i & 0 \end{bmatrix}   }}
+\newcommand{\PauliZ}{\ensuremath{   \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}   }}
+
+% Angular Momentum Operators
+\newcommand{\Jx}[1]{
+    \ifthenelse{\equal{#1}{1/2}}{   \frac{\hbar}{2}\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{1}}{   \frac{\hbar}{\sqrt{2}}\begin{bmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{-1}}{   \begin{bmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{bmatrix}   }
+    {\text{Invalid Input}}    }}}
+\newcommand{\Jy}[1]{
+    \ifthenelse{\equal{#1}{1/2}}{   \frac{\hbar}{2}\begin{bmatrix} 0 & -i \\ i & 0 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{1}}{   \frac{\hbar}{\sqrt{2}}\begin{bmatrix} 0 & -i & 0 \\ i & 0 & -i \\ 0 & i & 0 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{-1}}{   \begin{bmatrix} 0 & -i & 0 \\ i & 0 & -i \\ 0 & i & 0 \end{bmatrix}   }
+    {\text{Invalid Input}}    }}}
+\newcommand{\Jz}[1]{
+    \ifthenelse{\equal{#1}{1/2}}{   \frac{\hbar}{2}\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{1}}{   \hbar\begin{bmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{-1}}{   \begin{bmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{bmatrix}   }
+    {\text{Invalid Input}}    }}}
+\newcommand\SmallMatrix[1]{{%
+\renewcommand{\arraystretch}{0.8} % Decrease row spacing
+  \tiny\arraycolsep=0.3\arraycolsep\ensuremath{\begin{bmatrix}#1\end{bmatrix}}}
+  \renewcommand{\arraystretch}{1.0}}
+\newcommand{\expect}[1]{\ensuremath{\langle #1 \rangle}}
+
+% Custom Calculus
+\newcommand{\parder}[2]{\ensuremath{  \frac{\partial #1}{\partial #2}  }}
+\newcommand{\secparder}[2]{\ensuremath{  \frac{\partial^2 #1}{\partial #2^2}  }}
+\newcommand{\der}[2]{\ensuremath{  \frac{d#1}{d#2}  }}
+\newcommand{\secder}[2]{\ensuremath{  \frac{d^2#1}{d#2^2}  }}
+\newcommand{\Sum}[2]{\ensuremath{\displaystyle \sum_{#1}^{#2}}}
+\newcommand{\Int}[2]{$\ensuremath{\displaystyle \int_{#1}^{#2}}$}
+\newcommand{\Lim}[2]{$\ensuremath{\displaystyle \lim_{#1 \rightarrow #2}}$}
+
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 314 (Homework 1)}
+\vskip 0.6cm
+
+\section*{\underline{Problem 1}}
+For $|x| \leq a$:
+\,\, $\frac{\hbar^2}{2m} \secder{\psi}{x} + U_0(x)\psi = E\psi
+\, \hstep \secder{\psi}{x} = \frac{2mE}{\hbar^2} \psi
+\, \hstep \psi(x) = A\sin(kx) + B\cos(kx)$
+\\ For $|x| > a$:
+\,\, $\psi(x) = 0$
+\hfill where $k = \sqrt{\frac{2mE}{\hbar^2}}$
+%
+\\ Bounds: $\psi(a) = A\sin(ka) + B\cos(ka) = 0
+\step k = \frac{n\pi}{a}$
+\hfill Normalization: $A=B=\frac{1}{\sqrt{a}}$
+\\ Symmetry: $\boxed{   \psi(x) = \frac{1}{\sqrt{a}}\sin\left(  \frac{n\pi}{a}x  \right) \,\, \text{ for odd } n  
+ }$
+\hfill $\boxed{   \psi(x) = \frac{1}{\sqrt{a}}\cos\left(  \frac{n\pi}{a}x  \right) \,\, \text{ for even } n   }$
+%
+\\ $k = \sqrt{\frac{2mE}{\hbar^2}} = \frac{n\pi}{a}
+\step \boxed{   E = \frac{n^2\pi^2\hbar^2}{2ma^2}   }$
+
+
+
+
+\section*{\underline{Problem 2}}
+
+$E_n^{(1)} = \Bra{\psi_n^{(0)}} \hat{H_1} \Ket{\psi_n^{(0)}}
+= \Int{-\infty}{\infty} \psi_n^{*(0)}(x) \lambda V_0 \psi_n^{(0)}(x) \, dx
+= \lambda V_0 \Int{-\infty}{\infty} \big|  \psi_n^{(0)}(x)  \big|^2 \, dx
+\step \boxed{   E_n^{(1)} = \lambda V_0   }
+%
+%
+\\ \big|  E_n^{(1)}  \big| << \big|   E_{n+1}^{(1)} - E_n^{(1)}   \big|
+\step \lambda V_0 << \frac{\pi^2\hbar^2}{2ma^2} ((n+1)^2 - n^2)
+\step \boxed{   \lambda << \frac{\pi^2\hbar^2}{2V_0ma^2} (2n + 1)   }$
+
+
+
+
+\section*{\underline{Problem 3}}
+For $|x| \leq a$:
+\,\, $\frac{\hbar^2}{2m} \secder{\psi}{x} + U(x)\psi = E\psi
+\, \hstep \secder{\psi}{x} = \frac{2m(E-U)}{\hbar^2} \psi
+\, \hstep \psi(x) = A\sin(kx) + B\cos(kx)$
+\\ For $|x| > a$:
+\,\, $\psi(x) = 0
+\hfill \text{where } k = \sqrt{\frac{2m(E-U)}{\hbar^2}} \quad \text{ and } U(x) = U_0 + U_1 = \lambda V_0$
+\\ Note: the bounds, normalization, and symmetry steps from Q1 are identical for Q3
+\\ $k = \sqrt{\frac{2m(E-U)}{\hbar^2}} = \frac{n\pi}{a}
+\step 2m(E_n - \lambda V_0) = \frac{n^2\pi^2\hbar^2}{a^2}
+\step \boxed{   E_n = \frac{n^2\pi^2\hbar^2}{2ma^2} + \lambda V_0 = E_n^{(0)} + E_n^{(1)}   }$
+
+
+
+
+
+\section*{\underline{Problem 4}}
+$E_0^{(1)} = \Bra{\psi_0^{(0)}} \hat{H_1} \Ket{\psi_0^{(0)}}
+= \Int{-\infty}{\infty} \left(   \left( \frac{m\omega}{\pi\hbar} \right)^{\frac{1}{4}} e^{-\frac{m\omega x^2}{2\hbar}}   \right)^*
+\lambda x^4
+\left(   \left( \frac{m\omega}{\pi\hbar} \right)^{\frac{1}{4}} e^{-\frac{m\omega x^2}{2\hbar}}   \right) \, dx
+%
+= \sqrt{\frac{m\omega}{\pi\hbar}} \lambda  \Int{-\infty}{\infty} e^{-\frac{m\omega x^2}{\hbar}} x^4 \, dx
+%
+\\ \text{Gaussian Integral Formula: } \Int{-\infty}{\infty} e^{-ax^2} x^{2p} \, dx = \frac{(2p-1)!!}{(2a)^p} \sqrt{\frac{\pi}{a}}
+%
+\\ \step E_0^{(1)} = \sqrt{\frac{m\omega}{\pi\hbar}} \lambda \left(   \frac{(2(2)-1)!!}{(2(\frac{m\omega}{\hbar}))^2} \sqrt{\frac{\pi}{\frac{m\omega}{\hbar}}}   \right)
+%
+= \sqrt{\frac{m\omega}{\pi\hbar}} \lambda \left(   \frac{3!! \sqrt{\pi}}{4} (\frac{m\omega}{\hbar})^{-2} (\frac{m\omega}{\hbar})^{-\frac{1}{2}}   \right)
+%
+\step \frac{3 \sqrt{\pi}}{4} \lambda (\frac{m\omega}{\hbar})^{-2}
+%
+%
+\\ E_0 = E_0^{(0)} + E_0^{(1)}
+\step \boxed{   E_0 = \frac{1}{2}\hbar\omega + \frac{3 \sqrt{\pi}}{4} \lambda \left(  \frac{m\omega}{\hbar} 
+ \right)^{-2}   }$
+
+
+
+
+
+\section*{\underline{Problem 5}}
+$E_0 = E_0^{(0)} + E_0^{(1)} + E_0^{(2)} + ...
+\\ -\frac{\hbar^2}{2m} \left(   \der{\psi_n^{(0)}(x,y)}{x} + \der{\psi_n^{(0)}(x,y)}{y}   \right) = E_0^{(0)} \psi_n^{(0)}(x,y)
+\quad \xrightarrow[\text{1D problems}]{\text{Treat as two}} \quad \psi_n^{(0)}(x,y) = X(x)Y(y)
+\\ \text{Odd }n: \psi_{n_x,n_y}^{(0)}(x,y) = \frac{1}{a} \sin\left(  \frac{n_x\pi}{a}x  \right) \sin\left(  \frac{n_y\pi}{a}y  \right)
+\qquad \, \text{Even }n: \psi_{n_x,n_y}^{(0)}(x,y) = \frac{1}{a} \cos\left(  \frac{n_x\pi}{a}x  \right) \cos\left(  \frac{n_y\pi}{a}y  \right)
+%
+%
+\\ E_{n,n}^{(0)} = \frac{\pi^2\hbar^2}{2ma^2}(n_{x}^2 + n_{y}^2)
+\step E_{1,1}^{(0)} = \frac{\pi^2\hbar^2}{2ma^2}(1 + 1) = \frac{\pi^2\hbar^2}{ma^2}
+%
+\\ E_{1,1}^{(1)} = \Bra{\psi_{1,1}^{(0)}} \hat{H_1} \Ket{\psi_{1,1}^{(0)}}
+= \Int{-\infty}{\infty} \Int{-\infty}{\infty} \psi_{1,1}^{*(0)}(x,y) \frac{\lambda V_0 xy}{a^2} \psi_{1,1}^{(0)}(x,y) \, dxdy
+= \frac{\lambda V_0}{a^2} \Int{-a}{a} \Int{-a}{a} \frac{xy}{a^2} \sin^2\left(  \frac{n\pi}{a}x  \right) \sin^2\left(  \frac{n\pi}{a}y  \right) \, dxdy
+\\ \hstep \frac{\lambda V_0}{a^4} \Int{-a}{a} x \sin^2\left(  \frac{n\pi}{a}x  \right) \, dx
+\Int{-a}{a} y \sin^2\left(  \frac{n\pi}{a}y  \right) \, dy
+= 0$ \, (odd integral over symmetric bounds is 0)
+%
+%
+\\ $E_{1,1}^{(2)} = \Sum{(n_x, n_y) \neq (1,1)}{} \frac{\big| 
+  \Bra{\psi_{n_x, n_y}^{(0)}} \hat{H_1} \Ket{\psi_{1,1}^{(0)}}   \big|^2}{E_{1,1}^{(0)} - E_{n_x, n_y}^{(0)}}
+= \Sum{(n_x, n_y) \neq (1,1)}{} \frac{\Big| 
+  \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} \psi_{n_x,n_y}^{*(0)}(x,y) \frac{\lambda V_0 xy}{a^2} \psi_{1,1}^{(0)}(x,y) \, dxdy   \Big|^2}{\frac{\pi^2\hbar^2}{2ma^2} (2 - n_x^2 - n_y^2)}
+  %
+\\ \xrightarrow[\text{because any odd } n \text{ leads to odd integral}]{\text{choose } (n_x,n_y) = (2,2)} \frac{\Big|   \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} \psi_{2,2}^{*(0)}(x,y) \frac{\lambda V_0 xy}{a^2} \psi_{1,1}^{(0)}(x,y) \, dxdy   \Big|^2}{\frac{\pi^2\hbar^2}{2ma^2} (2 - 2^2 - 2^2)}
+%
+\\ \step \frac{\Big|   \frac{\lambda V_0}{a^4} \int_{-\infty}^{\infty} \int_{-\infty}^{\infty}
+\cos\left(  \frac{2\pi}{a}x  \right) \cos\left(  \frac{2\pi}{a}y  \right) xy \sin\left(  \frac{\pi}{a}x  \right) \sin\left(  \frac{\pi}{a}y  \right)
+\, dxdy   \Big|^2}{\frac{\pi^2\hbar^2}{2ma^2} (-6)}
+%
+\vspace{0.1cm}
+\\ \xrightarrow[]{\text{identical } x \text{ and } y \text{ components}} \frac{\lambda V_0}{a^4} \frac{-ma^2}{3\pi^2\hbar^2}
+\Big|  \int_{-a}^{a} x \cos\left(  \frac{2\pi}{a}x  \right) \sin\left(  \frac{\pi}{a}x  \right) \, dx   \Big|^4
+\\ \step \frac{-\lambda V_0 m}{3\pi^2\hbar^2a^2}
+\Big|  \int_{-a}^{a} x \frac{1}{2}(\sin(\frac{2\pi}{a}x + \frac{\pi}{a}x) + \sin(\frac{2\pi}{a}x - \frac{\pi}{a}x)) \, dx   \Big|^4
+%
+\\ \step \frac{-\lambda V_0 m}{3\pi^2\hbar^2a^2}
+\Big|  \int_{0}^{a} x\sin(\frac{3\pi}{a}x) + x\sin(\frac{\pi}{a}x) \, dx   \Big|^4
+%
+\\ \step \frac{-\lambda V_0 m}{3\pi^2\hbar^2a^2}
+\Big|  \left(   \frac{-a}{3\pi}x\cos(\frac{3\pi}{a}x) + \frac{a^2}{9\pi^2}\sin(\frac{3\pi}{a}x)   \right)_{0}^{a} + \left(   \frac{-a}{\pi}x\cos(\frac{\pi}{a}x) + \frac{a^2}{\pi^2}\sin(\frac{\pi}{a}x)   \right)_{0}^{a}   \Big|^4
+%
+\\ \step E_{1,1}^{(2)} = \frac{-\lambda V_0 m}{3\pi^2\hbar^2a^2}
+\Big|  \left(   \frac{a^2}{3\pi} - 0   \right) + \left(   \frac{a^2}{\pi} - 0   \right)   \Big|^4
+= \frac{-\lambda V_0 m}{3\pi^2\hbar^2a^2} \Big|  \frac{4a^2}{3\pi}   \Big|^4
+= \frac{-256\lambda V_0 m a^6}{243\pi^6\hbar^2}
+\\ \boxed{   E_{1,1} = \frac{\pi^2\hbar^2}{ma^2} - \frac{256\lambda V_0 m a^6}{243\pi^6\hbar^2}   }$ \,\, (correct to the most-relevant second-order perturbation)
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}
+% END DOCUMENT

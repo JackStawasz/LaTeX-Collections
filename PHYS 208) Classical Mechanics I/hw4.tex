@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{siunitx} % Units in math mode \SI{number}{\units}
+\usepackage{amsmath} % Math, this document uses its determinant notation for the cross product
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{1.6} % Adjust the value to inc/dec line spacing
+
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+{\bf Problem 3.3}
+\\ Given info/variables: $v_1=v_0$, \quad $v_2=v_3=v$, \quad $m_1=m_2=m_3=\frac{M}{3}$  (equal mass)
+\\ Coordinate system: $x$ is along $\vec{v_0}$ and $y$ is perpendicular to $x$
+\\ $Mv_{0y} = m_1v_{1y} + m_2v_{2y} + m_3v_{3y}$
+\\ $0 = 0 + mv_2\sin(\theta) + mv_3\sin(\theta - 90^{\circ})$
+\\ $0 = v\sin(\theta) + v\cos(\theta)$
+\\ $-\cos(\theta) = \sin(\theta)$
+\\ $\tan(\theta) = -1$
+\\ $\theta = 45^{\circ}$
+\\
+\\ $p_{0x}=p_{fx}$
+\\ $Mv_{0x} = m_1v_{1x} + m_2v_{2x} + m_3v_{3x}$
+\\ $3mv_0 = mv_0 + mv_2\cos(\theta) + mv_3\cos(\theta - 90^{\circ})$
+\\ $3v_0 = v_0 + v\cos(\theta) + v\sin(\theta)$
+\\ $2v_0 = v \left(   \cos(45^{\circ}) + \sin(45^{\circ})   \right)$
+\\ $2v_0 = v \left(   \frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{2}   \right)$
+\\ $\frac{2}{\sqrt{2}}v_0 = v$
+\\ $v = v_2 = v_3 = \sqrt{2}v_0$
+\\
+
+
+
+
+
+% New Page
+\newpage
+% New Page
+
+{\bf Problem 3.4}
+\\ \underline{Part a)}
+\\ $\vec{p_0} = \vec{p_f}$
+\\ $0 = m_h\vec{v_h} + m_h\vec{v_h} + m_{fc}\vec{v_{fc}}$
+\\ $0 = 2m_h(u-v) - m_{fc}v$
+\\ $0 = 2m_hu - 2m_hv - m_{fc}v$
+\\ $0 = 2m_hu - v(2m_h + m_{fc})$
+\\ $v = \frac{2m_hu}{2m_h + m_{fc}}$
+\\
+\\ \underline{Part b)}
+\\ $\vec{p_0} = \vec{p_1}$
+\\ $0 = m_h\vec{v_h} + (m_{fc}+m_h)\vec{v_{fc}}$
+\\ $0 = m_h(u-v_1) - (m_{fc}+m_h)v_1$
+\\ $0 = m_hu - m_hv_1 - m_{fc}v_1 - m_hv_1$
+\\ $0 = m_hu - v_1(m_h + m_{fc} + m_h)$
+\\ $v_1 = \frac{m_hu}{2m_h + m_{fc}}$
+\\ $\vec{p_1} = \vec{p_f}$
+\\ $(m_{fc}+m_h)\vec{v_1} = m_h\vec{v_h} + m_{fc}\vec{v}$
+\\ $(m_{fc}+m_h)(-v_1) = m_h(u-v) - m_{fc}v$
+\\ $-(m_{fc}+m_h)v_1 = m_hu - m_hv - m_{fc}v$
+\\ $-(m_{fc}+m_h)v_1 - m_hu = -v(m_h + m_{fc})$
+\\ $-v_1 - \frac{m_hu}{m_h + m_{fc}} = -v$
+\\ $v = \frac{m_hu}{2m_h + m_{fc}} + \frac{m_hu}{m_h + m_{fc}}$
+\\ Process with Greater Speed: part b, one of its terms has a smaller denominator than the speed of part a
+\\
+
+
+
+
+
+% New Page
+\newpage
+% New Page
+
+{\bf Problem 3.10}
+\\ $\frac{d(p_{ex}+p_{roc})}{dt} = 0$
+\\ $d(p_{ex}+p_{roc}) = 0$
+\\ $m_r(t)dv_r + v_{ex}dm_{ex}  = 0$
+\\ Note: $dm_{ex} = dm_r$, \quad so $dm_{ex}$ can integrate over $m(t)$
+\\ $\displaystyle \int_{0}^v$ $dv_r =$ $\displaystyle \int_{m_0}^{m}$ $ \frac{v_{ex}}{m(t)}dm$
+\\ $v(t) - 0 =$ $ v_{ex} \left(   \ln(m) - \ln(m_0)   \right)$
+\\ $v(t) = v_{ex} \left(   \ln(\frac{m}{m_0})   \right)$
+\\
+\\ $p_r(t) = m(t)v(t) = mv_{ex} \ln(\frac{m}{m_0})$
+\\ $\frac{dp_r}{dm} = 0 = v_{ex} \ln(\frac{m}{m_0}) + mv_{ex}\frac{1}{m}$
+\\ $v_{ex} = -v_{ex}\ln(\frac{m}{m_0})$
+\\ $1 = \ln(\frac{m_0}{m})$
+\\ $e = \frac{m_0}{m}$
+\\ $m=\frac{m_0}{e}$
+\\
+
+
+
+
+
+% New Page
+\newpage
+% New Page
+
+{\bf Problem 3.12}
+\\ \underline{Part a)}
+\\ Stages of Rocket Mass: $1 \rightarrow 0.4$ (0.6 burned)
+\\ $d\vec{p_{ex}} = d\vec{p_r}$
+\\ $v_{ex}dm = mdv$
+\\ $v_{ex} \displaystyle \int_{m_0}^{0.4m_0}$ $\frac{1}{m}dm = \displaystyle \int_0^v$ $dv$
+\\ $v_{ex} \ln(m)|_{m_0}^{0.4m_0} = v - 0$
+\\ $v_{ex} \ln\left(\frac{0.4m_0}{m_0}\right) = v$
+\\ $v = v_{ex} \ln\left( 0.4 \right)$
+\\
+\\ \underline{Part b)}
+\\ Stages of Rocket Mass: $1 \rightarrow 0.7$ (0.3 burned) and $0.6 \rightarrow 0.3$ (0.3 burned)
+\\ $d\vec{p_{ex}} = d\vec{p_r}$
+\\ $v_{ex} \displaystyle \int_{m_0}^{0.7m_0}$ $\frac{1}{m}dm = \displaystyle \int_0^{v_1}$ $dv$
+\\ $v_{ex} \ln\left( 0.7 \right) = v_1$
+\\ $d\vec{p_{ex}} = d\vec{p_r}$
+\\ $v_{ex} \displaystyle \int_{0.6m_0}^{0.3m_0}$ $\frac{1}{m}dm = \displaystyle \int_{v_1}^{v}$ $dv$
+\\ $v_{ex} \ln\left(\frac{0.3m_0}{0.6m_0}\right) = v - v_1$
+\\ $v_{ex} \ln\left(\frac{0.3}{0.6}\right) + v_1 = v$
+\\ $v = v_{ex} \left( \ln\left(\frac{1}{2}\right) + \ln\left( 0.7 \right) \right)$
+\\ Comparison: $v$ is greater when the rocket burns in stages, in this case $v$ increased by $14.573\%$
+\\
+
+
+
+
+
+% New Page
+\newpage
+% New Page
+
+{\bf Problem 3.19}
+\\ \underline{Part a)} If a projectile exploded midair and assuming that the explosion did not add any net force, then the center of mass will continue to move parabolically as if the projectile had never exploded.
+\\
+\\ \underline{Part b)}
+\\ $d = \SI{100}{\meter}$
+\\ $\vec{p_{whole}} = \vec{p_{halfs}}$
+\\ $m\vec{v_x} = m_1\vec{v_1} + m\vec{v_2}$
+\\ $m(dt) = \frac{m}{2}(d_1t) + \frac{m}{2}(d_2t)$
+\\ $d = \frac{1}{2}d_1 + \frac{1}{2}d_2$
+\\ $d_1 = 2d - d_2$
+\\ $d_1 = 2(\SI{100}{\meter}) - (\SI{100}{\meter} + \SI{100}{\meter})$
+\\ $d_1 = \SI{0}{\meter}$ \, (the other piece lands back at the origin)
+\\
+\\ \underline{Part c)}
+\\ If the two pieces land at different times, then their distance from $d$ will be different since one piece will have had more time to travel horizontally and neither piece holds any horizontal acceleration midair meaning $x = v_xt$ where $v_x$ is constant.
+\\
+
+
+
+
+
+% New Page
+\newpage
+% New Page
+
+{\bf Problem 3.22}
+\\ Note: hemisphere is symmetrical about z-axis, so only the z component of the CM is needed
+\\ Note: $\rho = \frac{M}{V} = \frac{M}{\frac{2}{3}\pi R^3}$ (hemisphere is half $V$ of sphere)
+\\ $z_{CM} =$ $\frac{1}{M} \displaystyle \iiint$ $z dm$
+\\ $z_{CM} =$ $\frac{1}{M} \displaystyle \iiint$ $r\cos(\theta) (\rho dV)$
+\\ $z_{CM} =$ $\frac{\rho}{M}  \displaystyle \iiint$ $r\cos(\theta) (r^2\sin(\theta) dr d\theta d\phi)$
+\\ $z_{CM} =$ $\frac{\rho}{M}  \displaystyle \int_0^{2\pi} \int_0^{\frac{\pi}{2}} \cos(\theta) \sin(\theta) \int_0^R$ $r^3 dr d\theta d\phi$
+\\ $z_{CM} =$ $\frac{\rho}{M}  \displaystyle \int_0^{2\pi} \int_0^{\frac{\pi}{2}} \cos(\theta) \sin(\theta)$ $\left(  \frac{r^4}{4}  \right)_0^R d\theta d\phi$
+\\ $z_{CM} =$ $\frac{\rho}{M}  \displaystyle \int_0^{2\pi} $ $\left(  \frac{\sin^2(\theta)}{2}  \right)_0^{\frac{\pi}{2}}   \left(  \frac{R^4}{4} - 0  \right) d\phi$
+\\ $z_{CM} =$ $\frac{\rho}{M} (\phi)_0^{2\pi} \left(  \frac{\sin^2(\frac{\pi}{2})}{2} -  \frac{\sin^2(0)}{2}  \right)   \left(  \frac{R^4}{4}  \right)$
+\\ $z_{CM} =$ $\frac{M}{M \frac{2}{3}\pi R^3} \frac{R^4}{4} (2\pi - 0) \left(  \frac{1^2}{2} -  \frac{0}{2}  \right)$
+\\ $z_{CM} = \frac{3}{2\pi} \frac{R}{4} (2\pi) \left( \frac{1}{2} \right)$
+\\ $z_{CM} = \frac{3}{8}R$
+\\
+
+
+
+
+
+% New Page
+\newpage
+% New Page
+
+{\bf Problem 3.32}
+\\ Note: Assume the azimuthal axis is the axis of rotation, therefore the distance $r$ to the axis of rotation is $r\sin(\theta)$
+\\ Note: $\rho = \frac{M}{V} = \frac{M}{\frac{4}{3}\pi R^3}$
+\\ $I =$ $\displaystyle \iiint$ $(r\sin(\theta))^2 dm$
+\\ $I =$ $\displaystyle \iiint$ $r^2\sin^2(\theta) (\rho dV)$
+\\ $I =$ $\rho \displaystyle \iiint$ $r^2 \left(  1-\cos^2(\theta)  \right) (r^2 \sin(\theta) dr d\theta d\phi)$
+\\ $I =$ $\rho \displaystyle \int_0^{2\pi}   \int_0^{\pi}   \int_0^{R}$ $r^4 \left(  \sin(\theta) - \sin(\theta)\cos^2(\theta)  \right) dr d\theta d\phi$
+\\ $I =$ $\rho \left(  \frac{R^5}{5}  \right)_0^R \displaystyle \int_0^{2\pi}   \int_0^{\pi}$ $ \left(  \sin(\theta) - \sin(\theta)\cos^2(\theta)  \right) d\theta d\phi$
+\\ $I =$ $\rho \left(  \frac{R^5}{5} - 0  \right) \left(  -\cos(\theta) + \frac{\cos^3(\theta)}{3}  \right)_0^{\pi}   \displaystyle   \int_0^{\pi}$ $  d\phi$
+\\ $I =$ $\frac{\rho R^5}{5} \left(  (-\cos(\pi) + \frac{\cos^3(\pi)}{3}) - (-\cos(0) + \frac{\cos^3(0)}{3})  \right)  (\phi)_0^{2\pi}$
+\\ $I =$ $\frac{\rho R^5}{5} \left(  (-(-1) + \frac{-1}{3}) - (-1 + \frac{1}{3})  \right)  (2\pi - 0)$
+\\ $I =$ $\frac{\rho R^5}{5} (2\pi) \left(  1 - \frac{1}{3} + 1 - \frac{1}{3}  \right)$
+\\ $I =$ $\frac{2 \pi R^5}{5} \left(  \frac{4}{3}  \right) \rho$
+\\ $I =$ $\frac{8 \pi R^5}{15} (\frac{M}{\frac{4}{3}\pi R^3})$
+\\ $I =$ $\frac{2 R^5}{5} (\frac{M}{R^3})$
+\\ $I = \frac{2}{5} M R^2$
+\\
+
+
+
+
+
+
+
+\end{document}
+% END DOCUMENT

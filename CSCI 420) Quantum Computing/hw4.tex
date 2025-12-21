@@ -1,0 +1,327 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+\usepackage{array} % For \newcolumntype
+\usepackage{adjustbox}
+
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{}
+\titlespacing*{\section}{0pt}{0pt}{-0.1cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.1cm}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{}{0cm}{}
+\titlespacing*{\subsubsection}{0pt}{0pt}{-0.1cm}
+
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, CSCI 420 (Homework 4)}
+\vskip 0.3cm
+
+
+
+
+
+
+\section*{\underline{Period Finding}}
+
+\begin{Explain}
+Assume all integer values in bra-ket notation are physically represented via qubits forming a binary string (ex: $\Ket{(21)_{10}} = \Ket{(10101)_2}$).
+\end{Explain}
+
+\subsection*{\underline{Problem 1}} \vspace{-0.2cm}
+\subsubsection*{\underline{Part 1)}} \vspace{-0.55cm}
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|cccc|}
+\hline
+$r$ & 1 & 2 & 3 & 4 \\
+\hline
+$13^r \,\%\, M$ & 13 & 29 & 27 & 1 \\
+\hline
+\end{tabular}
+\vspace{-0.25cm}
+\caption{Successive powers of $13$ until $13^r = 1$ (mod $35$). The smallest such value is $\boxed{r=4}$}
+\label{tab:p1}
+\end{table}
+
+\noindent
+\begin{minipage}[h!]{0.48\textwidth}
+\subsubsection*{\underline{Part 2)}} \vspace{-0.18cm}
+$
+\text{gcd}\p{35, 13^{\frac{r}{2} - 1}}
+= \text{gcd}\p{35, 168}
+= 7
+$
+\end{minipage}%
+\hfill
+\begin{minipage}[h!]{0.48\textwidth}
+\subsubsection*{\underline{Part 3)}} \vspace{-0.18cm}
+$
+\text{gcd}\p{35, 13^{\frac{r}{2}} + 1}
+= \text{gcd}\p{35, 170}
+= 5
+$
+\end{minipage}
+
+\vspace{0.15cm}
+\begin{Explain}
+The two gcd()s computed in parts 2 \& 3 are the prime factors of $M$. This is because $a^r \equiv 1 \,\text{(mod $M$)} \hstep \p{a^{\frac{r}{2}} - 1}\p{a^{\frac{r}{2}} + 1} = 0 \,\text{(mod $M$)}$. Note that the problem states to compute $13^{\frac{r}{2} \pm 1}$ (resulting in gcd=1), however after online research I decided to compute $13^{\frac{r}{2}} \pm 1$ to properly calculate the prime factors.
+\end{Explain}
+
+
+
+
+\vspace{0.6cm}
+\subsection*{\underline{Problem 2}}
+$
+\Ket{\psi} = \frac{1}{\sqrt{N}} \Sum{r=0}{N-1} \Ket{r} \Ket{13^r \,\%\, M}
+= \frac{1}{4} \Sum{r=0}{15} \Ket{r} \Ket{13^r \,\%\, 35}
+\\ \step \Ket{\psi} = \frac{1}{4} \Big(
+\Ket{0}\Ket{1}
++ \Ket{1}\Ket{13}
++ \Ket{2}\Ket{29}
++ \Ket{3}\Ket{27}
+%
++ \Ket{4}\Ket{1}
++ \Ket{5}\Ket{13}
++ \Ket{6}\Ket{29}
++ \Ket{7}\Ket{27}
+%
+\\ \phantom{na}\hfill
++ \Ket{8}\Ket{1}
++ \Ket{9}\Ket{13}
++ \Ket{10}\Ket{29}
++ \Ket{11}\Ket{27}
+%
++ \Ket{12}\Ket{1}
++ \Ket{13}\Ket{13}
++ \Ket{14}\Ket{29}
++ \Ket{15}\Ket{27}
+\Big)
+$
+
+
+
+
+
+
+\vspace{0.6cm}
+\subsection*{\underline{Problem 3}}
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+Outcome \# & 2nd Register Measurement & Resulting State of $\Ket{\psi}$ \\
+\hline
+1 & $\Ket{1}$ & $\frac{1}{2} \Big(   \Ket{0} + \Ket{4} + \Ket{8} + \Ket{12}   \Big) \Ket{1}$ \\
+2 & $\Ket{13}$ & $\frac{1}{2} \Big(   \Ket{2} + \Ket{6} + \Ket{10} + \Ket{14}   \Big) \Ket{13}$ \\
+3 & $\Ket{27}$ & $\frac{1}{2} \Big(   \Ket{1} + \Ket{5} + \Ket{9} + \Ket{13}   \Big) \Ket{27}$ \\
+4 & $\Ket{29}$ & $\frac{1}{2} \Big(   \Ket{3} + \Ket{7} + \Ket{11} + \Ket{15}   \Big) \Ket{29}$ \\
+\hline
+\end{tabular}
+\caption{State of $\Ket{\psi}$ for various measurement outcomes of the 2nd register listed from lowest to highest integer measurement.}
+\label{tab:p3}
+\end{table}
+
+
+
+
+
+\subsection*{\underline{Problem 4}}
+\begin{Explain}
+2nd Register Measurement: $\Ket{29}$ (4th largest measurement)
+\\ \step $\Ket{\psi} = \frac{1}{2} \Big(   \Ket{3} + \Ket{7} + \Ket{11} + \Ket{15}   \Big) \Ket{29}$
+\end{Explain}
+
+
+
+
+\subsection*{\underline{Problem 5}}
+\begin{Explain}
+Following from the result of Problem 4, the state can be written as $\Ket{\psi} = \frac{1}{2} \Sum{j=0}{3} \Ket{4j + 3}$. The period $r=4$ is identical across all 2nd register measurement but the ``phase" $\ell = 3$ is specific to the 2nd register measurement. Note that ``phase" in this case does not refer to quantum state phase but rather the periodic phase shift as it relates to waves and the QFT.
+\end{Explain}
+
+
+
+
+\subsection*{\underline{Problem 6}}
+$
+\hat{F}_N = \frac{1}{\sqrt{N}} \Sum{l=0}{N-1} \Sum{m=0}{N-1} \omega^{l \cdot m} \Bra{m}\Ket{l}
+\step \frac{1}{4} \hat{F}_{16} = \Sum{l=0}{15} \Sum{m=0}{15} e^{i \frac{\pi}{8} (l \cdot m)} \Ket{m}\Bra{l}
+\\ \step \hat{F}_{16}\Ket{\psi} = \frac{1}{4} \Sum{l=0}{15} \Sum{m=0}{15} e^{i \frac{\pi}{8} (l \cdot m)} \Ket{m}\Bra{l} \left(   \frac{1}{2} \Sum{j=0}{3} \Ket{4j + 3}   \right)
+= \frac{1}{8} \Sum{l=0}{15} \Sum{m=0}{15} \Sum{j=0}{3} e^{i \frac{\pi}{8} (l \cdot m)} \Ket{m}\Inner{l}{4j + 3}
+%
+\\ \xtstep{Inner Product}{Orthoganality}
+\frac{1}{8} \Sum{l \in \{ 3,7,11,15 \}}{} \Sum{m=0}{15} e^{i \frac{\pi}{8} (l \cdot m)} \Ket{m}
+= \frac{1}{8} \Sum{m=0}{15} \left(   e^{i \frac{3\pi}{8} m} + e^{i \frac{7\pi}{8} m} + e^{i \frac{11\pi}{8} m} + e^{i \frac{15\pi}{8} m}   \right) \Ket{m}
+\\ \step \frac{1}{8} \Sum{m=0}{15} e^{3i \frac{\pi}{8} m} \left(   1 + e^{i \frac{\pi}{2} m} + e^{i \pi m} + e^{i \frac{3\pi}{2} m}   \right) \Ket{m}
+$
+\\ \-\hspace{-1.5cm} \text{The parentheses term equals 4 if and only if $m$ is a multiple of $r$ (due to constructive/destructive interference)}
+\-\vspace{-0.7cm}
+$
+\\ \frac{1}{8} \Sum{m=0}{3} e^{i \frac{3\pi}{8} (4m)} \left(   4   \right) \Ket{(4m)}
+= \frac{1}{2} \Sum{m=0}{3} e^{i \frac{3\pi}{2} m} \Ket{4m}
+= \frac{1}{2} \left(   1\Ket{0} + e^{i \frac{3\pi}{2}}\Ket{4} + e^{i 3\pi} \Ket{8} + e^{i \frac{9\pi}{2}}\Ket{12}   \right)
+\\ \step \boxed{   \hat{F}_{16}\Ket{\psi} = \frac{1}{2} \left(   \Ket{0} - i\Ket{4} - \Ket{8} + i\Ket{12}   \right)   }
+$
+
+
+
+
+\subsection*{\underline{Problem 7}}
+\begin{Explain}
+Possible first register outcomes: $\left\{   \Ket{0}, \Ket{4}, \Ket{8}, \Ket{12}   \right\}$. Each outcome is a scalar multiple of $r$, meaning if the first register is measured then the common factor between the possible outcomes will be $r$. The $\Ket{0}$ output can be ignored as it is a scalar multiple of all numbers.
+\end{Explain}
+
+
+
+
+\subsection*{\underline{Problem 8}}
+\begin{Explain}
+Let $\Ket{q_1}, \Ket{q_2}, \Ket{q_3}$ be the qubits listed by this problem in order. Let $\hat{R}^{k=x}_{\alpha \rightarrow \beta}$ be the rotation matrix controlled by qubit $\Ket{j_\alpha}$ acting on $\Ket{j_\beta}$ with rotation factor $k=x$ (see given rotation matrix formula). Qubit $\Ket{q_1}$ is obtained after $\Ket{j_n}$ passes through a Hadamard gate ($e^{2\pi i \cdot 0.j_n}$ multiplies $\Ket{1}$ by $\pm 1$, same as a Hadamard gate). Qubit $\Ket{q_2}$ comes from $\hat{R}^{k=2}_{n \rightarrow (n-1)} \hat{H}_{n-1} \Ket{j_{n-1}}$. Lastly, qubit $\Ket{q_3}$ comes from $\hat{R}^{k=3}_{n \rightarrow (n-2)} \hat{R}^{k=2}_{(n-1) \rightarrow (n-2)} \hat{H}_{n-2} \Ket{j_{n-2}}$.
+\end{Explain}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+\section*{\underline{Grover’s Diffusion Circuit}}
+\subsection*{\underline{Problem 1}} \vspace{-0.25cm}
+$
+\hat{B}\Ket{x} = \frac{1}{\sqrt{2}}\left(   \Ket{0 \oplus f(x)} - \Ket{1 \oplus f(x)}   \right)
+= (-1)^{f(x)} \Ket{x}
+\step \hat{B}\Ket{x} = \left\{   \begin{array}{cc}
+\Ket{x} & \text{when } x=00\cdots0 \\
+-\Ket{x} & \text{when } x \neq 00\cdots0 \\
+\end{array}   \right.
+$
+\\ \begin{Explain}
+All $x$ are eigenvectors of the $\hat{B}$ operator. As such, diagonalizing the matrix results in $\hat{\mathds{1}} \hat{B} \hat{\mathds{1}}$ where $\hat{B}$ contains the eigenvalues $\pm 1$ on its diagonal
+\\ \step $\hat{B} = \text{diag}(-1, 1, 1, \cdots, 1)$ \,\, where $\hat{B} \in \mathds{R}^N$
+\end{Explain}
+
+
+
+
+
+\vspace{0.2cm}
+\subsection*{\underline{Problem 2}}
+$
+A = \hat{H}^{\otimes n} \hat{B} \hat{H}^{\otimes n}
+= \hat{H}^{\otimes n} \p{2\Ket{0}\Bra{0} - \hat{\mathds{1}}} \hat{H}^{\otimes n}
+= \hat{H}^{\otimes n} \p{2\Ket{0} \Bra{0}} \hat{H}^{\otimes n} - \hat{H}^{\otimes n} \hat{\mathds{1}} \hat{H}^{\otimes n}
+%
+\\ \hstep 2\p{\hat{H}^{\otimes n} \Ket{0}} \p{\hat{H}^{\otimes n} \Ket{0}}^{\dag} - \hat{H}^{\otimes n} \hat{H}^{\otimes n}
+= \frac{1}{2^n} \p{\Ket{0} + \Ket{1}}^{\otimes n} \p{\Bra{0} + \Bra{1}}^{\otimes n}  - \hat{\mathds{1}}
+$
+\\ \begin{Explain}
+The outer product represents all matrix entries holding the identical value of $\frac{1}{2^n} = \frac{1}{N}$
+\end{Explain}
+$
+\vspace{-0.7cm}
+\\ \text{Matrix Entry (i, j): } A_{ij} = \frac{1}{N} - \delta_{ij}
+\step A = \begin{Mx}{ccccc}
+\frac{2}{N} - 1 & \frac{2}{N} & \frac{2}{N} & \cdots & \frac{2}{N} \\
+\frac{2}{N} & \frac{2}{N} - 1 & \frac{2}{N} & \cdots & \frac{2}{N} \\
+\frac{2}{N} & \frac{2}{N} & \frac{2}{N} - 1 & \cdots & \frac{2}{N} \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+\frac{2}{N} & \frac{2}{N} & \frac{2}{N} & \cdots & \frac{2}{N} - 1 \\
+\end{Mx}
+$
+
+
+
+
+\vspace{0.2cm}
+\subsection*{\underline{Problem 3}}
+$
+\-\hspace{-2cm} A \Ket{\alpha} = \begin{Mx}{ccccc}
+\frac{2}{N} - 1 & \frac{2}{N} & \frac{2}{N} & \cdots & \frac{2}{N} \\
+\frac{2}{N} & \frac{2}{N} - 1 & \frac{2}{N} & \cdots & \frac{2}{N} \\
+\frac{2}{N} & \frac{2}{N} & \frac{2}{N} - 1 & \cdots & \frac{2}{N} \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+\frac{2}{N} & \frac{2}{N} & \frac{2}{N} & \cdots & \frac{2}{N} - 1 \\
+\end{Mx}
+\begin{Mx}{c}
+\alpha_0 \\
+\alpha_1 \\
+\alpha_2 \\
+\vdots \\
+\alpha_{N-1} \\
+\end{Mx}
+=
+\begin{Mx}{c}
+\p{\frac{2}{N} - 1}\alpha_0 + \p{\frac{2}{N}}\alpha_1 + \p{\frac{2}{N}}\alpha_2 + \ldots + \p{\frac{2}{N}}\alpha_{N-1} \\
+\p{\frac{2}{N}}\alpha_0 + \p{\frac{2}{N} - 1}\alpha_1 + \p{\frac{2}{N}}\alpha_2 + \ldots + \p{\frac{2}{N}}\alpha_{N-1} \\
+\p{\frac{2}{N}}\alpha_0 + \p{\frac{2}{N}}\alpha_1 + \p{\frac{2}{N} - 1}\alpha_2 + \ldots + \p{\frac{2}{N}}\alpha_{N-1} \\
+\vdots \\
+\p{\frac{2}{N}}\alpha_0 + \p{\frac{2}{N}}\alpha_1 + \p{\frac{2}{N}}\alpha_2 + \ldots + \p{\frac{2}{N} - 1}\alpha_{N-1} \\
+\end{Mx}
+%
+\\ \-\hspace{-2cm} \step A \Ket{\alpha} = \begin{Mx}{c}
+\frac{2}{N}\left(   \alpha_0 + \alpha_1 + \alpha_2 + \ldots + \alpha_{N-1}   \right) - \alpha_0 \\
+\frac{2}{N}\left(   \alpha_0 + \alpha_1 + \alpha_2 + \ldots + \alpha_{N-1}   \right) - \alpha_1 \\
+\frac{2}{N}\left(   \alpha_0 + \alpha_1 + \alpha_2 + \ldots + \alpha_{N-1}   \right) - \alpha_2 \\
+\vdots \\
+\frac{2}{N}\left(   \alpha_0 + \alpha_1 + \alpha_2 + \ldots + \alpha_{N-1}   \right) - \alpha_{N-1} \\
+\end{Mx}
+\step
+\boxed{
+A \Ket{\alpha} = \begin{Mx}{c}
+2\mu - \alpha_0 \\
+2\mu - \alpha_1 \\
+2\mu - \alpha_2 \\
+\vdots \\
+2\mu - \alpha_{N-1} \\
+\end{Mx}
+}
+$
+
+
+
+
+
+
+
+\end{document}

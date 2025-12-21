@@ -1,0 +1,307 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+\usepackage{array} % For \newcolumntype
+\usepackage{adjustbox}
+
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{}
+\titlespacing*{\section}{0pt}{0pt}{-0.3cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.3cm}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{}{0cm}{}
+\titlespacing*{\subsubsection}{0pt}{0pt}{-0.3cm}
+
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, CSCI 420 (Homework 3)}
+\vskip 0.3cm
+
+
+\section*{\underline{Problem 1}}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Quantum Computing/resources/hw3p1a.png}
+    \caption{Prototype quantum gate operations organized to appear as classical gates. This is NOT the full submission because it does not disentangle the `junk' qubits. Note that outcome is always $\Ket{0}$ because $B \wedge \bar{B} = \text{False}$.}
+    \label{fig:p1a}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Quantum Computing/resources/hw3p1b.png}
+    \caption{Quantum circuit representation for the boolean operation $(A \wedge B) \wedge \bar{B}$ using the C-NOT, X, and C-SWAP gates.}
+    \label{fig:p1b}
+\end{figure}
+
+
+
+
+\newpage
+\section*{\underline{Problem 2}}
+
+\subsection*{\underline{Part 1}}
+Let $f(0) = a$ and $f(1) = b$. Let the opposite of $f(x)$ (aka not $f$) be $\bar{f(0)} = \bar{a}$ and $\bar{f(1)} = \bar{b}$.
+$
+\\ \Ket{\psi_0} = \Ket{11}
+%
+\\ \Ket{\psi_1} = \hat{H}^{\otimes 2} \Ket{\psi_0}
+= \Ket{--}
+\step \boxed{   \Ket{\psi_1} = \frac{1}{2} \left(   \Ket{00} - \Ket{01} - \Ket{10} + \Ket{11}   \right)   }
+%
+\\ \Ket{\psi_2} = \hat{U}_f \Ket{\psi_1}
+\step \boxed{   \Ket{\psi_2} = \frac{1}{2} \left(   \Ket{0a} - \Ket{0\bar{a}} - \Ket{1b} + \Ket{1\bar{b}}   \right)   }
+%
+\\ \Ket{\psi_3} = \hat{H}_1 \Ket{\psi_2}
+= \frac{1}{2} \left(   \Ket{+a} - \Ket{+b} - \Ket{-\bar{a}} + \Ket{-\bar{b}}   \right)
+\\ \step \boxed{   \Ket{\psi_3} = \frac{1}{2\sqrt{2}} \Big(   \p{\Ket{0} + \Ket{1}} \otimes \left(   \Ket{a} - \Ket{\bar{a}}   \right) - \p{\Ket{0} - \Ket{1}} \otimes \left(   \Ket{b} - \Ket{\bar{b}}   \right)   \Big)   }
+$
+
+\subsection*{\underline{Part 2}}
+\subsubsection*{\underline{Part a}}
+\vspace{-0.75cm} \phantom{na} \hspace{1.75cm} $f(0) = f(1) \hstep a=b$
+$
+\\ \Ket{\psi} = \frac{1}{2\sqrt{2}} \Big(   \p{\Ket{0} + \Ket{1}} \otimes \left(   \Ket{a} - \Ket{\bar{a}}   \right) - \p{\Ket{0} - \Ket{1}} \otimes \left(   \Ket{a} - \Ket{\bar{a}}   \right)   \Big)
+\\ \step \frac{1}{2\sqrt{2}} \Big(   0\Ket{0a} + 2\Ket{1a} + 0\Ket{0\bar{a}} - 2\Ket{1\bar{a}}   \Big)
+\step \boxed{   \psi = \Ket{1} \otimes \p{\frac{\Ket{a} - \Ket{\bar{a}}}{\sqrt{2}}}}
+$
+
+\subsubsection*{\underline{Part b}}
+\vspace{-0.3cm} \phantom{na} \hspace{1.75cm} $f(0) \neq f(1) \hstep b = \bar{a}$
+$
+\\ \Ket{\psi} = \frac{1}{2\sqrt{2}} \Big(   \p{\Ket{0} + \Ket{1}} \otimes \left(   \Ket{a} - \Ket{\bar{a}}   \right) - \p{\Ket{0} - \Ket{1}} \otimes \left(   \Ket{\bar{a}} - \Ket{\bar{\bar{a}}}   \right)   \Big)
+\\ \step \frac{1}{2\sqrt{2}} \Big(   2\Ket{0a} + 0\Ket{1a} - 2\Ket{0\bar{a}} + 0\Ket{1\bar{a}}   \Big)
+\step \boxed{   \psi = \Ket{0} \otimes \p{\frac{\Ket{a} - \Ket{\bar{a}}}{\sqrt{2}}}}
+$
+\vspace{0.3cm}
+\\ \begin{Explain}
+The state of the first qubit changes to $\Ket{1}$ when $f(0) = f(1)$ or $\Ket{0}$ when $f(0) \neq f(1)$
+\\ $\therefore$ the oracle function can be deciphered by measured the first qubit alone.
+\end{Explain}
+
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 3}}
+\subsection*{\underline{Part (i)}}
+\begin{enumerate}
+    \item $\hat{H}^{\otimes 3} \Ket{000} = \Ket{+++} 
+    = \frac{1}{2\sqrt{2}} \left(   \Ket{000} + \Ket{001} + \Ket{010} + \Ket{011} + \Ket{100} + \Ket{101} + \Ket{110} + \Ket{111}   \right)
+    $
+    \item $\hat{H}^{\otimes 3} \Ket{010} = \Ket{+-+}
+    = \frac{1}{2\sqrt{2}} \left(   \Ket{000} + \Ket{001} - \Ket{010} - \Ket{011} + \Ket{100} + \Ket{101} - \Ket{110} - \Ket{111}   \right)
+    $
+    \item $\hat{H}^{\otimes 3} \Ket{101} = \Ket{-+-}
+    = \frac{1}{2\sqrt{2}} \left(   \Ket{000} - \Ket{001} + \Ket{010} - \Ket{011} - \Ket{100} + \Ket{101} - \Ket{110} + \Ket{111}   \right)
+    $
+\end{enumerate}
+
+\subsection*{\underline{Part (ii)}}
+\begin{enumerate}
+    \item $\p{\hat{H}\hat{Z}\hat{H}}^{\otimes 3} \Ket{000}
+    = \p{\hat{H}\hat{Z}}^{\otimes 3} \frac{1}{2\sqrt{2}} \p{\Ket{000} + \Ket{001} + \Ket{010} + \Ket{011} + \Ket{100} + \Ket{101} + \Ket{110} + \Ket{111}}
+    \\ = \frac{1}{2\sqrt{2}} \hat{H}^{\otimes 3} \p{\Ket{000} - \Ket{001} - \Ket{010} + \Ket{011} - \Ket{100} + \Ket{101} + \Ket{110} - \Ket{111}}
+    \\ = \frac{1}{8} \p{0\Ket{000} + 0\Ket{001} + 0\Ket{010} + 0\Ket{011} + 0\Ket{100} + 0\Ket{101} + 0\Ket{110} + 8\Ket{111}}
+    \\ \step \boxed{   \p{\hat{H}\hat{Z}\hat{H}}^{\otimes 3} \Ket{000} = \Ket{111}   }
+    $
+    \item $\p{\hat{H}\hat{Z}\hat{H}}^{\otimes 3} \Ket{010}
+    = \p{\hat{H}\hat{Z}}^{\otimes 3} \frac{1}{2\sqrt{2}} \p{\Ket{000} + \Ket{001} - \Ket{010} - \Ket{011} + \Ket{100} + \Ket{101} - \Ket{110} - \Ket{111}}
+    \\ = \frac{1}{2\sqrt{2}} \p{\hat{H}}^{\otimes 3} \p{\Ket{000} - \Ket{001} + \Ket{010} - \Ket{011} - \Ket{100} + \Ket{101} - \Ket{110} + \Ket{111}}
+    \\ = \frac{1}{8} \p{0\Ket{000} + 0\Ket{001} + 0\Ket{010} + 0\Ket{011} + 0\Ket{100} + 8\Ket{101} + 0\Ket{110} + 0\Ket{111}}
+    \\ \step \boxed{   \p{\hat{H}\hat{Z}\hat{H}}^{\otimes 3} \Ket{010} = \Ket{101}   }
+    $
+    \item $\p{\hat{H}\hat{Z}\hat{H}}^{\otimes 3} \Ket{101}
+    = \p{\hat{H}\hat{Z}}^{\otimes 3} \frac{1}{2\sqrt{2}} \p{\Ket{000} - \Ket{001} + \Ket{010} - \Ket{011} - \Ket{100} + \Ket{101} - \Ket{110} + \Ket{111}}
+    \\ = \frac{1}{2\sqrt{2}} \p{\hat{H}}^{\otimes 3} \p{\Ket{000} + \Ket{001} - \Ket{010} - \Ket{011} + \Ket{100} + \Ket{101} - \Ket{110} - \Ket{111}}
+    \\ = \frac{1}{8} \p{0\Ket{000} + 0\Ket{001} + 8\Ket{010} + 0\Ket{011} + 0\Ket{100} + 0\Ket{101} + 0\Ket{110} + 0\Ket{111}}
+    \\ \step \boxed{   \p{\hat{H}\hat{Z}\hat{H}}^{\otimes 3} \Ket{101} = \Ket{010}   }
+    $
+\end{enumerate}
+
+
+
+\subsection*{\underline{Part (iii)}}
+$
+\p{\hat{H}\hat{Z}\hat{H}}^{\otimes n}
+= \left(
+\frac{1}{\sqrt{2}} \begin{Mx}{cc}
+1 & 1 \\
+1 & -1 \\
+\end{Mx}
+\begin{Mx}{cc}
+1 & 0 \\
+0 & -1 \\
+\end{Mx}
+\frac{1}{\sqrt{2}} \begin{Mx}{cc}
+1 & 1 \\
+1 & -1 \\
+\end{Mx}
+\right)^{\otimes n}
+%
+= \left(
+\frac{1}{2} \begin{Mx}{cc}
+1 & 1 \\
+1 & -1 \\
+\end{Mx}
+\begin{Mx}{cc}
+1 & 1 \\
+-1 & 1 \\
+\end{Mx}
+\right)^{\otimes n}
+%
+\\ \step \left(
+\frac{1}{2} \begin{Mx}{cc}
+0 & 2 \\
+2 & 0 \\
+\end{Mx}
+\right)^{\otimes n}
+%
+= \left(   \begin{Mx}{cc}
+0 & 1 \\
+1 & 0 \\
+\end{Mx}   \right)^{\otimes n}
+%
+\step \boxed{   \p{\hat{H}\hat{Z}\hat{H}}^{\otimes n} \Ket{a} = \hat{X}^{\otimes n} \Ket{a}   }
+$
+
+\subsection*{\underline{Part (iv)}}
+\-\hspace{-0.5cm} Let $p = \Bra{y} \hat{H} \Ket{x} = \frac{1}{\sqrt{2^n}}(-1)^{x \cdot y}$ be the probability amplitude of state $\hat{H}\Ket{x}$ taking the form $\Ket{y}$
+
+\begin{enumerate}
+    \item $
+    \Bra{111111} \hat{H} \Ket{110101} = \frac{1}{\sqrt{2^6}} (-1)^{1+1+0+1+0+1}
+    = \boxed{   +\frac{1}{8}   }
+    $
+    \item $
+    \Bra{001001} \hat{H} \Ket{110101} = \frac{1}{\sqrt{2^6}} (-1)^{0+0+0+0+0+1}
+    = \boxed{   -\frac{1}{8}   }
+    $
+\end{enumerate}
+
+
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 4}}
+\subsection*{\underline{Part 1.1)}}
+$
+\Ket{\psi_0} = \Ket{0}^{\otimes 3} \Ket{0}^{\otimes 3}
+= \Ket{000000}
+%
+\\ \Ket{\psi_1} = \Ket{+}^{\otimes 3} \Ket{0}^{\otimes 3}
+= \frac{1}{2\sqrt{2}} \Big(   \Ket{000} + \Ket{001} + \Ket{010} + \Ket{011} + \Ket{100} + \Ket{101} + \Ket{110} + \Ket{111}   \Big) \otimes \Ket{000}
+%
+\\ \Ket{\psi_2} = \frac{1}{2\sqrt{2}} \Big(   \Ket{000\, 010} + \Ket{001\, 111} + \Ket{010\, 100} + \Ket{011\, 011} + \Ket{100\, 111}
+\\ \phantom{na}\hfill + \Ket{101\, 010} + \Ket{110\, 011} + \Ket{111\, 100}   \Big)
+%
+\\ \Ket{\psi_3} = \frac{1}{2\sqrt{2}} \Big(
+\p{\Ket{+++} + \Ket{-+-}} \otimes \Ket{010}
++ \p{\Ket{++-} + \Ket{-++}} \otimes \Ket{111}
+\\ \phantom{na}\hfill + \p{\Ket{+-+} + \Ket{---}} \otimes \Ket{100}
++ \p{\Ket{+--} + \Ket{--+}} \otimes \Ket{011}
+\Big)
+\\ \Ket{\psi_3} = \frac{1}{8} \Big(
+\p{2\Ket{000} + 2\Ket{010} + 2\Ket{101} + 2\Ket{111}} \otimes \Ket{010}
+\\ \phantom{na}\hfill + \p{2\Ket{000} + 2\Ket{010} + 2\Ket{101} + 2\Ket{111}} \otimes \Ket{111}
+\\ \phantom{na}\hfill + \p{2\Ket{000} + 2\Ket{010} + 2\Ket{101} + 2\Ket{111}} \otimes \Ket{100}
+\\ \phantom{na}\hfill + \p{2\Ket{000} + 2\Ket{010} + 2\Ket{101} + 2\Ket{111}} \otimes \Ket{011}
+\Big)
+\\ \Ket{\psi_3} = \frac{1}{4} \Big(   \p{\Ket{000} + \Ket{010} + \Ket{101} + \Ket{111}}   \Big) \otimes
+\Big(   \Ket{010} + \Ket{111} + \Ket{100} + \Ket{011}   \Big)
+$
+
+\subsection*{\underline{Part 1.2)}}
+All 16 states have equal probability: $P=\left| \frac{1}{4} \right|^2 \step \boxed{   P = \frac{1}{16}   }$
+
+
+
+\newpage
+\subsection*{\underline{Part 2)}}
+$
+\hat{H}^{\otimes n} \Ket{\phi} = \frac{1}{\sqrt{2^n}} \Sum{y \in \{0,1\}}{n} (-1)^{\phi \cdot y} \Ket{y}
+$
+\step when $\phi = x \oplus s$ the amplitude becomes $(-1)^{x \cdot y}(-1)^{s \cdot y}$
+\begin{Explain}
+\\ Strategy: given $y^{(i)}$, set system of equations across measurements where $s \cdot y = 0$ (mod 2)
+\\ Note that the trivial solution $s=\{ 0 \}^n$ is always a solution and is therefore never chosen
+\end{Explain}
+
+
+\subsection*{\underline{Part 2.1)}}
+$
+\begin{array}{c|c}
+y^{(1)} = y^{(2)} = 0000 & \vec{0} \cdot s = 0 \\
+y^{(3)} = 1000 & s_1 = 0 \\
+y^{(4)} = 0100 & s_2 = 0 \\
+y^{(5)} = 1100 & s_1 + s_2 = 0 \text{ (mod 2)} \\
+\end{array}
+$
+\\ $\boxed{   \text{Not enough information}   }$ only $s_1=0$ and $s_2=0$ information is given
+
+
+\subsection*{\underline{Part 2.2)}}
+$
+\begin{array}{c|cc}
+y^{(1)} = 0110 & s_2 + s_3 = 0 \text{ (mod 2)} & s_2 = s_3 \\
+y^{(2)} = 1100 & s_1 + s_2 = 0 \text{ (mod 2)} & s_1 = s_2 \\
+y^{(3)} = 1010 & s_1 + s_3 = 0 \text{ (mod 2)} & s_1 = s_3 \\
+y^{(4)} = 1001 & s_1 + s_4 = 0 \text{ (mod 2)} & s_1 = s_4 \\
+y^{(5)} = 1111 & s_1 + s_2 + s_3 + s_4 = 0 \text{ (mod 2)} & 
+\end{array}
+\\ s_1 = s_2 = s_3 = s_4 \step s = \cancel{0000}, 1111
+\step \boxed{   s = 1111   }
+$
+
+
+\subsection*{\underline{Part 2.3)}}
+$
+\begin{array}{c|ccc}
+y^{(1)} = 0101 & s_2 + s_4 = 0 \text{ (mod 2)} & s_2 = s_4 &  \\
+y^{(2)} = 1010 & s_1 + s_3 = 0 \text{ (mod 2)} & s_1 = s_3 &  \\
+y^{(3)} = 1111 & s_1 + s_2 + s_3 + s_4 = 0 \text{ (mod 2)} & 2(s_1 + s_2) = 0 \text{ (mod 2)} & \text{Always 
+True} \\
+y^{(4)} = 0111 & s_2 + s_3 + s_4 = 0 \text{ (mod 2)} & s_3 + 2(s_2) = 0 \text{ (mod 2)} & s_3 = 0 \\
+\end{array}
+\\ s_1 = s_3 = 0
+\quad s_2 = s_4 = \{0, 1\}
+\step s = \cancel{0000}, 0101
+\step \boxed{   s = 0101   }
+$
+
+
+
+
+
+
+
+
+\end{document}

@@ -1,0 +1,218 @@
+\documentclass[letterpaper,12pt]{article}
+\usepackage{tabularx} % extra features for tabular environment
+\usepackage{amsmath}  % improve math presentation
+\usepackage{graphicx} % takes care of graphic including machinery
+\usepackage[margin=1in,letterpaper]{geometry} % this shaves off default margins which are too big
+\usepackage{cite}
+\usepackage[final]{hyperref} % adds hyper links inside the generated pdf file
+\hypersetup{
+	colorlinks=true,       % false: boxed links; true: colored links
+	linkcolor=blue,        % color of internal links
+	citecolor=blue,        % color of links to bibliography
+	filecolor=magenta,     % color of file links
+	urlcolor=blue         
+}
+
+\begin{document}
+
+\title{Interferometer Measurements of Wavelength and Refractive Index of Air}
+\author{Jack Stawasz, partner:  Alex Nguyen}
+\date{\today}
+\maketitle
+
+% The abstract is a summary of your results, i.e. an executive summary. It gives the main "take home" message of the document/report. The summary is NOT an introduction.
+
+
+% Should raw data go in appendices?
+% Is my wavelength uncertainty too small? Where do I address it?
+% Do appendices/figures/tables go in order of when they are referenced?
+
+\begin{abstract}
+In this experiment we used a Michelson interferometer to split and align a red laser such that it would create interference fringes. By counting the number of fringe shifts $\Delta m$ while shortening one of the optical paths, we predicted the laser's wavelength to be $\lambda = 655.9 \pm 0.7 \, \text{nm}$. Additionally, counting $\Delta m$ as the pressure of an inserted vacuum cell increased, we found the refractive index of air to be $n_{air} = 1 + (2.969 \pm 0.039) \cdot 10^{-4}$. These values fall within expected outcomes and therefore we accept them as sound results. The error comes from the micrometer and pressure gauge readings. 
+\end{abstract}
+
+
+\section{Introduction}
+
+The Michelson interferometer was one of the first pieces of evidence to experimentally prove the wave nature of light. One modern use for the interferometer is Caltech's Laser Interferometer Gravitational-wave Observatory (LIGO) as shown in~\cite{ligo}. Gravitational waves are a phenomena that currently seem impossibly difficult to detect, similar to how the wavelength of light used to be. However, by using a larger, more powerful interferometer, LIGO has managed to repurpose the interferometer to measure even smaller events in physics to better develop an understanding of the universe. Our experiment focuses on interferometry fundamentals that establish good practice while using this form of apparatus.
+
+%Keep this section short and sweet, i.e. one paragraph. This section motivates why the experiment is interesting, and it often one of the most difficult to write. You could explain the historical importance of the experiment in the development of various physics theories (e.g. the Michelson-Morley interferometer experiment disproved the existence of the ``ether''). Alternatively, you could explain the current importance of the physics that is demonstrated in your experiment (e.g. the Michelson interferometer is the basis of the LIGO gravitational wave detector). You can use the lab instructions as a starting point, but you will probably have to do a little bit of your own literature research on the experiment and associated physics (e.g. Wikipedia is a great place to start).
+
+\section{Theory overview}
+The wave nature of light is put in question by splitting a laser beam and overlapping the two beams in different phases to detect how they constructively and destructively interfere. To measure wave properties of light, both the wavelength and refractive index of air are calculated. For the wavelength, reference~\cite{lab_instructions} provides
+
+\begin{equation} \label{eq:wavelength}
+\lambda = \frac{2 \Delta X}{\Delta m}
+\end{equation}
+where $\lambda$ is the wavelength of the laser, $\Delta X$ is the difference in length of the optical path, and $\Delta m$ is the number of fringes that pass the viewing screen. As for the index of refraction, reference~\cite{lab_instructions} provides a relationship which is expanded upon in Appendix~\ref{app:derivation_eq2} to get the equation
+
+\begin{equation} \label{eq:refractionIndex}
+n_{air} = \frac{\lambda_0}{2d_{cell}} \left(  \frac{\Delta p}{\Delta m}  \right)^{-1} + 1
+\end{equation}
+where $n_{air}$ is the refractive index of air, $\lambda_0$ is the wavelength of the laser in a vacuum, $d_{cell}$ is the depth of the vacuum cell, and $\Delta p$ is the change in pressure in the cell.
+
+% Notice how text below references equations, figures, and tables via \label and \ref commands.
+% DO NOT DO something like: see Eq. 1 and Fig. 1; instead DO: see Eq.~\ref{eq:aperp} and Fig.~\ref{fig:samplesetup} 
+% Note the ~ symbol it means non breakable space. Same goes for tables.
+% One day you will write a thesis with a lot figures and equation, and you will not want to track the numbering manually. This is what for computers are for.
+
+
+\section{Experimental setup and procedures}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.65\linewidth]{Experimental Atomic Physics//1) Interferometry/Interferometry_Diagram.pdf}
+    \caption{Michelson Interferometer apparatus. The depth of the vacuum cell is $d_{cell} = 3$ cm.}
+    \label{fig:enter-label}
+\end{figure}
+
+The interferometer is set up by installing the laser and movable mirror such that the laser is directed back to its origin. Then the beam splitter and adjustable mirror are installed and adjusted so that the laser coming from both mirrors overlap directing upwards. Next, the viewing screen and convex lens are installed to make the interference pattern visible. Finally, the apparatus is leveled to the horizontal, the room lights are turned off to see the laser, and all distractions are removed from the testing space.
+
+To find the wavelength, a micrometer shifts the movable mirror closer to the laser until $\Delta m = 50$ fringes have passed and the initial and final micrometer readings are recorded to find $\Delta X$. This is repeated for varying initial initial positions.
+
+To find the refractive index of air, the vacuum cell is inserted with its depth $d_{cell}$ measured by a ruler. Pressure is slowly released into the cell via hand pump until a determined number of fringes pass, then the pressure gauge reading is recorded. The pressure $p$ is recorded twice for eight different fringe counts $\Delta m$.
+
+
+
+
+
+\section{Experimental data and the data analysis}
+The average $\Delta X$ to shift the interference pattern by $\Delta m = 50$ fringes is found by taking the weighted average of the measurements in Appendix~\ref{app:raw_data} Table~\ref{tbl:wavelength}. Using this value in equation~\ref{eq:wavelength} yields the experimental value of the laser's wavelength to be $\lambda = 655.9 \pm 0.7 \, \text{nm}$. For the refractive index of air, the relationship between $p$ and $\Delta m$ is found by fitting a linear relationship, as shown in Fig.~\ref{fig:pressure_plot} to the data points in Appendix~\ref{app:raw_data} Table~\ref{tbl:vacuum}. This relationship can then be used with equation~\ref{eq:refractionIndex} to find the experimental value $n_{air} = 1 + (2.969 \pm 0.039) \cdot 10^{-4}$.
+
+
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Experimental Atomic Physics/1) Interferometry/Pressure_Plot.pdf}
+    \caption{The graph shows how much pressure (with error bars) is needed to shift the interference pattern by $\Delta m$ fringes and linearizes the data points with a plotting fit.}
+    \label{fig:pressure_plot}
+\end{figure}
+
+
+
+
+
+
+
+
+\subsection{Error analysis}
+
+Analysis of equation~\ref{eq:wavelength} shows that the error of the wavelength $\lambda$ for the laser is directly proportional to the average change in optical length $\Delta X$. The confidence of fringe counting is also accounted for in the error bar for $\Delta X$, and the positional error is due to the reading and reputability of the micrometer reading. Therefore, the $\lambda$ error is given by
+\begin{equation}
+\sigma_{\lambda} = \frac{2 \sigma_{\Delta X}}{\Delta m}
+\end{equation}
+which results in the error $\sigma_{\lambda} = \pm 0.7 \, \text{nm}$. The sources of uncertainty for the index of refraction mainly come from the reading on the hand pump gauge and the counting of fringes as they pass, however smaller factors such as an increased carbon dioxide content in the air or smudges on the optical devices also contribute to the error somewhat. These two errors may be analyzed by multiplying the absolute value of the derivative of equation~\ref{eq:refractionIndex} (with respect to $\left( \frac{\Delta p}{\Delta m} \right)^{-1}$) by the error of the fitted slope of the data points in Fig.~\ref{fig:pressure_plot}
+\begin{equation}
+\left|   \frac{-\lambda_0}{2d_{cell}} \left(  \frac{\Delta p}{\Delta m}  \right)^{-2}   \right| \cdot \sigma_{m}
+\end{equation}
+which results in an error of $\sigma_{n_{air}} = \pm 3.9 \cdot 10^{-6}$. The quality of the plot fit is further reinforced by the fact that the chi squared value is $\chi^2 = 1.374$, which is a very good confirmation of reliability.
+
+
+
+
+\section{Discussion}
+The experiment performed overall better than expected in terms of accuracy to the literature values. However, the final error bars on our measured wavelength and refraction index both seem very small when compared to the number of measurements made, hinting that we likely underestimated our error bars. While the manufacturing label for the laser states that $\lambda$ should be 650 nm, it is very plausible that assembly issues shifted this value slightly higher than intended and therefore into our realm of uncertainty. Other general disruptions to the experiment also likely affected the outcome more than what was accounted for, such as a low intensity of the laser, very sensitive shaking of the table, and the difference between lab partner measuring techniques. Future experiments could improve by taking more measurements and decreasing the underestimation error bars.
+
+
+\section{Conclusions}
+We used a Michelson interferometer to find the experimental values $\lambda = 655.9 \pm 0.7 \, \text{nm}$ for the wavelength of our infrared laser and $n_{air} = 1 + (2.969 \pm 0.039) \cdot 10^{-4}$ for the refractive index of the air in the lab room. We accept both of these values, as they are close to the manufacturing label wavelength and the literature value of the refraction index of air. 
+
+%++++++++++++++++++++++++++++++++++++++++
+
+% References section will be created automatically with inclusion of "thebibliography" environment as it shown below. See text starting with line \begin{thebibliography}{99}
+
+% There is a fancier and in long run more convenient way to do bibliography with automatic inclusion of references from the bibliography database file. See usage of "bibtex" if you are interested in it.
+% http://www.bibtex.org/ but for know we will go with hand formatted list.
+% Note: with this approach it is YOUR responsibility to put them in order of appearance.
+
+
+\begin{thebibliography}{99}
+%
+%
+\bibitem{lab_instructions}
+Experimental Atomic Physics. ``Optical Interferometry." \textit{PHYS 251}
+
+\bibitem{ligo}
+LIGO Laboratory. ``LIGO's Interferometers." \textit{LIGO Caltech}, \url{https://www.ligo.caltech.edu/page/ligos-ifo}. Accessed 15 Sep 2024.
+%
+%
+\end{thebibliography}
+
+\newpage
+\appendix
+\textbf{\Huge{Appendices}}
+
+\section{Derivation for Equation~\ref{eq:refractionIndex}}
+\label{app:derivation_eq2}
+
+First, we take the equation
+\begin{equation}
+\Delta n = \Delta m \frac{\lambda_0}{2 d_{cell}}    \tag{A.1}
+\end{equation}
+from reference~\cite{lab_instructions} which states that the relationship between $\Delta n$ and $\Delta p$ is linear, therefore a factor of $\Delta p$ may be inserted and $\Delta n$ may be represented by the difference of air index of refraction and that of a vacuum
+\begin{equation} 
+n_{air} - n_0 = \frac{\Delta m}{\Delta p} \frac{\lambda_0}{2 d_{cell}}    \tag{A.2}
+\end{equation}
+then the plotting variables $\Delta p$ and $\Delta m$ may be inversed to represent their experimental use and the value $n_0$ may be substituted for the value one
+\begin{equation}
+n_{air} = \frac{\lambda_0}{2d_{cell}} \left(  \frac{\Delta p}{\Delta m}  \right)^{-1} + 1    \tag{A.3}
+\end{equation}
+
+
+\newpage
+\section{Raw Data Tables}
+\label{app:raw_data}
+
+\-\vspace{-1cm}
+
+\begin{table}[h!]
+\begin{center}
+\caption{Change in Optical Path Length Needed to Shift 50 Fringes}
+\label{tbl:wavelength} % spaces are big no-no withing labels
+\begin{tabular}{|c|c|c|}
+\hline
+$X_1$ ($\mu$m)   &    $X_2$ ($\mu$m)  &   $\Delta X$ \\
+\hline
+$900 \pm 0.2$    &    $884.0 \pm 0.3$    &    $16.0 \pm 0.36$    \\
+$875 \pm 0.2$    &    $858.0 \pm 0.3$    &    $17.0 \pm 0.36$    \\
+$850 \pm 0.2$    &    $833.5 \pm 0.3$    &    $16.5 \pm 0.36$    \\
+$825 \pm 0.2$    &    $809.7 \pm 0.4$    &    $15.3 \pm 0.44$    \\
+$800 \pm 0.2$    &    $783.4 \pm 0.3$    &    $16.6 \pm 0.36$    \\
+$775 \pm 0.2$    &    $759.6 \pm 0.5$    &    $15.4 \pm 0.54$    \\
+$750 \pm 0.2$    &    $732.0 \pm 1.2$    &    $18.0 \pm 1.2$    \\
+$725 \pm 0.2$    &    $708.2 \pm 0.3$    &    $16.8 \pm 0.36$    \\
+$700 \pm 0.2$    &    $682.9 \pm 0.9$    &    $17.1 \pm 0.92$    \\
+$675 \pm 0.2$    &    $658.6 \pm 0.4$    &    $16.4 \pm 0.45$    \\
+\hline
+\multicolumn{3}{|c|}{$\langle \Delta X \rangle = 16.40 \pm 0.02 \, \mu\text{m}$} \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+\-\vspace{-1.5cm}
+
+\begin{table}[ht]
+\begin{center}
+\caption{Pressure Needed to Shift $\Delta m$ Fringes}
+\label{tbl:vacuum} % spaces are big no-no withing labels
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$\Delta m$ & $p_A$ (in. Hg) & $p_J$ (in. Hg) & $\langle p \rangle$ (in. Hg) \\
+\hline
+2     &    $2.5 \pm 0.3$      &    $2.9 \pm 0.2$     &     $2.78 \pm 0.17$    \\
+4     &    $5.3 \pm 0.3$      &    $5.6 \pm 0.3$     &     $5.85 \pm 0.21$    \\
+6     &    $8.2 \pm 0.3$      &    $8.4 \pm 0.5$     &     $8.25 \pm 0.26$    \\
+8     &    $11.4 \pm 0.3$     &    $11.4 \pm 0.4$    &     $11.40 \pm 0.24$   \\
+10    &    $14.0 \pm 0.3$     &    $12.9 \pm 0.6$    &     $13.78 \pm 0.27$   \\
+12    &    $16.5 \pm 0.3$     &    $17.5 \pm 1.5$    &     $16.54 \pm 0.29$   \\
+14    &    $20.0 \pm 0.6$     &    $20.2 \pm 0.4$    &     $20.14 \pm 0.33$   \\
+16    &    $23.0 \pm 0.4$     &    $23.5 \pm 0.5$    &     $23.20 \pm 0.31$   \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+
+
+\end{document}

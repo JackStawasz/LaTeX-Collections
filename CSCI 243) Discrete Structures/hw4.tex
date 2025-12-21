@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+
+\usepackage{exscale}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{latexsym}
+\usepackage{times,mathptm}
+\usepackage{epsfig}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{mathpazo}
+\usepackage{amssymb}
+
+\textwidth 6.5truein          
+\textheight 9.5truein
+\oddsidemargin 0.0in
+\topmargin -0.5in
+\thispagestyle{empty} 
+
+\parindent 0pt          
+\parskip 0pt
+
+\begin{document}
+
+\begin{large}
+\centerline {\bf CSCI 243 -- Section 3 MWF}
+\centerline {\bf Homework 4}
+\centerline {\bf Jack Stawasz}
+% \centerline{\bf My name}
+\vskip .7cm
+
+\bf Due: beginning of class, Wednesday, 2/21/24
+\end{large}
+\vskip 0.5cm
+
+\begin{enumerate}
+
+\item  Use a direct proof to show that the product of an even and an odd integer is even. \\ 
+\begin{enumerate}
+    \item Assume $n$ is even and $p$ is odd such that $n=2k$ and $p=2q+1$, where $p$ and $q$ could be any integer.
+    \item $np = (2k)(2q+1) = 4kq + 2k = 2(2kq+k)$
+    \item Let $s=2kq+k$ where $s$ is an integer
+    \item $np=2s$ \, $\therefore$ the product of an even and odd integer is even.
+\end{enumerate}
+\\
+
+\vskip 0.5cm
+\item Use a proof by contraposition to show that if 3n + 7 is even, then n is odd.
+\\
+\\ \hspace*{0.5cm} Contrapositive statement: if $n$ is not odd (even) then $3n+7$ is not even (odd)
+\vspace{0.1cm}
+\begin{enumerate}
+    \item Assume $n$ is even, therefore $n=2c$.
+    \item $3n+7 = 3(2c)+7 = 6c+6+1 = 2(3c+3)+1$
+    \item Let \, $s=3c+3$ where $s$ is an integer
+    \item $3n+7=2c+1$ \, $\therefore$ $3n+7$ is odd.
+\end{enumerate}
+\vspace{0.1cm}
+\hspace*{0.5cm} Since the contrapositive statement proves true, the original statement must also be true
+\\ \hspace*{0.5cm} $\therefore$ $n$ is odd when $3n+7$ is even.
+\\
+
+
+
+\vskip 0.5cm
+\item  Use a proof method to prove or disprove that no odd integers are cubes.  State your proof method and show your proof. \\
+\\ \underline{Counterexample Disproof:}
+\vspace{0.15cm}
+\\ The integer 27 is both odd and a perfect cube.
+\\ $27 = 3^3$ (perfect cube)
+\\ $27 = 2(13)+1$ (odd number)
+\\ Therefore the statement "no odd integers are cubes" is false by counterexample.
+\\
+
+
+
+\newpage
+\vskip 0.5cm
+\item  Based on a domain of all letters in the English alphabet, let \\ \\
+\hspace*{1cm}$A = \{s, c, i, e, n\}$ \\
+\hspace*{1cm}$B = \{a, e, i, o, u\}$ \\
+\hspace*{1cm}$C = \{c, o, m, p, u, t, e, r\}$ \\
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item  Draw a Venn diagram showing the sets above. 
+\\
+\\
+\vspace{10cm}
+\\
+\\
+\item What is $\overline{A} \cap (C - B)$? 
+\vspace{0.1cm}
+\\ $\overline{A} = \{a, b, d, f, g, h, j, k, l, m, o, p, q, r, t, u, v, w, x, y, z\}$
+\\ $(C - B) = \{c, m, p, t, r\}$
+\\ $\overline{A} \cap (C - B) = \bf\{m, p, t, r\}$
+\\
+\item What is $\mid \overline {A \cup B \cup C} \mid$? 
+\vspace{0.1cm}
+\\ $A \cup B \cup C = \{s, c, i, e, n, a, o, u, m, p, t, r\}$
+\\ $\overline {A \cup B \cup C} = \{b, d, f, g, h, j, k, l, q, v, w, x, y, z\}$
+\\ $\mid \overline {A \cup B \cup C} \mid = \bf14$
+\\
+\item What is $P(B - C)$?
+\vspace{0.1cm}
+\\ $B-C = \{a, i\}$
+\\ $P(B - C) = \bf \{ \emptyset, \{ a \}, \{ i \}, \{ a, i \} \}$
+\\
+\end{enumerate}
+
+
+
+
+\newpage
+\vskip 0.5cm
+\item  Based on the following sets, \\ \\
+\hspace*{1cm}$A = \{\emptyset \}$ \\
+\hspace*{1cm}$B = \{\emptyset, \{ \emptyset \} \}$ \\
+\hspace*{1cm}$C = \{\emptyset, a\}$ 
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item What is $B \times C$?
+\vspace{0.1cm}
+\\ $B \times C = \{ (\emptyset, \emptyset), (\emptyset, a), (\{\emptyset\}, \emptyset), (\{\emptyset\}, a) \}$
+\\
+\item What is $\mid A \times A \mid$? 
+\vspace{0.1cm}
+\\ $\mid A \times A \mid = |{(\emptyset, \emptyset)}| = 1$
+\\
+\item Is $A \in B$?  Is $A \subseteq B$? 
+\vspace{0.1cm}
+\\ $A \in B \rightarrow$ True, the set $A=\{\emptyset\}$ is within the set B
+\\ $A \subseteq B \rightarrow$ True, the element in A $(\emptyset)$ is within the set B
+\\
+\item What is $\mid A\mid + \mid B \mid + \mid C \mid$?
+\vspace{0.1cm}
+\\$\mid A\mid + \mid B \mid + \mid C \mid = 1+2+2 = 5$
+\\
+\item What is $P(C)$? 
+\vspace{0.1cm}
+\\ $P(C) = \{ \emptyset, \{\emptyset\}, \{a\}, \{\emptyset, a\} \}$
+\\
+\end{enumerate}
+
+
+\item   Let $A$, $B$, and $C$ be sets. Prove or disprove that $A - (B \cap C) = (A - B) \cup (A - C)$ using 
+a membership table. State whether your membership table proves or disproves the statement and why. \\
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|c|c|c|c|c||c|c|}
+\hline
+$A$ & $B$ & $C$& $(B \cap C)$ & $(A - B)$ & $(A - C)$ & $A - (B \cap C)$ & $(A - B) \cup (A - C)$ \\ \hline
+1 & 1 & 1 & 1 & 0 & 0 & 0 & 0 \\
+1 & 1 & 0 & 0 & 0 & 1 & 1 & 1 \\
+1 & 0 & 1 & 0 & 1 & 0 & 1 & 1 \\
+1 & 0 & 0 & 0 & 1 & 1 & 1 & 1 \\
+0 & 1 & 1 & 1 & 0 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\hline
+\end{tabular}
+\end{table}
+\vspace{0.1cm}
+\\ The two statements are equivalent because their membership table values are identical.
+
+\end{enumerate}
+
+\end{document}

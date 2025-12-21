@@ -1,0 +1,204 @@
+\documentclass[letterpaper,12pt]{article}
+\usepackage{tabularx} % extra features for tabular environment
+\usepackage{amsmath}  % improve math presentation
+\usepackage{graphicx} % takes care of graphic including machinery
+\usepackage[margin=2.2cm, top=1.8cm, letterpaper]{geometry} % this shaves off default margins which are too big
+\usepackage{cite}
+\usepackage[final]{hyperref} % adds hyper links inside the generated pdf file
+\hypersetup{
+	colorlinks=true,       % false: boxed links; true: colored links
+	linkcolor=blue,        % color of internal links
+	citecolor=blue,        % color of links to bibliography
+	filecolor=magenta,     % color of file links
+	urlcolor=blue         
+}
+\usepackage{subcaption} % for subfigures
+
+
+\begin{document}
+
+\title{Finding the Verdet Constant of Faraday Rotation}
+\author{Jack Stawasz, partner:  Alex Nguyen}
+\date{October 31, 2024}
+\maketitle
+
+
+\begin{abstract}
+In this experiment, we used a solenoid to shift the angle of a laser's polarization via Faraday Rotation. After calibrating the polarizer and optimizing its angle for maximum Faraday rotation, we measured the rotation for ten magnetic field strengths to find the Verdet constant of SF-57 glass to be $C_V = 15.2 \pm 0.3 \, \frac{\text{rad}}{\text{Tm}}$, which reasonably compares to the literature value $C_V = 23  \, \frac{\text{rad}}{\text{Tm}}$ from ref~\cite{literature_cv}. Our result is smaller than expected, but this is likely due to the laser wavelength being longer than expected. The uncertainty comes from the multimeter and oscilloscope display measurements.
+\end{abstract}
+
+
+\section{Introduction}
+The Faraday Effect was first discovered in 1845 by Michael Faraday. This phenomenon has been used to study galactic magnetic fields, magnetic helicity, and plasmas, as described by ref~\cite{plasma_faraday}. One explanation for this shift is in how left and right circular polarizations are slowed at different rates, causing their superposition to be shifted in the process. The Verdet constant determines the "reactiveness" a material has towards this effect, and it is tightly related to a material's refractive index and molecular structure. For our experiment, we seek to find the Verdet constant of SF-57 glass to be able to account for how a magnetic field will alter the properties of light passing through this material.
+
+\section{Theory overview}
+
+The electric field axis of light, or light polarization, may get blocked by a polarizer and therefore absorb a percentage of the light's overall intensity according to ref~\cite{lab_instructions}
+
+\begin{equation} \label{eq:polarize}
+I = I_0 \cos^2(\theta)
+\end{equation}
+where $I_0$ and $I$ are the input and output light intensities respectively (both proportional to voltage $V$) and $\theta$ is the polarizer angle with respect to the light's polarization axis. This equation is essential to calibrate the polarizer. Faraday rotation is when this polarization is rotated after passing through a magnetic field in a material, where the rotation angle is given by
+
+\begin{equation} \label{eq:faraday}
+\phi = C_V B_0\sin(2\pi ft) L
+\end{equation}
+where $\phi$ is the angle of polarization shift, $C_V$ is the Verdet constant, $B_0$ is the amplitude magnitude of the magnetic field, $f$ is the frequency of the magnetic field oscillation, $t$ is time, and $L$ is the length of the glass rod. The magnetic field oscillates to be able to compare the rotated polarized output and the normal output. The following two equations are given by ref~\cite{lab_instructions} to make conversions from experimental values to $\phi$ and $B$ from Eq.~\ref{eq:faraday}. The angle $\phi$ is calculated with
+
+\begin{equation} \label{eq:V_to_phi}
+\phi = \left( \frac{dV}{d\theta} \right)^{-1} \frac{\Delta V}{2}
+\end{equation}
+where $\frac{dV}{d\theta}$ is the change in voltage per angle shift obtained from calibration and $\Delta V$ is the peak to peak voltage of the sine wave. Calculating $B_0$ is performed with the equation
+
+\begin{equation} \label{eq:I_to_B}
+B_0 = 11.1 \frac{\text{mT}}{\text{A}} \cdot \sqrt{2} I_{coil}
+\end{equation}
+where $I_{coil}$ is the current through the solenoid.
+
+
+
+\section{Experimental setup and procedures}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.65\linewidth]{Experimental Atomic Physics/3) Faraday Rotation/Faraday Rotation Diagram.pdf}
+    \caption{The laser gets its DC power from the back of the amplifier. The function generator triggers the scope and oscillates the magnetic field strength of the solenoid through the amplifier, with the DMM measuring the AC current. The photodetector connects its output to the scope to be analyzed.}
+    \label{fig:fd_diagram}
+\end{figure}
+
+The laser is first oriented into the photodetector that is set to $1 \, \text{k}\Omega$ resistance. The polarization angle $\theta$ is calibrated by measuring photodiode output as a function of $\theta$. The function generator is set to provide $f=200 \, \text{Hz}$ with an amplitude of 1V into the amplifier to control the current passing through the solenoid. Since the amplifier has a max power output, its output is briefly connected to the scope to determine the maximum useful current to be 0.56A.
+
+To measure Faraday rotation, the apparatus is wired with connections as shown in Fig.~\ref{fig:fd_diagram}. The polarizer is set to 96.5 degrees for optimal change in $\phi$, as determined by $\theta$ calibration. The scope is set to AC coupling to cancel out the large DC signal of the laser without experiencing Faraday rotation. Noise is reduced by averaging the scope's sine wave a total of 128 times. Finally, photodetector amplitude measurements are made for ten current values between the smallest and largest useful currents.
+
+
+\section{Experimental data and the data analysis}
+
+The calibration of $\theta$ fits nicely with Eq.~\ref{eq:polarize} with a reduced chi squared of $\chi^2 = 1.03$. The residuals resemble shot noise with a majority of points containing the fit within their error bar, which also supports the quality of our calibration.
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[h!]{0.49\textwidth}
+        \includegraphics[width=\linewidth]{Experimental Atomic Physics/3) Faraday Rotation/Theta_Calibration.pdf}
+        \caption{Theta Calibration}
+        \label{fig:exp1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.45\textwidth}
+        \includegraphics[width=\linewidth]{Experimental Atomic Physics/3) Faraday Rotation/Theta_Calibration_Residuals.pdf}
+        \caption{Normalized Residuals}
+        \label{fig:exp2}
+    \end{subfigure}
+    %
+    \caption{Plot~\ref{fig:exp1} shows the measured photodiode output $\Delta V$ for several polarizer angles. Plot~\ref{fig:exp2} presents the experimental residuals normalized by each point's respective error bar.}
+    \label{fig:part1_data}
+\end{figure}
+
+The varying $B$ values led to a linear resulting $\phi$, as given by Eq.~\ref{eq:faraday} and shown by Fig.~\ref{fig:exp3} with a reduced chi squared of $\chi^2 = 0.115$. However, the residuals in Fig.~\ref{fig:exp4} resemble far too regular of a pattern to be statistical. We attribute this to the anti-aliasing of the scope's sine wave noise aligning with our increments of magnetic field.
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[h!]{0.49\textwidth}
+        \includegraphics[width=\linewidth]{Experimental Atomic Physics/3) Faraday Rotation/PhiVsB.pdf}
+        \caption{Faraday rotation based on solenoid $B$ field.}
+        \label{fig:exp3}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.45\textwidth}
+        \includegraphics[width=\linewidth]{Experimental Atomic Physics/3) Faraday Rotation/PhiVsB_Residuals.pdf}
+        \caption{Normalized Residuals}
+        \label{fig:exp4}
+    \end{subfigure}
+    %
+    \caption{Plot~\ref{fig:exp3} shows Faraday rotation for ten magnetic field strengths. Plot~\ref{fig:exp4} presents the experimental residuals normalized by each point's respective error bar.}
+    \label{fig:part1_data}
+\end{figure}
+
+
+
+
+
+\subsection{Error analysis}
+
+The error for the magnetic field is simple, as it is just the DMM's smallest reading for current, $\Delta I = \pm 0.001 \, \text{A}$, times the conversion factor Eq.~\ref{eq:I_to_B}, which yields $\Delta B = \pm 0.016 \, \text{mT}$. This error is small as expected. The error for $\phi$ is calculated with
+
+\begin{equation} \label{eq:phi_error}
+\Delta \phi = \phi \sqrt{\left(  \frac{\Delta \left(  \frac{dV}{d\theta}  \right)}{\frac{dV}{d\theta}}  \right)^2 + \left(  \frac{\Delta V}{V}  \right)^2}
+\end{equation}
+which is expanded in Appendix~\ref{app:derivation_eq5}. When calculated, the error for the $\Delta V_0$ term becomes the dominant error contributor for our experiment. The $\Delta \theta$ term is three to four orders of magnitude smaller than that of the other terms, indicating that any unaccounted systematic error is likely not due to the polarizer.
+
+
+\section{Discussion}
+
+Our $\theta$ calibration measurements were made soundly and suffice in their precision and accuracy. One the other hand, the voltage amplitude measured from the scope has residuals that are statistically irregular, but this is likely due to the nature of the scope's averaging and how it limits error analysis by compressing the signal noise into a single pixel. Finally, our measurements for the Verdet constant seem to be smaller than the literature value by roughly 33\% (when compared to the Verdet constant from ref~\cite{literature_cv}). We attribute this to potential manufacturing issues in the laser making the wavelength longer than intended, since the Verdet constant depends on the laser's wavelength squared.
+
+
+\section{Conclusions}
+
+The experimental Verdet constant we obtained is $C_V = 15.2 \pm 0.3  \, \frac{\text{rad}}{\text{Tm}}$. This value is smaller than expected, but still within reason for our apparatus. Therefore, we accept our measurements, as they are within the realm of possibility for our experiment. Additional analyses for this experiment should find the laser wavelength beforehand and investigate the scope measurements to idealize residuals.
+
+
+
+\begin{thebibliography}{99}
+%
+%
+\bibitem{lab_instructions}
+Experimental Atomic Physics. ``Faraday Rotation" \textit{PHYS 251}
+
+\bibitem{plasma_faraday}
+K. Ferrière, J. L. West, T. R. Jaffe. ``The correct sense of Faraday rotation" (NASA),
+\\ available at \href{https://ntrs.nasa.gov/api/citations/20210017223/downloads/The%20correct%20sense%20of%20Faraday%20rotation.pdf}{https://ntrs.nasa.gov/api/citations/20210017223/downloads/The\%20correct \\ \%20sense\%20of\%20Faraday\%20rotation.pdf}
+
+\bibitem{literature_cv}
+Teach Spin. ``Faraday Rotation" (TeachSpin, Inc.), available at \href{https://www.teachspin.com/faraday-rotation}{https://www.teachspin.com/faraday-rotation}
+%
+%
+\end{thebibliography}
+
+\newpage
+\appendix
+\textbf{\Huge{Appendices}}
+
+\section{Derivation for Error Propogation in Eq.~\ref{eq:phi_error}}
+\label{app:derivation_eq5}
+
+The error formula for Eq.~\ref{eq:V_to_phi} is given by
+
+\begin{equation}
+\Delta \phi = \phi \sqrt{\left(  \frac{\Delta F}{F}  \right)^2 + \left(  \frac{\Delta V}{V}  \right)^2}
+\end{equation}
+where $V$ is the voltage amplitude and $F = \frac{dV}{d\theta}$ is the derivative of the theta calibration obtained from Eq.~\ref{eq:polarize} which is given by
+
+\begin{equation}
+F = -2 V_0 \omega \cos(\omega\theta + \delta)\sin(\omega\theta + \delta)
+\end{equation}
+where $V_0$ is directly proportional to the light intensity $I_0$, $\omega$ is the oscillation frequency (which is very close to one), and $\delta$ is the shift from the laser's polarization to our polarizer's zero angle. The error for this equation is given by the formulas
+
+\begin{equation}
+\Delta F = \sqrt{\left(  \frac{dF}{d\theta} \Delta \theta  \right)^2
++ \left(  \frac{dF}{dV_0} \Delta V_0  \right)^2
++ \left(  \frac{dF}{d\omega} \Delta \omega  \right)^2
++ \left(  \frac{dF}{d\delta} \Delta \delta  \right)^2}
+\end{equation}
+%
+%
+\begin{equation}
+\frac{dF}{d\theta} = -2V_0 \omega^2 (  \cos^2(\omega\theta + \delta) - \sin^2(\omega\theta + \delta)   )
+\end{equation}
+
+\begin{equation}
+\frac{dF}{dV_0} = -2\omega\cos(\omega\theta + \delta)\sin(\omega\theta + \delta)
+\end{equation}
+
+\begin{equation}
+\frac{dF}{d\omega} = -2V_0 \cos(\omega\theta + \delta)\sin(\omega\theta + \delta) - 2V_0 \omega\theta(  \cos^2(\omega\theta + \delta) - \sin^2(\omega\theta + \delta)   )
+\end{equation}
+
+\begin{equation}
+\frac{dF}{d\delta} = -2V_0 \omega(  \cos^2(\omega\theta + \delta) - \sin^2(\omega\theta + \delta)   )
+\end{equation}
+
+
+
+
+
+\end{document}

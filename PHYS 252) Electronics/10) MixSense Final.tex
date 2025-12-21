@@ -1,0 +1,279 @@
+\documentclass[letterpaper,12pt]{article}
+\usepackage{tabularx} % extra features for tabular environment
+\usepackage{amsmath}  % improve math presentation
+\usepackage{graphicx} % takes care of graphic including machinery
+\usepackage[hmargin=1.5cm, top=1.5cm, bottom=1.5cm, letterpaper]{geometry} % reduces default margins
+\usepackage{makecell} % For multiline cells
+
+% My packages
+\usepackage{labreport}
+\usepackage{mypackage}
+\usepackage{units}
+
+\titleformat{\section}[block]{\bfseries\large}{\thesection)\,\,}{0em}{\uline}
+\titleformat{\subsection}[block]{\bfseries\normalsize}{\thesubsection)\,\,}{0em}{\uline}
+
+% Reduce abstract label spacing
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\abstract}{\quotation}{\vspace{-0.5cm}\quotation}{}{}
+\makeatother
+
+
+% 1) Abstract/Summary
+% 2) Intro/Objectives
+% 3) Schematic/Simulation
+% 4) Data Results
+% 5) Data Analysis
+% 6) Discussion
+% 7) Conclusion
+
+
+\begin{document}
+
+% Note that title must be different from assigned title
+\title{Electronics Lab Final: Constructing a Sensory Audio Mixer \-\vspace{-0.6cm}}
+\author{Jack Stawasz, Section 02 (Thursday), May 13th, 2025}
+\date{}
+\maketitle
+
+
+
+\-\vspace{-1.5cm}
+\begin{abstract}
+The objective of the MixSense project is to build an audio mixer capable of volume adjustment, LED input indication, and tone control. The audio mixer circuit is built using summing amplifier op-amps, transistors for binary logic, and both high and low pass filters. The volume and tone gains both achieved roughly $12 \pm 0.02\dB$ amplification while volume attenuation only reached $-7.96 \pm 0.05\dB$. This project could benefit from more equipment and further iterative review for workspace organization and complexity reduction.
+\end{abstract}
+
+
+% Intro/Objectives
+\-\vspace{-1.35cm}
+\section{Intro/Objectives} \-\vspace{-0.8cm}
+
+The primary goal of the audio mixer is to process the left and right channels (i.e. stereo input) from two audio sources allowing independent control of treble frequencies (7-$15\khertz$), bass frequencies (80-$150\hertz$), and overall volume for each source. The stereo aspect must be preserved to ensure that spatial audio features are not discarded. LED indicators must signal the presence of each audio channel. The mixer circuit must not distort the input signal so that the clarity of the source audio is preserved. This means preventing clipping, inter-modulation, harmonics, and other distortion phenomena. In short, the audio mixer must deliver undistorted mixing of stereo audio with both volume and tone controls and LED input-presence indication.
+
+
+
+\-\vspace{-0.85cm}
+\section{Schematic/Simulation} \-\vspace{-0.75cm}
+
+The stereo audio must pass through three stages to accomplish the tasks outlined above. First, volume is controlled with a buffer as shown in the top left of \Fig{schematics} where the feedback resistor is a potentiometer capable of adjusting volume according to the following equations: \-\vspace{-0.3cm}
+\begin{figure}[h!]
+\centering
+%
+\phantom{} \hfill
+%
+\begin{minipage}[h!]{0.4\linewidth}
+\begin{equation} \label{eq:gain}
+A_{v} = \frac{V_{out}}{V_{in}} = -\frac{R_{pot}}{R_{in}}
+\end{equation}
+\end{minipage}
+%
+\hfill
+%
+\begin{minipage}[h!]{0.4\linewidth}
+\begin{equation} \label{eq:gain_dB}
+A_{v(\text{dB})} = 20\log_{10}(A_v)
+\end{equation}
+\end{minipage}
+%
+\hfill \phantom{}
+%
+\label{fig:waves}
+\end{figure} \-\vspace{-0.3cm}
+
+\phantom{} \-\hspace{-0.9cm} where $R_{pot}$ and $R_{in}$ are the pot and input resistances and $A_v$ and $A_{v(\text{dB})}$ are the linear and decibel gains. 
+
+
+
+\-\vspace{-0.5cm}
+\begin{figure}[h!]
+\centering
+\begin{minipage}[h!]{0.38\linewidth}
+    \begin{minipage}[h!]{1.01\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Electronics/Final--MixSense/Report Pictures/M-Volume.png}
+        \label{fig:volume}
+    \end{minipage}
+    %
+    \-\vskip -0.5cm
+    %
+    \begin{minipage}[h!]{0.99\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Electronics/Final--MixSense/Report Pictures/M-LEDs.png}
+        \label{fig:led}
+    \end{minipage}
+\end{minipage}
+%
+\-\hspace{-0.2cm}
+%
+\begin{minipage}[h!]{0.60\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Final--MixSense/Report Pictures/M-Tone.png}
+    \label{fig:tone}
+\end{minipage}
+%
+%
+\-\vspace{-0.7cm}
+\caption{Audio mixer Multisim schematics. All op-amp rail voltages are $V_{CC}=+12\volt$ and $V_{CE}=0\volt$ with reference $V_+ = \frac{1}{2}V_{CC} = 6\volt$ sourced from a voltage divider.}
+\label{fig:schematics}
+\end{figure}
+
+\newpage
+Because both stereo inputs require independent volume control while preserving left/right separation, there must be four buffer amplification volume controls: input 1 left, input 1 right, input 2 left, and input 2 right. Large AC coupling capacitors ensure that the DC offset from the op-amp is removed. Next, the signal passes through the LED stage shown in the lower left of \Fig{schematics} where left and right inputs are combined for each input via a comparator directed into a half-wave rectifier. Therefore, when any signal is present on either left/right channel, the appropriate colored LED will turn on at full brightness. Finally, tone is controlled as shown in the right side of \Fig{schematics} by mixing the lefts and rights of the two stereo inputs, splitting the signal into treble, bass, and mid-tone bandwidth filters, and finally recombined into the output audio~\cite{bandwidth_filter}. The filters are set up such that passband frequencies are sent to the summing op-amp's inverting lead while non-passband frequencies are sent through the mid-tone control (containing all frequencies under unity gain). Resistors on either side of the bandwidth filters control the minimum gain by providing a fixed impedance.
+
+
+
+
+
+
+
+\-\vspace{-0.95cm}
+\section{Data Results} \-\vspace{-0.75cm}
+
+The mixed audio demonstration for this project is linked in~\cite{my_video}. The measured minimum and maximum gains from both volume and tone control are summarized in \Tab{numbers}, and the simulated tone-control magnitude plot is shown by \Fig{magnitude_plot}. The LED indicators successfully lit up in the presence of audio input; however, they flickered with changes in input amplitude and did not consistently turn off when input was removed.
+
+\-\vspace{-0.75cm}
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Control Type & Minimum Gain $A_{v(\text{dB})}$ & Maximum Gain $A_{v(\text{dB})}$ & Resonant Frequency $f_r$ \\
+\hline
+Volume & $-7.96 \pm 0.05 \dB$ & $12.04 \pm 0.02 \dB$ & n/a \\
+Treble & $0 \pm 0.03 \dB$ & $12.21 \pm 0.02 \dB$ & $10.8 \pm 0.5 \khertz$ \\
+Bass & $0 \pm 0.03 \dB$ & $12.08 \pm 0.02 \dB$ & $104.2 \pm 0.5 \hertz$ \\
+\hline
+\end{tabular}
+\-\vspace{-0.25cm}
+\caption{Gain control ranges are calculated with \Eq{gain_dB} using measurements from scope images such as \Fig{volume_plot} and error from \Eq{gain_dB_error}. Resonant frequencies are obtained from peaks in \Fig{magnitude_plot}.}
+\label{tab:numbers}
+\end{table}
+
+
+
+\-\vspace{-1.23cm}
+\begin{figure}[h!]
+\centering
+\begin{minipage}[h!]{0.486\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Final--MixSense/Report Pictures/DoctorSoft.PNG}
+    \label{fig:led}
+\end{minipage}
+%
+\-\hspace{-0.5cm}
+%
+\begin{minipage}[h!]{0.488\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Final--MixSense/Report Pictures/DoctorLoud.PNG}
+    \label{fig:led}
+\end{minipage}
+%
+%
+\-\vspace{-0.75cm}
+\caption{Volume control for attenuated (left) and amplified (right) input with an amplitude of $V_p = 1\volt$.}
+\label{fig:volume_plot}
+\end{figure}
+
+
+
+
+\-\vspace{-1.17cm}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Final--MixSense/Report Pictures/DoctorBode.png}
+    \-\vspace{-0.75cm}
+    \caption{Simulated logarithmic magnitude AC sweep plots for two tone settings: loud treble with quiet bass (pink) and quiet treble with loud bass (blue).}
+    \label{fig:magnitude_plot}
+\end{figure}
+
+
+
+
+\section{Data Analysis} \-\vspace{-0.75cm}
+
+The volume amplification worked well, and although the attenuation fell short of the full $-12\dB$ target gain there was still noticeable dampening. The green and blue LEDs (for inputs one and two respectively) likely remained lit due to the sensitivity of their comparators. Any small residual current would be amplified to the comparator rail voltage, fully powering the LED from noise alone. The tone control stage properly isolates the amplification of treble and bass frequencies while maintaining unity gain for mid-tone frequencies. However, the treble control lacks a high-pass filter, and while music rarely exceeds frequencies beyond $20 \khertz$ this oversight allows high frequency noise to be amplified along with the treble frequencies.
+
+\-\vspace{-0.85cm}
+\subsection{Error Analysis} \-\vspace{-0.75cm}
+
+The errors on linear gain $\Delta A_{v}$ and logarithmic gain $\Delta A_{v(\text{dB})}$ for both the volume and tone controls are calculated as follows: \-\vspace{-0.32cm}
+\begin{figure}[h!]
+\centering
+%
+\begin{minipage}[h!]{0.49\linewidth}
+\begin{equation} \label{eq:gain_error}
+\Delta A_{v} = -A_v \sqrt{\left( \frac{\Delta R_{pot}}{R_{pot}} \right)^2 + \left( \frac{\Delta R_{in}}{R_{in}} \right)^2}
+\end{equation}
+\end{minipage}
+%
+\hfill
+%
+\begin{minipage}[h!]{0.49\linewidth}
+\begin{equation} \label{eq:gain_dB_error}
+\Delta A_{v(\text{dB})} = \left| \frac{1}{A_v \ln(10)} \right| \cdot \Delta A_v
+\end{equation}
+\end{minipage}
+%
+\label{fig:waves}
+\end{figure} \-\vspace{-0.55cm}
+
+The LED error on consistent brightness comes from extended negative cycles causing pulse-width modulation where changes in flicker frequency is instead perceived as changes in brightness~\cite{pwm}.
+
+
+\-\vspace{-0.85cm}
+\section{Discussion} \-\vspace{-0.8cm}
+
+The largest challenges facing this project are the complexity and organization that it demands. There are several improvements to be made for future stereo mixing applications. Using larger breadboard or PCB workspaces would provide more organization and less misplaced connections. Stereo potentiometers could simplify volume control by reducing the pot count from two to one per input, increasing simplicity. Implementing logarithmic potentiometers--or digitally controlled resistance--would better match human perception of changes in volume. Adding MOSFET transistors for binary switch logic would decrease sensitivity for LED indicators. Introducing a bandwidth filter for mid-tones would allow negative gain in tone control for treble and bass frequencies. Finally, a high-pass filter could be inserted for treble frequencies to prevent amplifying the extremely high frequencies that may come from static or noise.
+
+
+
+
+\-\vspace{-0.85cm}
+\section{Conclusion} \-\vspace{-0.8cm}
+
+The MixSense project outlines several fundamental audio control components and is beneficial for understanding both circuit scalability and the integration of analog signal processing techniques in modular system design. The volume control worked exceptionally with only slight deviation from its target amplification. The LEDs had some quirks but were always indicated present audio correctly. The tone control properly isolated treble and bass frequencies, although the gain distinction could be made more clear. Overall, while some functional features presented behavioral bugs, the audio mixing circuit successfully combined spatial audio with interactive control over volume, LED indication, and tonal frequencies. Though the project may not deliver concert hall quality, it offers invaluable lessons for garage bands and DJs to augment and customize their sound through electronics.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\-\vspace{-0.9cm}
+\begin{thebibliography}{99}
+%
+%
+\bibitem{bandwidth_filter}
+Electronics Tutorials Team. ``Active Band Pass Filter." AspenCore Inc, available at \url{https://www.electronics-tutorials.ws/filter/filter_7.html}. Accessed April 25, 2025.
+
+\-\vspace{-0.9cm}
+\bibitem{my_video}
+Stawasz, Jack. ``MixSense Project by Jack Stawasz." W\&M Physics, available at \url{https://www.youtube.com/watch?v=Cur8Sdw-NbU}. Published May 11th, 2025.
+
+\-\vspace{-0.9cm}
+\bibitem{pwm}
+Yin M, Ghovanloo M. ``Using pulse width modulation for wireless transmission of neural signals in multichannel neural recording systems." IEEE Trans Neural Syst Rehabil Eng, available at \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC3579626/}. Accessed May 12, 2025.
+%
+%
+\end{thebibliography}
+
+
+
+
+
+
+\end{document}

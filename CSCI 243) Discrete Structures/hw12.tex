@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+
+\usepackage{exscale}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{latexsym}
+\usepackage{times,mathptm}
+\usepackage{epsfig}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{mathpazo}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{wrapfig}
+\usepackage{tablists}
+
+\graphicspath{ {.} }
+
+\newcommand{\step}{$\quad \rightarrow \quad$} % My own custom rightarrow
+\newcommand{\tab}{\-\hspace{0.5cm}}
+
+\textwidth 6.5truein          
+\textheight 9.5truein
+\oddsidemargin 0.0in
+\topmargin -0.5in
+\thispagestyle{empty} 
+
+\parindent 0pt          
+\parskip 0pt
+
+\begin{document}
+
+\begin{large}
+\centerline {\bf Computer Science 243}
+\centerline {\bf Spring 2024}
+\centerline {\bf Homework 12}
+% \centerline{\bf My name}
+\vskip .7cm
+
+\bf Due: beginning of class, Monday, 4/29/24
+\end{large}
+\vskip 0.5cm
+Answer the following questions and show your work.  Your final submission must be completely your own work.
+
+\begin{enumerate}
+
+\vskip 0.5cm
+\item {[4 points]}  For the graphs below, find the degree or in-degree/out-degree of each vertex.
+
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+
+Format: Figure \step vertex1: in-degree/out-degree, vertex2...
+\item Figure a. \step a: 5/5, b: 6/6, c: 5/5, d: 5/5, e: 3/3
+\item Figure b. \step a: 2/2, b: 3/4, c: 2/1, d: 1/1
+
+\end{enumerate}
+
+
+\vskip 0.5cm
+\item {[4 points]}  State whether each graph is bipartite.  If so, list the elements in each vertex set.
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+
+\item Figure a. \step Bipartite: True, $V_1 = \{  a,b,d,e  \}$, $V_2 = \{ c,f   \}$
+\item Figure b. \step Bipartite: False
+
+\end{enumerate}
+
+
+\vskip 0.5cm
+\item {[2 points]} Represent the following graph with 
+\begin{enumerate}[label=\alph*.]
+\item an adjacency list (in alphabetical order of the vertices and the list for each vertex)
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|}
+\hline
+Initial Vertex & Terminal Vertex \\
+\hline
+$a$ & $b,d$\\
+$b$ & $a,c,d,e$\\
+$c$ & $b,c$\\
+$d$ & $a,e$\\
+$e$ & $c,e$\\
+\hline
+\end{tabular}
+\end{table}
+\item an adjacency matrix \hspace{1.163cm}
+$\begin{bmatrix*}[r]
+0 & 1 & 0 & 1 & 0 \\
+1 & 0 & 1 & 0 & 0 \\
+0 & 1 & 1 & 0 & 1 \\
+1 & 1 & 0 & 0 & 0 \\
+0 & 1 & 0 & 1 & 1 \\
+\end{bmatrix*}$
+\vspace{0.2cm}
+\\ \textbf{Note:} col/row direction not specified in slides, assume arrows go from col\# to row\#
+\end{enumerate}
+
+
+
+%\vskip 0.5cm
+%\item {[2 points]} Draw a directed graph for the given adjacency matrix using labels $a, b, c, d$. \\
+%
+%\makebox[\linewidth][c]{%
+%$\begin{bmatrix*}[r]
+%1 & 1 & 1 & 0 \\
+%0 & 0 & 1 & 0\\
+%1 & 0 & 1 & 0 \\
+%1 & 1 & 1 & 0 \\
+%\end{bmatrix*}$ \\ }
+
+
+\vskip 0.5cm
+\item {[3 points]}  Determine whether the following two graphs are isomorphic.  If so, 
+provide a mapping from one vertex set to the other.  If not, state why not.
+\\
+\\ Isomorphic: True. Mapping: \quad $f(u_1)=v_1$, $f(u_2)=v_5$, $f(u_3)=v_2$, $f(u_4)=v_3$, $f(u_5)=v_4$
+
+
+\vskip 0.5cm
+\item {[2 points]}  Determine whether each of the following graphs is strongly connected, and if not, whether it is weakly connected.
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item Figure a. \step Strong: False, Weak: True
+\item Figure b. \step Strong: True, Weak: True
+\end{enumerate}
+
+
+
+
+
+
+
+\newpage
+\item {[2 points]}  Find the strongly connected components in the graph below.
+\\
+\\ Strongly Connected Components: $\{ a,b,c,d,f,g,h,i \}$
+
+
+
+
+
+
+
+
+
+\vskip 0.5cm
+\item {[4 points]}  For each graph below, construct an Euler circuit if it exists.  If not, construct an Euler path if it exists.
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item Figure a. \step Circuit: n/a, deg($c$) \& deg($f$) are odd. Path: $f,a,b,c,e,a,d,e,f,b,d,c$
+\item Figure b. \step Circuit: n/a, deg($b$) \& deg($c$) are odd. Path: $b,c,d,a,b,i,a,h,i,g,d,f,e,d,i,c$
+\end{enumerate}
+
+
+
+
+
+
+
+
+\vskip 0.5cm
+\item {[3 points]}  Transform the following diagram into a graph and determine if someone can cross all of the bridges shown in this map exactly once and return to the starting point. Label your graph and show a path, if possible, or explain 
+why it cannot be done.
+\\
+\\ \-\hspace{1cm} Path: 1, 2, 4, 2, 3, 4, 1  \qquad \qquad Graph drawn below
+\vspace{3cm}
+\\
+
+
+\vskip 0.5cm
+\item {[2 points]}  Determine whether the graph below has a Hamilton circuit. If it does, find such a circuit. If it does not, determine if it has a Hamilton path and find such a path.
+\\
+\\ Circuit: n/a, deg($f$)=1 so it cannot be passed or returned to. Path: $d,a,b,c,e,f$
+
+\vskip .5cm
+\item {[8 points]}  Answer the following questions for the tree shown below:
+
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+
+\item Which vertex is the root?   \step $a$
+\item Which vertices are internal?   \step $a,b,d,e,g,h,i,o$
+\item Which vertices are leaves?   \step $c,f,j,k,l,m,n,p,q,r,s$
+\item Which vertices are children of $b$?   \step $e,f,g$
+\item Which vertex is the parent of $h$?   \step $d$
+\item Which vertices are siblings of $o$?   \step $p$
+\item Which vertices are ancestors of $m$?   \step $g,b,a$
+\item Which vertices are descendants of $b$?   \step $e,f,g,j,k,l,m$
+\end{enumerate}
+
+\newpage
+
+
+\vskip .5cm
+\item {[6 points]}  For the tree in the previous problem, list the vertices in the order that they would be visited in a(n):
+
+\begin{enumerate}[label=\alph*.]
+
+\itemsep-0mm
+
+\item Pre-order traversal \step $a,b,e,j,k,f,g,l,m,c,d,h,n,i,o,q,r,s,p$
+\item In-order traversal \step $j,e,k,b,f,l,g,m,a,c,n,h,d,q,o,r,s,i,p$
+\item Post-order traversal \step $j,k,e,f,l,m,g,b,c,n,h,q,r,s,o,p,i,d,a$
+\end{enumerate}
+
+
+\vskip .5cm
+\item {[6 points]}  Consider the following infix expression: \\
+
+\centerline{$((x+2)$\textasciicircum$3)*(y-(3+x))-5$}
+
+\begin{enumerate}[label=\alph*.]
+
+\itemsep-0mm
+
+\item Draw a binary expression tree for the expression.
+\item Write this expression in prefix notation.  \step  $- * \wedge + x\ 2\ 3\ - y\ + 3\ x\ 5$
+\item Write this expression in postfix notation.  \step  $x\ 2\ + 3\ \wedge y\ 3\ x\ + - * 5\ -$
+\end{enumerate}
+
+
+\vskip .5cm
+\item {[2 points]}  Compute the value of each of the following: 
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+
+\item the prefix expression: $+ - + 4 * 2\  3\  8\  5$
+\\ Equation: $((4 + (2*3)) - 8) + 5 = \boxed{7}$
+\item the postfix expression: $5\  2\  1 - - 3\  1\  4\  + + *$
+\\ Equation: $(5 - (2-1)) * (3 + (1+4)) = \boxed{32}$
+\end{enumerate}
+
+
+\vskip 0.5cm
+\item {[2 points]}  Find a spanning tree for the graph below by removing edges in simple circuits:
+\\
+\\ \tab Removed edges: $\{  h,g  \}$, $\{  g,f  \}$, $\{  b,j  \}$, $\{  j,f  \}$, $\{  c,d  \}$, $\{  d,e  \}$, $\{  j,e  \}$
+\vspace{0.8cm}
+\\ Remaining Graph \hspace{8cm} Resulting Tree
+
+
+\end{enumerate}
+
+\end{document}

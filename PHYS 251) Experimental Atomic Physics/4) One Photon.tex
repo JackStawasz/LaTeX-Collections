@@ -1,0 +1,210 @@
+\documentclass[letterpaper,12pt]{article}
+\usepackage{tabularx} % extra features for tabular environment
+\usepackage{amsmath}  % improve math presentation
+\usepackage{graphicx} % takes care of graphic including machinery
+\usepackage[margin=2.2cm, top=1.8cm, letterpaper]{geometry} % this shaves off default margins which are too big
+\usepackage{cite}
+\usepackage[final]{hyperref} % adds hyper links inside the generated pdf file
+\hypersetup{
+	colorlinks=true,       % false: boxed links; true: colored links
+	linkcolor=blue,        % color of internal links
+	citecolor=blue,        % color of links to bibliography
+	filecolor=magenta,     % color of file links
+	urlcolor=blue         
+}
+\usepackage{subcaption} % for subfigures
+
+
+\begin{document}
+
+\title{Analyzing Single Photon Interference Patterns}
+\author{Jack Stawasz, partner:  Alex Nguyen}
+\date{\vspace{-0.3cm} November 14th, 2024}
+\maketitle
+
+\-\vspace{-1cm}
+\begin{abstract}
+In this experiment, we detected single-slit diffraction and double-slit interference patterns of light. By directing a laser through a double slit into a photodetector, we achieved a classical wave interference pattern. By directing a dim light through a double slit into a PMT, we discovered that single photons can cause self-interference, as predicted by quantum mechanics. Plot analysis reveals our error for dim light $\sqrt{N}$ is proper, but that the classical error propagated from standard deviation at peak powers is too small.
+\end{abstract}
+
+\-\vspace{-1.2cm}
+\section{Introduction}
+The double slit experiment, created by Thomas Young in 1801, demonstrates the wave nature of light~\cite{lab_instructions}. In quantum mechanics, a particle's probability to be found in a region of space is determined by a wave function, meaning that there will be ``fringes" where a photon is more likely to appear due to self-interference when the photon is allowed to take multiple paths. However, in the presence of a ``which-way" detector, the path of the photon is ``measured" and therefore its wave function collapses into one without self-interference~\cite{quantum_eraser}. Our experiment aims to compare constructive/destructive classical wave interference in experiment part 1 to the probabilistic interference of quantum particles in experiment part 2.
+
+
+
+
+\-\vspace{-0.8cm}
+\section{Theory overview}
+The width of the detector slit $a$ allows for light with different phases to reach the detector, leading to Fraunhofer diffraction in the detected intensity $I_{ss}(x)$ as given by ref~\cite{lab_instructions}:
+
+\begin{equation} \label{eq:ss}
+I_{ss}(x) = I_0 \left(   \frac{\sin\left( \frac{\pi a}{\lambda} \frac{x}{\ell} \right)}{\frac{\pi a}{\lambda} \frac{x}{\ell}}   \right)
+\end{equation}
+where $I_0$ is the input light intensity, $x$ is the detector slit position, $\lambda$ is the light wavelength, and $\ell$ is the distance between the slit blocker and the detector. When photons are allowed to pass through two slits, the two sources are allowed to interfere before reaching the detector slit (where Fraunhofer diffraction is still present), and thus demonstrate interference given by
+
+\begin{equation} \label{eq:ds}
+I_{ds} = I_{ss}(x)\cos^2\left( \frac{\pi d}{\lambda} \frac{x}{\ell} \right)
+\end{equation}
+where $d$ is the distance between slits. Theoretically, eq~\ref{eq:ss} and eq~\ref{eq:ds} should both apply even when the rate of photons passing through the apparatus is one at a time due to quantum interference.
+
+\newpage
+\section{Experimental setup and procedures}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Experimental Atomic Physics/4) One Photon/One Photon Diagram.pdf}
+    \caption{Light from the laser or bulb travels rightwards, interfering most when the slit blocker is placed in the middle of the double slit. The detector slit captures a small width of light along the x-axis. The scope ensures a significant signal is found from the bulb, the DMM measures laser light from the photodetector, and the pulse counter measures photon count from the PMT.}
+    \label{fig:diagram}
+\end{figure}
+
+For single slit diffraction, the slit-blocker is placed in front of only one slit of the double slit. For double slit interference, the slit-blocker is placed in the middle of the double slit. Single and double slit experiments are performed for both parts 1 and 2. Part 1 involves directing the laser through the apparatus as shown in Fig.~\ref{fig:diagram}. Part 2 requires the laser to be removed, the shutter to be open, the PMT high voltage to be on, and the bulb brightness to be set to max.
+
+
+\section{Experimental data and the data analysis}
+
+%%% LASER
+\begin{figure}
+    \centering
+% SS Plot
+    \begin{subfigure}[h!]{0.48\textwidth}
+        \includegraphics[width=\linewidth]{Experimental Atomic Physics/4) One Photon/Plot_Laser_SS.pdf}
+        \label{fig:laserSS}
+    \end{subfigure}
+    \hfill
+% DS Plot
+    \begin{subfigure}[h!]{0.48\textwidth}
+        \includegraphics[width=\linewidth]{Experimental Atomic Physics/4) One Photon/Plot_Laser_DS.pdf}
+        \label{fig:laserDS}
+    \end{subfigure}
+\-\vspace{-0.8cm}
+\caption{Part 1 fits for single-slit diffraction and double-slit classical interference.}
+\label{fig:laser}
+\end{figure}
+
+%%% GREEN BULB
+\begin{figure}
+    \centering
+% SS Plot
+    \begin{subfigure}[h!]{0.47\textwidth}
+        \includegraphics[width=\linewidth]{Experimental Atomic Physics/4) One Photon/Plot_Bulb_SS.pdf}
+        \label{fig:bulbSS}
+    \end{subfigure}
+    \hfill
+% DS Plot
+    \begin{subfigure}[h!]{0.47\textwidth}
+        \includegraphics[width=\linewidth]{Experimental Atomic Physics/4) One Photon/Plot_Bulb_DS.pdf}
+        \label{fig:bulbDS}
+    \end{subfigure}
+\-\vspace{-0.8cm}
+\caption{Part 2 fits for single-slit diffraction and double-slit quantum interference.}
+\label{fig:bulb}
+\end{figure}
+
+
+
+Expected wave behaviors appear in Fig.~\ref{fig:laser} and Fig.~\ref{fig:bulb}: there is Fraunhofer diffraction for single slit experiments (described by Eq.~\ref{eq:ss}) and interference for double slit experiments (described by Eq.~\ref{eq:ds}), even when only one photon passes through the apparatus at a time. In comparing the two experiments, there is a much worse signal-to-noise ratio in part 2 than part 1, since it is more difficult to fully eliminate background on that scale, and part 2 also has much more error. Analysis of part 1 plot residuals in Appendix~\ref{app:residuals} suggest unaccounted physics, since the plot fit expects more peaks in the background noise where none appear. Part 2 residuals in Appendix~\ref{app:residuals} demonstrate shot-noise with exemplary residual behavior.
+
+
+
+
+
+\-\vspace{-0.5cm}
+\subsection{Error analysis}
+
+The power error for experiment part 1 is found using error propagation in Fig.~\ref{fig:error_propagation}. The double slit error plot Fig~\ref{fig:errorDS} implies zero error for small power values, which is implausible, therefore we chose to force our line through zero to negate this effect. The photon number error for part two is $\sigma_N = \sqrt{N}$ since the counting of photons is a discrete event that follows a Poisson distribution~\cite{lab_instructions}. After fitting both experiments, we found that our part 2 data is statistically sound but that the error propagation for part 1 underestimates the uncertainty, likely because only relative maxima were sampled where there is the least change in power.
+
+\-\vspace{-0.73cm}
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[h!]{0.43\textwidth}
+        \includegraphics[width=\linewidth]{Experimental Atomic Physics/4) One Photon/Laser_SS_Error.pdf}
+        \-\vspace{-0.7cm}
+        \caption{Single Slit}
+        \label{fig:errorSS}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.43\textwidth}
+        \includegraphics[width=\linewidth]{Experimental Atomic Physics/4) One Photon/Laser_DS_Error.pdf}
+        \-\vspace{-0.7cm}
+        \caption{Double Slit}
+        \label{fig:errorDS}
+    \end{subfigure}
+    %
+    \-\vspace{-0.28cm}
+    \caption{Laser error propagation. Power data points at relative maxima are retaken twice, and their standard deviation is plotted against their average to determine the rate at which error increases with power.}
+    \label{fig:error_propagation}
+\end{figure}
+
+
+\section{Discussion}
+
+Despite our predicted fitting parameters being relatively inaccurate, the data we collected turned out far more regular than expected. Even in part 2, where the data is very noisy, the plot fit is excellent. With  better PMT voltage and pulse counter threshold settings, there may be a better way to reduce this noise. The biggest issue is that the part 1 error bars are too small due to error propagation only being performed at peak values of power. Nonetheless, the raw data itself turned out great.
+
+
+\section{Conclusions}
+
+Our classical setup, part 1, yields beautiful plot shapes. Part 1 could benefit from error propagation improvements such as retaking data from half-peak points as well as addressing the lack of small peaks in the background regions. Our quantum setup, part 2, was very noisy yet still provides good shape. Part 2 could benefit from less diffraction by reducing the detector slit width. Overall, our goals to demonstrate single-slit diffraction and double-slit interference for classical and quantum expectations have been achieved.
+
+
+
+\begin{thebibliography}{99}
+%
+%
+\bibitem{lab_instructions}
+Experimental Atomic Physics. ``Single and Double-Slit Interference,
+ One Photon at a Time." \textit{PHYS 251}
+
+\bibitem{quantum_eraser}
+ A. Bienfait. ``Quantum Erasure Using Entangled Surface Acoustic Phonons," (Pritzker School of Molecular Engineering, University of Chicago), available at \href{https://clelandlab.uchicago.edu/pdf/bienfait_eraser_PhysRevX_2020.pdf}{https://clelandlab.uchicago.edu/pdf/bienfait\_eraser\_PhysRevX\_2020.pdf}
+%
+%
+\end{thebibliography}
+
+
+\newpage
+\appendix
+\textbf{\Huge{Appendices}}
+
+\section{Plot Residuals for Parts 1 and 2}
+\label{app:residuals}
+
+% LASER
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[h!]{0.45\textwidth}
+        \includegraphics[width=\linewidth]{Experimental Atomic Physics/4) One Photon/Plot_Laser_SS_Residuals.pdf}
+        \caption{Single Slit}
+        \label{fig:laserSSresids}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.45\textwidth}
+        \includegraphics[width=\linewidth]{Experimental Atomic Physics/4) One Photon/Plot_Laser_DS_Residuals.pdf}
+        \caption{Double Slit}
+        \label{fig:laserDSresids}
+    \end{subfigure}
+    %
+    \caption{Part 1 plot residuals for single and double slit experiments. It is evident how the error bars are vastly underestimated. The edges of the plots indicate the fitting function is looking for peaks within the background when there are none. This is likely due to the unreliability of the data points in this region, as they are within background noise.}
+    \label{fig:part1_data}
+\end{figure}
+
+% GREEN BULB
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[h!]{0.45\textwidth}
+        \includegraphics[width=\linewidth]{Experimental Atomic Physics/4) One Photon/Plot_Bulb_SS_Residuals.pdf}
+        \caption{Single Slit}
+        \label{fig:bulbSSresids}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.45\textwidth}
+        \includegraphics[width=\linewidth]{Experimental Atomic Physics/4) One Photon/Plot_Bulb_DS_Residuals.pdf}
+        \caption{Double Slit}
+        \label{fig:bulbDSresids}
+    \end{subfigure}
+    %
+    \caption{Part 2 plot residuals for single and double slit experiments. The residuals resemble shot-noise with roughly 66\% appearing within one error bar, indicating that our systematic error is little to none.}
+    \label{fig:part1_data}
+\end{figure}
+
+\end{document}

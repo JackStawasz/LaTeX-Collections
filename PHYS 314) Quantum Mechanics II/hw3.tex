@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{siunitx} % Units in math mode \SI{number}{\units}
+%\usepackage{amsmath} % Math, this document uses its determinant notation for the cross product, and for piecewise functions
+\usepackage{ifthen} % For defining commands with different cases
+\usepackage{mathtools} % For \tiny
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 314 (Homework 3)}
+\vskip 0.6cm
+
+\section*{\underline{Problem 1}}
+$\alpha = \frac{e^2}{\hbar c}
+= \frac{(\eval)^2}{(\hbarval) (\cval)}
+= 8.114 \cdot 10^{-13}$
+\\ The formula is in cgs units, the $k_e = \frac{1}{4\pi\epsilon_0}$ factor is needed for SI units
+\\ $\alpha = \frac{e^2}{4\pi\epsilon_0 \hbar c}
+= \frac{(\eval)^2}{4 \pi (\enaughtval) (\hbarval) (\cval)}
+= 7.299 \cdot 10^{-3} = \frac{1}{137}$
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 2}}
+$\hat{H} \Ket{\psi_{\lambda}} = E_{\lambda} \Ket{\psi_{\lambda}}
+\step \Bra{\psi_{\lambda}} \hat{\textbf{H}} \Ket{\psi_{\lambda}} = E_{\lambda} \Inner{\psi_{\lambda}}{\psi_{\lambda}}
+\step \der{}{\lambda} (E_{\lambda}) = \der{}{\lambda} \left(   \Bra{\psi_{\lambda}} \hat{\textbf{H}} \Ket{\psi_{\lambda}}   \right)
+% Product Rule
+\\ \step \der{E}{\lambda} = \left( \der{}{\lambda} \Bra{\psi_{\lambda}} \right) \hat{\textbf{H}} \Ket{\psi_{\lambda}}
++ \Bra{\psi_{\lambda}} \der{\hat{\textbf{H}}}{\lambda} \Ket{\psi_{\lambda}}
++ \Bra{\psi_{\lambda}} \hat{\textbf{H}} \left( \der{}{\lambda} \Ket{\psi_{\lambda}} \right)
+%
+\\ \step \der{E}{\lambda} = \Bra{\psi_{\lambda}} \der{\hat{\textbf{H}}}{\lambda} \Ket{\psi_{\lambda}}
++ E_{\lambda} \der{}{\lambda} \Inner{\psi_{\lambda}}{\psi_{\lambda}}
++ E_{\lambda} \Bra{\psi_{\lambda}} \der{}{\lambda} \Ket{\psi_{\lambda}}
+%
+= \Bra{\psi_{\lambda}} \der{\hat{\textbf{H}}}{\lambda} \Ket{\psi_{\lambda}}
++ E_{\lambda} \der{}{\lambda} (1)
++ E_{\lambda} \der{}{\lambda} (1)
+%
+\\ \step \boxed{   \der{E}{\lambda} = \Bra{\psi_{\lambda}} \der{\hat{\textbf{H}}}{\lambda} \Ket{\psi_{\lambda}}   }$
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 3}}
+$\der{}{Z} \left(   \Bra{n,l,m} \hat{\textbf{H}}_r \Ket{n,l,m}   \right) = \Bra{n,l,m} \der{\hat{\textbf{H}}_r}{Z} \Ket{n,l,m}
+%
+\\ \step \der{}{Z} \left(   -\frac{\mu e^4 Z^2}{2\hbar^2 (N+l)^2} \Inner{n,l,m}{n,l,m}   \right)
+= \Bra{n,l,m} \der{}{Z}\left(   -\frac{\hbar^2}{2\mu}\secder{}{r} + \frac{\hbar^2}{2\mu} \frac{l(l+1)}{r^2} - \frac{Ze^2}{r}   \right) \Ket{n,l,m}
+\\ \step -\frac{\mu e^4 Z}{\hbar^2 (N+l)^2} = \Bra{n,l,m} \left(   -\frac{e^2}{r}   \right) \Ket{n,l,m}
+\step \boxed{   \Bra{n,l,m} \frac{1}{r} \Ket{n,l,m} = \frac{\mu e^2 Z}{\hbar^2 (N+l)^2}   }$
+
+
+
+
+
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 4}}
+$E = \sqrt{p^2c^2 + (mc^2)^2} = mc^2 + \frac{p^2}{2m} - \frac{p^4}{8 m^3 c^2} + ...
+\step \hat{H}_1 = -\frac{\hat{p}^4}{8 m_e^3 c^2}
+%
+\\ E_n^{(1)} = \Bra{\psi_n} \hat{H}_1 \Ket{\psi_n}
+= -\frac{1}{8 m_e^3 c^2}\Bra{\psi_n} \hat{p}^4 \Ket{\psi_n}
+= -\frac{1}{8 m_e^3 c^2}\Bra{\psi_n} \left(   i\sqrt{\frac{m\omega\hbar}{2}} (\hat{a} -\hat{a}^\dag)   \right)^4 \Ket{\psi_n}
+\\ \step -\frac{1}{8 m_e^3 c^2} \frac{m_e^2\omega^2\hbar^2}{4} \Bra{\psi_n} \left(   \hat{a}^2 -\hat{a}\hat{a}^\dag -\hat{a}^\dag\hat{a} +\hat{a}^{\dag \, 2}   \right)^2 \Ket{\psi_n}
+= -\frac{1}{8 m_e^3 c^2} \frac{m_e^2\omega^2\hbar^2}{4} \Bra{\psi_n} \left(   \hat{a}^2 - 2a^\dag\hat{a} - 1 +\hat{a}^{\dag \, 2}   \right)^2 \Ket{\psi_n}
+%
+\\ \step -\frac{\omega^2\hbar^2}{32 m_e c^2} \Bra{\psi_n} \Big(    
+\hat{a}^4 - 2\hat{a}^2\hat{a}^\dag\hat{a} - \hat{a}^2 + \hat{a}^2\hat{a}^{\dag \, 2}
+- 2\hat{a}^\dag\hat{a}^3 + 4\hat{a}^\dag\hat{a}\hat{a}^\dag\hat{a} + 2\hat{a}^\dag\hat{a} - 2\hat{a}^\dag\hat{a}\hat{a}^{\dag \, 2}
+\\ \-\hspace{4.5cm} -\hat{a}^2 + 2\hat{a}^\dag\hat{a} + 1 -\hat{a}^{\dag \, 2}
++ \hat{a}^{\dag \, 2}\hat{a}^2 - 2\hat{a}^{\dag \, 3}\hat{a} -\hat{a}^{\dag \, 2} +\hat{a}^{\dag \, 4}
+\Big) \Ket{\psi_n}
+%
+\\ \xrightarrow[\text{because bra/ket orthogonality}]{\text{Only }\hat{a}^n \cdot\hat{a}^{\dag \, n} \text{ terms remain}} -\frac{\omega^2\hbar^2}{32 m_e c^2} \Bra{\psi_n} \left(    
+\hat{a}^2\hat{a}^{\dag \, 2}
++ 4\hat{a}^\dag\hat{a}\hat{a}^\dag\hat{a}
++ 2\hat{a}^\dag\hat{a}
++ 2\hat{a}\hat{a}^\dag
++ \hat{a}^{\dag \, 2}\hat{a}^2
++ 1
+\right) \Ket{\psi_n}
+%
+\vspace{0.1cm}
+\\ \xrightarrow[\text{and use } \text{[}\hat{a},\hat{a}^\dag\text{]} = 1 \text{ and } \text{[} \hat{a}^2,\hat{a}^{\dag \, 2} \text{]} = ]{\text{Combine like terms}} -\frac{\omega^2\hbar^2}{32 m_e c^2} \Bra{\psi_n} \left(    
+(4\hat{a}^\dag\hat{a}\hat{a}^\dag\hat{a} + \hat{a}^{\dag \, 2}\hat{a}^2 + \hat{a}^2\hat{a}^{\dag \, 2}) + 2(2\hat{a}^\dag\hat{a} + 1) + 1
+\right) \Ket{\psi_n}
+\\ \step -\frac{\omega^2\hbar^2}{32 m_e c^2} \left(    4n^2 + n(n-1) + n(n+1) + 2(2n+1) + 1   \right)
+= -\frac{\omega^2\hbar^2}{32 m_e c^2} \left(    6n^2 + 6n + 3   \right)$
+%
+%
+\vspace{0.5cm}
+\\ Because Let $\alpha_\omega = \frac{E_1^{(1)}}{E_1^{(0)}} = \frac{-\frac{15\omega^2\hbar^2}{32 m_e c^2}}{\frac{3}{2}\hbar\omega} = \sqrt{\frac{\hbar\omega}{16m_e c^2}}$ be the oscillation fine-structure constant. This new $\alpha$ constant is both unitless and represents the ratio of the characteristic energy (from oscillation) to mass energy, three qualities that the original fine-structure constant $\alpha$ have.
+\\ \-\hspace{-1.5cm} $E_0^{(1)} = -\frac{\alpha_\omega^2}{32} \left(    6(0)^2 + 6(0) + 3   \right)
+\hstep \boxed{   E_0^{(1)} = -\frac{3\alpha_\omega^2}{2}   }
+%
+\qquad \quad E_1^{(1)} = -\frac{\alpha_\omega^2}{2} \left(    6(1)^2 + 6(1) + 3   \right)
+\hstep \boxed{   E_1^{(1)} = -\frac{15\alpha_\omega^2}{2}   }$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}
+% END DOCUMENT

@@ -1,0 +1,174 @@
+\documentclass[11pt]{article}
+
+\usepackage{exscale}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{latexsym}
+\usepackage{times,mathptm}
+\usepackage{epsfig}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{mathpazo}
+\usepackage{amssymb}
+\usepackage{mathtools}
+
+\textwidth 6.5truein          
+\textheight 9.5truein
+\oddsidemargin 0.0in
+\topmargin -0.5in
+\thispagestyle{empty} 
+
+\parindent 0pt          
+\parskip 0pt
+
+\begin{document}
+
+\begin{large}
+\centerline {\bf CSCI 243 -- Section 3 MWF}
+\centerline {\bf Homework 9}
+\centerline {\bf Jack Stawasz}
+\vskip .7cm
+
+\bf Due: beginning of class, Wednesday, 4/10/24
+\end{large}
+
+\begin{enumerate}
+
+\vskip 0.5cm
+\item {[5 points]}  Answer the following.  Show all work to receive full credit.
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item {[3 points]} In a particular state, license plates consist of either 3 uppercase letters followed by 4 digits [0-9], or 
+4 digits followed by 3 uppercase letters. Furthermore, no license plate can start with a 0. How many different license plates are possible?
+\\
+\\ $(26^3 \cdot 10^4) + (10^4 \cdot 26^3) = 3.515 \cdot 10^8$ possible plates
+\\
+\item {[2 points]} How many strings of five lowercase English letters with at least one vowel can be created if 
+(i) letters can be repeated, and (ii) if no letter can be repeated?
+\\
+\\ (i) $26^5 - 21^5 = 7.797 \cdot 10^6$
+\\ (ii) $\frac{26!}{(26-5)!} - \frac{21!}{(21-5)!} = (26 \cdot 25 \cdot 24 \cdot 23 \cdot 22) - (21 \cdot 20 \cdot 19 \cdot 18 \cdot 17) = 5.452 \cdot 10^6$
+\end{enumerate}
+
+
+\vskip 0.5cm
+\item {[2 points each]}  How many bit strings of length 8 
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item end in 001?
+\\ $2^5 = 32$ % (strategy: only 5 digits are allowed to change)
+\item begin with 10 or end with 0?
+\\ $2^6 + 2^7 - 2^5 = 160$ % (strategy: 6 digits change, 7 digits change, subtract overlap)
+\item contain exactly 4 0's?
+\\ $\frac{8!}{4!(8-4)!} = 70$ % (strategy: combination with repetition)
+\item contain exactly 2 0's or exactly 2 1's?
+\\ $\frac{8!}{2!(8-2)!} + \frac{8!}{2!(8-2)!} = 56$
+\item are palindromes?
+\\ $2^4 = 16$ % (strategy: first half match last half, so first half changes)
+\end{enumerate}
+
+
+\vskip 0.5cm
+\item {[3 points each]}  Suppose that a password for a computer system must have at least 5, but no more than 7, characters, 
+where each character in the password is a lowercase English letter, an uppercase English letter, a digit, or one of four special 
+characters !, \#, \$, or +.
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item How many different passwords are possible for this system?
+\\ characters $= 26 + 26 + 10 + 4 = 66$
+\\ $66^5 + 66^6 + 66^7 = 5.539 \cdot 10^{12}$
+\\
+\item How many different passwords are possible if the password is required to contain exactly one of the special characters?
+\\ $4\cdot62^4 + 4\cdot62^5 + 4\cdot62^6 = 2.309 \cdot 10^{11}$
+\\
+\item Using your answer in (a), how long would it take a hacker to try every possible pass-word, assuming that it takes 1 ns to check a single password?
+\\ $5.539 \cdot 10^{12} \times 1 \cdot 10^{-9} s = 5539 s = 92.318$ min
+\end{enumerate}
+
+
+\vskip 0.5cm
+\item {[2 points each]}  Fifteen people on a softball team show up for a game.
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item How many ways are there to choose 9 players to take the field?
+\\ $\frac{15!}{9!(15-9)!} = 5005$
+\\
+\item How many ways are there to assign the 9 positions by selecting players from the 15 people who show up?
+\\ $\frac{15!}{(15-9)!} = 1.816 \cdot 10^9$
+\\
+\item Of the 15 people who show up, four are under 21.  How many ways are there to choose 9 players to take the field if at least one of these players must be under 21?
+\\ $\frac{15!}{9!(15-9)!} - \frac{11!}{9!(11-9)!} = 4950$
+\\
+\end{enumerate}
+
+
+
+\vskip 0.5cm
+\item {[2 points each]}  Answer the following.  Show all work to receive full credit. 
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item At least how many students must be present in class to guarantee that there are 25 either younger than 21 years old, or greater than or equal to 21 years old? (Given Assumption: 50/50 split for age $<$ 21 or age $\ge$ 21, otherwise it would never be guarenteed)
+\vspace{0.1cm}
+\\ \-\hspace{0.5cm} 49 students \quad (25 one category and 24 for the other)
+\\
+\item What is the minimum number of students, each of whom comes from one of the 48 contiguous U.S. states, who must be enrolled in a university to guarantee that there are at least 60 that come from the same state?
+\\ \-\hspace{0.5cm} $(48 \cdot 59) + 1 = 2833$ students
+\\
+\item How many ordered pairs of integers $(a, b)$ are needed to guarantee that there are two ordered pairs $(a_1, b_1)$ and $(a_2, b_2)$ 
+such that $a_1$ (mod 4) $= a_2$ (mod 4) and $b_1$ (mod 4) $= b_2$ (mod 4)?
+\\ \-\hspace{0.5cm} $(4 \cdot 4) + 1 = 17$ pairs
+\\
+\end{enumerate}
+
+
+\vskip 0.5cm
+\item {[2 points each]}  Answer the following:
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item Find the expansion of $(3x + y)^4$.  You may use Pascal's triangle, but take care to handle the coefficient of $x$.
+\\ $(3x + y)^4 = \binom{4}{0}(3x)^4(y)^0 + \binom{4}{1}(3x)^3(y)^1 + \binom{4}{2}(3x)^2(y)^2 + \binom{4}{3}(3x)^1(y)^3 + \binom{4}{4}(3x)^0(y)^4
+\\ = (1)(81)x^4 + (4)(27)x^3y + (6)(9)x^2y^2 + (4)(3)xy^3 + (1)(1)y^4
+\\ = 81x^4 + 108x^3y + 54x^2y^2 + 12xy^3 + y^4$
+\\
+\item What is the coefficient of $x^3y^{10}$ in the expansion of $(2x + y)^{13}$?
+\\ $(2x + y)^{13} = \displaystyle \sum_{n=0}^{13}$ $\binom{13}{n} (2x)^{13-k}(y)^k$
+\\ when $n=10 \quad \rightarrow \quad$ $\binom{13}{10} (2x)^{13-10}(y)^{10}
+= \frac{13!}{10!(13-10)!}(8x^3)y^{10} = 2288x^3y^{10}$
+\\ coefficient: 2288
+\end{enumerate}
+
+
+\newpage
+
+\item {[2 points each]}  A bakery sells 6 different kinds of donuts: glazed, chocolate, cinnamon, custard, 
+strawberry, and blueberry. Assuming order of selection does not matter, how many ways are there to select
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item six donuts?
+\\ $\frac{(6+6-1)!}{6!(6-1)!} = \frac{11!}{6!5!} = 462$
+\item a dozen donuts with at least one glazed and at least one blueberry?
+\\ $\frac{(10+6-1)!}{6!(10-1)!} = \frac{15!}{6!11!} = 1365$
+\item two dozen donuts with no more than three chocolate?
+\\ $\frac{(24+5-1)!}{5!(24-1)!} + \frac{(23+5-1)!}{5!(23-1)!} + \frac{(22+5-1)!}{5!(22-1)!} + \frac{(21+5-1)!}{5!(21-1)!}
+= \frac{28!}{5!23!} + \frac{27!}{5!22!} + \frac{26!}{5!21!} + \frac{25!}{5!20!}
+= 2.979 \cdot 10^5$
+\\
+\end{enumerate}
+
+
+\vskip 0.5cm
+\item {[2 points each]}  Answer the following:
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item How many different strings can be made using all of letters of TALLAHASSEE?
+\\ Assumption: each character is unique, so duplicate characters are counted separately
+\\ $11! = 3.992 \cdot 10^7$
+\\
+\item How many ways are there to distribute a deck of 52 cards to 4 players, with all players receiving the 10 cards each?
+\\ $\frac{52!}{40!(52-40)!} = 2.064 \cdot 10^{11}$
+\end{enumerate}
+
+
+\end{enumerate}
+
+\end{document}

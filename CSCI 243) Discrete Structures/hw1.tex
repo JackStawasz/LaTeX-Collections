@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+
+\usepackage{exscale}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{latexsym}
+\usepackage{times,mathptm}
+\usepackage{epsfig}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{mathpazo}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+
+\parindent 0pt          
+\parskip 0pt
+
+\begin{document}
+
+\begin{large}
+\centerline {\bf Computer Science 243}
+\centerline {\bf Spring 2024}
+\centerline {\bf Homework 1}
+% \centerline{\bf My name}
+\vskip .7cm
+
+\bf Due: beginning of class, Wednesday, 1/31/24
+\end{large}
+\vskip 0.5cm
+Answer the following questions and show your work.  Your final submission must be completely your own work.
+\begin{enumerate}
+\item {[3 points each]}  Given the following propositions:
+\\ \hspace*{3cm} {$s$}: It is snowing.
+\\ \hspace*{3cm} {$g$}: You go sledding.
+\\ \hspace*{3cm} {$m$}: You wear mittens.
+
+Propositional logic statements:
+
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item $s \wedge ¬g$
+\item $s \rightarrow \neg m$
+\item $s \rightarrow (g \oplus m)$
+\item $\neg s \rightarrow g$
+\item $(g \wedge m) \leftrightarrow s$
+\end{enumerate}
+
+\item {[3 points each]}  Assume the following proposition is true:\\
+\\ \hspace*{2cm} If I am a senior at W\&M, then I do not live in a dorm.
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item Converse: “If I do not live in a dorm, then I am a senior at W\&M”
+\item Inverse: “If I am not a senior at W\&M, then I live in a dorm”
+\item Contrapositive: “If I live in a dorm, then I am not a senior at W\&M”
+\item (a: sometimes true), (b: sometimes true), (c: always true)
+\end{enumerate}
+
+\item {[12 points]} Construct a truth table for each of the following compound propositions:
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item {[4 points]} $(\neg p \rightarrow q) \wedge (p \oplus \neg q)$
+\begin{table}[h]
+\centering
+\caption{Truth table}
+\begin{tabular}{|c|c|c|c|c|c||c|}
+\hline
+$p$ & $q$ & $\lnot p$ & $\lnot q$ & $\neg p \rightarrow q$ & $ p\oplus \neg q$ & $(\neg p \rightarrow q) \wedge (p \oplus \neg q)$\\ \hline
+$T$ & $T$ & $F$ & $F$ &$T$ & $T$ &$T$\\
+$T$ & $F$ & $F$ & $T$ &$T$ & $F$ &$T$\\
+$F$ & $T$ & $T$ & $F$ &$T$ & $F$ &$T$\\
+$F$ & $F$ & $T$ & $T$ &$F$ & $T$ &$F$\\
+\hline
+\end{tabular}
+\end{table}
+
+\item {[8 points]} $((p \rightarrow r) \rightarrow q) \leftrightarrow (\neg q \vee \neg r)$
+\begin{table}[h]
+\centering
+\caption{Truth table}
+\begin{tabular}{|c|c|c|c||c|}
+\hline
+$p$ & $q$ & $\lnot p$& $\lnot p\lor q$ &  $F$\\ \hline
+$T$ & $T$ & $F$ & $T$ &$T$\\
+$T$ & $F$ & $F$ & $F$ &$F$\\
+$F$ & $T$ & $T$ & $T$ &$F$\\
+$F$ & $F$ & $T$ & $T$ &$F$\\
+\hline
+\end{tabular}
+\end{table}
+\end{enumerate}
+
+\item {[11 points]} Answer the following questions concerning logic circuits:
+\begin{enumerate}[label=\alph*.]
+\item{[3 points]} What compound proposition does the following circuit represent?
+
+\begin{figure}[ht!]
+\centering
+\end{figure}
+
+\item{[8 points]} Is the above satisfiable?  Prove your answer with a truth table.
+\end{enumerate}
+
+\end{enumerate}
+
+\end{document}

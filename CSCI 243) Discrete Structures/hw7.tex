@@ -1,0 +1,169 @@
+\documentclass[11pt]{article}
+
+\usepackage{exscale}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{latexsym}
+\usepackage{times,mathptm}
+\usepackage{epsfig}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{mathpazo}
+\usepackage{amssymb}
+\usepackage{mathtools}
+
+\textwidth 6.5truein          
+\textheight 9.5truein
+\oddsidemargin 0.0in
+\topmargin -0.5in
+\thispagestyle{empty} 
+
+\parindent 0pt          
+\parskip 0pt
+
+\begin{document}
+
+\begin{large}
+\centerline {\bf CSCI 243 -- Section 3 MWF}
+\centerline {\bf Homework 7}
+\centerline {\bf Jack Stawasz}
+
+
+\bf Due: Wednesday, 3/27/24
+\end{large}
+\vskip 0.5cm
+
+\begin{enumerate}
+
+\item {[2 points each]} Find $a$ {\bf div} $m$ and $a$ {\bf mod} $m$ for each of the following [no work need be shown]:
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+
+\item $a = 82, m = 17$
+\\ $a$ {\bf div} $m = 4$
+\quad \quad $a$ {\bf mod} $m = 14$
+
+\item $a = -2327, m = 29$
+\\ $a$ {\bf div} $m = -80$
+\quad \quad $a$ {\bf mod} $m = -7$
+\end{enumerate}
+
+\vskip 0.5cm
+\item {[3 points each]}  For each representation given in decimal, binary, octal, or hexadecimal, convert the value of each to the other three formats [for
+decimal to binary, show repeated division by 2; for binary or hex to decimal, show powers of 2 or 16 that are added; for binary to octal or hex (or reverse), 
+show grouping of bits to octal or hex digits]:
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item $127_{10}$ \quad (Note: r is remainder)
+\\ \-\hspace{-2cm} $127 / 2 = 63 \, r1$, \quad $63 / 2 = 31 \, r1$, \quad $31 / 2 = 15 \, r1$, \quad $15 / 2 = 7 \, r1$, \quad $7 / 2 = 3 \, r1$, \quad $3 / 2 = 1 \, r1$, \quad $1 / 2 = 0 \, r1$
+\\ $1111111 \leftarrow$ gathered remainders
+\\ $177_8 \leftarrow 001_2 \, 111_2 \, 111_2$
+\\ $7F_{16} \leftarrow 0111_2 \, 1111_2$
+\item $1010 1011_{2}$
+\\ $171_{10} = 1(2)^7 + 0(2)^6 + 1(2)^5 + 0(2)^4 + 1(2)^3 + 0(2)^2 + 1(2)^1 + 1(2)^0$
+\\ $253_8 = 010_2 \, 101_2 \, 011_2$
+\\ $AB_{16} = 1010_2 \, 1011_2$
+\item EC$_{16}$
+\\ $236_{10} = 14(16)^1 + 12(16)^0$
+\\ $11101100_2 = 1110_2 \, 1100_2$
+\\ $354_8 = 011_2 \, 101_2 \, 100_2$
+\end{enumerate}
+
+
+\vskip 0.5cm
+\item {[2 points each]}  Determine whether the integers in the following sets are pairwise relatively prime [no work need be shown].  
+If not, state the integers and their common factor(s).
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item 17, 27, 32 $\rightarrow$ YES
+\item 21, 39, 59, 87  $\rightarrow$ NO: gcd(21, 39, 87) = 3 $\neq$ 1
+\end{enumerate}
+
+
+\vskip 0.5cm
+\item {[2 points each]}  Find the gcd's and lcm's of the following pairs of integers [express integers in prime factorization first].
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item 32, 48
+\\ Factored: $32 = 2^5$ \quad $48 = 2^4 \cdot 3$
+\\ gcd: $2^4 = 16$, lcm: $2^5 \cdot 3 = 96$
+\item 1024, 128
+\\ Factored: $1024 = 2^{10}$ \quad $128 = 2^7$
+\\ gcd: $2^7 = 128$, lcm: $2^{10} = 1024$
+\item $2^4 \cdot 3 \cdot 5^3$, $2^3 \cdot 3^2 \cdot 5^2$ 
+\\ (Already in prime factored form)
+\\ gcd: $2^3 \cdot 3 \cdot 5^2 = 600$, lcm: $2^4 \cdot 3^2 \cdot 5^3 = 18000$
+\end{enumerate}
+
+
+\vskip 0.5cm
+\item {[4 points]}  Use the Euclidean algorithm to find gcd (210, 192).  Find Bezout coefficients, $s$ and $t$, 
+to express this gcd as a linear combination of 210 and 192 [show work similar to slide 45 in Chapter 4].
+\\
+\\ $210 = 192 \cdot 1 + 18$
+$\quad \rightarrow \quad 192 = 18 \cdot 10 + 12$
+$\quad \rightarrow \quad 18 = 12 \cdot 1 + 6$
+$\quad \rightarrow \quad 12 = {\bf 6} \cdot 2 + 0$
+\\ $6 = 18 - 12 \cdot 1$
+$\quad \rightarrow \quad 12 = 192 - 18 \cdot 10$
+$\quad \rightarrow \quad 210 = 192 \cdot 1 + 18$
+\\ gcd(210, 192) $= 6 = 11(210) - 10(192)$
+
+
+\vskip 0.5cm
+\item {[3 points each]}  Use Fermat's Little Theorem to find [show work similar to slide 48 in Chapter 4]:
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item $3^{326}$ mod 5 = 9
+\\ $3^{326} = 3^{5(65) + 1} = (3^5)^{65}(3^1) = (3)(3)$ (mod 5)
+\item $5^{307}$ mod 7 = 5
+\\ $5^{307} = 5^{7(43) + 6} = (5^7)^{43}(5^6) = (5)(5^6)$ (mod 7) $= 5^7$ (mod 7)
+\end{enumerate}
+
+\vskip 0.5cm
+\item {[2 points each]}  Decrypt the following messages which were encrypted using the Caesar cipher with a shift of 3 [no work need be shown]:
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item ORRN RXW $\quad \rightarrow \quad$ LOOK OUT
+\item HW WX EUXWH $\quad \rightarrow \quad$ ET TU BRUTE
+\end{enumerate}
+
+
+\vskip 0.5cm
+\item {[3 points]}  Encrypt the word SPRING by translating the letters into numbers (0-25), applying the encryption 
+function $f(p) = (3p + 7)$ mod 26, and then changing the numbers back to letters.
+\vspace{0.2cm}
+\\ $p$ = SPRING $\quad \rightarrow \quad$ 18, 15, 17, 8, 13, 16
+\\ $f(p)$ = 9, 0, 6, 5, 20, 25 $\quad \rightarrow \quad$ JAGFUZ
+
+\vskip 0.5cm
+\item {[8 points]}  Find the following values for various codes [show work similar to slides 54-55 and 70 in Chapter 4].
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+
+\item {[2 points]}  Compute the check digit for a UPC with the first 11 digits: 84171015869.
+\\ \-\hspace{-1cm} $8(3) + 4(1) + 1(3) + 7(1) + 1(3) + 0(1) + 1(3) + 5(1) + 8(3) + 6(1) + 9(3) + x_{12} = 0$(mod 10)
+\\ \-\hspace{-1cm} $24 + 4 + 3 + 7 + 3 + 0 + 3 + 5 + 24 + 6 + 27 + x_{12} = 0$(mod 10)
+\\ \-\hspace{-1cm} $106 + x_{12} = 0$(mod 10)
+$\quad \rightarrow \quad$ $x_{12} = 4$
+\\
+
+\item {[2 points]}  Compute the check digit for an ISBN10 with the first 9 digits: 164558033.
+\\ \-\hspace{-1cm} $x_{10} = 1(1) + 6(2) + 4(3) + 5(4) + 5(5) + 8(6) + 0(7) + 3(8) + 3(9) (mod 11)$
+\\ \-\hspace{-1cm} $x_{10} = 1 + 12 + 12 + 20 + 25 + 48 + 0 + 24 + 27 (mod 11)$
+\\ \-\hspace{-1cm} $x_{10} = 169 (mod 11)$
+\\ \-\hspace{-1cm} $x_{10} = 5$
+\\
+
+\item {[4 points]}  Encrypt the word JUMP using RSA encryption with key (2537, 13).
+\\ \-\hspace{-1cm} 9 20 12 15
+\\ \-\hspace{-1cm} $0920^{13}$(mod 2537) \, $1215^{13}$(mod 2537)
+\\ \-\hspace{-1cm} $0920^{13}$(mod 2537) \, $1215^{13}$(mod 2537)
+\\ \-\hspace{-1cm} 1174 \, 0348
+
+\end{enumerate}
+
+
+\end{enumerate}
+
+\end{document}

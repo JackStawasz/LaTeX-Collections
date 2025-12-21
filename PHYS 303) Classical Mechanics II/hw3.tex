@@ -1,0 +1,431 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.6} % Array/Matrix row spacing
+\usepackage{multirow}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{}
+\titlespacing*{\section}{0pt}{0pt}{-0.3cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.3cm}
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 303 (Homework 3)}
+\vskip 0.6cm
+
+\section*{\underline{Problem 1}}
+
+\vspace{-0.3cm}
+\begin{table}[h!]
+\centering
+{\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|c|c|@{\hspace{0.5cm}}|c|c|}
+\hline
+Symbol & Variable Description &
+Symbol & Variable Description \\
+\hline
+$\vec{a}_{S_0}$ & Acceleration in inertial frame $S_0$ &
+$\vec{a}_S$ & Acceleration in plank frame $S$ \\
+$\vec{F}_\mu$ & Force of friction on cylinder &
+$\vec{\alpha}$ & Angular acceleration of the cylinder \\
+\hline
+\end{tabular}}
+\caption{The velocity of the cylinder tangential to the plank is always equal to the velocity of the plank in absence of slipping.}
+\label{tab:1vars}
+\end{table}
+
+\vspace{-0.4cm}
+$
+\vec{\tau}_{rotation} = \vec{\tau}_{translation}
+\step I\vec{\alpha} = \vec{F}_\mu \times R
+\step I \left( \frac{-a_S}{R} \right) = R F_\mu
+\step F_\mu = -\frac{I}{R^2} a_S
+%
+\\ M\vec{a}_S = \vec{F}_\mu - M\vec{A}
+\hstep -\frac{I}{R^2} a_S - M a_s = M(-A)
+\hstep a_S \left(   \frac{I}{R^2} + M   \right) = MA
+\hstep \boxed{   a_S = -\frac{MR^2 A}{I + MR^2}   }
+%
+\\ a_{S_0} = a_S + A
+= -\frac{MR^2 A}{I + MR^2} + \frac{A(I + MR^2)}{(I + MR^2)}
+\step \boxed{   a_{S_0} = \frac{AI}{I + MR^2}   }
+$
+
+
+\vspace{-0.35cm}
+\begin{table}[h!]
+\centering
+{\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|c|c|c|}
+\hline
+Acceleration & Hollow $I = MR^2$ & Solid $I = \frac{1}{2} MR^2$ \\
+\hline
+$a_{S_0}$ & $\frac{1}{2} A$ & $\frac{1}{3} A$ \\
+$a_S$ & $\frac{1}{2} A$  & $\frac{2}{3} A$ \\
+\hline
+\end{tabular}}
+\caption{Note that all accelerations point leftward $(-\hat{x})$.}
+\label{tab:1ans}
+\end{table}
+
+
+
+
+
+
+\vspace{-0.8cm}
+\section*{\underline{Problem 2}}
+Rotation matrix \textbf{R} represents a rotation of $\theta=-90^{\circ}=\frac{3\pi}{2} \,\radian$ about the $\hat{z}$ axis.
+
+\vspace{-0.3cm}
+\subsection{\underline{Part a)}} \vspace{0.15cm}
+$
+\textbf{R}\vec{v}
+=
+\left[ \begin{tabular}{ccc}
+0 & 1 & 0 \\
+-1 & 0 & 0 \\
+0 & 0 & 1 \\
+\end{tabular} \right]
+\left[ \begin{tabular}{c}
+3 \\ -2 \\ 0 \\
+\end{tabular} \right]
+\rightarrow
+\boxed{
+\textbf{R}\vec{v}
+=
+\left[ \begin{tabular}{c}
+-2 \\ -3 \\ 0 \\
+\end{tabular} \right]
+}
+$ 
+
+\vspace{-0.25cm}
+\subsection{\underline{Part b)}} \vspace{0.15cm}
+$
+\textbf{R}\vec{v}
+=
+\left[ \begin{tabular}{ccc}
+0 & 1 & 0 \\
+-1 & 0 & 0 \\
+0 & 0 & 1 \\
+\end{tabular} \right]
+\left[ \begin{tabular}{c}
+0 \\ 0 \\ 7 \\
+\end{tabular} \right]
+\rightarrow
+\boxed{
+\textbf{R}\vec{v}
+=
+\left[ \begin{tabular}{c}
+0 \\ 0 \\ 7 \\
+\end{tabular} \right]
+}
+$
+
+\vspace{-0.25cm}
+\subsection{\underline{Part c)}} \vspace{0.15cm}
+$
+\textbf{R}\vec{v}
+=
+\left[ \begin{tabular}{ccc}
+0 & 1 & 0 \\
+-1 & 0 & 0 \\
+0 & 0 & 1 \\
+\end{tabular} \right]
+\left[ \begin{tabular}{c}
+2 \\ 4 \\ -1 \\
+\end{tabular} \right]
+\rightarrow
+\boxed{
+\textbf{R}\vec{v}
+=
+\left[ \begin{tabular}{c}
+4 \\ -2 \\ -1 \\
+\end{tabular} \right]
+}
+$
+
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 3}}
+$
+\left[ \textbf{A}, \textbf{B} \right]
+= \textbf{A}\textbf{B} - \textbf{B}\textbf{A}
+=
+\left[ \begin{tabular}{cc}
+2 & 1 \\
+-1 & 3 \\
+\end{tabular} \right]
+\left[ \begin{tabular}{cc}
+-1 & 2 \\
+4 & -2 \\
+\end{tabular} \right]
+-
+\left[ \begin{tabular}{cc}
+-1 & 2 \\
+4 & -2 \\
+\end{tabular} \right]
+\left[ \begin{tabular}{cc}
+2 & 1 \\
+-1 & 3 \\
+\end{tabular} \right]
+%
+%
+\\ \-\hspace{-0.5cm} \hstep
+\left[ \begin{tabular}{cc}
+-2+4 & 4-2 \\
+1+12 & -2-6 \\
+\end{tabular} \right]
+-
+\left[ \begin{tabular}{cc}
+-2-2 & -1+6 \\
+8+2 & 4-6 \\
+\end{tabular} \right]
+=
+\left[ \begin{tabular}{cc}
+2 & 2 \\
+13 & -8 \\
+\end{tabular} \right]
+-
+\left[ \begin{tabular}{cc}
+-4 & 5 \\
+10 & -2 \\
+\end{tabular} \right]
+=
+\left[ \begin{tabular}{cc}
+6 & -3 \\
+3 & -6 \\
+\end{tabular} \right]
+%
+%
+\hstep \boxed{   \left[ \textbf{A}, \textbf{B} \right] \neq 0   }
+$
+%
+%
+\vspace{-0.8cm}
+\\ $\boxed{
+\text{Matrices \textbf{A} and \textbf{B} do not commute because they have a non-zero commutator } \left[ \textbf{A}, \textbf{B} \right]
+}$
+
+
+
+
+
+
+
+
+\vspace{0.3cm}
+\section*{\underline{Problem 4}}
+\vspace{0.1cm}
+$
+\hspace{-1.5cm} \vec{C}
+=
+\left[  \begin{array}{c}
+\Sum{j,k}{} \epsilon_{1,j,k} A_j B_k \\
+\Sum{j,k}{} \epsilon_{2,j,k} A_j B_k \\
+\Sum{j,k}{} \epsilon_{3,j,k} A_j B_k \\
+\end{array}  \right]
+=
+\left[  \begin{array}{c}
+A_2 B_3 - A_3 B_2 \\
+A_3 B_1 - A_1 B_3 \\
+A_1 B_2 - A_2 B_1 \\
+\end{array}  \right]
+=
+\left[  \begin{array}{c}
+(-2)(-2) - (4)(7) \\
+(4)(3) - (1)(-2) \\
+(1)(7) - (-2)(3) \\
+\end{array}  \right]
+=
+\left[  \begin{array}{c}
+4 - 28 \\
+12 + 2 \\
+7 + 6 \\
+\end{array}  \right]
+=
+\left[  \begin{array}{c}
+-24 \\ 14 \\ 13 \\
+\end{array}  \right]
+$
+
+% A -->   1   -2   4
+% B -->   3   7   -2
+
+
+
+
+
+
+
+
+\vspace{0.3cm}
+\section*{\underline{Problem 5}}
+\vspace{-0.1cm}
+$
+(\vec{A} \times \vec{B}) \cdot (\vec{C} \times \vec{D})
+= \left(   \Sum{i,j,k}{} \epsilon_{i,j,k} A_i B_j \hat{e}_k   \right)
+\cdot \left(   \Sum{l,m,k}{} \epsilon_{l,m,k} C_l D_m \hat{e}_k   \right)
+\\ \xstep{\text{Basis vectors } \{ \hat{e} \}}{\text{don't change between } \times \text{ operations}} \Sum{i,j,l,m}{} \Sum{k}{} (\epsilon_{i,j,k} A_i B_j) (\epsilon_{l,m,k} C_l D_m) \hat{e}_k \cdot \hat{e}_k
+= \Sum{i,j,l,m}{} A_i B_j C_l D_m \Sum{k}{} \epsilon_{i,j,k}\epsilon_{l,m,k}
+%
+\\ \xtstep{Plug in}{given identity} \Sum{i,j,l,m}{} A_i B_j C_l D_m \left(  \delta_{il}\delta_{jm} - \delta_{im}\delta_{jl}  \right)
+\\ \xstep{\text{Distribute sum into } \delta \text{ products}}{\text{based on index dependence}} \left(   \Sum{i,l}{} A_i C_l \delta_{il}   \right)\left(   \Sum{j,m}{} B_j D_m \delta_{jm}   \right)
+- \left(   \Sum{i,m}{} A_i D_m \delta_{im}  \right)\left(   \Sum{j,l}{} B_j C_l \delta_{jl}   \right)
+\\ \xstep{\text{Indices must match}}{\text{b/c of } \delta \text{ factors}} \left(   \Sum{i}{} A_i C_i   \right)\left(   \Sum{j}{} B_j D_j   \right)
+- \left(   \Sum{i}{} A_i D_i  \right)\left(   \Sum{j}{} B_j C_j   \right)
+%
+\vspace{0.1cm}
+\\ \xtstep{Definition of a dot product}{} \boxed{   (\vec{A} \times \vec{B}) (\vec{C} \times \vec{D}) = (\vec{A} \cdot \vec{C})(\vec{B} \cdot \vec{D}) - (\vec{A} \cdot \vec{D})(\vec{B} \cdot \vec{C})   }
+$
+
+
+
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 6}}
+% Hint: You will need to evaluate U_{tide}(T) as given by (9.13), with d equal to the distance MT. To do this you need to find d by the law of cosines and then approximate (1’1 using the binomial approximation, being very careful to keep all terms through order (Re/d0)2. Neglect any effects of the sun.
+\vspace{-0.3cm}
+\begin{table}[h!]
+\centering
+{\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|c|c|@{\hspace{0.5cm}}|c|c|}
+\hline
+Symbol & Variable Description &
+Symbol & Variable Description \\
+\hline
+$U_{tide}$ & Potential due to tides &
+$U_E$ & Potential due to Earth's gravity \\
+$\vec{F}_E$ & Force of Earth's gravity &
+$\vec{F}_{ng}$ & Non-gravity forces (ex: buoyancy) \\
+$\vec{F}_M$ & Force of Moon's gravity &
+ & \\
+\hline
+\end{tabular}}
+\caption{Note that all potentials and forces are acting on the ocean water sitting on the equipotential line created by the Earth-Moon two-body system.}
+\label{tab:6vars}
+\end{table}
+
+$
+m\ddot{\vec{r}} = \vec{F}_E + \vec{F}_{ng} + \vec{F}_M - m\vec{A}
+= m\vec{g} + \vec{F}_{ng} + \frac{GmM_m}{d^2}(-\hat{d}) - m \left(  \frac{GM_m}{d_0^2}(-\hat{d}_0)  \right)
+\\ \text{Let } \vec{F}_{tide} = -GmM_m \left(   \frac{\hat{d}}{d^2} - \frac{\hat{d}_0}{d_0^2}   \right) \text{ which encapsulates all relevant moon forces on the ocean.}
+%
+%
+\\ \vec{F}_{tide} = -GmM_m \left(   \frac{\vec{d}}{d^3} - \frac{\vec{d}_0}{d_0^3}   \right)
+= -GmM_m \left(   \frac{\vec{d}_0 + \vec{r}}{\left(   (d_0 + r\cos(\theta))^2 + (r\sin(\theta))^2   \right)^\frac{3}{2}} - \frac{\vec{d}_0}{d_0^3}   \right)
+\\ \step \vec{F}_{tide} = -GmM_m \left(   \frac{\vec{d}_0 + \vec{r}}{\left(   d_0^2 + r^2 + 2d_0 r\cos(\theta)   \right)^\frac{3}{2}} - \frac{\vec{d}_0}{d_0^3}   \right)
+= -GmM_m \left(   \frac{\vec{d}_0 + \vec{r}}{d_0^3 \left(   1 + \frac{r^2}{d_0^2} + \frac{2 \vec{r} \cdot \hat{d}_0}{d_0}   \right)^\frac{3}{2}} - \frac{\vec{d}_0}{d_0^3}   \right)
+% Approximations begin
+\\ \xstep{\frac{R_e}{d_0} \ll 1}{\text{Binomial approx.}} \hspace{-0.4cm} \vec{F}_{tide} \approx -GmM_m \left(   \frac{\vec{d}_0 + \vec{r}}{d_0^3} \left(   \cancelto{0}{\frac{r^2}{d_0^2}} + 1 + \left( -\frac{3}{2} \right) \frac{2 \vec{r} \cdot \hat{d}_0}{d_0}   \right) - \frac{\vec{d}_0}{d_0^3}   \right)
+= -GmM_m \left(   \frac{\vec{d}_0 + \vec{r}}{d_0^3} \left(   1 - \frac{3 \vec{r} \cdot \hat{d}_0}{d_0}   \right) - \frac{\vec{d}_0}{d_0^3}   \right)
+%
+\\ \step -\frac{GmM_m}{d_0^3} \left(   \vec{d}_0 - \vec{d}_0\frac{3\vec{r} \cdot \hat{d}_0}{d_0} + \vec{r} - \vec{r}\frac{3 \vec{r} \cdot \hat{d}_0}{d_0} - \vec{d}_0   \right)
+= -\frac{GmM_m}{d_0^3} \left(   \vec{r} - \left(  3\vec{r} \cdot \hat{d}_0  \right) \left(   \frac{\vec{d}_0}{d_0} + \cancelto{0}{\frac{\vec{r}}{d_0}}   \right)   \right)
+%
+\\ \step \vec{F}_{tide} = -\frac{GmM_m}{d_0^3} \left(   \vec{r} - 3\left(  \vec{r} \cdot \hat{d}_0  \right) \hat{d}_0   \right)
+% Pull out gradient symbol
+= -\frac{GmM_m}{d_0^3} \left(   \left( \frac{1}{2}\vec{\nabla}_{\vec{r}} (\vec{r})^2 \right) - 3\left(  \frac{1}{2} \vec{\nabla}_{\vec{r}} \left( \vec{r} \cdot \hat{d}_0 \right)^2  \right)   \right)
+\\ \step \vec{F}_{tide} = -\vec{\nabla}_{\vec{r}} \, U_{tide} = -\vec{\nabla}_{\vec{r}} \left(     \text{const} - \frac{GmM_m}{d_0} (-1) \left( \frac{r}{d_0} \right)^2 \left(   \frac{\hat{r}^2}{2} - \frac{3\left( \hat{r} \cdot \hat{d}_0 \right)^2}{2}   \right)     \right)
+% Separate for potential U_tide
+\\ \step U_{tide} = \text{const} - \frac{GmM_m}{d_0} \left( \frac{r}{d_0} \right)^2 \left(   \frac{3\left( \hat{r} \cdot \hat{d}_0 \right)^2 - 1}{2}   \right)
+%
+%
+\\ U(\vec{r}, \theta) = \Delta U_E + \Delta U_{tide} = 0
+\step U_E(T) - U_E(Q) = U_{tide}(Q) - U_{tide}(T)
+\\ \step mgh(\theta) = \left(   \text{const} - \frac{GmM_m}{d_0} \left( \frac{R_e}{d_0} \right)^2 \left(   \frac{3\left( \hat{r}_Q \cdot \hat{d}_0 \right)^2 - 1}{2}   \right)   \right)
+- \left(   \text{const} - \frac{GmM_m}{d_0} \left( \frac{R_e}{d_0} \right)^2 \left(   \frac{3\left( \hat{r}_T \cdot \hat{d}_0 \right)^2 - 1}{2}   \right)   \right)
+\\ \step mgh(\theta) = -\frac{GmM_m}{d_0} \left( \frac{R_e}{d_0} \right)^2 \frac{3}{2} \left(
+\left( \hat{r}_Q \cdot \hat{d}_0 \right)^2
+- \left( \hat{r}_T \cdot \hat{d}_0 \right)^2
+\right)
+\\ \xstep{\hat{r}_T \cdot \hat{d}_0 = \cos(\theta)}{} mgh(\theta) = -\frac{3GmM_m}{2d_0} \left( \frac{R_e}{d_0} \right)^2 (0 - \cos^2(\theta))
+\step h(\theta) = \frac{3M_m R_e^2}{2d_0^3} \frac{G}{g} \cos^2(\theta)
+\\ \step h(\theta) = \frac{3M_m R_e^4}{2 M_e d_0^3} \cos^2(\theta)
+\step \boxed{   h(\theta) = h_0 \cos^2(\theta) \quad \text{where } h_0 = \frac{3M_m R_e^4}{2 M_e d_0^3}   }
+$
+
+
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 7}}
+\subsection{\underline{Part a)}}
+$
+\left| \vec{F}_g \right| \leq \vec{F}_{tide} \cdot \hat{F}_g
+\xstep{\text{Critical distance}}{\&\,\, F_g || F_{tide}} F_g = F_{tide}
+\step \frac{G \mu M_m}{R_m^2} = \left|   -G \mu M_p \left(   \frac{\hat{d}}{d^2} - \frac{\hat{d}_0}{d_0^2}   \right)   \right|
+\\ \step \frac{M_m}{M_p} \frac{1}{R_m^2} = \frac{1}{d^2} - \frac{1}{(d + R_m)^2}
+\approx \frac{1}{d^2} - \frac{1}{d^2} \left( 1 + (-2)\frac{R_m}{d} \right)
+= 2\frac{R_m}{d^3}
+\step \frac{1}{2} \frac{M_m}{M_p} \frac{1}{R_m^3} = \frac{1}{d^3}
+\\ \step d = \left(   2 \frac{M_p}{M_m} R_m^3   \right)^\frac{1}{3}
+= \left(   2 \frac{\frac{4\pi}{3} R_m^3}{M_m} \frac{M_p}{\frac{4\pi}{3} R_p^3} R_p^3   \right)^\frac{1}{3}
+= \sqrt[3]{2} \left(   \frac{\rho_p}{\rho_m}   \right)^\frac{1}{3} R_p
+\step \boxed{   d \approx 1.26 \left(   \frac{\rho_p}{\rho_m}   \right)^\frac{1}{3} R_p   }
+$
+
+\subsection{\underline{Part b)}}
+$
+d = 1.26 \left(   \frac{5.52 \,\frac{\gram}{\cmeter^3}}{0.6 \left( 5.52 \,\frac{\gram}{\cmeter^3} \right)}   \right)^\frac{1}{3} R_{Earth}
+\step \boxed{   d = 1.494 \, R_{Earth}   }
+$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

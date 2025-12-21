@@ -1,0 +1,378 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{ifthen} % For defining commands with different cases
+\usepackage{mathtools} % For \tiny
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{1.9} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{1} % Array/Matrix/Table row spacing
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{adjustbox}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{array}
+
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{\underline}
+\titlespacing*{\section}{0pt}{0pt}{-0.05cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.05cm}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsubsection}{0pt}{0pt}{-0.05cm}
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 5.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, CSCI 304 (Homework 3)}
+\vskip 0.3cm
+
+
+\section*{Problem 1)}
+% Book (2nd edition) Homework Problem 3.56
+% https://ia601501.us.archive.org/35/items/informationTechnologyBooks/Bryant_R__O_39_Hallaron_D_-_Computer_Systems_A_Programmer_39_s_Perspective_-_2010.pdf
+
+\subsection{Provided Assembly Code}
+{\setstretch{0.9}
+\begin{verbatim}
+1    movl 8(%ebp), %esi
+2    movl 12(%ebp), %ebx
+3    movl $-1, %edi
+4    movl $1, %edx
+5 .L2:
+6    movl %edx, %eax
+7    andl %esi, %eax
+8    xorl %eax, %edi
+9    movl %ebx, %ecx
+10   sall %cl, %edx
+11   testl %edx, %edx
+12   jne .L2
+13   movl %edi, %eax
+\end{verbatim}}
+
+
+\subsubsection*{Part A)}
+\vspace{-0.54cm}\phantom{na}\hspace{1.5cm}
+Which registers hold program values \texttt{x}, \texttt{n}, \texttt{result}, and \texttt{mask}?
+%
+\vspace{-0.05cm}\begin{Explain}
+\\ \step \texttt{\%esi}, \texttt{\%ebx}, \texttt{\%edi}, and \texttt{\%edx}
+\end{Explain}
+
+
+
+\subsubsection*{Part B)}
+\vspace{-0.54cm}\phantom{na}\hspace{1.5cm}
+What are the initial values of \texttt{result} and \texttt{mask}?
+%
+\vspace{-0.05cm}\begin{Explain}
+\\ \step Values -1 and 1
+\end{Explain}
+
+
+
+\subsubsection*{Part C)}
+\vspace{-0.54cm}\phantom{na}\hspace{1.5cm}
+What is the test condition for \texttt{mask}?
+%
+\vspace{-0.05cm}\begin{Explain}
+\\ \step Bitwise AND of \texttt{mask} and itself cannot be zero, aka \texttt{mask != 0}
+\end{Explain}
+
+
+
+\subsubsection*{Part D)}
+\vspace{-0.54cm}\phantom{na}\hspace{1.5cm}
+How does \texttt{mask} get updated?
+%
+\vspace{-0.05cm}\begin{Explain}
+\\ \step Mask gets left shifted by $n$ ($n$ is passed in via \texttt{\%ebx}, moved to \texttt{\%ecx}, then accessed with \texttt{\%cl})
+\end{Explain}
+
+
+
+\subsubsection*{Part E)}
+\vspace{-0.54cm}\phantom{na}\hspace{1.5cm}
+How does result get updated?
+%
+\vspace{-0.05cm}\begin{Explain}
+\\ \hstep The \texttt{result} is XOR'd with the mask applied to $x$, aka \texttt{result\^{}(mask\&x)}
+\end{Explain}
+
+
+
+
+\subsubsection*{Part F)}
+\vspace{-0.95cm}\phantom{na}\hspace{1.5cm}
+Fill in all the missing parts of the Code.
+%
+\begin{Code}
+1 int loop(int x,int n) {
+2    int result = -1;
+3    int mask;
+4    for (mask = 1; mask != 0; mask = mask << n) {
+5        result ^= (mask & x);
+6    }
+7    return result;
+8 }
+\end{Code}
+
+
+
+
+
+
+
+
+\section*{Problem 2)}
+% Book (2nd edition) Homework Problem 3.58
+
+\subsection{Provided Assembly Code}
+{\setstretch{0.9}
+\begin{verbatim}
+# Arguments: p1 at %ebp+8, p2 at %ebp+12, action at %ebp+16
+# Registers: result in %edx (initialized to -1)
+# The jump targets:
+1  .L17: MODE_E
+2     movl $17, %edx
+3     jmp .L19
+4  .L13: MODE_A
+5     movl 8(%ebp), %eax
+6     movl (%eax), %edx
+7     movl 12(%ebp), %ecx
+8     movl (%ecx), %eax
+9     movl 8(%ebp), %ecx
+10    movl %eax, (%ecx)
+11    jmp .L19
+12 .L14: MODE_B
+13    movl 12(%ebp), %edx
+14    movl (%edx), %eax
+15    movl %eax, %edx
+16    movl 8(%ebp), %ecx
+17    addl (%ecx), %edx
+18    movl 12(%ebp), %eax
+19    movl %edx, (%eax)
+20    jmp .L19
+21 .L15: MODE_C
+22    movl 12(%ebp), %edx
+23    movl $15, (%edx)
+24    movl 8(%ebp), %ecx
+25    movl (%ecx), %edx
+26    jmp .L19
+27 .L16: MODE_D
+28    movl 8(%ebp), %edx
+29    movl (%edx), %eax
+30    movl 12(%ebp), %ecx
+31    movl %eax, (%ecx)
+32    movl $17, %edx
+33 .L19: default
+34    movl %edx,%eax # Set return value
+\end{verbatim}}
+
+
+\begin{minipage}[h!]{0.5\textwidth}
+\subsection{Equivalent C Code}
+\begin{Code}
+/* Enumerated type creates set of constants numbered 0 and upward */
+typedef enum {MODE_A, MODE_B, MODE_C, MODE_D, MODE_E} mode_t;
+
+int switch3(int *p1, int *p2, mode_t action) {
+    int result = 0;
+    switch(action) {
+    case MODE_A:
+        result = *p1;
+        *p1 = *p2;
+        break;
+    case MODE_B:
+        *p1 = *p1 + *p2;
+        result = *p1;
+        break;
+    case MODE_C:
+        *p2 = 15;
+        result = *p1;
+        break;
+    case MODE_D:
+        *p2 = *p1;
+        result = 17;
+        break;
+    case MODE_E:
+        result = 17;
+        break;
+    default:
+    }
+    return result;
+}
+\end{Code}
+\end{minipage}
+
+
+
+
+
+
+
+
+\vspace{0.5cm}
+\section*{Problem 3)}
+\subsection{Equivalent C Code}
+\begin{Code}
+int bar(int x) {
+    int y = 0;
+    int z = (x >= 0 ? x : x + 3) >> 2;
+    for ( ; z > 0; y++){
+        z = (z < 0 ? z+3 : z) >> y;
+    }
+    return y;
+}
+\end{Code}
+
+
+
+
+
+
+
+
+
+
+\newpage
+\section*{Problem 4)}
+
+\subsection{Commeted Assembly Code}
+\vspace{0.3cm}
+{\setstretch{0.9}
+\begin{verbatim}
+    xorl %eax, %eax # zi = 0
+    leal 16(%ecx), %ebx # zend = z + 4
+.L59:
+    leal (%eax, %eax, 4), %edx # d = zi + 4*zi
+    movl (%ecx), %eax # *z = zi
+    addl $4, %ecx # z += 4
+    leal (%eax, %edx, 2), %eax # zi += 2*d
+    cmp %ebx, %ecx # compare (z - zend) and set flags accordingly
+    jle .L59 # goto .L59 if (zi - zend <= 0)
+\end{verbatim}}
+
+
+\subsection{Equivalent C Code}
+\vspace{0.3cm}
+{\setstretch{0.9}
+\begin{verbatim}
+int zi = 0;
+int *zend = z + 4;  // 16 byte = 4 int
+while (z <= zend) {
+    zi = *z++ + 10 * zi;
+}
+\end{verbatim}}
+
+
+
+
+
+
+
+\section*{Problem 5)} \vspace{-0.3cm}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|*{8}{c|}}
+\hline
+b & b & \cellcolor{gray} & \cellcolor{gray} & x & x & x & x \\
+\hline
+s & s & \cellcolor{gray} & \cellcolor{gray} & z & z & z & z \\
+\hline
+c & c & c & c & c & \cellcolor{gray} & \cellcolor{gray} & \cellcolor{gray} \\
+\hline
+a & a & a & a & a & a & a & a \\
+\hline
+q & \cellcolor{gray} & \cellcolor{gray} & \cellcolor{gray} & END & & & \\
+\hline
+\end{tabular}
+\caption{Struct data alignment for \texttt{my\_struct} where each cell represents one byte of the letter it contains. Gray cells represent padding bytes. This alignment scheme uses the entire allotted 36 bytes.}
+\label{tab:p5}
+\end{table}
+
+
+
+
+
+
+
+
+
+
+\newpage
+\section*{Problem 6)}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|>{\centering\arraybackslash}p{7cm}||||>{\centering\arraybackslash}p{7cm}|}
+\hline
+\texttt{\%esp} $\rightarrow$ first $d$ = $a$/2 & \texttt{\%esp} $\rightarrow$ second $d$ = $a$/2 \\ \hline
+first $a$ & second $a$ \\ \hline
+first $c$ & second $c$ \\ \hline
+Caller's Return Address & \texttt{doSomething()} Return Address \\ \hline
+\texttt{\%ebp} $\rightarrow$ (value: caller's \texttt{\%ebp}) & \texttt{\%ebp} $\rightarrow$ (value: first \texttt{\%ebp}) \\ \hline
+input $a$ & first $d$ \\ \hline
+input $b$ & first $a$ \\ \hline
+input $c$ & first $c$ \\ \hline
+\end{tabular}
+\caption{Stack frames immediately after calling function (left) and after the first recursion (right). The instructions were unclear as to if the stack frame must contains values or symbols, so given the lack of input values (a,b,c) I chose a symbolic representation.}
+\label{tab:p6}
+\end{table}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section*{Problem 8)}
+\begin{Explain}
+Yes, I have completed the course evaluation.
+\end{Explain}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

@@ -1,0 +1,300 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{siunitx} % Units in math mode \SI{number}{\units}
+%\usepackage{amsmath} % Math, this document uses its determinant notation for the cross product, and for piecewise functions
+\usepackage{ifthen} % For defining commands with different cases
+\usepackage{mathtools} % For \tiny
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+
+% Redefine sections to remove spacing (\@startsection{name}{level}{indent}{before}{after}{style})
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{0pt}{0pt}{\bfseries\large\underline}*}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{7pt}{0.1pt}{\bfseries\normalsize}*}
+\makeatother
+
+\usepackage[pdfstartview={XYZ 50 10 1.1}]{hyperref} % Starting pdf view, section 5.8 in https://mirror.math.princeton.edu/pub/CTAN/macros/latex/contrib/hyperref/doc/hyperref-doc.pdf
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 314 (Homework 5)}
+\vskip 0.6cm
+
+
+\section{Problem 1}
+
+% \Psi_a(\vec{r}_1) % a 1
+% \Psi_a(\vec{r}_2) % a 2
+% \Psi_b(\vec{r}_1) % b 1
+% \Psi_b(\vec{r}_2) % b 2
+\subsection{Part a)}
+$1 = \Inner{\Psi_\pm}{\Psi_\pm}
+= \Int{-\infty}{\infty} \Int{-\infty}{\infty} \Psi_\pm^*(\vec{r}_1, \vec{r}_2) \Psi_\pm(\vec{r}_1, \vec{r}_2) \, d\vec{r}_1 d\vec{r}_2
+= A^2 \Int{-\infty}{\infty} \Int{-\infty}{\infty} 
+\left|  \Psi_a(\vec{r}_1)\Psi_b(\vec{r}_2)  \right|^2
+\\ \-\hspace{2.5cm} + \Psi_a^*(\vec{r}_1)\Psi_b^*(\vec{r}_2)\Psi_b(\vec{r}_1)\Psi_a(\vec{r}_2) 
+\pm \Psi_a(\vec{r}_1)\Psi_b(\vec{r}_2)\Psi_b^*(\vec{r}_1)\Psi_a^*(\vec{r}_2)
+\pm \left|  \Psi_b(\vec{r}_1)\Psi_a(\vec{r}_2)  \right|^2
+\, d\vec{r}_1 d\vec{r}_2
+%
+\\ \step A^2 \left(
+\left(  \Int{-\infty}{\infty} |\Psi_a(\vec{r}_1)|^2 d\vec{r}_1 \cdot \Int{-\infty}{\infty} |\Psi_b(\vec{r}_2)|^2 d\vec{r}_2  \right)
+\pm 0
+\pm 0
++ \left(  \Int{-\infty}{\infty} |\Psi_b(\vec{r}_1)|^2 d\vec{r}_1 \cdot \Int{-\infty}{\infty} |\Psi_a(\vec{r}_2)|^2 d\vec{r}_2  \right)
+\right)
+\\ \step A^2 ((1 \cdot 1) + (1 \cdot 1))
+\step \boxed{   A = \frac{1}{\sqrt{2}}   }$ 
+
+
+\subsection{Part b)}
+$\Psi_\pm(\vec{r}_1, \vec{r}_2) = A(\Psi_a(\vec{r}_1)\Psi_a(\vec{r}_2) \pm \Psi_a(\vec{r}_1)\Psi_a(\vec{r}_2))
+\step \lincombo{\Psi_+(\vec{r}_1, \vec{r}_2)2A\Psi_a(\vec{r}_1)\Psi_a(\vec{r}_2)}{\Psi_-(\vec{r}_1, \vec{r}_2)=0}
+\\ 1 = \Inner{\Psi_+}{\Psi_+}
+= \Int{-\infty}{\infty} \Int{-\infty}{\infty} \left|  2A \Psi_a(\vec{r}_1)\Psi_a(\vec{r}_2)  \right|^2 \, d\vec{r}_1 d\vec{r}_2
+= 4A^2 (1 \cdot 1)
+\step \boxed{   A = \frac{1}{2}   }
+%
+\\ 1 = \Inner{\Psi_-}{\Psi_-}
+= 2A \Int{-\infty}{\infty} \Int{-\infty}{\infty} \left|  0  \right|^2 \, d\vec{r}_1 d\vec{r}_2
+\step \boxed{   A = \text{undefined}   }$
+\\ Analysis for when $a=b$: the symmetric case ($\Psi_+$ or bosons) sees this case as two identical particles with the same wave function, thus the factor of two. The anti-symmetric case ($\Psi_-$ or fermions) is impossible because two particles are no allowed to occupy the same state and is therefore not worth considering.
+
+
+
+
+
+
+
+
+%\hat{\textbf{H}} = \Sum{i=1}{N} \frac{\hat{\textbf{p}}_i^2}{2m} + \frac{\lambda}{2} \Sum{i \neq j}{} \delta(x_i - x_j)
+\newpage
+\section{Problem 2}
+
+
+\subsection{Part a)}
+$\hat{\textbf{H}} = \Sum{i=1}{N} \frac{\hat{\textbf{p}}_i^2}{2m}
+\hfill \Psi(x_1,x_2,...x_N) = \frac{1}{\sqrt{N!}} \Sum{\pi \epsilon S_N}{} \prod_{i=0}^N \psi_{\pi (i)}(x_i)
+\quad \text{where} \quad \psi(x_i) = \sqrt{\frac{2}{L}} \sin\left(  \frac{n_i\pi x_i}{L}  \right)
+%
+\\ \Psi(x_1,x_2,x_3) = \frac{1}{\sqrt{3!}} \left( \frac{2}{L} \right)^\frac{3}{2} \Sum{\pi \epsilon S}{} \prod_{i=0}^3 \psi_{i, \pi}(x)
+= \frac{1}{\sqrt{6}} \left( \frac{2}{L} \right)^\frac{3}{2} \Sum{\pi \epsilon S_N}{} \sin\left(  \frac{n_!\pi x_1}{L}  \right) \sin\left(  \frac{n_2\pi x_2}{L}  \right) \sin\left(  \frac{n_3\pi x_3}{L}  \right)
+\\ \xrightarrow[\therefore \psi_a = \psi_b = \psi_c \quad\text{and}\quad n_1=n_2=n_3=1]{\text{All bosons occupy lowest energy state}}
+\boxed{   \Psi(x_1,x_2,x_3) = \sqrt{6} \left( \frac{2}{L} \right)^\frac{3}{2} \sin\left(  \frac{\pi x_1}{L}  \right) \sin\left(  \frac{\pi x_2}{L}  \right) \sin\left(  \frac{\pi x_3}{L}  \right)   }$
+
+
+\subsection{Part b)} 
+$\Psi(x_1,x_2,...x_N) = \frac{1}{\sqrt{N!}} \Sum{\pi \epsilon S_N}{} \prod_{i=0}^N \psi_{\pi (i)}(x_i)
+\quad \text{where} \quad \psi(x_i) = \sqrt{\frac{2}{L}} \sin\left(  \frac{\pi x_i}{L}  \right)$
+\\ $\boxed{   \text{Number of summed products: } N!   }$ ($N$ permutations across set $S_N$)
+
+
+\subsection{Part c)}
+$E_g = E_g^{(0)} + E_g^{(1)}
+\step E_g^{(1)} = \Bra{\Psi^{(0)}(x_1,x_2,...x_N)} \hat{H}_1 \Ket{\Psi^{(0)}(x_1,x_2,...x_N)}
+\\ \-\hspace{-0.25cm}\rightarrow \, \Int{-\infty}{\infty} dx_1 ... dx_N \hat{H}_1 \left|  \Psi^{(0)}(x_1,x_2,...x_N)  \right|^2
+= \frac{\lambda}{2} \Int{0}{L} dx_1 ... dx_N  \left|   \Psi^{(0)}(x_1,x_2,...x_N)   \right|^2 \Sum{i \neq j}{} \delta(x_i - x_j)
+\\ \step \frac{\lambda}{2} \Sum{i \neq j}{} \Int{0}{L} \Psi^{*(0)}(x_i) \Psi^{(0)}(x_j) \, dx_j
+= E_g^{(1)} = \frac{\lambda}{2} (N-1) \Sum{i=1}{N} (1)
+= \frac{\lambda}{2}(N(N-1))
+\\ \step \boxed{   E_g = \frac{N^2 \pi^2 \hbar^2}{2mL^2} + \frac{\lambda}{2}(N(N-1))   }$
+
+
+\newpage
+\subsection{Part d)}
+$\Psi(x_1,x_2,...x_N) = 
+\frac{1}{\sqrt{N!}} \left| \begin{array}{cccc}
+\psi_1(x_1) & \psi_2(x_1) & ... & \psi_1Nx_1) \\
+\psi_1(x_2) & \psi_2(x_2) & ... & \psi_N(x_2) \\
+\vdots & \vdots & \ddots & \vdots \\
+\psi_1(x_N) & \psi_2(x_N) & ... & \psi_N(x_N) \\
+\end{array} \right|
+= \frac{1}{\sqrt{N!}} \Sum{\pi \epsilon S_N}{} \text{sgn}(\pi) \prod_{i=0}^N \psi_{\pi (i)}(x_i)
+%
+\\ \text{Let state $N$ occupy energy level $n$, ie }
+\left\{ \begin{smallmatrix}
+\psi_1(x_i) = \sqrt{\frac{2}{L}} \sin\left(  \frac{\pi x_i}{L}  \right) \\
+\psi_2(x_i) = \sqrt{\frac{2}{L}} \sin\left(  \frac{2\pi x_i}{L}  \right) \\
+\psi_3(x_i) = \sqrt{\frac{2}{L}} \sin\left(  \frac{3\pi x_i}{L}  \right) \\
+\end{smallmatrix} \right\}
+%
+\\ \Psi(x_1,x_2,x_3) = \frac{1}{\sqrt{3!}} (
+\psi_1(x_1)(\psi_2(x_2)\psi_3(x_3) - \psi_3(x_2)\psi_2(x_3))
+- \psi_2(x_1)(\psi_1(x_2)\psi_3(x_3) - \psi_3(x_2)\psi_1(x_3))
+\\ \-\hfill + \psi_3(x_1)(\psi_1(x_2)\psi_2(x_3) - \psi_2(x_2)\psi_1(x_3))
+)$
+\vspace{0.2cm}
+\fbox{     \begin{minipage}{\linewidth}
+$\Psi(x_1,x_2,x_3) = \frac{1}{\sqrt{6}} \left( \frac{2}{L} \right)^\frac{3}{2} \Big(
+\sin\left(  \frac{\pi x_1}{L}  \right)\sin\left(  \frac{2\pi x_2}{L}  \right)\sin\left(  \frac{3\pi x_3}{L}  \right)
+- \sin\left(  \frac{\pi x_1}{L}  \right)\sin\left(  \frac{3\pi x_2}{L}  \right)\sin\left(  \frac{2\pi x_3}{L}  \right)
+\\ - \sin\left(  \frac{2\pi x_1}{L}  \right)\sin\left(  \frac{\pi x_2}{L}  \right)\sin\left(  \frac{3\pi x_3}{L}  \right)
++ \sin\left(  \frac{2\pi x_1}{L}  \right)\sin\left(  \frac{3\pi x_2}{L}  \right)\sin\left(  \frac{\pi x_3}{L}  \right)
++ \sin\left(  \frac{3\pi x_1}{L}  \right)\sin\left(  \frac{\pi x_2}{L}  \right)\sin\left(  \frac{2\pi x_3}{L}  \right)
+\\ - \sin\left(  \frac{3\pi x_1}{L}  \right)\sin\left(  \frac{2\pi x_2}{L}  \right)\sin\left(  \frac{\pi x_3}{L}  \right)
+\Big)$
+  \end{minipage}     }
+
+
+\subsection{Part e)}
+$\hat{\textbf{H}} = \Sum{i=1}{N} \frac{\hat{\textbf{p}}_i^2}{2m}
+\step E_g = \Sum{n=1}{N} \frac{n^2 \pi^2 \hbar^2}{2mL^2}
+\xrightarrow[\text{Sum} \approx \text{Integral}]{N >> 1}
+E_g \approx \frac{\pi^2 \hbar^2}{2mL^2} \Int{0}{N} n^2 \, dn
+\hstep \boxed{   E_g = \frac{N^3 \pi^2 \hbar^2}{6mL^2}   }$
+
+
+
+\subsection{Part f)}
+$E_g = E_g^{(0)} + E_g^{(1)}
+\step E_g^{(1)} = \Bra{\Psi^{(0)}(x_1,x_2,...x_N)} \hat{H}_1 \Ket{\Psi^{(0)}(x_1,x_2,...x_N)}
+\\ \-\hspace{-0.25cm}\rightarrow \, \Int{-\infty}{\infty} dx_1 ... dx_N \hat{H}_1 \left|  \Psi^{(0)}(x_1,x_2,...x_N)  \right|^2
+= \frac{\lambda}{2} \Int{0}{L} dx_1 ... dx_N  \left|   \Psi^{(0)}(x_1,x_2,...x_N)   \right|^2 \Sum{i \neq j}{} \delta(x_i - x_j)
+\\ \hstep \frac{\lambda}{2} \Sum{i \neq j}{} \Int{0}{L} \Psi^{*(0)}(x_i) \Psi^{(0)}(x_j) \, dx_j
+\xrightarrow[\text{when } x_i = x_j]{\text{Prob. density = 0}} E_g^{(1)} = \frac{\lambda}{2} (N-1) \Sum{i=1}{N} (0)
+= 0
+\hstep \boxed{   E_g = \frac{N^2 \pi^2 \hbar^2}{2mL^2}   }$
+
+
+
+
+\newpage
+\section{Problem 3}
+%
+% Preface
+\hfill Use Sommerfeld model \hstep Free electrons in infinite 3D well potential.
+\\ $U(x,y,z) = \left\{ \begin{array}{cc}
+0 & 0 < x \, \& \, y \, \& \, z < L \\
+\infty & x \, || \, y \, || \, z > L
+\end{array}  \right\}
+\hfill
+\left\{ \begin{array}{cc}
+X(x) = \sqrt{\frac{2}{L_x}} \sin\left(   \frac{n_x\pi}{L_x} x   \right) \\
+Y(y) = \sqrt{\frac{2}{L_y}} \sin\left(   \frac{n_y\pi}{L_y} y   \right) \\
+Z(z) = \sqrt{\frac{2}{L_z}} \sin\left(   \frac{n_z\pi}{L_z} z   \right) \\
+\end{array}  \right.
+%
+\\ E_{n_x, n_y, n_z} = \frac{\pi^2 \hbar^2}{2m_f} \left(   \left(   \frac{\pi n_x}{L_x}   \right)^2 + \left(   \frac{\pi n_y}{L_y}   \right)^2 + \left(   \frac{\pi n_z}{L_z}   \right)^2   \right)
+\hfill \text{Let } n_s = 2 \text{be the \# of spin states}
+%
+%
+% Quantum solution for E_tot
+\\ E_{tot} = n_s \Sum{n_x, n_y, n_z}{} E_{n_x, n_y, n_z}
+= 2 \cdot \frac{\hbar^2}{2m_f} \Sum{i=1}{N} \vec{k}_i^2
+\hfill \text{where } \vec{k}_i^2 = \left(   \left(   \frac{n_x}{L_x}   \right)^2 + \left(   \frac{n_y}{L_y}   \right)^2 + \left(   \frac{n_z}{L_z}   \right)^2   \right)
+%
+\\ \-\hspace{-0.5cm} \text{Let unit volume } V_1 = \Delta k_x \Delta k_y \Delta k_z = \frac{\pi^3}{L_x L_y L_z} = \frac{\pi^3}{V}
+\hfill \text{Since $N$ is large, edge cases are disregarded}
+%
+\\ E_{tot} = \frac{\hbar^2}{m_f} \Sum{i=1}{N} N_k k^2
+\approx \frac{\hbar^2}{m_f} \Sum{i=1}{N} \frac{V_k}{V_1} k^2
+= \frac{\hbar^2}{m_f} \Sum{i=1}{N} \frac{4 \pi k^2 \Delta k}{8V_1} k^2
+= \frac{\hbar^2}{m_f} \Sum{i=1}{N} \frac{\pi k^4 \Delta k}{2\pi^3} V
+%
+\\ E_{tot} \approx \frac{\hbar^2}{2\pi^2 m_f} V \Int{0}{k_{Fermi}} k^4 \, dk
+= \frac{\hbar^2 k_F^5}{10\pi^2 m_f} V
+%
+\hfill \frac{N}{2} = \frac{1}{8V_1} \frac{4\pi}{3} k_f^3
+\hstep k_F = \left(  \frac{3\pi^2 N}{V}  \right)^\frac{1}{3}
+%
+\\ E_f = \frac{E_{tot}}{N} = \frac{V}{N} \frac{\hbar^2}{10\pi^2 m_f} \left(  \frac{3\pi^2 N}{V}  \right)^\frac{5}{3}
+= \frac{\hbar^2 (3\pi^2)^\frac{5}{3}}{10\pi^2 m_f} \left(  \frac{1}{V} \frac{\mu_{tot}}{m_{atom}}  \right)^\frac{2}{3}
+\\ \step \frac{\hbar^2 (3\pi^2)^\frac{5}{3}}{10\pi^2 m_f} \left(  \frac{\mu_{tot}}{V(m_p + m_n + m_e)}  \right)^\frac{2}{3}
+\step E_f = \frac{\hbar^2 (3\pi^2)^\frac{5}{3}}{10\pi^2 m_f} \left(  \frac{\rho_m}{2m_p}  \right)^\frac{2}{3}
+%
+% Solve for fermion pressure P_f
+\\ P_f = -\der{E_{tot}}{V}
+= -\der{}{V} \left(   \frac{\hbar^2}{10\pi^2 m_f} \left(  3\pi^2 N  \right)^\frac{5}{3} V^{-\frac{2}{3}}   \right)
+= \frac{2}{3} \frac{\hbar^2}{10\pi^2 m_f} \left(  3\pi^2 N  \right)^\frac{5}{3} V^{-\frac{5}{3}}
+\hstep P_f = \frac{2}{3} \frac{E_{tot}}{V}
+%
+% Classical Pressure
+\\ \text{Classical Pressure: } F = ma = 0 = F_{P \, int} - F_{P \, ext} - F_g
+\step 0 = (P_{int} - P_{ext})S - \frac{GM \Delta m}{r^2}
+\\ \hstep \Delta P \cdot S = -\frac{GM \rho_m \Delta V}{r^2}
+\xrightarrow[\Delta r \rightarrow 0]{} dP = -\frac{G \rho_m}{r^2} \frac{4\pi \rho_m r^3}{3} \, dr
+\step \Int{P_{out}}{P_{c}} dP = -\frac{4 \pi G \rho_m^2}{3} \Int{R}{0} r \, dr
+\\ \step P_c - 0 = \frac{2 \pi G \rho_m^2 R^2}{3}
+\step P_c = \frac{2 \pi G R^2}{3} \left(   \frac{M}{\frac{4\pi}{3} R^3}   \right)^2
+= \frac{18 \pi GM^2 R^2}{48\pi^2 R^6}
+= \frac{3 \pi GM^2}{8\pi^2 R^4}
+%
+% Compare classical & quantum
+\\ P_c \leq P_f
+\step \frac{3 \pi GM^2}{8\pi^2 R^4} \leq \frac{2}{3} \frac{E_{tot}}{V}
+= \frac{2}{3} \frac{\hbar^2 (3\pi^2)^\frac{5}{3}}{10\pi^2 m_e R^5} \left(  \frac{M}{2m_p} \frac{1}{\frac{4\pi}{3} R^3}  \right)^\frac{5}{3}
+= \frac{\hbar^2 (3\pi^2)^\frac{5}{3}}{15\pi^2 m_e R^5} \left(  \frac{3M}{8\pi m_p}  \right)^\frac{5}{3}
+%
+\\ \step R = \frac{8\pi^2}{3 \pi GM^2} \frac{\hbar^2 (3\pi^2)^\frac{5}{3}}{15\pi^2 m_e} \left(  \frac{3M}{8\pi m_p}  \right)^\frac{5}{3}
+= \frac{1}{M^\frac{1}{3}} \frac{8 \hbar^2}{45\pi G m_e} \left(  \frac{9\pi}{8 m_p}  \right)^\frac{5}{3}
+%
+%
+% My work now on
+\\ R = N \frac{V_n}{V}
+= \frac{M}{m_n} \frac{\frac{4\pi}{3} r_n^3}{\frac{4\pi}{3} R^3}
+\step R = \left(   \frac{M}{m_n} r_n^3   \right)^\frac{1}{4}
+= \frac{1}{M^\frac{1}{3}} \frac{8 \hbar^2}{45\pi G m_e} \left(  \frac{9\pi}{8 m_p}  \right)^\frac{5}{3}
+%
+\\ \step \frac{M^\frac{7}{12}}{m_n^\frac{1}{4}} r_n^\frac{3}{4} = \frac{8 \hbar^2}{45\pi G m_e} \left(  \frac{9\pi}{8 m_p}  \right)^\frac{5}{3}
+\step M = \left(   \frac{8 \hbar^2 m_n^\frac{1}{4}}{45\pi G m_e r_n^\frac{3}{4}} \left(  \frac{9\pi}{8 m_p}  \right)^\frac{5}{3}   \right)^\frac{12}{7}
+\\ M_{max} = \left(   \frac{8 (\hbarval)^2 (\mnval)^\frac{1}{4}}{45\pi (\Gval) (\meval) (0.8 \cdot 10^{-15} \, \text{m})^\frac{3}{4}} \left(  \frac{9\pi}{8 (\mpval)}  \right)^\frac{5}{3}   \right)^\frac{12}{7}
+\\ \step \boxed{   M_{max} = 1.4 M_\odot   }
+%
+%
+% Part b
+\\ R_{max} = \left(   \frac{M}{m_n} r_n^3   \right)^\frac{1}{4} = \left(   \frac{1.4 (\Msolarval)}{\mnval} (0.8 \cdot 10^{-15} \, \text{m})^3   \right)^\frac{1}{4}
+\\ \step \boxed{   R_{max} = 8,936,918 \, \text{m}
+\approx 104,108 \, \text{Williamsburgs}   }
+$
+
+
+
+
+
+
+
+
+\vspace{1cm}
+\section{Problem 4}
+
+\subsection{Part a)}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Quantum Mechanics II/resources/Hw5_Hydrogen_Ion_Energy.pdf}
+    \caption{Ground energy estimate vs nuclei separation for the hydrogen molecule ion. Note that the x and y axes are unitless due to being scaled by the Bohr radius and Rydberg energy respectively.}
+    \label{fig:hydrogen-ion}
+\end{figure}
+
+\subsection{Part b)}
+$\boxed{   \frac{R}{a} = 2.493   }$
+
+\subsection{Part c)}
+$\boxed{   \frac{E_g'}{E_R} = 1.130   }$
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

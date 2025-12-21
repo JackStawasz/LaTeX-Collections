@@ -1,0 +1,419 @@
+\documentclass[letterpaper,12pt]{article}
+\usepackage{tabularx} % extra features for tabular environment
+\usepackage{amsmath}  % improve math presentation
+\usepackage{graphicx} % takes care of graphic including machinery
+\usepackage[hmargin=2.2cm, top=1.8cm, bottom=2.2cm, letterpaper]{geometry} % reduces default margins
+\usepackage{makecell} % For multiline cells
+
+% My packages
+\usepackage{labreport}
+\usepackage{mypackage}
+\usepackage{units}
+
+
+\begin{document}
+
+% Note that title must be different from assigned title
+\title{Electronics Lab \#8: Integrator and Differentiator Op-Amps}
+\author{Jack Stawasz, Section 02 (Thursday)}
+\date{Apr 17, 2025}
+\maketitle
+
+\vspace{-0.9cm}
+
+
+
+\section{Task \#1}\label{task1}
+The goals for \Task{1} are to build a differentiator circuit and analyze how it transforms sine, triangle, and square wave inputs. For this circuit, the input is first directed through a capacitor and only allowing changes in voltage to pass into the op-amp. Rapid input changes cause large output voltages while any constant DC signals get filtered out. For a compensated differentiator, the output voltage as a function of time is given by: \-\vspace{-0.2cm}
+\begin{equation}
+V_{out}(t) = -RC\der{V_{in}(t)}{t}
+\end{equation} \-\vspace{-0.5cm}
+
+where there is a negative sign due to the input signal being passed through the inverting lead of the op-amp~\cite{textbook}. The setup in \Fig{1} implements the diagram in \Fig{1M}. An offset capacitor is added in parallel with the feedback loop to reduce DC feedback significantly. From the data in \Fig{1S}, it is evident that input sine waves produce cosine waves (which introduces a relative phase shift), triangle waves produce square waves (the derivative of a linear ramp), and square waves produce a series of delta functions (instantaneous peaks at rising/falling edges). As for how frequency alters the data in \Fig{1S}, the op-amp performs the derivative operation best when at or below the unity gain bandwidth. While the sine wave derivative is relatively unaffected by higher frequencies, the triangle and square waves struggle to maintain the proper shape of their respective derivatives. This is likely due to the op-amp's slew rate limiting its ability to make quick, sharp voltage changes, affecting sharp, non-differentiable waves but not smooth ones like the sine wave~\cite{formula_derivation}. In conclusion, the differentiator works best for frequencies below the unity gain bandwidth, meaning for future applications the operating frequency should be determined prior to constructing a differentiator to ensure the derivative is not distorted nor significantly attenuated.
+
+
+
+
+\begin{figure}[h!]
+\centering
+\begin{minipage}[h!]{0.45\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 1.jpg}
+    \caption{Differentiator op-amp setup photo.}
+    \label{fig:1}
+\end{minipage}
+%
+\hfill
+%
+\begin{minipage}[h!]{0.53\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 1M.png}
+    \caption{Differentiator op-amp diagram.}
+    \label{fig:1M}
+\end{minipage}
+\end{figure}
+
+
+
+
+\afterpage{
+\clearpage
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 1-1.png}
+    \caption{Sine wave for $f = 3.3 \pm 0.05 \khertz$ (unity gain bandwidth)}
+    \label{fig:1-1}
+\end{subfigure}
+\\
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 1-2.png}
+    \caption{Triangle wave for $f = 3.3 \pm 0.05 \khertz$ (unity gain bandwidth)}
+    \label{fig:1-2}
+\end{subfigure}
+\\
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 1-3.png}
+    \caption{Square wave for $f = 3.3 \pm 0.05 \khertz$ (unity gain bandwidth)}
+    \label{fig:1-3}
+\end{subfigure}
+\end{figure}
+%
+%
+%
+\begin{figure}[t]\ContinuedFloat
+\centering
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 1-4.png}
+    \caption{Sine wave for $f = 10.0 \pm 0.1 \khertz$}
+    \label{fig:1-4}
+\end{subfigure}
+\\
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 1-5.png}
+    \caption{Triangle wave for $f = 10.0 \pm 0.1 \khertz$}
+    \label{fig:1-5}
+\end{subfigure}
+\\
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 1-6.png}
+    \caption{Square wave for $f = 10.0 \pm 0.1 \khertz$}
+    \label{fig:1-6}
+\end{subfigure}
+\end{figure}
+%
+%
+%
+\begin{figure}[t]\ContinuedFloat
+\centering
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 1-7.png}
+    \caption{Sine wave for $f = 1.00 \pm 0.0 .\khertz$}
+    \label{fig:1-7}
+\end{subfigure}
+\\
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 1-8.png}
+    \caption{Triangle wave for $f = 1.00 \pm 0.0 .\khertz$}
+    \label{fig:1-8}
+\end{subfigure}
+\\
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 1-9.png}
+    \caption{Square wave for $f = 1.00 \pm 0.0 .\khertz$}
+    \label{fig:1-9}
+\end{subfigure}
+%
+\-\vspace{-0.4cm}
+\caption{Scope images from a differentiator circuit for three wave types at three frequencies each. Channel 1 displays the input signal and channel 2 displays the output signal. The error in frequency comes from the scope precision limitations.}
+\label{fig:1S}
+\end{figure}
+
+\clearpage
+}
+
+
+
+
+\newpage
+\section{Task \#2}\label{task2}
+The goals for \Task{2} are to build an integrator circuit and analyze how it transforms sine, triangle, and square wave inputs. For this circuit, the op-amp's feedback loop contains a capacitor that redirects changes in voltage to pass into the op-amp. Large voltages cause fast increases in the output signal, so integral behavior is best observed for oscillating signals because DC signals cause the output voltage to ramp until it is limited by the rail voltage. For a compensated integrator, the output voltage as a function of time is given by: \-\vspace{-0.2cm}
+
+\begin{equation}
+V_{out}(t) = -\frac{1}{RC} \Int{0}{t} V_{in}(t) \, dt
+\end{equation}
+
+where there is a negative sign due to the input signal being passed through the inverting lead of the op-amp~\cite{textbook}. The setup in \Fig{2} implements the diagram in \Fig{2M}. An offset resistor is added in parallel with the feedback loop to reduce DC feedback significantly. From the data in \Fig{2S}, it is evident that input sine waves produce cosine waves (which introduces a relative phase shift), triangle waves produce parabolic waves (the integral of a linear ramp), and square waves produce triangle waves (summing constant area). As opposed to the differentiator in \Task{1}, the op-amp performs the integral operation surprisingly well for frequencies near, below, and even above the unity gain bandwidth. The cause for this is from how the feedback capacitor suppresses rapid changes in output gain. In conclusion, the integrator is much more reliable for creating smooth output signals compared to the differentiator, and its conversion of square wave to triangle wave can be useful for turning an oscillator op-amp signal into a ramping signal.
+
+
+
+
+\begin{figure}[h!]
+\centering
+\begin{minipage}[h!]{0.45\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 2.jpg}
+    \caption{Integrator op-amp setup photo.}
+    \label{fig:2}
+\end{minipage}
+%
+\hfill
+%
+\begin{minipage}[h!]{0.53\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 2M.png}
+    \caption{Integrator op-amp diagram.}
+    \label{fig:2M}
+\end{minipage}
+\end{figure}
+
+
+
+
+\afterpage{
+\clearpage
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 2-1.png}
+    \caption{Sine wave for $f = 3.3 \pm 0.05 \khertz$ (unity gain bandwidth)}
+    \label{fig:2-1}
+\end{subfigure}
+\\
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 2-2.png}
+    \caption{Triangle wave for $f = 3.3 \pm 0.05 \khertz$ (unity gain bandwidth)}
+    \label{fig:2-2}
+\end{subfigure}
+\\
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 2-3.png}
+    \caption{Square wave for $f = 3.3 \pm 0.05 \khertz$ (unity gain bandwidth)}
+    \label{fig:2-3}
+\end{subfigure}
+\end{figure}
+%
+%
+%
+\begin{figure}[t]\ContinuedFloat
+\centering
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 2-4.png}
+    \caption{Sine wave for $f = 10.0 \pm 0.1 \khertz$}
+    \label{fig:2-4}
+\end{subfigure}
+\\
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 2-5.png}
+    \caption{Triangle wave for $f = 10.0 \pm 0.1 \khertz$}
+    \label{fig:2-5}
+\end{subfigure}
+\\
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 2-6.png}
+    \caption{Square wave for $f = 10.0 \pm 0.1 \khertz$}
+    \label{fig:2-6}
+\end{subfigure}
+\end{figure}
+%
+%
+%
+\begin{figure}[t]\ContinuedFloat
+\centering
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 2-7.png}
+    \caption{Sine wave for $f = 1.00 \pm 0.05 \khertz$}
+    \label{fig:2-7}
+\end{subfigure}
+\\
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 2-8.png}
+    \caption{Triangle wave for $f = 1.00 \pm 0.05 \khertz$}
+    \label{fig:2-8}
+\end{subfigure}
+\\
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 2-9.png}
+    \caption{Square wave for $f = 1.00 \pm 0.05 \khertz$}
+    \label{fig:2-9}
+\end{subfigure}
+%
+\-\vspace{-0.4cm}
+\caption{Scope images from an integrator circuit for three wave types at three frequencies each. Channel 1 displays the input signal and channel 2 displays the output signal. The error in frequency comes from the scope precision limitations.}
+\label{fig:2S}
+\end{figure}
+
+\clearpage
+}
+
+
+
+
+\newpage
+\section{Task \#3}\label{task3}
+The goals for \Task{3} are to connect the output of a differentiator circuit (from \Task{1}) into the input of an integrator circuit (from \Task{2}) and to optimize the setup so that the shapes of the input and output signals match. The integral is defined as an ``anti-derivative", meaning its operation should undo the derivative operation. In terms of an RC op-amp circuit, the output voltage is calculated as follows: \-\vspace{-0.2cm}
+\begin{equation}
+V_{out}(t) = -\frac{1}{RC} \Int{0}{t} \left(   -RC\der{V_{in}(t)}{t}   \right) \, dt
+= V_{in}(t)
+\end{equation} \-\vspace{-0.5cm}
+
+The setup in \Fig{3} implements the diagram in \Fig{3M}. The setup is optimized in two ways: first, by setting the unity gain frequency equivalent for sub-components, and second, by adding a voltage follower (buffer) in between the differentiator and integrator to avoid unintended loading effects. From the data in \Fig{3S}, it is evident that the shape of the input predominantly matches the shape of the output. However, it appears that the integrator could not entirely resolve the problems caused by the differentiator such as distortion at high frequency and the inability to fully capture the quick changes of the square wave. In conclusion, the shape of the input and output signals for a differentiator to integrator circuit are near identical, however in the future it may be better to first use the integrator then the differentiator because that would avoid the issue that arises from differentiating a square wave.
+
+
+
+
+
+\afterpage{
+\clearpage
+
+\begin{figure}[h!]
+\centering
+\begin{minipage}[h!]{0.9\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 3.jpg}
+    \caption{Differentiator $\rightarrow$ buffer $\rightarrow$ integrator setup photo.}
+    \label{fig:3}
+\end{minipage}
+%
+\\
+%
+\begin{minipage}[h!]{0.9\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 3M.png}
+    \caption{Differentiator $\rightarrow$ buffer $\rightarrow$ integrator diagram.}
+    \label{fig:3M}
+\end{minipage}
+\end{figure}
+
+\clearpage
+}
+
+
+
+
+\afterpage{
+\clearpage
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 3-1.png}
+    \caption{Sine wave for $f = 3.3 \pm 0.05 \khertz$ (unity gain bandwidth)}
+    \label{fig:1-1}
+\end{subfigure}
+\\
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 3-2.png}
+    \caption{Triangle wave for $f = 3.3 \pm 0.05 \khertz$ (unity gain bandwidth)}
+    \label{fig:1-2}
+\end{subfigure}
+\\
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 3-3.png}
+    \caption{Square wave for $f = 3.3 \pm 0.05 \khertz$ (unity gain bandwidth)}
+    \label{fig:1-3}
+\end{subfigure}
+\end{figure}
+%
+%
+%
+\begin{figure}[t]\ContinuedFloat
+\centering
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 3-4.png}
+    \caption{Sine wave for $f = 10.0 \pm 0.1 \khertz$}
+    \label{fig:3-4}
+\end{subfigure}
+\\
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 3-5.png}
+    \caption{Triangle wave for $f = 10.0 \pm 0.1 \khertz$}
+    \label{fig:3-5}
+\end{subfigure}
+\\
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 3-6.png}
+    \caption{Square wave for $f = 10.0 \pm 0.1 \khertz$}
+    \label{fig:3-6}
+\end{subfigure}
+\end{figure}
+%
+%
+%
+\begin{figure}[t]\ContinuedFloat
+\centering
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 3-7.png}
+    \caption{Sine wave for $f = 1.00 \pm 0.05 \khertz$}
+    \label{fig:3-7}
+\end{subfigure}
+\\
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 3-8.png}
+    \caption{Triangle wave for $f = 1.00 \pm 0.05 \khertz$}
+    \label{fig:3-8}
+\end{subfigure}
+\\
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 8/Pictures/Task 3-9.png}
+    \caption{Square wave for $f = 1.00 \pm 0.05 \khertz$}
+    \label{fig:3-9}
+\end{subfigure}
+%
+\-\vspace{-0.4cm}
+\caption{Scope images of differentiator circuit for three wave types at three frequencies each. Channel 1 displays the input signal and channel 2 displays the output signal, with both channels' zero level aligned vertically. The error in frequency comes from the scope precision limitations.}
+\label{fig:3S}
+\end{figure}
+
+\clearpage
+}
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+\begin{thebibliography}{99}
+%
+%
+\bibitem{lab_instructions}
+Electronics. ``Lab Assignments 8" \textit{PHYS 252}
+
+\bibitem{textbook}
+Malvino, Albert, and David Bates. "Electronic Principles 8th ed." McGraw-Hill Education, 2015.
+
+\bibitem{formula_derivation}
+Stiles, Jim. ``Integrators and Differentiators." University of Kansas, available at \url{https://www.ittc.ku.edu/~jstiles/412/handouts/2.8%20Integrators%20and%20Differentiators/section%202_8%20Integrators%20and%20Differentiators%20lecture.pdf}. Accessed April 12, 2025.
+%
+%
+\end{thebibliography}
+
+
+\begin{appendices}
+\section{Signatures for Proof of Completion}
+\label{A}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Electronics/Lab 8/Pictures/Signatures.png}
+    \caption{TA Signatures. Note that all signatures were obtained on April 10, 2025.}
+    \label{fig:sigs}
+\end{figure}
+
+
+
+
+\end{appendices}
+
+
+
+
+\end{document}

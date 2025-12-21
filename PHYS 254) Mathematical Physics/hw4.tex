@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{siunitx} % Units in math mode \SI{number}{\units}
+\usepackage{amsmath} % Math, this document uses its determinant notation for the cross product, and for piecewise functions
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{1.8} % Adjust the value to inc/dec line spacing
+
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 254 (Homework 4 / Chapter 7)}
+\vskip .7cm
+
+{\bf Problem 4.4}
+\\ $\frac{1}{b-a} \displaystyle \int_a^b$   $\left(  f(x)  \right)dx = \frac{1}{1-0} \displaystyle \int_0^1$   $\left(  1 - e^{-x}  \right)dx$
+\vspace{0.2cm}
+\\ $\left(   x + e^{-x}   \right) |_0^1 = \left( 1+e^{-1} \right) - \left( 0+e^{0} \right) = 1 + \frac{1}{e} - 1 = \frac{1}{e}$
+\\
+\\
+\\
+{\bf Problem 5.9}
+\\ Even Function $\rightarrow b_n=0$ 
+\\ $a_0 = \frac{1}{\pi} \displaystyle \int_{-\pi}^{0}$ $(-x) dx + \frac{1}{\pi} \displaystyle \int_0^{\pi}$ $(x) dx$
+\\ $a_0 = \frac{2}{\pi} \displaystyle \int_{0}^{\pi}$ $(x) dx$
+\\ $a_0 = \frac{2}{\pi} \left( \frac{x^2}{2} \right)_0^{\pi} = \frac{1}{\pi} (\pi^2 - 0) = \pi$
+\\ $a_n = \frac{2}{\pi} \displaystyle \int_{0}^{\pi}$ $(x)\cos(nx) dx$
+\hspace{7cm} Sketch of Graph:
+\\ $u=x \rightarrow du=dx$, \quad $dv=\cos(nx) \rightarrow v=\frac{1}{n}\sin(nx)$
+\\ $a_n = \frac{2}{\pi} \left( \frac{x}{n}\sin(x) \right)_0^{\pi} - \frac{2}{\pi} \displaystyle \int_0^{\pi}$ $\frac{1}{n} \sin(x)dx$
+\\ $a_n = \frac{2}{\pi}(\pi\sin(\pi) - 0) + \frac{2}{\pi} \left( \frac{1}{n^2} \cos(x) \right)_0^{\pi}$
+\\ $a_n = 0 + \frac{2}{\pi n^2} \left( \cos(n\pi) - \cos(0)  \right)$
+\\ $a_n = \frac{2}{\pi n^2} \left( (-1)^n - 1  \right)$
+\\ $a_n = \frac{2(-1)^n - 2}{\pi n^2}$
+\\ $f(x) = \frac{1}{2}\pi + \displaystyle \sum_{n=1}^{\infty}$ $\frac{2(-1)^n - 2}{\pi n^2}\cos(nx)$
+
+
+
+% New Page
+\newpage
+% New Page
+
+{\bf Problem 8.12}
+\\ $a_0 = \frac{1}{2\pi} \displaystyle \int_{-\pi}^{\pi}$ $e^x dx = \frac{1}{2\pi} \left( e^x \right)_{-\pi}^{\pi} = \frac{1}{2\pi} \left( e^{\pi} - e^{-\pi} \right) = \frac{\sinh(\pi)}{\pi}$
+\\ $a_n = \frac{1}{2\pi} \displaystyle \int_{-\pi}^{\pi}$ $e^x e^{-inx} dx = \frac{1}{2\pi} \displaystyle \int_{-\pi}^{\pi}$ $e^{x(1-in)} dx 
+= \frac{1}{2\pi} \left( \frac{1}{(1-in)} e^{x(1-in)} \right)_{-\pi}^{\pi} = \frac{1}{2\pi (1-in)} \left( e^{\pi(1-in)} - e^{-\pi(1-in)} \right)$
+\\ $a_n = \frac{\sinh(\pi (1-in))}{\pi(1-in)}
+= \frac{\sinh(\pi)\cosh(-\pi in) + \sinh(-\pi in)\cosh(\pi)}{\pi(1-in)}
+= \frac{\sinh(\pi)\cos(\pi n) - i\sin(\pi n)\cosh(\pi)}{\pi(1-in)}
+= \frac{\sinh(\pi)(-1)^n - 0}{\pi(1-in)}$
+\\ $a_n = \frac{\sinh(\pi)}{\pi}\frac{(-1)^n}{1-in}$
+\\ Complex Exponential $f(x) = \frac{\sinh(\pi)}{\pi} \left(   1 + \sum_{n=-\infty}^{\infty} \frac{(-1)^n}{1-in} e^{inx}    \right)$ where $n \neq 0$ (because $a_0$)
+\\ $f(x) = \frac{\sinh(\pi)}{\pi} \left(   1 + \sum_{n=-\infty}^{\infty} \frac{(-1)^n(1+in)}{1+n^2} (\cos(nx) + i\sin(nx))    \right)$
+\\ $f(x) = \frac{\sinh(\pi)}{\pi} \left(   1 + \sum_{n=-\infty}^{\infty} (-1)^n \frac{\cos(nx) + i\sin(nx) + in\cos(nx) - n\sin(nx)}{1+n^2}    \right)$
+\\ $f(x) = \frac{\sinh(\pi)}{\pi} \left(    1 + 2\sum_{n=1}^{\infty} (-1)^n \frac{\cos(nx)}{1+n^2} - 2\sum_{n=1}^{\infty} (-1)^n \frac{n\sin(nx)}{1+n^2}   \right)$
+\\
+\\
+\\ Sketch a) \hspace{8cm} Sketch b)
+\\
+\\
+\\ $a_0 = \frac{1}{2\pi} \displaystyle \int_0^{2\pi}$ $e^x dx = \frac{1}{2\pi} \left( e^x \right)_0^{2\pi} = \frac{1}{2\pi} \left( e^{2\pi} - e^0 \right) = \frac{e^{\pi}}{\pi}\sinh(\pi)$
+\\ $a_n = \frac{1}{2\pi} \displaystyle \int_0^{2\pi}$ $e^x e^{-inx} dx
+= \frac{1}{2\pi} \displaystyle \int_0^{2\pi}$ $e^{x(1-in)} dx
+= \frac{1}{2\pi(1-in)}\left(  e^{2\pi(1-in)} - 1  \right)$
+\\ $a_n = \frac{e^{\pi(1-in)}}{\pi(1-in)}\sinh(\pi(1-in))
+= \frac{e^{\pi(1-in)}}{\pi(1-in)}(\sinh(\pi)\cosh(in\pi) + 0
+= \frac{\sinh(\pi)}{\pi} \frac{e^{\pi}}{(1-in)}$
+\\ Complex Exponential $f(x) = \frac{e^{\pi}}{\pi}\sinh(\pi) \left(   1 + \sum_{n=-\infty}^{\infty} \frac{1}{1-in} e^{inx}    \right)$ where $n \neq 0$ (because $a_0$)
+\\ $f(x) = \frac{e^{\pi}}{\pi}\sinh(\pi) \left(   1 + \sum_{n=-\infty}^{\infty} \frac{1+in}{1+n^2} (\cos(nx) + i\sin(nx))    \right)$
+\\ $f(x) = \frac{e^{\pi}}{\pi}\sinh(\pi) \left(   1 + \sum_{n=-\infty}^{\infty} \frac{\cos(nx) + i\sin(nx) + in\cos(nx) - n\sin(nx)}{1+n^2}    \right)$
+\\ $f(x) = \frac{e^{\pi}}{\pi}\sinh(\pi) \left(    1 + 2\sum_{n=1}^{\infty} \frac{\cos(nx)}{1+n^2} - 2\sum_{n=1}^{\infty} \frac{n\sin(nx)}{1+n^2}   \right)$
+
+
+
+% New Page
+\newpage
+% New Page
+
+{\bf Problem 9.23}
+\\ Line Slope = $\frac{h}{\frac{l}{2}} = \frac{2h}{l}$ Second half y-int = $2h$
+
+$f(x, 0) = \begin{cases} 
+\frac{2h}{l}x & 0 \leq x  \leq \frac{l}{2}
+\\ -\frac{2h}{l}x + 2h & \frac{l}{2}  \leq x \leq l
+\end{cases}$
+\\
+\\ Odd Function $\rightarrow a_n=0$
+\\ $b_n = \frac{2}{l} \displaystyle \int_0^{\frac{l}{2}}$ $\frac{2h}{l}x \sin\left( \frac{\pi nx}{l} \right) dx + \frac{2}{l} \displaystyle \int_{\frac{l}{2}}^l$ $\left( -\frac{2h}{l}x + 2h \right) \sin\left( \frac{\pi nx}{l} \right) dx$
+\\ $b_n = \frac{4h}{l^2} \displaystyle \int_0^{\frac{l}{2}}$ $x \sin\left( \frac{\pi nx}{l} \right) dx + \frac{4h}{l^2} \displaystyle \int_{\frac{l}{2}}^l$ $\left( l \sin\left( \frac{\pi nx}{l} \right) - x \sin\left( \frac{\pi nx}{l} \right) \right) dx$
+\\ $b_n = \frac{4h}{l^2} \left( -\frac{xl}{\pi n} \cos\left( \frac{\pi nx}{l} \right) \right)_0^{\frac{l}{2}} - \frac{4h}{l^2} \displaystyle \int_0^{\frac{l}{2}}$ $-\cos\left( \frac{\pi nx}{l} \right) dx 
++ \frac{4h}{l^2} \left( -\frac{l^2}{\pi n} \cos\left( \frac{\pi nx}{l} \right) \right)_{\frac{l}{2}}^l - \frac{4h}{l^2} \left( -\frac{xl}{\pi n} \cos\left( \frac{\pi nx}{l} \right) \right)_{\frac{l}{2}}^l - \frac{4h}{l^2} \displaystyle \int_{\frac{l}{2}}^l$ $-\cos\left( \frac{\pi nx}{l} \right) dx$
+\\ $b_n = \frac{-4h}{l^2} \left( \frac{l^2}{2\pi n} \cos\left( \frac{\pi n}{2} \right) - \frac{l^2}{2\pi n}\cos(0) \right) 
++ \frac{4h}{l^2} \left(  \frac{l}{\pi n} \sin\left( \frac{\pi nx}{l} \right)  \right)_0^{\frac{l}{2}}
+- \frac{4h}{l^2} \left( \frac{l^2}{\pi n} \cos(\pi n) - \frac{l^2}{\pi n} \cos\left( \frac{\pi n}{2} \right) \right) 
+- \frac{4h}{l^2} \left( -\frac{xl}{\pi n} \cos\left( \frac{\pi nx}{l} \right) \right)_{\frac{l}{2}}^l 
++ \frac{4h}{l^2} \left(  \frac{l}{\pi n} \sin\left( \frac{\pi nx}{l} \right)  \right)_0^{\frac{l}{2}}$
+\\ $b_n = \frac{-2h}{\pi n} \left( \cos\left( \frac{\pi n}{2} \right) - 1 \right) 
++ \frac{4h}{ln\pi} \left(   \sin\left( \frac{\pi n}{2} \right)  \right)
+- \frac{4h}{\pi n} \left(  (-1)^n - \cos\left( \frac{\pi n}{2} \right) \right) 
+- \frac{4h}{l^2} \left( -\frac{xl}{\pi n} \cos\left( \frac{\pi nx}{l} \right) \right)_{\frac{l}{2}}^l 
++ \frac{4h}{l^2} \left(  \frac{l}{\pi n} \sin\left( \frac{\pi nx}{l} \right)  \right)_0^{\frac{l}{2}}$
+\\ $b_n = \frac{8h}{\pi^2n^2} \sin\left( \frac{\pi n}{2} \right)$
+\\ $f(x) = \frac{8h}{\pi^2} \displaystyle \sum_{n=1}^{\infty}$ $\frac{\sin\left( \frac{\pi n}{2} \right)}{n^2} \sin\left( \frac{\pi nx}{l} \right)$
+\\
+\\
+\\
+{\bf Problem 10.2}
+\\ Odd Function $\rightarrow a_n=0$
+\\ $b_n = \frac{1}{l} \displaystyle \int_{-l}^{l}$ $p(x)\sin\left( \frac{n\pi t}{l} \right) dt
+= \frac{2}{l} \displaystyle \int_0^{\frac{l}{3}}$ $(1)\sin\left( \frac{n\pi t}{l}  \right) dt + 0 + \frac{2}{l} \displaystyle \int_{\frac{2l}{3}}^l$ $(3)\sin\left( \frac{n\pi t}{l}  \right) dt$
+\\ $b_n = \frac{-2}{l} \frac{l}{n\pi} \left(  \cos\left( \frac{n\pi t}{l}  \right)  \right)_0^{\frac{l}{3}} + \frac{-6}{l} \frac{l}{n\pi} \left(  \cos\left( \frac{n\pi t}{l}  \right)  \right)_{\frac{2l}{3}}^l
+= \frac{-2}{n\pi} \left(  \cos\left( \frac{n\pi \frac{l}{3}}{l} \right) - \cos(0)  \right) - \frac{6}{n\pi} \left(  \cos\left( \frac{n\pi l}{l} \right) - \cos\left( \frac{n\pi \frac{2l}{3}}{l} \right)  \right)$
+\\ $b_n = \frac{-2}{n\pi} \left(  \cos\left( \frac{n\pi}{3} \right) - 1  \right) - \frac{6}{n\pi} \left(  \cos\left( n\pi \right) - \cos\left( \frac{2n\pi}{3} \right)  \right)
+= \frac{-2}{n\pi} \left(  \cos\left( \frac{n\pi}{3} \right) - 1  +  3(-1)^n - 3\cos\left( \frac{2n\pi}{3} \right)  \right)$
+\\ Calculated relative harmonics squared for $n\in(1,5) \rightarrow \frac{16}{\pi^2}, \frac{9}{\pi^2}, \frac{256}{9\pi^2}, \frac{17}{4\pi^2}, \frac{16}{25\pi^2}$
+
+
+
+% New Page
+\newpage
+% New Page
+
+{\bf Problem 12.21}
+\\ $g(\alpha) = \frac{1}{2\pi} \displaystyle  \int_{-\infty}^{\infty}$ $e^{\frac{-x^2}{2\sigma^2}} e^{-i \alpha x} dx$
+\\ $g(\alpha) = \frac{1}{2\pi} \displaystyle  \int_{-\infty}^{\infty}$ $e^{\frac{-x^2}{2\sigma^2} - i \alpha x} dx$
+\\ $\frac{-1}{2\sigma^2} \left(  x^2 + 2i \sigma^2 \alpha x  \right) = \frac{-1}{2\sigma^2} \left(  x^2 + 2i \sigma^2 \alpha x - \sigma^4 \alpha^2 + \sigma^4 \alpha^2  \right) = \frac{-1}{2\sigma^2}  \left(  x + i\sigma^2\alpha  \right)^2 + \frac{-\sigma^2 \alpha^2}{2}$
+\\ $y = x + i\sigma^2\alpha \rightarrow dy=dx$
+\\ $g(\alpha) = \frac{1}{2\pi} \displaystyle  \int_{-\infty}^{\infty}$ $e^{\frac{-1}{2\sigma^2} y^2 + \frac{-\sigma^2 \alpha^2}{2}} dy$
+\\ $g(\alpha) = \frac{1}{2\pi} e^{\frac{-\alpha^2}{2}} \displaystyle  \int_{-\infty}^{\infty}$ $e^{\frac{-y^2}{2\sigma^2}} dy$
+\\ Integral Calculated by Computer (as instructed): $\displaystyle  \int_{-\infty}^{\infty}$ $e^{\frac{-y^2}{2\sigma^2}} dy = \sigma\sqrt{2\pi}$
+\\ $g(\alpha) = \frac{\sigma}{\sqrt{2\pi}} e^{\frac{-\sigma^2 \alpha^2}{2}}$
+\\
+\\
+{\bf Problem 13.4}
+\hspace{6cm}  Sketch 13.4b)
+\\ $R\frac{dq}{dt} + \frac{q}{C} = V
+\quad \rightarrow R\frac{dq}{dt} = \frac{CV - q}{C}$
+\\ $\displaystyle \int_0^{q(t)}$ $\frac{dq}{CV - q} = \displaystyle \int_0^t$ $\frac{dt}{RC}$
+\\ $-\ln(CV-q(t)) = \frac{t}{RC} + c
+\quad \rightarrow CV-q(t) = ce^{\frac{-t}{RC}}
+\quad \rightarrow q(t) = CV - ce^{\frac{-t}{RC}}$
+\\ Initial Condition: $q(0) = 0 = CV - ce^{\frac{0}{RC}} = CV - c \rightarrow c=CV$
+\\ $q(t) = CV(1 - e^{\frac{-t}{RC}})$
+\\ $a_0 = \frac{1}{\frac{RC}{2}} \displaystyle \int_0^{\frac{RC}{2}}$ $CV(1 - e^{\frac{-t}{RC}}) dt
+= \frac{2CV}{RC} \left(   t + RCe^{\frac{-t}{RC}}   \right)_0^{\frac{RC}{2}}
+= \frac{2V}{R} \left(   \frac{RC}{2} + RCe^{\frac{-\frac{RC}{2}}{RC}} - 0 - RCe^{0}   \right)$
+\\ $a_0 = \frac{2V}{R} \left(   \frac{-RC}{2} + RCe^{-\frac{1}{2}}   \right) 
+= 2CV \left(   \frac{1}{\sqrt{e}} - \frac{1}{2}  \right)$
+\\ $a_n = \frac{1}{\frac{RC}{2}} \displaystyle \int_0^{\frac{RC}{2}}$ $CV(1 - e^{\frac{-t}{RC}}) e^{\frac{-4\pi in}{RC}t} dt$ \hspace{2cm} $u=\frac{t}{RC} \rightarrow du=\frac{dt}{RC}$
+\\ $a_n = 2CV \displaystyle \int_0^{\frac{1}{2}}$ $(1 - e^{-u}) e^{-4\pi inu} dt
+= 2CV \displaystyle \int_0^{\frac{1}{2}}$ $(e^{-4\pi inu} - e^{-u(4\pi in + 1)})  dt$
+\\ $a_n = 2CV \left(   \frac{-1}{4\pi in}e^{-4\pi inu} - \frac{-1}{4\pi in + 1}e^{-u(4\pi in + 1)}   \right)_0^{\frac{1}{2}}$
+\\ $a_n = 2CV \left(   \left(   \frac{-1}{4\pi in}e^{-2\pi in} - \frac{-1}{4\pi in + 1}e^{-(2\pi in + \frac{1}{2})}   \right)     -       \left(   \frac{-1}{4\pi in}e^0 - \frac{-1}{4\pi in + 1}e^0   \right)   \right)$
+\\ $a_n = 2CV \left(      \frac{-1}{4\pi in} + \frac{e^{-\frac{1}{2}}}{4\pi in + 1}  +     \frac{1}{4\pi in} - \frac{1}{4\pi in + 1}     \right)
+= 2CV \left( \frac{e^{-\frac{1}{2}} + 1}{4\pi in + 1}     \right)$
+\\ $q(t) = 2CV \left(   \frac{1}{\sqrt{e}} - \frac{1}{2}  + \displaystyle \sum_{n=1}^{\infty} \left( \frac{e^{-\frac{1}{2}} + 1}{4\pi in + 1}     \right) e^{\frac{4\pi in}{RC}t} \right)$
+
+
+% New Page
+\newpage
+% New Page
+
+{\bf Problem 13.14}
+\\ Even Function (about x=1 axis) $\rightarrow b_n=0$ 
+\\ $a_0 = \frac{2}{(2)} \displaystyle \int_0^2$ $(x-1)^2 dx = \frac{1}{3}(x-1)^3|_0^2 = \frac{1}{3}(1^3 - (-1)^3) = \frac{2}{3}$
+\\ $a_n = \frac{2}{(2)} \displaystyle \int_0^2$ $(x-1)^2 \cos\left( \frac{n \pi x}{l} \right) dx$
+\\ $a_n = \displaystyle \int_0^2$ $\left(   x^2\cos\left( \frac{n \pi x}{l} \right) - 2x\cos\left( \frac{n \pi x}{l} \right) + \cos\left( \frac{n \pi x}{l} \right)   \right) dx$
+\\ $a_n = \left(   \frac{lx^2}{n \pi} \sin\left( \frac{n \pi x}{l} \right)   \right)_0^2 - \displaystyle \int_0^2$ $2x \sin\left( \frac{n \pi x}{l} \right)dx + \left(   \frac{2l}{n \pi}\sin\left( \frac{n \pi x}{l} \right)   \right)_0^2 - \displaystyle \int_0^2$ $-2\sin\left( \frac{n \pi x}{l} \right)dx + \frac{l}{n\pi} \left(   \sin\left( \frac{n \pi x}{l} \right)   \right)_0^2$
+\\ $a_n = \frac{l}{n \pi} \left(    2^2\sin\left( \frac{2n \pi}{l} \right)   \right) -   
+\left(   \frac{-2xl}{n\pi}\cos\left( \frac{n \pi x}{l} \right) \right)_0^2 + \displaystyle \int_0^2$  $\frac{-2l}{n\pi}\cos\left( \frac{n \pi x}{l}\right) dx  + \left(   \frac{2l}{n \pi}\sin\left( \frac{2n \pi}{l} \right)   \right) + \left(   \frac{-l}{n\pi}\cos\left( \frac{n \pi x}{l} \right)_0^2   \right) + \frac{l}{n\pi}\left(   \sin\left( \frac{2n \pi}{l} \right)   \right)$
+\\ $a_n = \frac{4l}{n \pi} \sin\left( \frac{2n \pi}{l} \right) +  \frac{2l}{n\pi}\left(   2\cos\left( \frac{2n \pi}{l}\right) \right) + \displaystyle \int_0^2$  $\frac{-2l}{n\pi}\cos\left( \frac{n \pi x}{l}\right) dx  + \left(   \frac{2l}{n \pi}\sin\left( \frac{2n \pi}{l} \right)   \right) - \frac{l}{n\pi} \left(   \cos\left( \frac{2n \pi}{l} \right) - 1   \right) + \frac{l}{n\pi}\sin\left( \frac{2n \pi}{l} \right)$
+\\ $a_n = \frac{4}{n^2\pi^2}$
+\\ $f(x) = \frac{1}{3} + \displaystyle \sum_{n=1}^{\infty}$ $\frac{4}{\pi^2} \frac{\cos\left( \frac{n \pi x}{l} \right)}{n^2}$
+\vspace{1cm}
+
+$a_{vg} = \frac{1}{2-0} \displaystyle \int_0^2$ $(x-1)^4 dx = \frac{1}{10}(x-1)^5|_0^2 = \frac{1}{10}(1^5 - (-1)^5) = \frac{1}{5}$
+\\ $a_{vg} = \left(\frac{1}{2}a_0\right)^2 +  \displaystyle \sum_{n=1}^{\infty}$ $\frac{1}{2}a_n^2 + \displaystyle \sum_{n=1}^{\infty}$ $\frac{1}{2}b_n^2$
+\\ $\frac{1}{5} = \left(\frac{1}{2} \cdot \frac{2}{3}\right)^2 +  \displaystyle \sum_{n=1}^{\infty}$ $\frac{1}{2}\left(  \frac{4}{n^2\pi^2}  \right)^2 + 0 
+= \frac{1}{9} +  \displaystyle \sum_{n=1}^{\infty}$ $\left(  \frac{16}{2n^4\pi^4}  \right)$
+\\ $\frac{4}{45} = \frac{8}{\pi^4} \displaystyle \sum_{n=1}^{\infty}$ $\left(  \frac{1}{n^4}  \right)$
+\\ $\displaystyle \sum_{n=1}^{\infty}$ $\frac{1}{n^4} = \frac{\pi^4}{90}$
+
+
+% New Page
+\newpage
+% New Page
+
+
+
+
+\end{document}
+% END DOCUMENT

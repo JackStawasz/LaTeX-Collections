@@ -1,0 +1,40 @@
+%%%%% ~~~~~~~~ Package Imports ~~~~~~~~ %%%%%
+% Basic symbols / functions
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{dsfont} % For fancy symbols (ex: \mathds{1} identity)
+
+% Notation utilities
+\usepackage{cancel} % For \cancelto{0}{r \cos(\theta)} big slash
+\usepackage{mathtools} % For \tiny
+
+
+
+
+%%%%% ~~~~~~~~ Commands ~~~~~~~~ %%%%%
+
+% Generic math
+\newcommand{\p}[1]{\ensuremath{\left(#1\right)}}
+\newcommand{\abs}[1]{\ensuremath{\left|#1\right|}}
+
+% Custom Calculus
+\newcommand{\parder}[2]{\ensuremath{  \frac{\partial #1}{\partial #2}  }}
+\newcommand{\secparder}[2]{\ensuremath{  \frac{\partial^2 #1}{\partial #2^2}  }}
+\newcommand{\der}[2]{\ensuremath{  \frac{d#1}{d#2}  }}
+\newcommand{\secder}[2]{\ensuremath{  \frac{d^2#1}{d#2^2}  }}
+\newcommand{\Sum}[2]{\ensuremath{\displaystyle \sum_{#1}^{#2}}}
+\newcommand{\Int}[2]{\ensuremath{\displaystyle \int_{#1}^{#2}}}
+\newcommand{\Oint}[2]{\ensuremath{\displaystyle \oint_{#1}^{#2}}}
+\newcommand{\Lim}[2]{\ensuremath{\displaystyle \lim_{#1 \rightarrow #2}}}
+\newcommand{\magnitude}[1]{\ensuremath{\left|\left|#1\right|\right|}}
+
+% Statistics
+\renewcommand{\choose}[2]{{\renewcommand{\arraystretch}{0.4}\setlength{\arraycolsep}{1pt}\left( \begin{array}{c} #1 \\ #2 \end{array} \right)}} % Override amsmath \choose
+
+
+
+\newcommand{\SigmaTensor}{%
+  \Sigma\!\raisebox{0cm}{\-\hspace{-0.1cm}\rule{0.13ex}{0.29cm}}\hspace{0.12cm}
+}
+
+\endinput

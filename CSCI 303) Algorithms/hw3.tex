@@ -1,0 +1,101 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage[margin=3.2cm, top=1.8cm, letterpaper]{geometry} % this shaves off default margins which are too big
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{1.5} % Adjust the value to inc/dec line spacing
+
+% Custom Calculus
+\newcommand{\parder}[2]{\ensuremath{  \frac{\partial #1}{\partial #2}  }}
+\newcommand{\secparder}[2]{\ensuremath{  \frac{\partial^2 #1}{\partial #2^2}  }}
+\newcommand{\Sum}[2]{\ensuremath{\displaystyle \sum_{#1}^{#2}}}
+\newcommand{\Int}[2]{$\ensuremath{\displaystyle \int_{#1}^{#2}}$}
+\newcommand{\Lim}[2]{$\ensuremath{\displaystyle \lim_{#1 \rightarrow #2}}$}
+
+\newcommand{\step}{\ensuremath{\quad \rightarrow \quad}} % My own custom rightarrow
+
+\title{Assignment \#3: C++ Programming and Algorithm Analysis}
+\author{\textbf{Jack Stawasz}\\CSCI 303 - Algorithms\\William \& Mary}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Theoretical Problems}
+
+\subsection*{1.} 
+An algorithm takes 0.31 ms for input size 370. How large of a problem can it solve 
+in 3 minutes if its growth rate is the following? Assume lower-order terms are negligible. 
+Explanation is optional. 
+
+\begin{itemize}
+    \item[(a)] Linear
+        \\ $T(n) = cn$,
+        \quad $0.31 \, \text{ms} = c(370)$
+        \step $c = \frac{0.31 \cdot 10^{-9} \, \text{s}}{370}$
+        \\ $T(n) = 3\cdot60 \, \text{s} = \frac{0.31 \cdot 10^{-9} \, \text{s}}{370}n
+        \step n = \frac{180}{\left( \frac{0.31 \cdot 10^{-9}}{370} \right)} = \boxed{214838}$
+
+    \item[(b)] $n\log(n)$
+        \\ $T(n) = cn\log(n)$,
+        \quad $0.31 \, \text{ms} = c(370)\log(370)$
+        \step $c = \frac{0.31 \cdot 10^{-9} \, \text{s}}{370\log(370)}$
+        \\ $T(n) = 3\cdot60 \, \text{s} = \frac{0.31 \cdot 10^{-9} \, \text{s}}{370\log(370)}n\log(n)
+        \step n\log(n) = \frac{180}{\left( \frac{0.31 \cdot 10^{-9}}{370\log(370)} \right)}
+        \step n = \boxed{109487}$
+    
+    \item[(c)] Quadratic
+        \\ $T(n) = cn^2$,
+        \quad $0.31 \, \text{ms} = c(370)^2$
+        \step $c = \frac{0.31 \cdot 10^{-9} \, \text{s}}{370^2}$
+        \\ $T(n) = 3\cdot60 \, \text{s} = \frac{0.31 \cdot 10^{-9} \, \text{s}}{370^2}n^2
+        \step n = \sqrt{   \frac{180}{\left( \frac{0.31 \cdot 10^{-9}}{370^2} \right)}   }
+        \step n = \boxed{463}$
+
+    \item[(d)] Cubic
+        \\ $T(n) = cn^3$,
+        \quad $0.31 \, \text{ms} = c(370)^3$
+        \step $c = \frac{0.31 \cdot 10^{-9} \, \text{s}}{370^3}$
+        \\ $T(n) = 3\cdot60 \, \text{s} = \frac{0.31 \cdot 10^{-9} \, \text{s}}{370^3}n^3
+        \step n = \sqrt[\leftroot{0} \uproot{5} 3]{   \frac{180}{\left( \frac{0.31 \cdot 10^{-9}}{370^3} \right)}   }
+        \step n = \boxed{59}$
+        
+\end{itemize}
+
+
+
+
+\subsection*{2.}
+You are given three lists $A$, $B$, and $C$, each containing $n$ integers. Using hashing, 
+give an algorithm that runs in $O(n^2)$ expected (aka. average) time to find whether there 
+are integers $a \in A$,  $b \in B$,  and $c \in C$ such that $a+b+c=0$.
+\\
+\\ Step 1: Sum all $n$ elements of $A$ with all $n$ elements of $B$ and hash each sum into a new array \texttt{sum}, taking $O(n^2)$ time. Step 2: iterate over $C$ in $O(n)$ time, and for each element $c_n$ perform a constant time search in \texttt{sum} for a value $-c_n$. If such a value exists, then there are integers $a \in A$,  $b \in B$,  and $c \in C$ such that $a+b+c=0$.
+
+
+
+
+\subsection*{3.}
+Suppose arrays A and B are both sorted and both contain N elements. Give an $O(\log(n))$ algorithm to find the median of $A \cup B$.
+\\
+\\ In a single sorted list, the median is where $A[i] < A[N-i]$ with $i=\lfloor \frac{N}{2} \rfloor$. For two sorted lists, the median must be compared as $A[i] < B[N-i]$ as well as $B[i] < A[N-i]$ to ensure consistency between the two lists. However, these conditions may not be immediately true for $i=\lfloor \frac{N}{2} \rfloor$, therefore $i$ must be changed via binary search in $O(\log(n))$ time until the conditions are met. The binary search is performed by assigning $i=\lfloor \frac{i}{2} \rfloor$ when $A[i] > B[N-i]$ and assigning $i=2i$ when $B[i] > A[N-i]$.
+
+
+
+\subsection*{4.}
+Give a linear-time algorithm to sort $N$ fractions, each of whose numerators and 
+denominators are integers between 1 and $N$. 
+\\
+\\ First, normalize the fractions (ex: convert $\frac{2}{4}$ into $\frac{1}{2}$). Next, we can assign each fraction to an integer representation for ease of comparison. Finally, perform bucket sort in an array of size $N$, counting each key value. Bucket runs in $O(n)$ time, guaranteeing the runtime of this algorithm.
+
+
+
+
+
+
+
+
+
+\end{document}

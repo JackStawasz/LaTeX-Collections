@@ -1,0 +1,221 @@
+\documentclass[12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{inconsolata}
+\usepackage{amsmath}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+
+\parindent 0pt          
+\parskip 0pt
+
+\begin{document}
+
+\centerline {\bf MATH 150}
+\centerline {\bf Spring 2024}
+\centerline {\bf Homework 5}
+\centerline{\bf Jack Stawasz}
+\vskip .7cm
+
+{\bf Exercise 16.2} Alphabetizing the row names is done by first retrieving the names with \texttt{rownames} and then using the \texttt{sort} function, which defaults to alphabetical sorting when a string vector is entered. Once the names are sorted, the rows that correspond  to the names must be sorted in the same order, so the subscript will take all the columns of the row and create a new data frame row by row in the order of the sorted names.
+
+\begin{verbatim}
+creature.data[sort(rownames(creature.data)), ]
+          friendly         diet waking.hours
+armadillo    FALSE     termites          5.9
+cat           TRUE         mice         11.5
+dog           TRUE         cats         13.9
+human         TRUE Twinkies(tm)         16.0
+\end{verbatim}
+
+
+{\bf Exercise 16.3} The \texttt{subset} function takes in a data frame and logical conditions to create a smaller data frame of information from the original. The given conditions apply to the columns \texttt{waking.hours} and \texttt{friendly}, which are retrieved using \$ notation, and then the data frame is restricted to the rows where the conditions hold true. Finally, the \texttt{diet} column is selected using a subscript after creating the subset.
+
+\begin{verbatim}
+subset(creature.data, creature.data$waking.hours>12 & creature.data$friendly)["diet"]
+              diet
+dog           cats
+human Twinkies(tm)
+\end{verbatim}
+
+
+{\bf Exercise 16.4} When extracting data out of a data frame, single brackets are used to access both columns and rows while double brackets select only columns but in a more concise manner. If only one column or row is selected then a vector is returned, although if multiple are selected then the subscripting returns a new data frame. Most of the examples below vary their approach by using either column names or numbers, double or single brackets, or by changing the syntax into a logical expression.
+
+\begin{verbatim}
+creature.data[["dog", "waking.hours"]]
+creature.data[1, 3]
+
+creature.data[, "waking.hours"]
+creature.data[[3]]
+
+creature.data[rownames(creature.data)=="dog" | rownames(creature.data)=="armadillo", ]
+creature.data[c(1,3), ]
+
+creature.data[creature.data$"friendly" == TRUE, ]
+\end{verbatim}
+
+
+{\bf Exercise 16.9} A matrix is an atomic data structure, meaning all of its elements have to be of the same type, and the one-dimensional form of a matrix is a vector. A data frame is not atomic and allows for its rows and columns to be named, not just numbered, and the one-dimensional form of a data frame is a list. Matrices are useful for mathematics and operations where numerical values are preferred, such as linear algebra, while data frames are better suited for qualitative data that corresponds to a list of unique inputs having similar metrics.
+\\
+
+
+{\bf Exercise 17.1} Using double bracket notation, a vector is received from the data frame \texttt{cars} out of the column \texttt{"dist"}. The \texttt{mean} function can calculate the sample mean from a vector since it is an atomic data structure that only holds numeric values.
+
+\begin{verbatim}
+> mean(cars[["dist"]])
+[1] 42.98
+\end{verbatim}
+
+
+{\bf Exercise 17.4} The \texttt{table} function orders the numbers of a vector into a set and places the number of occurrences for that element (the frequency) below the element itself. The vector input is described in the explanation for exercise 17.1.
+
+\begin{verbatim}
+> table(cars[["dist"]])
+  2   4  10  14  16  17  18  20  22  24  26  28  32  34  36  40  42  46 
+  1   1   2   1   1   1   1   2   1   1   4   2   3   3   2   2   1   2 
+ 48  50  52  54  56  60  64  66  68  70  76  80  84  85  92  93 120 
+  1   1   1   2   2   1   1   1   1   1   1   1   1   1   1   1   1 
+\end{verbatim}
+
+
+{\bf Exercise 17.9} The \texttt{stem} function creates the following stem-and-leaf plots for the built-in data sets \texttt{precip} and \texttt{rivers}. Since the precipitation plot resembles a much more bell-like curve that the plot of rivers, then it must be able to be represented by a normal distribution much better. 
+
+\begin{verbatim}
+> stem(precip)
+  The decimal point is 1 digit(s) to the right of the |
+  0 | 7788
+  1 | 234555677
+  2 | 13569
+  3 | 001111233455666667789999
+  4 | 0001123333333566688999
+  5 | 5579
+  6 | 07
+> stem(rivers)
+  The decimal point is 2 digit(s) to the right of the |
+   0 | 4
+   2 | 011223334555566667778888899900001111223333344455555666688888999
+   4 | 111222333445566779001233344567
+   6 | 000112233578012234468
+   8 | 045790018
+  10 | 04507
+  12 | 1471
+  14 | 56
+  16 | 7
+  18 | 9
+  20 | 
+  22 | 25
+  24 | 3
+  26 | 
+  28 | 
+  30 | 
+  32 | 
+  34 | 
+  36 | 1
+\end{verbatim}
+
+
+{\bf Exercise 18.2} A file named \texttt{temp1} was created containing the given R commands by using the windows notepad software and stored in the working directory for R. The code was able to be read by the \texttt{source} function and properly output the correct calculation via the \texttt{print} command from \texttt{temp1}.
+
+\begin{verbatim}
+> source("temp1")
+[1] 3
+\end{verbatim}
+
+
+{\bf Exercise 18.3} The url can be read by R using \texttt{read.table}, which takes the website's information and stores it as a data frame. The following commands use row and column selection via subscripts, although most notably the \texttt{order} function returns a vector of rankings for each element of its vector input so that the data frame can be rearranged in increasing order of one of its columns.
+
+\begin{verbatim}
+data = read.table("https://www.math.wm.edu/~leemis/data/R/planets.dat", header = TRUE)
+
+> mean(data[["dist"]])
+[1] 1781.078
+> data[order(data[["grav"]]), "moon"]
+[1]  5  0  2 27  0 82  1 14 79
+> (data[order(data[["diam"]]), "name"])[1:3]
+[1] "Pluto"   "Mercury" "Mars"   
+\end{verbatim}
+
+
+{\bf Exercise 18.5} The \texttt{scan} function read the file \texttt{temp1}, which contained three numeric values, and took its data into R as a vector due to the space formatting. After this, R was able to calculate and print the mean as normal.
+
+\begin{verbatim}
+> print(mean(scan(file = "temp1")))
+[1] 7
+\end{verbatim}
+
+
+\newpage
+
+
+{\bf Exercise 19.2} The following calculations solve for the probability density of a binomial distribution, so the command \texttt{dbinom} is proper. The given variables were plugged into this R function as well as the formula to be arithmetically calculated by hand.
+\\
+\\ $f(x) = \binom{n}{x} p^x (1-p)^{n-x}$
+\vspace{0.2cm}
+\\ $f(2) = \binom{3}{2} \left( \frac{1}{3} \right)^2 \left( 1 - \frac{1}{3} \right)^{3-2}$
+\vspace{0.2cm}
+\\ $f(2) = \frac{3!}{2!1!} \left( \frac{1}{9} \right) \left( \frac{2}{3} \right)^1$
+\vspace{0.2cm}
+\\ $f(2) = (3) \left( \frac{1}{9} \right) \left( \frac{2}{3} \right)$
+\\ $f(2) = \frac{2}{9} = 0.4444444...$
+
+\begin{verbatim}
+> dbinom(2, 3, 2/3)
+[1] 0.4444444
+\end{verbatim}
+
+
+{\bf 19.2 Instructed Paragraph} The definition of a binomial distribution is the discrete probability density of yielding a 'success' or a '1' from a Bernoulli trial (where the outcomes are either success or failure). This distribution describes situations in which a boolean outcome is expected, such as if it is day or night or if an outcome will be greater or less than a number x. When graphed, the binomial distribution resembles the Gaussian bell curve $e^{-x^2}$, yet it does not contain all of the same properties. Overall, this distribution is essential for understanding probabilities of binary outcomes and as such is an irreplaceable fundamental representation for probability distributions.
+\\
+
+
+
+
+{\bf Exercise 19.5} When rolling a die for a specific number, there will be either a success or failure, therefore the experiment can be represented by the binomial distribution. The cumulative distribution function is used to find the probability for $x \leq 2$, where the experiment is run ten times with a one in six chance of success.
+
+\begin{verbatim}
+> pbinom(2, 10, 1/6)
+[1] 0.7752268
+\end{verbatim}
+
+
+\newpage
+
+{\bf Exercise 19.8} The following five problems are computed with the prefix \texttt{d}, \texttt{p}, and \texttt{q}, and the operation \texttt{binom}, \texttt{pois}, \texttt{unif}, and \texttt{norm} as necessary.
+
+\begin{verbatim}
+> dbinom(4, 10,  0.3)
+[1] 0.2001209
+
+> ppois(2, 7)
+[1] 0.02963616
+
+> qunif(0.9, 30, 50)
+[1] 48
+
+> qnorm(0.99, 68, 3)
+[1] 74.97904
+
+> rpois(15, 8)
+ [1] 12  2  3  5  9 11  7  6 16  7 10  5  6  8  6
+\end{verbatim}
+
+
+{\bf Exercise 19.11} To randomly permute the rows, the \texttt{sample} function picks one row from \texttt{cars} at a time without replacing the value back into the vector of rows. Without setting how many times that this occurs, every single row will be accounted for by the \texttt{sample} function. Then the rows are selected in their random order via subscripting the \texttt{cars} data set.
+
+\begin{verbatim}
+cars[sample(nrow(cars)), ]
+\end{verbatim}
+
+
+{\bf Exercise 19.19} Rather than modelling five dice being rolled, the same results can be shown by choosing a number from one through six and then replacing the value back into the experiment for the next trial. The \texttt{sample} function does this by choosing a random element from the vector \texttt{1:6}, repeating the trial five times, and ensuring that the replacement process is true. Finally, the max value from the trials is returned.
+
+\begin{verbatim}
+max(sample(1:6, 5, replace=TRUE))
+\end{verbatim}
+
+
+\end{document}

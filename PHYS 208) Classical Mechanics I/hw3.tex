@@ -1,0 +1,222 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{siunitx} % Units in math mode \SI{number}{\units}
+\usepackage{amsmath} % Math, this document uses its determinant notation for the cross product
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{1.6} % Adjust the value to inc/dec line spacing
+
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+{\bf Problem 2.14}
+\\ \underline{Part a)}
+\\ $F = m\dot{v} = -F_0e^{v/V}$
+\\ $\frac{dv}{dt} = -\frac{F_0}{m}e^{v/V}$
+\\ $\left( e^{-v/V}\right) dv = \left( -\frac{F_0}{m}\right) dt$
+\\ $\displaystyle \int_{v_0}^{v}$ $\left( e^{-v/V}\right) dv$ $ = $ $\displaystyle \int_0^t$ $\left( -\frac{F_0}{m}\right) dt$
+\\ $-V \left( e^{-v/V} - e^{-v_0/V}  \right) = -\frac{F_0}{m}t$
+\\ $e^{-v/V} = \frac{F_0}{mV}t + e^{v_0/V}$
+\\ $v(t) = -V{\ln \left( \frac{F_0}{mV}t + e^{-v_0/V} \right) }$
+\\ \underline{Part b)}
+\\ $0 = -V{\ln \left( \frac{F_0}{mV}t + e^{-v_0/V} \right) }$
+\\ $e^0 = 1 = \frac{F_0}{mV}t + e^{-v_0/V}$
+\\ $\frac{F_0}{mV}t = 1 - e^{-v_0/V}$
+\\ $t = \frac{mV}{F_0}\left( 1 - e^{-v_0/V} \right)$
+\\ \underline{Part c)}
+\\ $\frac{dx}{dt} = -V{\ln \left( \frac{F_0}{mV}t + e^{-v_0/V} \right) }$
+\\ $\displaystyle \int dx $ $= -V \displaystyle \int$ $ {\ln \left( \frac{F_0}{mV}t + e^{-v_0/V} \right) dt }$ coefficient for t needs u sub
+\\ $x(t) $ $= -\frac{mV^2}{F_0} \left( \left( \frac{F_0}{mV}t + e^{-v_0/V} \right) \left( \ln \left( \frac{F_0}{mV}t + e^{-v_0/V} \right) \right) - \left( \frac{F_0}{mV}t + e^{-v_0/V} \right) - \ln \left( \frac{F_0}{mV}(0) + e^{-v_0/V} \right) \right)$
+\\ $x(t) $ $= - \left( \frac{F_0}{m}t + Ve^{-v_0/V} \right) \left( \ln \left( \frac{F_0}{mV}t + e^{-v_0/V} \right) \right) + \left( \frac{F_0}{m}t + Ve^{-v_0/V} \right) + V \ln \left(e^{-v_0/V} \right)$
+\\ $x(t) $ $= \left( \frac{F_0}{m}t + Ve^{-v_0/V} \right) \left( 1 + \ln \left( \frac{F_0}{mV}t + e^{-v_0/V} \right) \right)  - v_0$
+
+
+
+
+
+% New Page
+\newpage
+% New Page
+
+
+{\bf Problem 2.16}
+\\ $x(t) = v_xt$
+\\ $d = v_0t\cos(\theta)$
+\\ $t = \frac{d}{v_0\cos(\theta)}$
+\\ $y(t) = v_0t\sin{(\theta)} - \frac{1}{2}a_y t^2$\
+\\ $h = \left( \frac{d}{v_0\cos(\theta)} \right) v_0\sin{(\theta)} - \frac{1}{2}g\left( \frac{d}{v_0\cos(\theta)} \right)^2$
+\\ $h = d\tan(\theta) - \frac{gd^2}{2v_0^2\cos^2(\theta)}$
+\\ $\frac{gd^2}{2v_0^2\cos^2(\theta)} = d\tan(\theta) - h$
+\\ $2v_0^2\cos^2(\theta) = \frac{gd^2}{d\tan(\theta) - h}$
+\\ $v_0 = \sqrt{\frac{gd^2\sec^2(\theta)}{2d\tan(\theta) - 2h}}$
+\\ $v_0 = \sqrt{\frac{(\SI{9.8}{\meter\per\square\second})(\SI{50}{\meter})^2\sec^2(25^{\circ})}{2(\SI{50}{\meter})\tan(25^{\circ}) - 2(\SI{2}{\meter})}}$
+\\ $v_0 = \SI{26.451}{\frac{\meter}{\second}}$
+\\ If $\tan(\theta) < h/d$ then the equation above will not work, as when $\tan(\theta)$ approaches $h/d$, then $v_0$ will approach $\inf$. This would mean that the effects of gravity would be negligible and the projectile would travel in a straight line.
+
+
+
+
+
+
+% New Page
+\newpage
+% New Page
+
+
+{\bf Problem 2.28}
+\\ $F = ma = m\frac{dv}{dt} = m\frac{dv}{dx}\frac{dx}{dt} = mv\frac{dv}{dx}$
+\\ $F(v) = -cv^{\frac{3}{2}} = mv\frac{dv}{dx}$
+\\ $-\frac{c}{m}\sqrt{v} = \frac{dv}{dx}$
+\vspace{0.1cm}
+\\ $\displaystyle \int_{0}^{x(v)}$ $-\frac{c}{m} \, dx$ $= \displaystyle \int_{v_0}^{v}$  $ \frac{1}{\sqrt{v}} \, dv$
+\vspace{0.1cm}
+\\ $-\frac{c}{m}x(v) = 2\sqrt{v} - 2\sqrt{v_0}$
+\\ $x(v) = \frac{2m}{c} \left( \sqrt{v_0} - \sqrt{v} \right)$
+\\ Object stops when $v=0$
+\\ $x(v) = \frac{2m}{c} \left( \sqrt{v_0} - 0 \right)$
+\\ $x(v) = \frac{2m\sqrt{v_0}}{c}$
+
+
+
+
+
+
+% New Page
+\newpage
+% New Page
+
+
+{\bf Problem 2.39}
+\\ \underline{Part a)}
+\\ $F = m\frac{dv}{dt} = -cv^2 - f_{fr}$
+\\ $\displaystyle \int_{v_0}^{v}$ $\frac{m}{-cv^2 - f_{fr}} \, dv = \displaystyle \int_{0}^{t}$ $dt$
+\\ $\frac{-m}{f_{fr}} \displaystyle \int_{v_0}^{v}$ $\frac{1}{\frac{cv^2}{f_{fr}} + 1} \, dv = t$
+\\ $ \frac{-m}{f_{fr}} \sqrt{\frac{f_{fr}}{c}} \left( \arctan \left( \sqrt{\frac{cv}{f_{fr}}} \right) - \arctan\left( \sqrt{\frac{cv_0}{f_{fr}}} \right) \right) = t$
+\\ $t(v) = \sqrt{\frac{m^2}{cf_{fr}}} \left( \arctan \left( \sqrt{\frac{c}{f_{fr}}}v_0 \right) - \arctan\left( \sqrt{\frac{c}{f_{fr}}}v \right) \right)$
+\\ \underline{Part b)}
+\\ $t(v) = \sqrt{\frac{(\SI{80}{\kilogram})^2}{(\SI{0.2}{\frac{\newton}{(\meter\per\second\square)}})(\SI{3}{\newton})}} \left( \arctan \left( \sqrt{\frac{(\SI{0.2}{\frac{\newton}{(\meter\per\second\square)}})}{(\SI{3}{\newton})}}(\SI{20}{\frac{\meter}{\second}}) \right) - \arctan\left( \sqrt{\frac{(\SI{0.2}{\frac{\newton}{(\meter\per\second\square)}})}{(\SI{3}{\newton})}}(v\SI{}{\frac{\meter}{\\\second}}) \right) \right)$
+\\ $t(15) = \SI{6.341}{\sec} $
+\\ $t(10) = \SI{18.407}{\sec}$
+\\ $t(5) = \SI{48.312}{\sec}$
+\\ $t(0) = \SI{142.476}{\sec}$
+
+
+
+
+
+% New Page
+\newpage
+% New Page
+
+
+{\bf Problem 2.53}
+\\ $\vec{F} = m\dot{\vec{v}} = q(\vec{E} + \vec{v} \times \vec{B})$
+\\ $\vec{E} = E\hat{k}$
+\\ $\vec{v} \times \vec{B} =$
+$\begin{vmatrix}
+\hat{i} & \hat{j} & \hat{k} \\ 
+v_x & v_y & v_z \\ 
+0 & 0 & B \notag
+\end{vmatrix}$
+= $\hat{i}(v_yB - 0) - \hat{j}(v_xB - 0) + 0 = \hat{i}(v_yB) - \hat{j}(v_xB)$
+\\
+\\ $m\dot{v_x} = qBv_y$, \quad $m\dot{v_y} = -qBv_x$, \quad $m\dot{v_z} = qE$, \quad let $\omega = \frac{qB}{m}$
+\\ $\dot{v_x} = \omega v_y$, \quad $\dot{v_y} = -\omega v_x$, \quad $\dot{v_z} = \omega \frac{E}{B}$
+\\ $\ddot{v_x} = \omega \dot{v_y}$, \quad $\ddot{v_y} = -\omega \dot{v_x}$, \quad $\frac{dv_z}{dt} = \omega \frac{E}{B}$
+\\ $\ddot{v_x} = \omega (-\omega v_x) = -\omega^2v_x$, \quad $\ddot{v_y} = -\omega (\omega v_y) = -\omega^2v_y$, \quad $v_z = \omega \frac{E}{B}t$
+\\
+\\ $v_x = A\sin(\omega t) + C\cos(\omega t)$
+\\ $v_y = D\sin(\omega t) + E\cos(\omega t)$
+\\ $v_z = \omega \frac{E}{B}t$
+\\ Description: the charged particle is accelerating in the positive $z$ direction and performing circular motion in the $xy$ plane
+
+
+
+
+
+
+
+% New Page
+\newpage
+% New Page
+
+
+{\bf Problem 3.5} 
+\\ $\vec{p_0} = \vec{p_f}$ \, (Vector conservation)
+\\ $m_1\vec{v_1} + m_2\vec{v_2} = m_1\vec{v_1'} + m_2\vec{v_2'}$
+\\ $\vec{v_1} = \vec{v_1'} + \vec{v_2'}$
+\\ $\vec{v_1} \cdot \vec{v_1} = (\vec{v_1'} + \vec{v_2'}) \cdot (\vec{v_1'} + \vec{v_2'})$
+\\ $|\vec{v_1}|^2 = |\vec{v_1'}|^2 + |\vec{v_2'}|^2 + 2\left( \vec{v_1'} \cdot \vec{v_2'} \right)$
+\\ $E_0 = E_f$ \, (Elastic Collision)
+\\ $\frac{1}{2}mv_1^2 = \frac{1}{2}mv_1'^2 + \frac{1}{2}mv_2'^2$
+\\ $v_1^2 = v_1'^2 + v_2'^2$
+\\ Putting the two equations together
+\\ $|\vec{v_1'}|^2 + |\vec{v_2'}|^2 + 2\left( \vec{v_1'} \cdot \vec{v_2'} \right) = v_1'^2 + v_2'^2$
+\\ $2\left( \vec{v_1'} \cdot \vec{v_2'} \right) = 0$
+\\ For a dot product to equal zero the two vectors must be orthogonal, therefore there is a $90 \si{\degree}$ angle between $\vec{v_1'}$ and $\vec{v_2'}$.
+
+
+
+
+
+
+% New Page
+\newpage
+% New Page
+
+
+{\bf Problem 3.19}
+\\ \underline{Part a)} If a projectile exploded midair and assuming that the explosion did not add any net force, then the center of mass will continue to move parabolically as if the projectile had never exploded.
+\\ \underline{Part b)}
+\\ $d = \SI{100}{\meter}$
+\\ $\vec{p_{whole}} = \vec{p_{halfs}}$
+\\ $m\vec{v_x} = m_1\vec{v_1} + m\vec{v_2}$
+\\ $m(dt) = \frac{m}{2}(d_1t) + \frac{m}{2}(d_2t)$
+\\ $d = \frac{1}{2}d_1 + \frac{1}{2}d_2$
+\\ $d_1 = 2d - d_2$
+\\ $d_1 = 2(\SI{100}{\meter}) - (\SI{100}{\meter} + \SI{100}{\meter})$
+\\ $d_1 = \SI{0}{\meter}$ \, (the other piece lands back at the origin)
+\\ \underline{Part c)}
+\\ If the two pieces land at different times, then their distance from $d$ will be different since one piece will have had more time to travel horizontally and neither piece holds any horizontal acceleration midair meaning $x = v_xt$ where $v_x$ is constant.
+
+
+
+
+
+
+
+% New Page
+\newpage
+% New Page
+
+
+{\bf Problem 3.21}
+\\ CM $= \displaystyle \iint$ $r \sigma dA$
+\\ CM $= \displaystyle \iint$ $r \sigma (r dr d\phi)$
+\\ CM $= \sigma \displaystyle \int_0^{\pi} \int_0^R$ $r^2 \, dr d\phi$
+\vspace{0.1cm}
+\\ CM $= \sigma \displaystyle \int_0^{\pi} $ $\left( \frac{R^3}{3} - \frac{0^3}{3} \right) \, d\phi$
+\vspace{0.1cm}
+\\ CM $= \frac{\sigma}{3} \displaystyle \int_0^{\pi} $ $R^3 \, d\phi$
+\vspace{0.1cm}
+\\ CM $= \frac{\sigma}{3}  \left( (R^3)(\pi) - (R^3)(0) \right)$
+\\ CM $= \frac{\sigma\pi R^3}{3}$
+\\ $r_{CM} = \frac{\text{CM}}{M}$ and $\sigma = \frac{M}{A}$ and $A = \frac{1}{2} \pi R^2$
+\vspace{0.1cm}
+\\ $r_{CM} = \frac{\frac{M}{A}}{M} \frac{\pi R^3}{3}$
+\\ $r_{CM} = \frac{1}{\frac{1}{2} \pi R^2} \frac{\pi R^3}{3}$
+\\ $r_{CM} = \frac{2}{3}R$
+
+
+\end{document}
+% END DOCUMENT

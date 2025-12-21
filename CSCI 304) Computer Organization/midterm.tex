@@ -1,0 +1,343 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{ifthen} % For defining commands with different cases
+\usepackage{mathtools} % For \tiny
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{1.9} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{1} % Array/Matrix/Table row spacing
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{adjustbox}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{pdfpages}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{}
+\titlespacing*{\section}{0pt}{0pt}{-0.3cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.3cm}
+\usepackage{enumitem}
+\setlist{nolistsep,leftmargin=*}
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 5.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, CSCI 304 (Midterm Exam)}
+\vskip 0.3cm
+
+\section*{\underline{Signature)}}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Computer Organization/Resources/Signature.png}
+    \caption{Signature for Jack Stawasz. Note that my cheat sheet (front \& back side) is attached at the end of this submission pdf.}
+    \label{fig:signature}
+\end{figure}
+
+
+
+
+
+\section*{\underline{Problem I}}
+\begin{multicols}{2}
+\begin{enumerate}
+    \item T
+    \item T
+    \item T
+    \item T
+    \item F
+    \item T
+    \item F
+    \item F
+    \item T
+    \item T
+\end{enumerate}
+\end{multicols}
+
+
+
+
+
+\section*{\underline{Problem II}}
+\begin{enumerate}
+    \item C: \texttt{1 2 3}
+    \item B: \texttt{50}
+    \item B: Function Pointer
+    \item B: 0x4534
+    \item D: All of the above
+\end{enumerate}
+
+
+
+
+
+
+\newpage
+\section*{\underline{Problem III}}
+\begin{enumerate}[label=\arabic*.]
+    \item The four GCC compiler stages:
+    \begin{enumerate}
+        \item Preprocessor (in: C file, out: ``rich" C file)
+        \item Compiler (in: ``rich" C file, out: assembly code)
+        \item Assembler (in: assembly code, out: machine-specific binary code)
+        \item Linker (in: binary code, out: executable file)
+    \end{enumerate}
+    \item Drawing:
+    \begin{figure}[h!]
+        \centering
+        \includegraphics[width=0.5\linewidth]{Computer Organization/Resources/Von_Neumann_Architecture.png}
+        \caption{Simplistic 5-component Von Neumann Architecture}
+        \label{fig:vna}
+    \end{figure}
+    \item \begin{Explain}
+    First, the Linux command line keyboard input (including the call for ``hellot") will be transferred via the Input Data Bus to the CPU. Second, the CPU will pass instructions through the control unit according to the ``hellot" executable file to transfer information between memory and the CPU registers used for the ALU. Finally, the output from the executable is taken from the CPU back to the user interface via the Output Data Bus.
+    \end{Explain}
+    \item
+    \begin{enumerate}
+        \item CARRY IN = 0 (default)
+        \item A = 1 (given)
+        \item B = 0 (given)
+        \item SUM = 1
+        \item CARRY (gate \#2) = 0
+        \item SUM\_OUT = 1
+        \item CARRY (gate \#4) = 0
+        \item CARRY\_OUT = 0
+    \end{enumerate}
+    \item 
+    \begin{enumerate}
+        \item 3
+        \item 6
+    \end{enumerate}
+    \item \begin{verbatim}
+#include<stdio.h>
+int main(int argc, char **argv) {
+    int i;
+    for(i=1; i < argc; i++)
+        printf("%s\n", argv[i]);
+    return 0;
+} \end{verbatim}
+    \item \texttt{printf("\%s", *(p+4))}
+    \item 
+    \begin{table}[h!]
+        \centering
+        \begin{tabular}{|*{5}{c|}}
+        \hline
+        Value & 0x100 & 0x101 & 0x102 & 0x103 \\ \hline
+        ``ABC" & 0x41 & 0x42 & 0x43 &  \\ \hline
+        0x1234 & 0x34 & 0x12 &  &  \\ \hline
+        \end{tabular}
+        \caption{Problem III.8, memory locations for two inputs stored as little endian.}
+        \label{tab:III.8}
+    \end{table}
+    \item $\text{0b10000000} = -(01111111 + 00000001)_2 = -10000000 = 1 \cdot 2^{7} + 0
+    \\ \step \boxed{   \text{0b10000000} = (-128)_{10}   }$
+    \item
+    \begin{enumerate}[label=(\arabic*)]
+        \item $A = (144)_5 = 1 \cdot 5^2 + 4 \cdot 5^1 + 4 \cdot 5^0
+        = 25 + 20 + 4
+        = \boxed{(49)_{10}}$
+        \item $
+        49 \div 2 = 24 \, R1
+        \step 24 \div 2 = 12 \, R0
+        \step 12 \div 2 = 6 \, R0
+        \step 6 \div 2 = 3 \, R0
+        \\ \step 3 \div 2 = 1 \, R 1
+        \step 1 \div 2 = 0 \, R1
+        \step A = \boxed{   \text{0b00110001}   }
+        $
+        \item 0b11001111
+        \item 0x31
+    \end{enumerate}
+    \item
+    \begin{enumerate}[label=\Alph*.]
+        \item ${\setstretch{1.1} \begin{array}{c}  1101 0111 \\ 0101 0011  \end{array}}$
+        \begin{enumerate}[label=(\arabic*)]
+            \item Yes
+            \item Yes
+        \end{enumerate}
+        \item ${\setstretch{1.1} \begin{array}{c}  1110 0001 \\ 1101 1011  \end{array}}$
+        \begin{enumerate}[label=(\arabic*)]
+            \item Yes
+            \item Yes
+        \end{enumerate}
+    \end{enumerate}
+    \item
+    \begin{enumerate}[label=\arabic*)]
+        \item 1000000.00110011 = $\boxed{   1.00000000110011 \cdot 2^6   }$
+        \item Sign Bit: 0
+        \item Exponent: $6 + 127 = 133 = \boxed{   1000 0101   }$
+        \item \texttt{0 10000101 00000000110011}
+    \end{enumerate}
+\end{enumerate}
+
+
+
+
+
+
+\newpage
+\section*{\underline{Problem IV}}
+\subsection*{\underline{Bug Description}}
+In the C language, function calls pass arguments by value. This means that the currect \texttt{swap()} function will only swap a copy of \texttt{x} and \texttt{y} and not their original counterparts. The solution is to pass \texttt{x} and \texttt{y} into \texttt{swap()} by reference using C pointers.
+
+\subsection*{\underline{Bug Correction}}
+\begin{verbatim}
+int a, b;
+a = 10;
+b = 20;
+swap(&a, &b);
+
+void swap(int *x, int *y) { 
+    int temp;  
+    temp = *x; 
+    *x = *y; 
+    *y = temp; 
+} 
+\end{verbatim}
+
+
+
+
+
+\newpage
+\section*{\underline{Problem V}}
+\vspace{0.2cm}
+
+\begingroup
+\linespread{0.8}\selectfont
+\begin{verbatim}
+#include <stdio.h> 
+void main() { 
+    char str[200];  // declare identifier and initialize where appropriate 
+    char *ptr = str,  *temp; 
+    int i=0,  j; 
+
+   // read user string/input; reads all characters until enter key 
+    scanf("%[^\n]", str);
+    while (__str[i] != '\0'__) {     // loops until the nul character is found in the string array
+      i++;         // the identifier "i" is the number of characters in the string
+      __ptr = str + i;__ 
+    }     // ptr now pointing to the end of the string 
+    for (j=0; j<=i; j++) {
+        if(*ptr==' ') {  // comparing to a blank
+            __temp__ = ptr;
+            ptr--; 
+            temp++; 
+            while ((*temp!=' ') __&&__ (*temp!='\0') )  { 
+                printf("%c",*temp); // printing a character 
+                __temp++;__ 
+            } 
+         __printf("\n");__ // end of outputting a word so go to a new line 
+        } 
+        else {   // not at the end of a word 
+            __ptr--;__  
+        } 
+    } 
+    while(*ptr != ' ') { // printing last output word (which is first input word)
+        printf("%c",__*ptr__); 
+        ptr++; 
+    } 
+}
+\end{verbatim}
+\endgroup
+
+\subsection*{Potential Bug}
+The program can only handle string inputs up to 200 characters, so inputs with over 200 characters will result in a buffer overflow bug and therefore not be handled properly by this program.
+
+
+
+
+
+\newpage
+\section*{\underline{Problem VI}}
+
+\begingroup
+\linespread{0.8}\selectfont
+\begin{verbatim}
+#include <stdio.h> 
+ 
+__typedef__ struct Node {   // designate the look of a node structure  
+    char data; 
+    __struct__ Node* next; 
+} Node;
+ 
+void print_list(__Node* root__) {   // output the char data from each node 
+    while (root) {   // traverse the linked list, printing each piece of data along the way 
+        printf("%c ", __root->data__); 
+        root = root->next; 
+    }
+    printf("\n"); 
+} 
+
+// puts null at the start of the list and root at the end
+// and moves the links to “reverse” the list 
+Node* reverse(Node* root) {
+   Node* new_root = 0; // now the end is the start of the list; and the start, the end 
+   while (root) {   // loop until end of list 
+      Node* next = root->next; 
+      root->next = __new_root__; 
+      new_root = __root__; 
+      __root__ = next; 
+   } 
+   __return__ new_root; 
+} 
+ 
+int main() { 
+    Node d = { 'd', 0 };  // initialize 4 nodes of the linked list 
+    Node c = { 'c', &d }; 
+    Node b = { 'b', &c }; 
+    Node a = { 'a', &b }; 
+    Node* root = &a;  // the variable “root” points to Node a 
+    print_list(root);   // prints -> a b c d 
+    root = reverse(root); 
+    print_list(root);   // prints -> d c b a 
+    root = reverse(root); 
+    print_list(root);   // prints -> a b c d 
+    return 0;
+}
+\end{verbatim}
+\endgroup
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% Cheat sheet
+\includepdf[pages=-]{Computer Organization/Resources/CSCI304 Midterm Cheat Sheet.pdf}
+
+
+
+
+
+
+\end{document}

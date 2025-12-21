@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{}
+\titlespacing*{\section}{0pt}{0pt}{-0.3cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.1cm}
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 303 (Homework 8)}
+\vskip 0.6cm
+
+
+
+
+\section*{\underline{Problem 1}}
+Let $z=0$ be placed at the ocean's surface ($\therefore$ depth is negative).
+$
+\\ \vec{F} = \vec{0} = \vec{F}_S + \vec{F}_v
+= \p{P_0 A - P A - Mg} \hat{z}
+\step P = P_0 - \frac{g}{A}\Int{}{} \rho \, dV
+\step P = P_0 - \rho g z
+%
+\\ \step P = \p{10^5 \,\pascal} - \p{10^3 \,\frac{\kgram}{\meter^3}} \p{\gval} \p{-11 \cdot 10^3 \,\meter}
+\step \boxed{   P = 1.080 \cdot 10^8 \,\pascal   }
+$
+
+
+
+
+
+
+
+\vspace{0.8cm}
+\section*{\underline{Problem 2}}
+$
+\vec{F} = \vec{0} = \vec{F}_S + \vec{F}_v
+= \Oint{S_0}{} \SigmaTensor \,d\vec{S} + \Int{}{} \rho(\vec{r}) \vec{g} \,d\vec{V}
+= \Int{}{} \p{\nabla \cdot \p{P \mathds{1}} + \rho (-g\hat{z})} dV
+%
+\\ \hstep \nabla \cdot \p{P \mathds{1}} - \rho g \hat{z} = \vec{0}
+\hstep \p{\der{P}{x}, \der{P}{y}, \der{P}{z}} = \p{0, 0, -\rho g}
+\step \der{P}{z} = -\rho g
+= -\p{\frac{P}{RT(\vec{r})}} g
+\\ \step \der{P}{z} = \p{-\frac{g}{RT_0}} P
+\step \boxed{   P = P_0 e^{-\frac{g}{RT_0} z}}
+$
+
+
+
+
+
+
+
+\vspace{0.8cm}
+\section*{\underline{Problem 3}}
+\subsection*{\underline{Part a)}}
+$
+P = \Int{r}{R} \der{P}{r'} \,dr'
+= \Int{r}{R} \p{-\frac{Gm(r') \rho_0}{r'^2}} \,dr'
+= -G \rho_0 \Int{r}{R} \p{\frac{\p{\frac{4\pi}{3} \rho_0 r'^3}}{r'^2}} \,dr
+= -\frac{4\pi}{3} G \rho_0^2 \Int{r}{R} r' \,dr'
+\\ \step -\frac{4\pi}{3} G \rho_0^2 \p{\frac{r^2}{2}} \Big|_r^R
+\step \boxed{   P(r) = -\frac{2\pi}{3} G \rho_0^2 \p{R^2 - r^2}   }
+$
+
+
+
+\subsection*{\underline{Part b)}}
+$
+P(0) = -\frac{2\pi}{3} G \rho_0^2 \p{R^2 - 0^2}
+\step \boxed{   P(0) = -\frac{2\pi}{3} G \rho_0^2 R^2   }
+$
+
+
+
+
+
+
+\vspace{0.8cm}
+\section*{\underline{Problem 4}}
+Let $c$ be the wave speed, $T$ be the force of tension, and $\mu$ be the linear mass density.
+$
+\\ c = \sqrt{\frac{T}{\mu}}
+\xtstep{Switch to}{SI units} c \propto \sqrt{\frac{\newton}{\p{\frac{\kgram}{\meter}}}}
+= \sqrt{\frac{\kgram \,\meter}{\second^2} \p{\frac{\meter}{\kgram}}}
+= \sqrt{\frac{\meter^2}{\second^2}}
+= \frac{\meter}{\second}
+\,\,\therefore c \text{ has units of speed}
+$
+
+
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 5}}
+$
+\secparder{U}{t} = c^2 \secparder{U}{x}
+\xstep{U(x,t)=X(x)T(t)}{} \secparder{}{t} \p{X(x) T(t)} = c^2 \secparder{}{x} \p{X(x) T(t)}
+\step X \secparder{T}{t} = c^2 T \secparder{X}{x}
+\\ \step \frac{1}{T} \secparder{T}{t} = \frac{c^2}{X} \secparder{X}{x} = -\omega^2 \,\text{(const)}
+\step \left\{   \begin{array}{c}
+\secparder{X}{x} = -\frac{\omega^2}{c^2}X \hstep X(x) = A\cos(kx) + B\sin(kx)   \\
+\secparder{T}{t} = -\omega^2 T \hstep T(t) = C\cos(\omega t - \delta)
+\end{array}   \right.
+%
+\\ \hstep U(0, t) = 0 = \p{A\cos(0) + B\sin(0)}\p{C\cos(\omega t - \delta)}
+\step A=0
+\\ \hstep U(L, t) = 0 = \p{0 + B\sin(kL)}\p{C\cos(\omega t - \delta)}
+\step k_n = \frac{\pi n}{L} \,\,\&\,\, \omega_n = c k_n \quad\text{for } n \in \mathds{Z}^+
+$
+\\ \begin{Explain}
+Let $t_0$ be chosen such that $\delta = 0$. $U(x, t) = \Sum{n=1}{\infty} B_n \sin(k_n x) \cos(\omega_n t)$
+\end{Explain}
+$
+B_n = \frac{2}{L} \Int{0}{L} U(x, 0) \sin(k_n x) \,dx
+= \frac{2}{1} \left(   \Int{0}{\frac{1}{2}} \p{2x} \sin\p{\frac{\pi n}{1} x} \,dx
++ \Int{\frac{1}{2}}{1} \p{2(1 - x)} \sin\p{\frac{\pi n}{1} x} \,dx   \right)
+\\ \step 4 \left(   \Int{0}{\frac{1}{2}} x \sin\p{\pi n x} \,dx
++ \Int{\frac{1}{2}}{1} \sin\p{\pi n x} \,dx
+- \Int{\frac{1}{2}}{1} x \sin\p{\pi n x} \,dx   \right)
+%
+\\ \step 4 \Bigg(   \p{\frac{-x\cos(\pi n x)}{\pi n}}\Big|_0^\frac{1}{2} + \frac{1}{\pi n}\Int{0}{\frac{1}{2}} \cos\p{\pi n x} \,dx
++ \p{\frac{-\cos(\pi n x)}{\pi n}}\Big|_{\frac{1}{2}}^1
+\\ \phantom{na}\hfill - \p{\frac{-x\cos(\pi n x)}{\pi n}}\Big|_{\frac{1}{2}}^1 - \frac{1}{\pi n}\Int{\frac{1}{2}}{1} \cos\p{\pi n x} \,dx   \Bigg)
+\\ \step 4 \Bigg(   -\frac{\frac{1}{2}\cos\p{\frac{\pi n}{2}}}{\pi n} + \p{\frac{\sin\p{\pi n x}}{\pi^2 n^2}}\Big|_0^\frac{1}{2}
+- \frac{\cos(\pi n) - \cos\p{\frac{\pi n}{2}}}{\pi n}
+\\ \phantom{na}\hfill + \frac{\cos(\pi n) - \frac{1}{2}\cos\p{\frac{\pi n}{2}}}{\pi n} - \p{\frac{\sin\p{\pi n x}}{\pi^2 n^2}}\Big|_{\frac{1}{2}}^1   \Bigg)
+%
+\\ \step 4 \Bigg(
+-\frac{\cos\p{\frac{\pi n}{2}}}{2\pi n}
++ \frac{\sin\p{\frac{\pi n}{2}}}{\pi^2 n^2}
++ \frac{\cos\p{\frac{\pi n}{2}}}{2\pi n}
+- \frac{\sin\p{\pi n} - \sin\p{\frac{\pi n}{2}}}{\pi^2 n^2}
+\Bigg)
+\\ \step \frac{4}{\pi^2 n^2} \Bigg(   \sin\p{\frac{\pi n}{2}} - \sin\p{\pi n} + \sin\p{\frac{\pi n}{2}}   \Bigg)
+\step B_n = \frac{8\sin\p{\frac{\pi n}{2}}}{\pi^2 n^2}
+%
+%
+\\ \boxed{   U(x, t) = \Sum{n=1}{\infty} \frac{8\sin\p{\frac{\pi n}{2}}}{\pi^2 n^2} \sin(k_n x) \cos(\omega_n t)   }
+$
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 6}}
+$
+B_n = \frac{2}{L} \Int{0}{L} U(x, 0) \sin(k_n x) \,dx
+= \Int{0}{4} 0 \,dx + \frac{2}{L} \Int{4}{6} (1) \sin\p{\frac{\pi n}{L} x} \,dx + \Int{6}{10} 0 \,dx
+= \frac{2}{10} \Int{4}{6} \sin\p{\frac{\pi n}{10} x} \,dx
+\\ \step \frac{1}{5} \p{-\frac{10}{\pi n}\cos\p{\frac{\pi n}{10} x}}\Big|_4^6
+= -\frac{2}{\pi n}\p{\cos\p{\frac{3\pi n}{5}} - \cos\p{\frac{2\pi n}{5}}}
+%
+\\ \xstep{\cos(A) - \cos(B) =}{-2\sin\p{\frac{A+B}{2}}\sin\p{\frac{A-B}{2}}}
+B_n = \frac{4}{\pi n} \sin\p{\frac{\pi n}{2}}\sin\p{\frac{\pi n}{10}}
+%
+\hfill \omega_n = c k_n = \frac{c n \pi}{L}
+\xstep{c=1}{L=10} \omega_n = \frac{n \pi}{10}
+$
+\vspace{0.1cm}
+\\ \begin{Explain}
+Note that $n$ cannot equal a multiple of 2 or 10 or else the sine terms become 0, thus those modes are not present.
+\end{Explain}
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

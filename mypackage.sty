@@ -1,0 +1,104 @@
+\ProvidesPackage{mypackage}[2025/02/08 Custom LaTeX package]
+
+% Import Packages
+\usepackage{ulem} % For \uline underlining
+\usepackage{xkeyval} % For keyword argument commands
+\usepackage{ifthen} % For defining commands with different cases
+\usepackage{varwidth} % For automatically sizing to content in \fitbox
+
+
+
+
+
+
+%%%%% ~~~~~~~~ Self Commands ~~~~~~~~ %%%%%
+\newcommand{\step}{\ensuremath{\quad \rightarrow \quad}} % My own custom rightarrow
+\newcommand{\hstep}{\ensuremath{\,\, \rightarrow \,\,}} % Half spacing for \step
+\newcommand{\xstep}[2]{\ensuremath{\quad \xrightarrow[#2]{#1} \quad}}
+\newcommand{\xtstep}[2]{\ensuremath{\quad \xrightarrow[\text{#2}]{\text{#1}} \quad}}
+\newcommand{\lincombo}[2]{\left\{   \genfrac{}{}{0pt}{}{#1}{#2}   \right\}} % Function over function curly bracket linear combo
+\newcommand{\ubh}{\text{UNFINISHED BUSINESS HERE!!!!!!!!!!!!!!!!}}
+\newcommand{\fitbox}[1]{\fbox{\begin{varwidth}{\linewidth} #1 \end{varwidth}}}
+
+
+% Environments
+\newcommand\SmallMatrix[1]{
+    {
+    \renewcommand{\arraystretch}{0.8} % Decrease row spacing
+    \tiny\arraycolsep=0.3\arraycolsep
+        \ensuremath{
+            \begin{bmatrix}  #1  \end{bmatrix}
+        }
+    }
+\renewcommand{\arraystretch}{1.0}
+}
+% Matrix
+\newenvironment{Mx}[1]{\left[ \begin{array}{#1}}{\end{array} \right]}
+% Textual Explanation
+\newenvironment{Explain}
+  {\begingroup\setstretch{1.2}\ignorespaces}
+  {\par\endgroup\unskip}
+% Code Block
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{Code}{Verbatim}{
+  fontsize=\small,
+  baselinestretch=0.9,
+  formatcom=\color{black}
+}
+  
+
+
+
+
+%%%%% ~~~~~~~~ Quantum Mechanics ~~~~~~~~ %%%%%
+
+%%% ~~~ Bra-Ket Notation
+\newcommand{\Bra}[1]{\ensuremath{\left\langle#1\right|}}
+\newcommand{\Ket}[1]{\ensuremath{\left|#1\right\rangle}}
+\newcommand{\Inner}[2]{\ensuremath{\left\langle#1\big|#2\right\rangle}}
+\newcommand{\Outer}[2]{\ensuremath{\Ket{#1}\Bra{#2}}}
+% Default bold
+\newcommand{\Brabf}[1]{\ensuremath{\left\langle\mathbf{#1}\right|}}
+\newcommand{\Ketbf}[1]{\ensuremath{\left|\mathbf{#1}\right\rangle}}
+\newcommand{\Innerbf}[2]{\ensuremath{\left\langle\bold{#1}\big|\bold{#2}\right\rangle}}
+\newcommand{\Outerbf}[2]{\ensuremath{\Ket{#1}\Bra{#2}}}
+% Combination symbols
+\newcommand{\Commutator}[2]{\ensuremath{   \left[   #1, #2   \right]   }}
+\newcommand{\expect}[1]{\ensuremath{\langle #1 \rangle}}
+\newcommand{\Expect}[3]{\ensuremath{   \langle#1\left|#2\right|#3\rangle   }}
+\newcommand{\Operator}[1]{\ensuremath{   \hat{\textbf{#1}}   }}
+
+% Pauli Matrices
+\newcommand{\pauliX}{\ensuremath{   \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}   }}
+\newcommand{\pauliY}{\ensuremath{   \begin{bmatrix} 0 & -i \\ i & 0 \end{bmatrix}   }}
+\newcommand{\pauliZ}{\ensuremath{   \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}   }}
+
+% Angular Momentum Operators
+\newcommand{\Jx}[1]{
+    \ifthenelse{\equal{#1}{1/2}}{   \frac{\hbar}{2}\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{1}}{   \frac{\hbar}{\sqrt{2}}\begin{bmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{-1}}{   \begin{bmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{bmatrix}   }
+    {\text{Invalid Input}}    }}}
+\newcommand{\Jy}[1]{
+    \ifthenelse{\equal{#1}{1/2}}{   \frac{\hbar}{2}\begin{bmatrix} 0 & -i \\ i & 0 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{1}}{   \frac{\hbar}{\sqrt{2}}\begin{bmatrix} 0 & -i & 0 \\ i & 0 & -i \\ 0 & i & 0 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{-1}}{   \begin{bmatrix} 0 & -i & 0 \\ i & 0 & -i \\ 0 & i & 0 \end{bmatrix}   }
+    {\text{Invalid Input}}    }}}
+\newcommand{\Jz}[1]{
+    \ifthenelse{\equal{#1}{1/2}}{   \frac{\hbar}{2}\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{1}}{   \hbar\begin{bmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{-1}}{   \begin{bmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{bmatrix}   }
+    {\text{Invalid Input}}    }}}
+
+% Radial Spherical Harmonics (n=negative, z=0, o=1, t=2)
+\newcommand{\Yzz}{\ensuremath{\sqrt{\frac{1}{4\pi}}}}
+\newcommand{\Yoo}{\ensuremath{-\sqrt{\frac{3}{8\pi}} e^{i\phi} \sin(\theta)}}
+\newcommand{\Yzo}{\ensuremath{\sqrt{\frac{3}{4\pi}} \cos(\theta)}}
+\newcommand{\Ynoo}{\ensuremath{\sqrt{\frac{3}{4\pi}} e^{i\phi} \sin(\theta)}}
+\newcommand{\Ytt}{\ensuremath{\sqrt{\frac{15}{32\pi}} e^{2i\phi} \sin^2(\theta)}}
+
+
+
+
+
+\endinput

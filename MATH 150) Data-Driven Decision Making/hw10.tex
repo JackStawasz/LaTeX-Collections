@@ -1,0 +1,146 @@
+\documentclass[12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{inconsolata}
+\usepackage{amsmath}
+\usepackage{graphics} % Using figures
+\usepackage{graphicx} % Using figures part 2
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+
+\parindent 0pt          
+\parskip 0pt
+
+\begin{document}
+
+
+\centerline {\bf MATH 150}
+\centerline {\bf Spring 2024}
+\centerline {\bf Homework 10}
+\centerline{\bf Jack Stawasz \& Ryan Dougan}
+\vskip .7cm
+
+{\bf Exercise 28.1} The \texttt{MASS} package is installed and then accessed by using \texttt{install.packages} and \texttt{library} respectively. The chosen function to analyze an example of is the \texttt{qda} function, which stands for Quadratic Discriminant Analysis. In two dimensions, the discriminant which determines the number of zeroes for a set of classes will be linear, however using multivariate techniques a quadratic discriminant can describe a multi-varying system such as the one shown below with classes $c$, $v$, and $s$.
+
+\begin{verbatim}
+> install.packages("MASS")
+> library(MASS)
+> example(qda)
+
+qda> tr <- sample(1:50, 25)
+qda> train <- rbind(iris3[tr,,1], iris3[tr,,2], iris3[tr,,3])
+qda> test <- rbind(iris3[-tr,,1], iris3[-tr,,2], iris3[-tr,,3])
+qda> cl <- factor(c(rep("s",25), rep("c",25), rep("v",25)))
+qda> z <- qda(train, cl)
+qda> predict(z,test)$class
+ [1] s s s s s s s s s s s s s s s s s s s s s s s s s c c c c c c c c c c c c c c c v c c c c c c 
+ +        c c c v v v v v v v v v v v v v v v
+[66] v v v v v v v v v v
+Levels: c s v
+\end{verbatim}
+
+
+
+
+{\bf Exercise 28.2} The \texttt{MASS} package is accessed with the \texttt{library} function and the given matrix $A$ is stored as an R variable. Then, the inverse is found via the \texttt{solve} function which finds the inverse of matrix $A$ since no output vector $b$ is accompanied as a parameter in this function. Finally, the \texttt{fractions} function from \texttt{MASS} converts the inverse matrix of floating point numbers into its fractional representation.
+
+\begin{verbatim}
+library(MASS)
+A <- matrix(c(3, 7, 5, 9), 2, 2)
+> fractions(solve(A))
+     [,1] [,2]
+[1,] -9/8  5/8
+[2,]  7/8 -3/8
+\end{verbatim}
+
+
+\newpage
+
+{\bf Exercise 28.4} The \texttt{simEd} package is accessed with the \texttt{library} function. The \texttt{ssq} function finds the sojourn time of the 11th customer by simulating the 10 customers (arriving according to a Poisson distribution) that would enter the cue before the 11th and then recording the time in queue plus the service time for every customer (service time being exponential). To see the sojourn time of only the 11th customer, the eleventh element of the sojourn time column in the resulting dataframe is extracted.
+
+\begin{verbatim}
+library(simEd)
+simulation = ssq(maxDepartures = 11, saveWaitTimes = TRUE)
+> simulation$waitTimes[11]
+[1] 2.500206
+\end{verbatim}
+
+
+
+
+
+
+{\bf Exercise 28.13} The \texttt{matrixcalc} package is accessed with the \texttt{library} function and the given matrix $A$ is stored as an R variable. The \texttt{lu.decomposition} function then factors  $A$ into two matrices which, when multiplied, return back the matrix $A$. Solving this by hand requires denoting every step of row reduction while solving for echelon form, which can become very tedious for large matrices, however, this package allows for a much faster computational time.
+
+\begin{verbatim}
+library("matrixcalc")
+A = rbind(rep(1,4), c(1,0,1,0), 1:4, 4:1)
+> lu.decomposition(A)
+$L
+     [,1] [,2] [,3] [,4]
+[1,]    1    0    0    0
+[2,]    1    1    0    0
+[3,]    1   -1    1    0
+[4,]    4    1   -1    1
+$U
+     [,1] [,2] [,3] [,4]
+[1,]    1    1    1    1
+[2,]    0   -1    0   -1
+[3,]    0    0    2    2
+[4,]    0    0    0    0
+\end{verbatim}
+
+
+
+
+
+\newpage
+
+{\bf Exercise 28.14} The \texttt{pracma} package is accessed with the \texttt{library} function and the 5$\times$5 matrix $A$ is created by using the \texttt{magic} function. The property of all rows or all columns each summing to the same number (65 in this case) can be shown below. Although this may not always be the case, this magic square is row equivalent to the identity matrix, meaning that it is linearly independent and spans ${\rm I\!R_3}$. One counterexample case of a magic square without this property is a matrix where all elements are the same.
+
+\begin{verbatim}
+library(pracma)
+A = magic(5)
+> A
+     [,1] [,2] [,3] [,4] [,5]
+[1,]   17   24    1    8   15
+[2,]   23    5    7   14   16
+[3,]    4    6   13   20   22
+[4,]   10   12   19   21    3
+[5,]   11   18   25    2    9
+> rref(A)
+     [,1] [,2] [,3] [,4] [,5]
+[1,]    1    0    0    0    0
+[2,]    0    1    0    0    0
+[3,]    0    0    1    0    0
+[4,]    0    0    0    1    0
+[5,]    0    0    0    0    1
+\end{verbatim}
+
+
+
+
+
+
+
+{\bf Exercise 28.15} First, the \texttt{phonTools} package is accessed with the \texttt{library} function. The \texttt{reduce.fraction} intakes a vector of two values, a numerator and a denominator. Then it outputs a new vector for the reduced numerator and denominator by dividing each number by their greatest common divisor. The requested fractional cases are shown below.
+
+\begin{verbatim}
+library(phonTools)
+> reduce.fraction(c(10 , 20))
+[1] 1 2
+> reduce.fraction(c(12 , 18))
+[1] 2 3
+> reduce.fraction(c(22 , 7))
+[1] 22  7
+> reduce.fraction(c(355 , 113))
+[1] 355 113
+> reduce.fraction(c(193 , 71))
+[1] 193  71
+\end{verbatim}
+
+\end{document}

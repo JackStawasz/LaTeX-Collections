@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{siunitx} % Units in math mode \SI{number}{\units}
+\usepackage{amsmath} % Math, this document uses its determinant notation for the cross product
+\usepackage{graphics} % Using figures
+\usepackage{graphicx} % Using figures part 2
+\usepackage{amssymb} % For the \therefore symbol
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{1.6} % Adjust the value to inc/dec line spacing
+\newcommand{\step}{$\quad \rightarrow \quad$} % My own custom rightarrow
+\newcommand{\lincombo}[2]{\left\{   \genfrac{}{}{0pt}{}{#1}{#2}   \right\}} % Function over function curly bracket linear combo
+\newcommand{\Sum}[2]{\ensuremath{\displaystyle \sum_{#1}^{#2}}}
+\newcommand{\Int}[2]{$\ensuremath{\displaystyle \int_{#1}^{#2}}$}
+\newcommand{\Lim}[2]{$\ensuremath{\displaystyle \lim_{#1 \rightarrow #2}}$}
+
+\newcommand{\parder}[2]{\ensuremath{  \frac{\partial #1}{\partial #2}  }}
+\newcommand{\secparder}[2]{\ensuremath{  \frac{\partial^2 #1}{\partial #2^2}  }}
+
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+
+
+{\bf Problem 7.2}
+\\ $U = -\Int{}{} F \, dx = \Int{}{} kx \, dx = \frac{1}{2}kx^2$
+\\ $\mathcal{L} = T - U$
+\step $\mathcal{L} = \frac{1}{2}m\dot{x}^2 - \frac{1}{2}kx^2$
+\\ $\frac{d}{dt} \left( \frac{\partial \mathcal{L}}{\partial \dot{x}} \right) = \frac{\partial \mathcal{L}}{\partial x}$
+\\ $\frac{d}{dt} \left( m\dot{x} \right) = \frac{\partial}{\partial x} \left( \frac{1}{2}m\dot{x}^2 - \frac{1}{2}kx^2 \right)$
+\\ $m\ddot{x} = -kx$
+\\ Let $x=e^{\omega t}$ \step $\ddot{x} = \omega^2 e^{\omega t}$
+\\ $m\omega^2 e^{\omega t} =  -ke^{\omega t}$
+\\ $\omega^2 =  -\frac{k}{m}$
+\\ $\omega =  \pm i \sqrt{\frac{k}{m}}$
+\\ $\boxed{   x = Ae^{i \sqrt{\frac{k}{m}} t} + Be^{-i \sqrt{\frac{k}{m}} t}   }$
+
+
+
+
+
+
+
+
+% newpage
+\newpage
+% newpage
+
+{\bf Problem 7.3}
+\\ $\mathcal{L} = T - U$ \step $\mathcal{L} = \frac{1}{2}m\dot{x}^2 + \frac{1}{2}m\dot{y}^2 - \frac{1}{2}kx^2 - \frac{1}{2}ky^2$
+\\ $\frac{d}{dt} \left( \frac{\partial \mathcal{L}}{\partial \dot{x}} \right) = \frac{\partial \mathcal{L}}{\partial x}$
+\\ $\frac{d}{dt} \left( m\dot{x} \right) = \frac{\partial}{\partial x} (\frac{1}{2}m\dot{x}^2 + \frac{1}{2}m\dot{y}^2 - \frac{1}{2}kx^2 - \frac{1}{2}ky^2)$
+\\ $m\ddot{x} = -kx$
+\\ $\frac{d}{dt} \left( \frac{\partial \mathcal{L}}{\partial \dot{y}} \right) = \frac{\partial \mathcal{L}}{\partial y}$
+\\ $\frac{d}{dt} \left( m\dot{y} \right) = \frac{\partial}{\partial y} (\frac{1}{2}m\dot{x}^2 + \frac{1}{2}m\dot{y}^2 - \frac{1}{2}kx^2 - \frac{1}{2}ky^2)$
+\\ $m\ddot{y} = -ky$
+\\ Same oscillatory motion as last problem, same solutions apply. The constants $A$, $B$, $C$, and $D$ encapsulate both the phase and amplitude of the wave
+\\ $\boxed{   x = Ae^{i \sqrt{\frac{k}{m}} t} + Be^{-i \sqrt{\frac{k}{m}} t}   }$
+\\ $\boxed{   y = Ce^{i \sqrt{\frac{k}{m}} t} + De^{-i \sqrt{\frac{k}{m}} t}   }$
+
+
+
+
+
+
+
+
+% newpage
+\newpage
+% newpage
+
+{\bf Problem 7.14}
+\\ $\mathcal{L} = T - U$ \step $\mathcal{L} = \frac{1}{2}m\dot{x}^2 +  \frac{1}{2}I\omega^2 - (-mgx)$
+\\ $\mathcal{L} = \frac{1}{2}m\dot{x}^2 +  \frac{1}{2}(\frac{1}{2}mR^2)(\frac{\dot{x}}{R})^2 + mgx
+= \frac{3}{4}m\dot{x}^2 + mgx$
+\\ $\frac{d}{dt} \left( \frac{\partial \mathcal{L}}{\partial \dot{x}} \right) = \frac{\partial \mathcal{L}}{\partial x}$
+\\ $\frac{d}{dt} \left( \frac{3}{2}m\dot{x} \right) = \frac{\partial}{\partial x} (\frac{3}{4}m\dot{x}^2 + mgx)$
+\\ $\frac{3}{2}m\ddot{x} = mg$
+\\ $\boxed{   \ddot{x} = \frac{2}{3}g   }$
+
+
+
+
+
+
+
+% newpage
+\newpage
+% newpage
+
+{\bf Problem 7.16}
+\\ $\mathcal{L} = T - U$ \step $\mathcal{L} = \frac{1}{2}m\dot{x}^2 + \frac{1}{2}I\omega^2 - (-mgx\sin(\alpha))
+= \frac{1}{2}m\dot{x}^2 + \frac{I}{2R^2}\dot{x}^2 + mgx\sin(\alpha)$
+\\ $\frac{d}{dt} \left( \frac{\partial \mathcal{L}}{\partial \dot{x}} \right) = \frac{\partial \mathcal{L}}{\partial x}$
+\\ $\frac{d}{dt} \left(  m\dot{x} + \frac{I}{R^2}\dot{x}  \right) = \frac{\partial}{\partial x} (\frac{1}{2}m\dot{x}^2 + \frac{I}{2R^2}\dot{x}^2 + mgx\sin(\alpha))$
+\\ $\frac{I + mR^2}{R^2}\ddot{x} = mg\sin(\alpha)$
+\\ $\boxed{   \ddot{x} = \frac{mgR^2\sin(\alpha)}{I + mR^2}   }$
+
+
+
+
+
+
+
+% newpage
+\newpage
+% newpage
+
+{\bf Problem 7.20}
+\\ $\mathcal{L} = T - U$ \step $\mathcal{L} = \frac{1}{2}m\dot{r}^2 - mgz$
+\hfill $\dot{\vec{r}} = \dot{\rho} \hat{\rho} + \rho \dot{\phi} \hat{\phi} + \dot{z} \hat{z}$
+\step $\dot{r} = 0 + R \frac{d}{dt} ( \frac{z}{\lambda} ) + \dot{z}$
+\\ $\mathcal{L} = \frac{1}{2}m(\frac{R^2}{\lambda^2}\dot{z}^2 + \dot{z}^2) - mgz$
+\\ $\frac{d}{dt} \left( \frac{\partial \mathcal{L}}{\partial \dot{z}} \right) = \frac{\partial \mathcal{L}}{\partial z}$
+\\ $\frac{d}{dt} \left( m(\frac{R^2}{\lambda^2}\dot{z} + \dot{z}) \right) = \frac{\partial}{\partial z} (\frac{1}{2}m(\frac{R^2}{\lambda^2}\dot{z}^2 + \dot{z}^2) - mgz)$
+\\ $m(\frac{R^2}{\lambda^2} + 1)\ddot{z} = -mg$
+\\ $\boxed{   \ddot{z} = \frac{-g}{\frac{R^2}{\lambda^2} + 1}   }$
+\\ $\displaystyle \lim_{R \rightarrow 0} \ddot{z}$ $ = \frac{-g}{\frac{0}{\lambda^2} + 1}$
+\step $\boxed{   \ddot{z} = -g   }$
+
+
+
+
+
+% newpage
+\newpage
+% newpage
+
+{\bf Problem 7.34}
+\\ $\frac{dM}{dx'} = \lambda = \frac{M}{L+x}$
+\\ $dx' = \frac{x'}{L+x} dx$ \step $\frac{dx'}{dt} = v(x') = \frac{x'}{L+x} \frac{dx}{dt} = \frac{x'}{L+x} \dot{x}$
+\\ $T = \frac{1}{2}(\frac{dM}{dx'} \, dx') v(x')^2$
+\vspace{0.1cm}
+\\ $T = \frac{1}{2} \Int{0}{L+x} \frac{M}{L+x}(\frac{x'}{L+x} \dot{x})^2 \, dx'$
+\vspace{0.1cm}
+\\ $T = \frac{M}{2}\dot{x}^2 \Int{0}{L+x} \frac{x'^2}{(L+x)^3} \, dx'$
+\vspace{0.1cm}
+\\ $T = \frac{M}{2}\dot{x}^2 \left(   \frac{1}{3} \frac{x'^3}{(L+x)^3}   \right) \big|_{0}^{L+x}$
+\\ $T = \frac{M}{6}\dot{x}^2 (\frac{(L+x)^3}{(L+x)^3} - 0)$
+\\ $\boxed{   T = \frac{1}{6}M\dot{x}^2   }$
+\\ $\mathcal{L} = T - U$ \step $\mathcal{L} = \frac{1}{2}m\dot{x}^2 + \frac{1}{6}M\dot{x}^2 - \frac{1}{2}kx^2$
+\\ $\frac{d}{dt} \left( \frac{\partial \mathcal{L}}{\partial \dot{x}} \right) = \frac{\partial \mathcal{L}}{\partial x}$
+\\ $\frac{d}{dt} \left( m\dot{x} + \frac{1}{3}M\dot{x} \right) = \frac{\partial}{\partial x} (\frac{1}{2}m\dot{x}^2 + \frac{1}{6}M\dot{x}^2 - \frac{1}{2}kx^2)$
+\\ $m\ddot{x} + \frac{M}{3}\ddot{x} = -kx$
+\\ $\ddot{x} = \frac{-k}{m + \frac{M}{3}}x$
+\hfill Let $\omega^2 = \frac{-k}{m + \frac{M}{3}}$
+\\ $\ddot{x} = \omega^2 x$
+\\ $\uparrow$ SHM in differential equation form
+
+
+
+
+
+
+% newpage
+\newpage
+% newpage
+
+{\bf Problem 7.41}
+\\ $\mathcal{L} = T - U$ \step $\mathcal{L} = \frac{1}{2}m(\dot{\rho}^2 + \rho^2\dot{\phi}^2 + \dot{z}^2) - mgz$
+\\ $\mathcal{L} = \frac{1}{2}m(\dot{\rho}^2 + \rho^2\dot{\phi}^2 + (2k\rho\dot{\rho})^2) - mgk\rho^2$
+\\ $\mathcal{L} = \frac{1}{2}m\dot{\rho}^2 + \frac{1}{2}m\rho^2\omega^2 + mk^2\rho^2\dot{\rho}^2 - mgk\rho^2$
+\\ $\frac{d}{dt} \left( \frac{\partial \mathcal{L}}{\partial \dot{\rho}} \right) = \frac{\partial \mathcal{L}}{\partial \rho}$
+\\ $\frac{d}{dt} \left( m\dot{\rho} + 2mk^2\rho^2\dot{\rho} \right) = \frac{\partial}{\partial \rho} (\frac{1}{2}m\dot{\rho}^2 + \frac{1}{2}m\rho^2\omega^2 + mk^2\rho^2\dot{\rho}^2 - mgk\rho^2)$
+\\ $m\ddot{\rho} + 2mk^2\rho^2\ddot{\rho} = m\rho\omega^2 + 2mk^2\rho\dot{\rho}^2 - 2mgk\rho$
+\\ $(1 + 2k^2\rho^2)\ddot{\rho} - \rho\omega^2 + 2gk\rho - 2mk^2\rho\dot{\rho}^2 = 0$
+\\ Equilibrium: $\ddot{\rho} = 0$ \, and \, $\dot{\rho}=0$
+\\ $-\rho\omega^2 + 2gk\rho = 0$
+\\ $\omega^2 = 2gk$
+\\ Discussion: $\rho=0$ is the only point of equilibrium that satisfies the homogeneous differential equation for all $\omega$. However, $\omega$ must be less than $\sqrt{2gk}$ for this point to be stable as an equilibrium.
+
+
+
+
+
+
+
+
+
+
+\end{document}
+% END DOCUMENT

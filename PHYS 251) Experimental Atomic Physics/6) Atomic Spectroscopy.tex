@@ -1,0 +1,227 @@
+\documentclass[letterpaper,12pt]{article}
+\usepackage{tabularx} % extra features for tabular environment
+\usepackage{amsmath}  % improve math presentation
+\usepackage{graphicx} % takes care of graphic including machinery
+\usepackage[hmargin=2.2cm, top=1.8cm, bottom=2.2cm, letterpaper]{geometry} % reduces default margins
+\usepackage{cite}
+\usepackage[final]{hyperref} % adds hyper links inside the generated pdf file
+\hypersetup{
+	colorlinks=true,       % false: boxed links; true: colored links
+	linkcolor=blue,        % color of internal links
+	citecolor=blue,        % color of links to bibliography
+	filecolor=magenta,     % color of file links
+	urlcolor=blue         
+}
+\usepackage{subcaption} % for subfigures
+\usepackage{makecell} % For multiline cells
+
+% Custom Calculus
+\newcommand{\parder}[2]{\ensuremath{  \frac{\partial #1}{\partial #2}  }}
+\newcommand{\secparder}[2]{\ensuremath{  \frac{\partial^2 #1}{\partial #2^2}  }}
+\newcommand{\der}[2]{\ensuremath{  \frac{d#1}{d#2}  }}
+\newcommand{\secder}[2]{\ensuremath{  \frac{d^2#1}{d#2^2}  }}
+\newcommand{\Sum}[2]{\ensuremath{\displaystyle \sum_{#1}^{#2}}}
+\newcommand{\Int}[2]{$\ensuremath{\displaystyle \int_{#1}^{#2}}$}
+\newcommand{\Lim}[2]{$\ensuremath{\displaystyle \lim_{#1 \rightarrow #2}}$}
+
+
+
+\begin{document}
+
+\title{Atomic Spectroscopy: Identifying Elements, Rydberg Constant of Hydrogen, and the Helium Grotrian Diagram}
+\author{Jack Stawasz, partner:  Alex Nguyen}
+\date{\vspace{-0.3cm} December 16, 2024}
+\maketitle
+
+\vspace{-0.9cm}
+\begin{abstract}
+We analyzed the spectra of eight elements in order to identify their atomic composition, calculate the Rydberg constant of hydrogen, and construct a Grotrian diagram for helium. By measuring emitted photon wavelengths and discerning strong spectral lines, we identified the elements hydrogen, neon, helium, mercury, carbon dioxide, water, krypton, and argon. Using the Balmer series, we measured the Rydberg constant of hydrogen to be $R_H = 109709 \pm 50 \, \text{cm}^{-1}$, which is consistent with the literature value of $R_H = 109677 \, \text{cm}^{-1}$~\cite{literature_RH}. By determining the energy of five optical transitions, we formed a simple Grotrian diagram for helium. Identifying additional strong lines could improve the confidence of the element identification, the precision of the Rydberg constant, and the complexity of the Grotrian diagram. The error comes from the distance between spectrometer wavelength measurements.
+\end{abstract}
+
+
+\section{Introduction}
+Atomic Emission Spectroscopy (AES) is a technique for studying atoms based on the frequency of light that they emit when lowering from excited states to lower energy levels. The initial steps in the foundation of spectroscopy started with Isaac Newton's theory of color dispersion from white light, then with Joseph von Fraunhofer's invention of the diffraction grating to replace large prisms, and finally with Niels Bohr who theorized the emission of light from transitioning between atomic energy levels~\cite{spectroscopy_history}. AES has since become a powerful tool for investigating quantized energy, chemical composition, and astronomy. In this experiment, we used AES to identify the elements within eight glass tubes, calculate an experimental value for the Rydberg constant of hydrogen, and map the electron energy levels involved in helium's strong optical transitions.
+
+\section{Theory overview}
+
+The energy difference between an atom's quantized states is equal to the energy of the photon emitted during the transition~\cite{lab_instructions}. The photon's energy is given by
+
+\begin{equation} \label{eq:energy}
+E = \frac{hc}{\lambda}
+\end{equation}
+where $E$ is a photon's energy, $\lambda$ is the photon's wavelength, $h$ is Planck's constant, and $c$ is the speed of light. By analyzing these transitions, we can construct a Grotrian diagram to display the allowed transitions between energy states. For hydrogen, the allowed wavelengths for emission are given by the Rydberg formula:
+
+\begin{equation} \label{eq:rydberg}
+\frac{1}{\lambda} = R_H \left(   \frac{1}{n_1^2} - \frac{1}{n_2^2}   \right)
+\end{equation}
+where $R_H$ is the effective Rydberg constant for hydrogen, $n_1$ is the initial electron state, and $n_2$ is the final electron state.
+
+
+\section{Experimental setup and procedures}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.4\linewidth]{Experimental Atomic Physics/6) Atomic Spectroscopy/Atomic Spectroscopy Diagram.pdf}
+    \caption{Eight tubes are analyzed by either wearing the diffraction glasses, peering through the spectroscope to view the element's spectrum, or measuring emission with the spectrometer.}
+    \label{fig:diagram}
+\end{figure}
+
+To identify the element in each glass tube, we first apply high voltage to fluoresce the element as shown in Fig.~\ref{fig:diagram} and view it with diffraction glasses to gather qualitative data to determine whether we are observing a simple element, a complex element, or a molecule. Next, we view the spectrum of the element through the spectroscope and compare the presence of strong lines to those in literature in order to gather initial predictions for the substance in each tube~\cite{nist_basic}. Finally, we use the spectrometer to measure emission intensity as a function of wavelength to confirm our predictions and identify each element.
+
+To evaluate the Rydberg constant of hydrogen, we discern the transitions for each of hydrogen's visible strong lines and average the calculation of eq~\ref{eq:rydberg} for each transition. For helium, we construct the energy levels for optical transitions in the form of a Grotrian diagram by referencing known energy levels and converting observed light wavelengths into energy with eq~\ref{eq:energy}~\cite{nist_database}.
+
+\section{Experimental data and the data analysis}
+
+\begin{table}
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+Tube \# & Inferenced Element & Spectroscope Images \\
+\hline
+II   & Hydrogen (H) & 
+\makecell{   \includegraphics[width=0.5\linewidth]{Experimental Atomic Physics/6) Atomic Spectroscopy/Tube_II.jpg}   }
+\\
+III  & Neon (Ne) & 
+\makecell{   \includegraphics[width=0.5\linewidth]{Experimental Atomic Physics/6) Atomic Spectroscopy/Tube_III.jpg}   }
+\\
+IV   & Helium (He) & 
+\makecell{   \includegraphics[width=0.5\linewidth]{Experimental Atomic Physics/6) Atomic Spectroscopy/Tube_IV.jpg}   }
+\\
+V    & Mercury (Hg) & 
+\makecell{   \includegraphics[width=0.5\linewidth]{Experimental Atomic Physics/6) Atomic Spectroscopy/Tube_V.jpg}   }
+\\
+VI   & Carbon Dioxide (CO$_2$) & 
+\makecell{   \includegraphics[width=0.5\linewidth]{Experimental Atomic Physics/6) Atomic Spectroscopy/Tube_VI.jpg}   }
+\\
+VII  & Water (H$_2$O) & 
+\makecell{   \includegraphics[width=0.5\linewidth]{Experimental Atomic Physics/6) Atomic Spectroscopy/Tube_VII.jpg}   }
+\\
+VIII & Krypton (Kr) & 
+\makecell{   \includegraphics[width=0.5\linewidth]{Experimental Atomic Physics/6) Atomic Spectroscopy/Tube_VIII.jpg}   }
+\\
+IX   & Argon (Ar) & 
+\makecell{   \includegraphics[width=0.5\linewidth]{Experimental Atomic Physics/6) Atomic Spectroscopy/Tube_IX.jpg}   }
+\\
+\hline
+\end{tabular}
+\caption{Element names for each glass tube and their visible spectra}
+\label{tab:elements}
+\end{table}
+
+\begin{figure}
+    \centering
+\vspace{-0.8cm}
+% Tube II
+    \begin{subfigure}[h!]{0.44\textwidth}
+        \includegraphics[width=\linewidth]{Experimental Atomic Physics/6) Atomic Spectroscopy/Tube_II_Plot.pdf}
+        \label{fig:II}
+    \end{subfigure}
+\hfill
+% Tube III
+    \begin{subfigure}[h!]{0.44\textwidth}
+        \includegraphics[width=\linewidth]{Experimental Atomic Physics/6) Atomic Spectroscopy/Tube_III_Plot.pdf}
+        \label{fig:III}
+    \end{subfigure}
+\\
+\vspace{-0.6cm}
+% Tube IV
+    \begin{subfigure}[h!]{0.44\textwidth}
+        \includegraphics[width=\linewidth]{Experimental Atomic Physics/6) Atomic Spectroscopy/Tube_IV_Plot.pdf}
+        \label{fig:IV}
+    \end{subfigure}
+\hfill
+% Tube V
+    \begin{subfigure}[h!]{0.44\textwidth}
+        \includegraphics[width=\linewidth]{Experimental Atomic Physics/6) Atomic Spectroscopy/Tube_V_Plot.pdf}
+        \label{fig:V}
+    \end{subfigure}
+\\
+\vspace{-0.6cm}
+% Tube VI
+    \begin{subfigure}[h!]{0.44\textwidth}
+        \includegraphics[width=\linewidth]{Experimental Atomic Physics/6) Atomic Spectroscopy/Tube_VI_Plot.pdf}
+        \label{fig:VI}
+    \end{subfigure}
+\hfill
+% Tube VII
+    \begin{subfigure}[h!]{0.44\textwidth}
+        \includegraphics[width=\linewidth]{Experimental Atomic Physics/6) Atomic Spectroscopy/Tube_VII_Plot.pdf}
+        \label{fig:VII}
+    \end{subfigure}
+\\
+\vspace{-0.6cm}
+% Tube XIII
+    \begin{subfigure}[h!]{0.44\textwidth}
+        \includegraphics[width=\linewidth]{Experimental Atomic Physics/6) Atomic Spectroscopy/Tube_VIII_Plot.pdf}
+        \label{fig:VIII}
+    \end{subfigure}
+\hfill
+% Tube IX
+    \begin{subfigure}[h!]{0.44\textwidth}
+        \includegraphics[width=\linewidth]{Experimental Atomic Physics/6) Atomic Spectroscopy/Tube_IX_Plot.pdf}
+        \label{fig:IX}
+    \end{subfigure}
+\-\vspace{-0.7cm}
+\caption{Spectrometer Intensity vs Wavelength plots for each glass tube}
+\label{fig:spectrometer_data}
+\end{figure}
+
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Experimental Atomic Physics/6) Atomic Spectroscopy/Energy Level Diagram.pdf}
+    \caption{Grotrian Diagram of Helium}
+    \label{fig:grotrian_diagram}
+\end{figure}
+
+
+
+The strong lines in Fig.~\ref{fig:spectrometer_data} were used to determine the elements in each tube, as outlined in Table~\ref{tab:elements}. For hydrogen, we identified three strong lines for transitions $n_2 = 3,4,5$ to $n_1 = 2$. Since our measurements span the visible spectrum, all of our Rydberg calculations were made using the Balmer series. The Grotrian diagram for helium is in Fig.~\ref{fig:grotrian_diagram} and displays how the visible transitions only affect one of helium's two electrons while the other remains in the ground state. The two lines between levels 1s3d and 1s2p represent separate cases for when the electrons' spins are aligned or anti-aligned.
+
+
+
+
+
+\subsection{Error analysis}
+
+For the element identification, we chose to discern five strong lines per element (except hydrogen), as it is unlikely for another element to contain five of the same strong lines. For our Rydberg constant measurement, the largest error arises from the distance between spectrometer wavelength measurements $\sigma_{\lambda} = \pm 0.4 \, \text{nm}$. We propagated this error through the average of Eq.~\ref{eq:rydberg} using
+
+\begin{equation} \label{RH_error}
+\sigma_{R_H} = \sqrt{   \frac{\Sum{n_2}{} \left(   \frac{\lambda_{n_2}}{\sigma_{\lambda}} \left( \frac{1}{n_1^2} - \frac{1}{n_2^2} \right)   \right)^{-2}}{N^2}   }
+\end{equation}
+where $N=3$ is the number of hydrogen strong lines we observed. For our helium diagram, because the energy transitions are quantized and our wavelength measurement error is small, the probability of misidentifying energy levels is minimal.
+
+\section{Discussion}
+
+The diffraction glasses and spectroscope were difficult to gather meaningful data due to how the nature of human eyes limits the ability to perceive light intensity linearly and often visually blurs emission spectra. On the other hand, the spectrometer data allowed for a single snapshot of the spectra without allowing for time to degrade or mutate the elements. Only three strong lines of hydrogen proved visible, yet it still allowed for a highly accurate $R_H$ value compared to literature~\cite{literature_RH}. To improve the confidence of our element predictions, more strong lines should be identified.
+
+
+\section{Conclusions}
+
+We used Atomic Emission Spectroscopy to identify the elements within eight glass tubes, including hydrogen, neon, helium, mercury, carbon dioxide, water, krypton, and argon. Recognizing additional strong lines would improve confidence in our identification. Additionally, the experimental Rydberg constant we obtained is $R_H = 109709 \pm 50 \, \text{cm}^{-1}$, which is very accurate to known values. Finally, we reconstructed a Grotrian diagram for helium based on its strongest optical transitions.
+
+
+
+\begin{thebibliography}{99}
+%
+%
+\bibitem{lab_instructions}
+Experimental Atomic Physics. ``Atomic Spectroscopy" \textit{PHYS 251}
+
+\bibitem{spectroscopy_history}
+James, J. F. ``A Brief History of Spectroscopy," Cambridge University Press, available at \href{https://assets.cambridge.org/97805218/64633/excerpt/9780521864633_excerpt.pdf}{https://assets.cambridge.org/97805218/64633/excerpt/9780521864633\_excerpt.pdf}
+
+\bibitem{literature_RH}
+Stoltenberg, Pengra, et al. ``Hydrogen-Deuterium Mass Ratio," Washington University, available at \href{https://courses.washington.edu/phys432/HD/HD_spectrum.pdf}{https://courses.washington.edu/phys432/HD/HD\_spectrum.pdf}
+
+\bibitem{nist_basic} % For quantitative strong lines
+Physical Measurement Laboratory. ``Basic Atomic Spectroscopic Data," National Institute of Science and Technology, available at \href{https://physics.nist.gov/PhysRefData/Handbook/element_name.htm}{https://physics.nist.gov/PhysRefData/Handbook/element\_name.htm}
+
+\bibitem{nist_database} % For Helium Energy Diagram
+Atomic Spectra Database. ``NIST Atomic Spectra Database Lines Data," National Institute of Science and Technology, available at \href{https://physics.nist.gov/PhysRefData/ASD/lines_form.html}{https://physics.nist.gov/PhysRefData/ASD/lines\_form.html}
+%
+%
+\end{thebibliography}
+
+
+\end{document}

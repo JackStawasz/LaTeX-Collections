@@ -1,0 +1,357 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{siunitx} % Units in math mode \SI{number}{\units}
+%\usepackage{amsmath} % Math, this document uses its determinant notation for the cross product, and for piecewise functions
+\usepackage{ifthen} % For defining commands with different cases
+\usepackage{mathtools} % For \tiny
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2.3} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 314 (Homework 4)}
+\vskip 0.6cm
+
+\section*{\underline{Problem 1}}
+Ansatz Guess: $\Psi(x) = C(a-|x|)^b
+= \lincombo{C(a-x)^b ,\quad   0<x<a}{C(a+x)^b ,\quad  -a<x<0}$
+\\ Normalization: $1 = \Inner{\Psi}{\Psi}
+= \Int{-a}{a} \left| \Psi(x) \right|^2 \, dx
+= 2C^2 \Int{0}{a} (a-x)^{2b} \, dx
+= 2C^2 \left(  -\frac{(a-x)^{2b+1}}{2b+1}  \right)\Big|_0^a
+\\ \step \frac{2C^2 a^{2b+1}}{2b+1}
+\step C^2 = \frac{2b+1}{2a^{2b+1}}$
+%
+% Operate KE on psi
+\\ $\parder{\Psi}{x} = \lincombo{-Cb(a-x)^{b-1} ,\quad   0<x<a}{Cb(a+x)^{b-1} ,\quad  -a<x<0}
+\step \secparder{\Psi}{x} = Cb(b-1)(a-|x|)^{b-2} - 2Cba^{b-1}\delta(x)$
+%
+% Find Ground Estimate
+\\ $E_g' = \Bra{\Psi} \hat{H} \Ket{\Psi}
+= \Int{-\infty}{\infty} \Psi^*(x) \hat{H} \Psi(x) \, dx
+= -\frac{\hbar^2}{2m} \Int{-a}{a} \Psi^*(x) \secparder{}{x} \Psi(x) \, dx
+\\ \step -\frac{C^2\hbar^2}{2m} \Int{-a}{a} (a-|x|)^b \cdot \left(   b(b-1)(a-|x|)^{b-2} - 2Cba^{b-1}\delta(x)   \right) \, dx
+\\ \step -\frac{2C^2\hbar^2}{2m} b \Int{0}{a} (b-1)(a-x)^{2b-2} - ba^{b-1}(a-x)^b\delta(x) \, dx
+% Take Integral
+\\ \step -\frac{C^2\hbar^2}{m} b \left(   \left(   \frac{-(b-1)(a-x)^{2b-1}}{2b-1}    \right) \Big|_0^a - a^{b-1}(a-0)^b   \right)
+= -\frac{2b+1}{2a^{2b+1}}\frac{\hbar^2}{m} b \left(   -0 + \frac{(b-1)a^{2b-1}}{2b-1} - a^{2b-1}   \right)
+\\ \step -\frac{2b+1}{2}\frac{\hbar^2}{ma^2} b \left(   \frac{b-1}{2b-1} - 1   \right)
+= -\frac{b(2b+1)\hbar^2}{2ma^2} \left(   \frac{b - 1 - 2b + 1}{2b-1}   \right)
+= \frac{\hbar^2}{2ma^2} \frac{b^2(2b+1)}{2b-1}$
+%
+% Optimize b
+\\ Optimization: $0 = \der{E_g'}{b}
+= \der{}{b} \left(   \frac{\hbar^2}{2ma^2} \frac{2b^3 + b^2}{2b-1}   \right)
+= \frac{\hbar^2}{2ma^2} \frac{(2b-1)(6b^2 + 2b) - (2b^3 + b^2)(2)}{(2b-1)^2}
+\\ \step \frac{\hbar^2}{2ma^2} \frac{12b^3 + 4b^2 - 6b^2 - 2b - 4b^3 - 2b^2}{(2b-1)^2}
+= \frac{\hbar^2}{2ma^2} \frac{8b^3 -4b^2 - 2b}{4b^2 - 4b + 1}
+\step 0 = 8b^3 - 4b^2 - 2b
+\\ \step b = \frac{4 \pm \sqrt{4^2 - 4(8)(-2)}}{2(8)}
+= \frac{4 \pm \sqrt{16 + 64}}{16}
+= \frac{1 + \sqrt{5}}{4}$ \quad (only $+$ term because $b>0$)
+%
+% Plug in b
+\\ $E_g' = \frac{\hbar^2}{2ma^2} \frac{\left(  \frac{1 + \sqrt{5}}{4} \right)^2\left(2\left(  \frac{1 + \sqrt{5}}{4} \right)+1\right)}{2\left(  \frac{1 + \sqrt{5}}{4} \right)-1}
+= \frac{\hbar^2}{2ma^2} \frac{\left(  \frac{6 + 2\sqrt{5}}{16} \right)\left(   \frac{3 + \sqrt{5}}{2}   \right)}{\frac{-1 + \sqrt{5}}{2}}
+= \frac{\hbar^2}{2ma^2} \frac{(6 + 2\sqrt{5})(3 + \sqrt{5})}{16(-1 + \sqrt{5})}
+= \frac{\hbar^2}{2ma^2} \frac{7 + 3\sqrt{5}}{-4 + 4\sqrt{5}}
+\\ \boxed{   E_g' = \frac{\hbar^2}{2ma^2} \frac{7 + 3\sqrt{5}}{-4 + 4\sqrt{5}} = 2.773 \frac{\hbar^2}{2ma^2}  
+ }$
+
+
+
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 2}}
+Ansatz Guess: $\Psi(x) = \frac{C}{x^2 + b^2}$
+\hfill Hamiltonian: $\hat{\textbf{H}}_0 = \frac{\hat{\textbf{p}}^2}{2m} + \frac{1}{2}m\omega \hat{\textbf{x}}^2$
+%
+\\ \-\hspace{-0.2cm} Normalization: $1 = \Inner{\Psi}{\Psi}
+= \Int{-\infty}{\infty} \left| \Psi(x) \right|^2 \, dx
+= C^2\Int{-\infty}{\infty} \frac{1}{(x^2 + b^2)^2} \, dx
+\\ \xrightarrow[dx = b\sec^2(\theta) \, d\theta]{\text{Let } \tan(\theta) = \frac{x}{b}}
+\frac{C^2}{b^2}\Int{-\frac{\pi}{2}}{\frac{\pi}{2}} \frac{1}{(\tan^2{\theta} + 1)^2} \, (b\sec^2(\theta) \, d\theta)
+= \frac{C^2}{2b^3}\Int{-\frac{\pi}{2}}{\frac{\pi}{2}} 1 - \cos(2\theta) \, d\theta
+= \frac{C^2}{2b^3} (2\theta)\big|_{0}^{\frac{\pi}{2}}
+\\ \step 1 = \frac{C^2\pi}{2b^3}
+\step C^2 = \frac{2b^3}{\pi}$
+%
+% Operate KE on psi
+\\ $\parder{\Psi}{x} = -\frac{2xC}{(x^2 + b^2)^2}
+\step \secparder{\Psi}{x} = -2C\frac{(x^2 + b^2)^2 - 2x(x^2 + b^2)(2x)}{(x^2 + b^2)^4}
+= -2C \left(   \frac{1}{(x^2 + b^2)^2} - \frac{4x^2}{(x^2 + b^2)^3}   \right)$
+%
+% Find Ground Estimate
+\\ $E_g' = \Bra{\Psi} \hat{H} \Ket{\Psi}
+= \Int{-\infty}{\infty} \Psi^*(x) \hat{H} \Psi(x) \, dx
+= \Int{-\infty}{\infty} \Psi^*(x) \left(   -\frac{\hbar^2}{2m}\secparder{\Psi}{x} + \frac{1}{2}m\omega^2x^2\Psi(x)   \right) \, dx
+\\ \step \Int{-\infty}{\infty} \frac{C}{x^2 + b^2} \left(   \frac{C\hbar^2}{m}\left(   \frac{1}{(x^2 + b^2)^2} - \frac{4x^2}{(x^2 + b^2)^3}   \right) + \frac{1}{2}m\omega^2x^2\frac{C}{x^2 + b^2}   \right) \, dx
+\\ \step C^2 \Int{-\infty}{\infty} \left(   \frac{\hbar^2}{m(x^2 + b^2)^3} - \frac{4\hbar^2x^2}{m(x^2 + b^2)^4} + \frac{m\omega^2x^2}{2(x^2 + b^2)^2}   \right) \, dx
+%
+\\ \xrightarrow[dx = b\sec^2(\theta) \, d\theta]{\text{Let } \tan(\theta) = \frac{x}{b}}
+C^2 \Int{-\infty}{\infty} \left(   \frac{\hbar^2}{mb^6\sec^6(\theta)} - \frac{4\hbar^2b^2\tan^2(\theta)}{mb^8\sec^8(\theta)} + \frac{m\omega^2b^2\tan^2(\theta)}{2b^4\sec^4(\theta)}   \right) \, (b \sec^2(\theta) \, d\theta)
+\\ \step C^2 \frac{\hbar^2}{mb^5} \Int{-\infty}{\infty} \frac{1}{\sec^4(\theta)} \, d\theta
+- C^2 \frac{4\hbar^2}{mb^5} \Int{-\infty}{\infty} \frac{\tan^2(\theta)}{\sec^6(\theta)} \, d\theta
++ C^2 \frac{m\omega^2}{2b} \Int{-\infty}{\infty} \frac{\tan^2(\theta)}{\sec^2(\theta)}  \, d\theta
+%
+\\ \xrightarrow[]{\text{solve numerically}}
+\frac{2b^3}{\pi} \left(   \frac{\hbar^2}{mb^5} \left( \frac{3\pi}{8} \right) - \frac{4\hbar^2}{mb^5} \left( \frac{3\pi}{48} \right) + \frac{m\omega^2}{2b} \left( \frac{\pi}{2} \right)   \right)
+\\ \step \frac{3\hbar^2}{4mb^2} - \frac{3\hbar^2}{6mb^2} + \frac{m\omega^2b^2}{2}
+= \frac{3\hbar^2}{12mb^2} + \frac{m\omega^2b^2}{2}$
+%
+% Optimize b
+\\ Optimization: $0 = \der{E_g'}{b}
+= \der{}{b} \left(   \frac{3\hbar^2}{12mb^2} + \frac{m\omega^2b^2}{2}   \right)
+= \frac{-6\hbar^2}{12mb^3} + m\omega^2b
+\step b = \left(   \frac{\hbar^2}{2m^2\omega^2}   \right)^{\frac{1}{4}}$
+%
+% Plug in b
+$\\ E_g' = \frac{3\hbar^2}{12m\frac{\hbar}{\sqrt{2}m\omega}} + \frac{m\omega^2\frac{\hbar}{\sqrt{2}m\omega}}{2}
+= \frac{3\sqrt{2}\hbar\omega}{12} + \frac{\hbar\omega}{2\sqrt{2}}
+\step \boxed{   E_g' = \frac{\sqrt{2}}{2} \hbar\omega   }$
+
+
+
+
+
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 3}}
+Ansatz Guess: $\Psi(x) = Ce^{-a|x|}$
+\hfill Hamiltonian: $\hat{\textbf{H}} = \frac{\hbar^2}{2m}\secparder{}{x} + qE(x)x$
+%
+\\ Normalization: $1 = \Inner{\Psi}{\Psi}
+= \Int{-\infty}{\infty} \left| \Psi(x) \right|^2 \, dx
+= 2C^2 \Int{0}{\infty} e^{-2ax} \, dx
+= 2C^2\left( \frac{1}{2a} \right)
+\hstep C^2 = a$
+%
+% Operate KE on psi
+\\ $\parder{\Psi}{x} = \lincombo{-aCe^{-ax} ,\quad   x>0}{aCe^{ax} ,\quad  x<0}
+\step \secparder{\Psi}{x} = \lincombo{a^2Ce^{-ax} ,\quad   x>0}{a^2Ce^{ax} ,\quad  x<0}
+= a^2Ce^{-a|x|}$
+%
+% Find Ground Estimate
+\\ $E_g' = \Bra{\Psi} \hat{H} \Ket{\Psi}
+= \Int{-\infty}{\infty} \Psi^*(x) \hat{H} \Psi(x) \, dx
+\\ \step \Int{0}{\infty} Ce^{-a|x|} \left(  \frac{\hbar^2}{2m}a^2Ce^{-ax} + qCE_0xe^{-ax}  \right) \, dx
++ \Int{-\infty}{0} Ce^{ax} \left(  \frac{\hbar^2}{2m}a^2Ce^{ax} + qC(-E_0x)e^{ax}  \right) \, dx
+%
+\\ \step C^2 \Int{0}{\infty} \frac{\hbar^2}{2m}a^2e^{-2ax} + qE_0xe^{-2ax} \, dx
++ C^2 \Int{-\infty}{0} \frac{\hbar^2}{2m}a^2e^{2ax} - qE_0xe^{2ax} \, dx
+%
+\\ \step C^2 \left(   \frac{\hbar^2}{-4m}ae^{-2ax} + qE_0 \left( x\frac{e^{-2ax}}{-2a} + \frac{e^{-2ax}}{(2a)^2}  \right)  \right) \Big|_{0}^{\infty}
++ C^2 \left(   \frac{\hbar^2}{4m}ae^{2ax} - qE_0 \left( x\frac{e^{2ax}}{2a} + \frac{e^{2ax}}{(2a)^2}  \right)  \right) \Big|_{-\infty}^{0}
+%
+\\ \step a \left(   \frac{a\hbar^2}{4m} - qE_0 \left( \frac{1}{4a^2}  \right)
++ \frac{a\hbar^2}{4m} - qE_0 \left( \frac{1}{4a^2}  \right)  \right)
+= \frac{a^2\hbar^2}{2m} - \frac{qE_0}{2a}$
+%
+% Optimize variable a
+\\ Optimization: $0 = \der{E_g'}{a}
+= \der{}{a} \left(   \frac{a^2\hbar^2}{2m} - \frac{qE_0}{2a}  \right)
+= \frac{2a\hbar^2}{2m} + \frac{qE_0}{2a^2}
+\hstep \frac{2a^3\hbar^2}{m} = -qE_0
+\hstep a = \left(   \frac{-qE_0m}{2\hbar^2}   \right)^\frac{1}{3}$
+%
+% Plug back in
+\\ $\boxed{   E_g' = \frac{\hbar^2}{2m}\left(   \frac{-qE_0m}{2\hbar^2}   \right)^\frac{2}{3} - \frac{qE_0}{2}\left(   \frac{-qE_0m}{2\hbar^2}   \right)^{-\frac{1}{3}}   }$
+\\ The sign of charge $q$ must be $\boxed{\text{negative}}$ to make the argument in $\left(   \frac{-qE_0m}{2\hbar^2}   \right)^{-\frac{1}{3}}$ positive, otherwise the equation would allow for imaginary energies (which is impossible)
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 4}}
+\-\hspace{-0.4cm} $\Bra{\psi} \hat{\textbf{H}} \Ket{\psi}
+= \Sum{m\geq1}{} c_m^* \psi_m^* \Sum{n\geq1}{} E_n (c_n \psi_n)
+= \Sum{n,m\geq1}{} c_m^* c_n E_n \delta(n,m)
+= \Sum{n\geq1}{} E_n |c_n|^2 
+\geq \Sum{n\geq1}{} E_{fe} |c_n|^2 = E_{fe}$
+\\ Because any $E_{n>1}$ will be greater than than $E_{fe}$
+$\step \boxed{   \Bra{\psi} \hat{\textbf{H}} \Ket{\psi} \geq E_{fe}   }$
+\\ Additional Condition from Problem 5: $\Bra{\psi} \hat{\textbf{H}} \Ket{\psi} < \infty$ (to provide a useful upper bound)
+
+
+
+
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 5}}
+Ansatz Guess: $\Psi(x) = x\frac{C}{x^2 + b^2}$
+\hfill Hamiltonian: $\hat{\textbf{H}}_0 = \frac{\hat{\textbf{p}}^2}{2m} + \frac{1}{2}m\omega \hat{\textbf{x}}^2$
+\\ Normalization: $1 = \Inner{\Psi}{\Psi}
+= \Int{-\infty}{\infty} \left| \Psi(x) \right|^2 \, dx
+= C^2 \Int{-\infty}{\infty} \frac{x^2}{(x^2 + b^2)^2} \, dx
+\\ \xrightarrow[dx = b\sec^2(\theta) \, d\theta]{\text{Let } \tan(\theta) = \frac{x}{b}}
+C^2 \Int{-\frac{\pi}{2}}{\frac{\pi}{2}} \frac{\tan^2(\theta)}{b^2(\tan^2(\theta) + 1)^2} (b \sec^2(\theta) \, d\theta)
+= \frac{C^2}{b} \Int{-\frac{\pi}{2}}{\frac{\pi}{2}} \sin^2(\theta) \, d\theta
+= \frac{C^2}{2b} \Int{-\frac{\pi}{2}}{\frac{\pi}{2}} 1-\cos(2\theta) \, d\theta
+\\ \step \frac{C^2}{2b} (\theta - \frac{1}{2}\sin(2\theta)) \big|_{-\frac{\pi}{2}}^{\frac{\pi}{2}}
+= \frac{C^2}{2b} (\pi - \sin(\pi))
+= \frac{C^2\pi}{2b}
+\step C^2 = \frac{2b}{\pi}$
+%
+% Operate KE on psi
+\\ $\parder{\Psi}{x} = C\frac{(x^2 + b^2) - x(2x)}{(x^2 + b^2)^2}
+= C\frac{-x^2 + b^2}{(x^2 + b^2)^2}
+\step \secparder{\Psi}{x} = C\frac{(x^4 + 2b^2x^2 + b^4)(-2x) - (-x^2 + b^2)(4x^3 + 4xb^2)}{(x^2 + b^2)^4}
+\\ \step C\frac{-2x^5 - 4b^2x^3 - 2xb^4 + 4b^2x^5 - 4x^3b^2 + 4b^2x^3 - 4xb^4}{(x^2 + b^2)^4}
+= C\frac{(4b^2 - 2)x^5 - 4b^2x^3 - 6xb^4}{(x^2 + b^2)^4}$
+%
+% Find Ground Estimate
+\\ $E_{fe}' = \Bra{\Psi} \hat{H} \Ket{\Psi}
+= \Int{-\infty}{\infty} \Psi^*(x) \hat{H} \Psi(x) \, dx
+= -\frac{\hbar^2}{2m} \Int{-\infty}{\infty} \Psi^*(x) \left(   \secparder{\Psi}{x} + \frac{1}{2}m\omega^2x^2\Psi(x)   \right) \, dx
+\\ \step -C^2\frac{\hbar^2}{2m} \Int{-\infty}{\infty} \frac{x}{x^2 + b^2} \left(   \frac{-2x^5 - 4b^2x^3 - 2xb^4 + 4b^2x^5 - 4x^3b^2 + 4b^2x^3 - 4xb^4}{(x^2 + b^2)^4} + \frac{m\omega^2x^3}{2(x^2 + b^2)}   \right) \, dx
+\\ \step -C^2\frac{\hbar^2}{2m} \Int{-\infty}{\infty} \left(   \frac{(4b^2 - 2)x^6 - 4b^2x^4 - 6x^2b^4}{(x^2 + b^2)^5} + \frac{m\omega^2x^4}{2(x^2 + b^2)^2}   \right) \, dx$
+\\ Note: the potential energy term $\frac{m\omega^2x^4}{2(x^2 + b^2)^2}$ has degree zero (because there are $x^4$ terms in the numerator and denominator). This means that the integral evaluates to infinity, which is a useless upper bound for $E_{fe}$. However, a better ansatz function with a larger denominator will reduce the energy and therefore make it a tighter bound (see next page).
+
+\newpage
+\section*{\underline{BONUS}}
+Ansatz Guess: $\Psi(x) = x\frac{C}{(x^2 + b^2)^2}$
+\hfill Hamiltonian: $\hat{\textbf{H}}_0 = \frac{\hat{\textbf{p}}^2}{2m} + \frac{1}{2}m\omega \hat{\textbf{x}}^2$
+\\ Normalization: $1 = \Inner{\Psi}{\Psi}
+= \Int{-\infty}{\infty} \left| \Psi(x) \right|^2 \, dx
+= C^2 \Int{-\infty}{\infty} \frac{x^2}{(x^2 + b^2)^4} \, dx
+\\ \xrightarrow[dx = b\sec^2(\theta) \, d\theta]{\text{Let } \tan(\theta) = \frac{x}{b}}
+C^2 \Int{-\frac{\pi}{2}}{\frac{\pi}{2}} \frac{b^2\tan^2(\theta)}{b^8(\tan^2(\theta) + 1)^4} (b \sec^2(\theta) \, d\theta)
+= \frac{C^2}{b^5} \Int{-\frac{\pi}{2}}{\frac{\pi}{2}} \frac{\tan^2(\theta)}{\sec^8(\theta)} \sec^2(\theta) \, d\theta
+\\ \step \frac{C^2}{b^5} \Int{-\frac{\pi}{2}}{\frac{\pi}{2}} \sin^2(\theta)\cos^4(\theta) \, d\theta
+\xrightarrow[]{\text{solve numerically}} 1 = \frac{C^2}{b^5} \left( \frac{\pi}{16} \right)
+\step C^2 = \frac{16b^5}{\pi}$ 
+
+
+
+\vspace{1cm}
+%
+% Operate KE on psi
+$\parder{\Psi}{x} = C\frac{(x^2 + b^2)^2 - 2x(x^2 + b^2)(2x)}{(x^2 + b^2)^4}
+= C\frac{-3x^4 + 6b^2x^2 + b^4}{(x^2 + b^2)^4}
+= C\frac{(x^2 + b^2)^2 - 2x(x^2 + b^2)(2x)}{(x^2 + b^2)^4}
+= C\left(   \frac{1}{(x^2 + b^2)^2} - \frac{4x^2}{(x^2 + b^2)^3}   \right)
+\\ \secparder{\Psi}{x} = C\left(   \frac{-2(2x)}{(x^2 + b^2)^3} - \frac{(x^2 + b^2)^3(8x) - 3(4x^2)(x^2 + b^2)^2(2x)}{(x^2 + b^2)^6}   \right)
+= C\left(   \frac{-4x}{(x^2 + b^2)^3} - \frac{8x}{(x^2 + b^2)^3} + \frac{24x^3}{(x^2 + b^2)^4}   \right)
+\\ \step \secparder{\Psi}{x} = 12C\left(   \frac{-x}{(x^2 + b^2)^3} + \frac{2x^3}{(x^2 + b^2)^4}   \right)$
+%
+%
+%
+%
+%
+% Find Ground Estimate
+\\ $E_{fe}' = \Bra{\Psi} \hat{H} \Ket{\Psi}
+= \Int{-\infty}{\infty} \Psi^*(x) \hat{H} \Psi(x) \, dx
+= \Int{-\infty}{\infty} \Psi^*(x) \left(   -\frac{\hbar^2}{2m}\secparder{\Psi}{x} + \frac{1}{2}m\omega^2x^2\Psi(x)   \right) \, dx
+\\ \step \Int{-\infty}{\infty} x\frac{C}{(x^2 + b^2)^2} \left(   -\frac{6C\hbar^2}{m}\left(   \frac{-x}{(x^2 + b^2)^3} + \frac{2x^3}{(x^2 + b^2)^4}   \right) + \frac{1}{2}m\omega^2x^3\frac{C}{(x^2 + b^2)^2}   \right) \, dx
+%
+\\ \step C^2 \Int{-\infty}{\infty} \left(   \frac{6\hbar^2x^2}{m(x^2 + b^2)^5} - \frac{12\hbar^2x^4}{m(x^2 + b^2)^6} + \frac{m\omega^2x^4}{2(x^2 + b^2)^4}   \right) \, dx
+\\ \xrightarrow[dx = b\sec^2(\theta) \, d\theta]{\text{Let } \tan(\theta) = \frac{x}{b}}
+C^2 \Int{-\infty}{\infty} \left(   \frac{6\hbar^2b^2\tan^2(\theta)}{mb^{10}\sec^{10}(\theta)} - \frac{12\hbar^2b^4\tan^4(\theta)}{mb^{12}\sec^{12}(\theta)} + \frac{m\omega^2b^4\tan^4(\theta)}{2b^8\sec^8(\theta)}   \right) (b \sec^2(\theta) \, d\theta)
+%
+\\ \step C^2 \Int{-\frac{\pi}{2}}{\frac{\pi}{2}} \left(   \frac{6\hbar^2\tan^2(\theta)}{mb^7\sec^8(\theta)} - \frac{12\hbar^2\tan^4(\theta)}{mb^7\sec^{10}(\theta)} + \frac{m\omega^2\tan^4(\theta)}{2b^3\sec^6(\theta)}   \right)  \, d\theta
+%
+\\ \step C^2 \frac{6\hbar^2}{mb^7} \Int{-\frac{\pi}{2}}{\frac{\pi}{2}} \frac{\tan^2(\theta)}{\sec^8(\theta)}  \, d\theta
+- C^2 \frac{12\hbar^2}{mb^7} \Int{-\frac{\pi}{2}}{\frac{\pi}{2}} \frac{\tan^4(\theta)}{\sec^{10}(\theta)}  \, d\theta
++ C^2 \frac{m\omega^2}{2b^3} \Int{-\frac{\pi}{2}}{\frac{\pi}{2}} \frac{\tan^4(\theta)}{\sec^6(\theta)}  \, d\theta
+%
+\\ \xrightarrow[]{\text{solve numerically}}
+C^2 \left(
+\frac{6\hbar^2}{mb^7} \left( \frac{5\pi}{128} \right)
+- \frac{12\hbar^2}{mb^7} \left( \frac{3\pi}{256} \right)
++ \frac{m\omega^2}{2b^3} \left( \frac{\pi}{16} \right)
+\right)
+%
+\\ \step \frac{16b^5}{\pi} \left(
+\frac{12\hbar^2}{mb^7} \left( \frac{\pi}{128} \right)
++ \frac{m\omega^2}{2b^3} \left( \frac{\pi}{16} \right)
+\right)
+= \frac{3\hbar^2}{2mb^2} + \frac{m\omega^2b^2}{2}$
+%
+% Optimize variable b
+\\ Optimization: $0 = \der{E_g'}{b}
+= \der{}{b} \left(   \frac{3\hbar^2}{2mb^2} + \frac{m\omega^2b^2}{2}  \right)
+= -\frac{3\hbar^2}{mb^3} + m\omega^2b
+\step b = \left(  \frac{3\hbar^2}{m^2\omega^2}  \right)^{\frac{1}{4}}$
+%
+% Plug into Eg
+\\ $E_g' = \frac{3\hbar^2}{2m\left(\frac{3\hbar^2}{m^2\omega^2}\right)^{\frac{2}{4}}} + \frac{m\omega^2\left(\frac{3\hbar^2}{m^2\omega^2}\right)^{\frac{2}{4}}}{2}
+= \frac{3\hbar\omega}{2\sqrt{3}} + \frac{\sqrt{3}\hbar\omega}{2}
+\step \boxed{   E_g' = \sqrt{3}\hbar\omega   }$
+
+
+
+
+
+
+\end{document}
+\\ \step C^2 \Int{-\infty}{\infty} \frac{1}{x^2 + b^2} \left(   -\frac{\hbar^2}{2m}\frac{2(3x^2 - b^2)}{(x^2 + b^2)^3} + \frac{m\omega^2x^2}{2(x^2 + b^2)}   \right) \, dx
+= -C^2\frac{\hbar^2}{2m} \Int{-\infty}{\infty} \frac{2(3x^2 - b^2)}{(x^2 + b^2)^4} + \frac{m^2\omega^2x^2}{\hbar^2(x^2 + b^2)^2} \, dx
+%
+% Trig-sub
+\\ \xrightarrow[dx = b\sec^2(\theta) \, d\theta]{\text{Let } \tan(\theta) = \frac{x}{b}}
+-C^2\frac{\hbar^2}{2m} \Int{-\frac{\pi}{2}}{\frac{\pi}{2}} \left(   \frac{2(3b^2\tan^2(\theta) - 1)}{b^8(\tan^2(\theta) + 1)^4} + \frac{m^2\omega^2\tan^2(\theta)}{\hbar^2b^4(\tan^2(\theta) + 1)^2}   \right) (b\sec^2(\theta) \, d\theta)
+%
+\\ \step -\frac{C^2\hbar^2}{2m} \Int{-\frac{\pi}{2}}{\frac{\pi}{2}} \frac{6\tan^2(\theta) - 2}{b^5\sec^6(\theta)} - \frac{2}{b^7\sec^6(\theta)} + \frac{m^2\omega^2\tan^2(\theta)}{\hbar^2b^3\sec^2(\theta)} \, d\theta
+%
+\vspace{0.1cm}
+\\ \step -\frac{C^2\hbar^2}{2mb^5} \Int{-\frac{\pi}{2}}{\frac{\pi}{2}} 6\sin^2(\theta)\cos^4(\theta) - 2\cos^6(\theta) + \frac{b^2m^2\omega^2}{\hbar^2}\sin^2(\theta) \, d\theta
+%
+% Power reduction
+\\ \step -\frac{C^2\hbar^2}{2mb^7} \Int{-\frac{\pi}{2}}{\frac{\pi}{2}} \left(   6b^2\frac{1-\cos(2\theta)}{2} - 2\frac{1+\cos(2\theta)}{2}   \right)\left( \frac{1+\cos(2\theta)}{2} \right)^2 + \frac{1}{2\hbar^2}b^4m^2\omega^2(1-\cos(2\theta)) \, d\theta
+%
+% Pull out a 1/4
+\\ \step -\frac{C^2\hbar^2}{8mb^7} \Int{-\frac{\pi}{2}}{\frac{\pi}{2}} \left(   3b^2 - 3b^2\cos(2\theta) - 1 - \cos(2\theta)  \right)\left( \cos^2(2\theta) + 2\cos(2\theta) + 1 \right) + \frac{2b^4m^2\omega^2}{\hbar^2} - \frac{2b^4m^2\omega^2}{\hbar^2}\cos(2\theta) \, d\theta
+%
+\\ \step -\frac{C^2\hbar^2}{8mb^7} \Int{-\frac{\pi}{2}}{\frac{\pi}{2}} \left(   3b^2 - 3b^2\cos(2\theta) - 1 - \cos(2\theta)  \right)\left( \frac{1}{2}\cos(4\theta) + 2\cos(2\theta) + \frac{3}{2} \right) + \frac{2b^4m^2\omega^2}{\hbar^2} - \frac{2b^4m^2\omega^2}{\hbar^2}\cos(2\theta) \, d\theta
+%
+% Group terms
+\\ \step -\frac{C^2\hbar^2}{8mb^5} \Int{-\frac{\pi}{2}}{\frac{\pi}{2}} \left(   -\frac{1}{2} + 3 + \frac{1}{2} - \frac{2b^2m^2\omega^2}{\hbar^2}   \right)\cos(2\theta) + \frac{1}{2}\cos(6x) + 2 + \frac{2b^2m^2\omega^2}{\hbar^2} \, d\theta
+%
+% Integrate
+\\ \step -\frac{C^2\hbar^2}{8mb^5} \left(   \frac{1}{2}\left(   3 - \frac{2b^2m^2\omega^2}{\hbar^2}   \right)\sin(2\theta) + \frac{1}{12}\sin(6x) + 2\theta + \frac{2b^2m^2\omega^2}{\hbar^2}\theta   \right) \Big|_{-\frac{\pi}{2}}^{\frac{\pi}{2}}
+\\ \step -\frac{2b}{\pi}\frac{\hbar^2}{8mb^5} \left(   \pi + \frac{2b^2m^2\omega^2}{\hbar^2}\pi   \right)
+= -\frac{\hbar^2}{8m} \left(   \frac{2}{b^4} + \frac{2m^2\omega^2}{b^2\hbar^2}   \right)
+= -\frac{\hbar^2}{8mb^4} - \frac{m\omega^2}{4b^2}$
+%
+% Optimize b
+\\ Optimization: $0 = \der{E_g'}{b}
+= \der{}{b} \left(   -\frac{\hbar^2}{8mb^4} - \frac{m\omega^2}{4b^2}   \right)
+= \frac{4\hbar^2}{8mb^5} + \frac{2m\omega^2}{4b^3}
+\hstep \frac{\hbar^2}{b^5} = -\frac{m^2\omega^2}{b^3}
+\hstep b = \frac{\hbar}{m\omega}
+%
+% Final Answer
+\\ E_g' = -\frac{\hbar^2}{8m\left( \frac{\hbar}{m\omega} \right)^4} - \frac{m\omega^2}{4\left( \frac{\hbar}{m\omega} \right)^2}
+= -\frac{m^3\omega^4}{8\hbar^2} - \frac{m^3\omega^4}{4\hbar^2}
+\step \boxed{   E_g' = -\frac{3m^3\omega^4}{8\hbar^2}  }

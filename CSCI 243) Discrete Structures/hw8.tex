@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+
+\usepackage{exscale}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{latexsym}
+\usepackage{times,mathptm}
+\usepackage{epsfig}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{mathpazo}
+\usepackage{amssymb}
+\usepackage{mathtools}
+
+\textwidth 6.5truein          
+\textheight 9.5truein
+\oddsidemargin 0.0in
+\topmargin -0.5in
+\thispagestyle{empty} 
+
+\parindent 0pt          
+\parskip 0pt
+
+\begin{document}
+
+\begin{large}
+\centerline {\bf CSCI 243 -- Section 3 MWF}
+\centerline {\bf Homework 8}
+\centerline {\bf Jack Stawasz}
+\vskip .1cm
+
+\bf Due: beginning of class, Wednesday, 4/3/24
+\end{large}
+\vskip 0.5cm
+Answer the following questions and show your work.  Your final submission must be completely your own work.
+
+\begin{enumerate}
+
+\item {[10 points]} Prove the following by mathematical induction whenever $n$ is a positive integer:
+\vspace{0.1cm}
+\\ \centerline{$\displaystyle \sum_{i=1}^{n}$ $(2i + 3) = n(n + 4)$}
+\vspace{0.1cm}
+\\ Basis: $n=1 \quad \rightarrow \quad \sum_{i=1}^{1} (2i + 3) = 2(1) + 3 = 5$ \quad AND \quad $(1)(1+4) = 5$
+\vspace{0.1cm}
+\\ Inductive Hypothesis: \,\, $\sum_{i=1}^{k} (2i + 3) = k(k + 4)$ \,\, for some arbitrary $k$
+\vspace{0.1cm}
+\\ Inductive Step: Show \,\, $\sum_{i=1}^{k+1} (2i + 3) = (k+1)(k + 5)$
+\\ \-\hspace{2.5cm} $\sum_{i=1}^{k+1} (2i + 3)$
+\\ \-\hspace{2.5cm} $(2(k+1) + 3) + \sum_{i=1}^{k} (2i + 3)$
+\\ \-\hspace{2.5cm} $2k + 5 + \sum_{i=1}^{k} (2i + 3)$
+\\ \-\hspace{2.5cm} $2k + 5 + k(k + 4)$ \quad \quad (by I.H.)
+\\ \-\hspace{2.5cm} $k^2 + 6k + 5$
+\\ \-\hspace{2.5cm} $(k+1)(k + 5)$
+\\ The left and right hand sides have been proven to be equal by induction
+
+
+
+
+
+
+
+
+\vskip 0.5cm
+\item {[10 points]} Prove by induction that ${n^4} < n!$ for all integers $n \ge 7$.
+\vspace{0.2cm}
+\\ Basis: $n=7 \quad \rightarrow \quad 7^4 < 7! \quad \rightarrow \quad 2401 < 5040$
+\\ Inductive Hypothesis: \,\, $k^4 < k!$ \,\, for some arbitrary $k \geq 4$
+\\ Inductive Step: Show $(k+1)^4 < (k+1)!$
+\\ \-\hspace{2.5cm} $(k+1)^4
+\\ \-\hspace{2.5cm} < k^4 (k+1)
+\\ \-\hspace{2.5cm} < k! (k+1)$ \quad \quad (by I.H.)
+\\ \-\hspace{2.5cm} $= (k+1)!$
+\\ The inequality has been proven true by induction
+
+
+
+
+
+
+
+\vskip 0.5cm
+\item {[10 points]} Prove the following by mathematical induction whenever $n$ is a positive integer:
+\[ \sum_{i=1}^{n} (6i)^2 = 6n(n + 1)(2n + 1) \]
+\\ Basis: $n=1 \quad \rightarrow \quad \sum_{i=1}^{1} (6i)^2 = (6(1))^2 = 36$ \quad AND \quad $6(1)(1 + 1)(2(1) + 1) = 6(2)(3) = 36$
+\vspace{0.1cm}
+\\ Inductive Hypothesis: \,\, $\sum_{i=1}^{k} (6i)^2 = 6k(k + 1)(2k + 1)$ \,\, for some arbitrary $k$
+\vspace{0.1cm}
+\\ Inductive Step: Show \,\, $\sum_{i=1}^{k+1} (6i)^2 = 6(k + 1)(k + 2)(2k + 3)$
+\\ \-\hspace{2.5cm} $(6(k+1))^2 + \sum_{i=1}^{k} (6i)^2$
+\\ \-\hspace{2.5cm} $(6(k+1))^2 + 6k(k + 1)(2k + 1)$ \quad \quad (by I.H.)
+\\ \-\hspace{2.5cm} $(6k + 6)^2 + (6k^2 + 6k)(2k + 1)$
+\\ \-\hspace{2.5cm} $(36k^2 + 72k + 36) + (12k^3 + 12k^2 + 6k^2 + 6k)$
+\\ \-\hspace{2.5cm} $6(2k^3 + 9k^2 + 13k + 6)$
+\\ \-\hspace{2.5cm} $6(k + 1)(k + 2)(2k + 3)$
+\\ The left and right hand sides have been proven to be equal by induction
+
+
+
+
+
+
+
+
+
+\vskip 0.5cm
+\item {[2 points each]}  Give a recursive definition of the following:
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+NOTE: for all of the following, $n$ is a whole number
+\item the set of positive integers that are multiples of 5
+\\ $a_n = 5 + a_{n-1}$ where $a_0 = 5$
+\\
+\item the set of positive integer powers of 4
+\\ $a_n = 4 \cdot a_{n-1}$ where $a_0 = 1$
+\\
+\item the set of positive integers congruent to 4 modulo 7
+\\ $a_n = 7 + a_{n-1}$ where $a_0 = 4$
+\\
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+\vskip 0.5cm
+\item {[14 points]}  For the sequence defined by $a_n = n(n+1)$ for $n \ge 1$ :  
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item {[4 points]} give a recursive definition of the sequence
+\\ $a_n = a_{n-1} + 2n$ where $a_0 = 0$
+\\
+\item {[10 points]} use an inductive proof to show that the recursive definition in (a) is equivalent to the original closed-form expression
+\\ Basis: $n=1  \quad \rightarrow \quad (1)(1+1) = 2$ \quad AND \quad $a_{1-1} + 2(1) = a_0+2 = 2$
+\\ Inductive Hypothesis: $a_k = k(k+1) = a_{k-1} + 2k$
+\\ Inductive Step: Show $(k+1)(k+2) = a_{k} + 2(k+1)$ for some arbitrary $k$
+\\  \-\hspace{2.5cm} $(k+1)(k+2)$
+\\  \-\hspace{2.5cm} $k(k+1) + 2(k+1)$
+\\  \-\hspace{2.5cm} $a_k + 2(k+1)$ \quad \quad (by I.H.)
+\\ The left and right hand sides have been proven to be equal by induction
+\end{enumerate}
+
+
+\end{enumerate}
+
+\end{document}

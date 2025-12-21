@@ -1,0 +1,219 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{multirow} % For combining table cells into larger cells
+\usepackage[margin=3.2cm, top=1.8cm, letterpaper]{geometry} % this shaves off default margins which are too big
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{1.5} % Adjust the value to inc/dec line spacing
+\usepackage{subcaption} % for subfigures
+\usepackage{graphicx}
+
+% Table Colors
+\usepackage[table]{xcolor}
+\newcommand{\three}[0]{\cellcolor[HTML]{6BBBF9}} % Light Blue
+\newcommand{\pivot}[0]{\cellcolor[HTML]{FF67C5}} % Pink
+\newcommand{\complete}[0]{\cellcolor[HTML]{AB2A2A}} % Pink
+\newcommand{\ii}[0]{\cellcolor[HTML]{F39A3A}} % Orange
+\newcommand{\jj}[0]{\cellcolor[HTML]{E4E951}} % Yellow
+
+% Custom Calculus
+\newcommand{\parder}[2]{\ensuremath{  \frac{\partial #1}{\partial #2}  }}
+\newcommand{\secparder}[2]{\ensuremath{  \frac{\partial^2 #1}{\partial #2^2}  }}
+\newcommand{\Sum}[2]{\ensuremath{\displaystyle \sum_{#1}^{#2}}}
+\newcommand{\Int}[2]{$\ensuremath{\displaystyle \int_{#1}^{#2}}$}
+\newcommand{\Lim}[2]{$\ensuremath{\displaystyle \lim_{#1 \rightarrow #2}}$}
+
+\newcommand{\step}{\ensuremath{\quad \rightarrow \quad}} % My own custom rightarrow
+
+\newcommand{\e}{\ensuremath{\emptyset}}
+
+\title{Assignment \#5: Graphs and Algorithm Design}
+\author{\textbf{Jack Stawasz}\\CSCI 303 - Algorithms\\William \& Mary}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Theoretical Problems}
+
+
+\subsection*{Question 1}
+\subsubsection*{Part a)} \,\, Steps for setting \texttt{known[], dist[], prev[]} using Dijkstra's algorithm are in Table~\ref{tab:dijkstra} shown below. The orange highlighted cells are the centers for edge relaxation in each step (chosen as the vertex with the smallest path out of the unknown vertices of the prior step). The yellow highlighted cells are the unknown vertices connected to the orange cell that need to be relaxed.
+
+\begin{table}[h!]
+\-\hspace*{-1.75cm}
+\centering
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\multirow{2}{*}{\textbf{Vertex}} &  \multicolumn{10}{|c|}{\textbf{Steps}} \\ \cline{2-11}
+                                & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
+A                               & T, 0, A \ii & T, 0, A & T, 0, A & T, 0, A & T, 0, A & T, 0, A & T, 0, A & T, 0, A & T, 0, A & T, 0, A \\ \cline{1-1}
+B                               & F, 15, A \jj & F, 11, C \jj & F, 11, C & T, 11, C \ii & T, 11, C & T, 11, C & T, 11, C & T, 11, C & T, 11, C & T, 11, C \\ \cline{1-1}
+C                               & F, 7, A \jj & T, 7, A \ii & T, 7, A & T, 7, A & T, 7, A & T, 7, A & T, 7, A & T, 7, A & T, 7, A & T, 7, A \\ \cline{1-1}
+D                               & F, 9, A \jj & F, 9, A \jj & T, 9, A \ii & T, 9, A & T, 9, A & T, 9, A & T, 9, A & T, 9, A & T, 9, A & T, 9, A \\ \cline{1-1}
+E                               & F, 0, \e & F, 11, C \jj & F, 11, C & F, 11, C \jj & T, 11, C \ii & T, 11, C & T, 11, C & T, 11, C & T, 11, C & T, 11, C \\ \cline{1-1}
+F                               & F, 0, \e & F, 0, \e & F, 19, D \jj & F, 19, D & F, 19, D & F, 19, D \jj & F, 19, D & T, 19, D \ii & T, 19, D & T, 19, D \\ \cline{1-1}
+G                               & F, 0, \e & F, 16, C \jj & F, 16, C & F, 16, C & F, 16, C & T, 16, C \ii & T, 16, C & T, 16, C & T, 16, C & T, 16, C \\ \cline{1-1}
+H                               & F, 0, \e & F, 0, \e & F, 0, \e & F, 0, \e & F, 17, E \jj & F, 17, E \jj & T, 17, E \ii & T, 17, E & T, 17, E & T, 17, E \\ \cline{1-1}
+I                               & F, 0, \e & F, 0, \e & F, 0, \e & F, 0, \e & F, 0, \e & F, 21, G \jj & F, 21, G & F, 21, G & F, 21, G \jj & T, 21, G \ii \\ \cline{1-1}
+J                               & F, 0, \e & F, 0, \e & F, 0, \e & F, 0, \e & F, 0, \e & F, 27, G \jj & F, 19, H \jj & F, 19, H & T, 19, H \ii & T, 19, H \\ \cline{1-1}
+\hline
+\end{tabular}
+\caption{Dijkstra's algorithm}
+\label{tab:dijkstra}
+\end{table}
+
+
+
+\newpage
+\subsubsection*{Part b)}
+\begin{figure}[h!]
+    \centering
+% Left fig
+    \begin{subfigure}[h!]{0.47\textwidth}
+        \includegraphics[width=\linewidth]{Algorithms/resources/Hw5 Shortest Path Tree (Tree-Style).pdf}
+        \caption{Tree-Style}
+        \label{fig:treestyle}
+    \end{subfigure}
+    \hfill
+% Right fig
+    \begin{subfigure}[h!]{0.47\textwidth}
+        \includegraphics[width=\linewidth]{Algorithms/resources/Hw5 Shortest Path Tree (Graph-Style).pdf}
+        \caption{Graph-Style}
+        \label{fig:graphstyle}
+    \end{subfigure}
+\-\vspace{-0.3cm}
+\caption{Shortest Path Tree with Head A of the Given Graph}
+\label{fig:shortestpathtree}
+\end{figure}
+
+\subsubsection*{Part c)}
+Shortest path A $\rightarrow$ J is $\boxed{   \text{19 along A, C, E, H, J}   }$
+
+
+
+
+\subsection*{Question 2}
+Part a) Steps for setting \texttt{known[], dist[], prev[]} using Prim's algorithm are in Table~\ref{tab:prim} shown below. This algorithm arbitrarily decides to start from vertex A. Highlighting is the same as part-1 (except for the edge relaxation logic). Part b) Steps for setting \texttt{weight[], action[]} are shown in Table~\ref{tab:kruskal} shown below. In the \texttt{action[]} column, T stands for accepted edge and F stands for rejected edge. The final MST (with Prim's or Kruskal's Algorithm) is shown in Fig.~\ref{fig:MST}
+
+\begin{table}[h!]
+\-\hspace*{-1.75cm}
+\centering
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\multirow{2}{*}{\textbf{Vertex}} &  \multicolumn{10}{|c|}{\textbf{Steps}} \\ \cline{2-11}
+                                & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
+A                               & T, 0, A \ii & T, 0, A & T, 0, A & T, 0, A & T, 0, A & T, 0, A & T, 0, A & T, 0, A & T, 0, A & T, 0, A    \\ \cline{1-1}
+B                               & F, 15, A \jj & F, 4, C \jj & F, 4, C & T, 4, C \ii & T, 4, C & T, 4, C & T, 4, C & T, 4, C & T, 4, C & T, 4, C    \\ \cline{1-1}
+C                               & F, 7, A \jj & T, 7, A \ii & T, 7, A & T, 7, A & T, 7, A & T, 7, A & T, 7, A & T, 7, A & T, 7, A & T, 7, A    \\ \cline{1-1}
+D                               & F, 9, A \jj & F, 3, C \jj & T, 3, C \ii & T, 3, C & T, 3, C & T, 3, C & T, 3, C & T, 3, C & T, 3, C & T, 3, C    \\ \cline{1-1}
+E                               & F, 0, \e & F, 4, C \jj & F, 4, C & F, 4, C \jj & T, 4, C \ii & T, 4, C & T, 4, C & T, 4, C & T, 4, C & T, 4, C    \\ \cline{1-1}
+F                               & F, 0, \e & F, 0, \e & F, 10, D \jj & F, 10, D & F, 10, D & F, 10, D & F, 10, D & F, 8, I \jj & F, 7, G \jj & T, 7, G \ii    \\ \cline{1-1}
+G                               & F, 0, \e & F, 9, C \jj & F, 9, C & F, 9, C & F, 9, C & F, 8, H \jj & F, 8, H \jj & F, 5, I \jj & T, 5, I \ii & T, 5, I    \\ \cline{1-1}
+H                               & F, 0, \e & F, 0, \e & F, 0, \e & F, 0, \e & F, 6, E \jj & T, 6, E \ii & T, 6, E & T, 6, E & T, 6, E & T, 6, E    \\ \cline{1-1}
+I                               & F, 0, \e & F, 0, \e & F, 0, \e & F, 0, \e & F, 0, \e & F, 0, \e & F, 4, J \jj & T, 4, J \ii & T, 4, J & T, 4, J    \\ \cline{1-1}
+J                               & F, 0, \e & F, 0, \e & F, 0, \e & F, 0, \e & F, 0, \e & F, 2, H \jj & T, 2, H \ii & T, 2, H & T, 2, H & T, 2, H    \\ \cline{1-1}
+\hline
+\end{tabular}
+\caption{Prim's Algorithm}
+\label{tab:prim}
+\end{table}
+
+
+
+
+
+\newpage
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|}
+%
+%
+\hline
+Edge & \texttt{weight[]} & \texttt{action[]} \\ \hline
+H-J & 2 & T   \\
+C-D & 3 & T   \\
+I-J & 4 & T   \\
+C-E & 4 & T   \\
+B-C & 4 & T   \\
+G-I & 5 & T   \\
+E-H & 6 & T   \\
+A-C & 7 & T   \\
+F-G & 7 & T   \\
+F-I & 8 & F   \\
+G-H & 8 & F   \\
+A-D & 9 & F   \\
+C-G & 9 & F   \\
+D-F & 10 & F   \\
+G-J & 11 & F   \\
+B-E & 13 & F   \\
+A-B & 15 & F   \\
+\hline
+%
+%
+\end{tabular}
+\caption{Kruskal's Algorithm}
+\label{tab:kruskal}
+\end{table}
+
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Algorithms/resources/Hw5 MST.pdf}
+    \caption{Resulting Minimum Spanning Tree}
+    \label{fig:MST}
+\end{figure}
+
+
+
+\newpage
+\subsection*{Question 3}
+The Bellman-Ford algorithm performs breadth-first search while checking for negative edges. This problem assumes that negative edges are not present, so we can simply attach the leafs of the SPT (at height $m$) automatically without checking for alternate paths due to the triangle inequality stating any other path would have to be longer. This excluding the $m$th height of the tree results in only $m-1$ passes.
+
+
+
+
+
+\subsection*{Question 4}
+\subsubsection*{Part a)} \vspace{-0.3cm}
+Using dynamic programming, this problem may be solved for finding a sum $OPT$ within $A$ for all integers $k_i \in \{1,2,3... K\}$. Note that $OPT$ from the class slides intakes a weight and outputs a value, but for this problem the input is a number and the output is a boolean for if there is a subset in $A$ that sums to $k_i$. Initialize by setting the length of $OPT$ with all values \texttt{False} except for $OPT(0) = \texttt{True}$, in which case no elements of $A$ are being summed. Then, to solve larger $k_i$, check if there is a number $a_i$ such that $OPT(k_i - a_i) = \texttt{True}$, and if so then set $OPT(k_i) = \texttt{True}$. Continue until the value $K$ is reached.
+%
+%
+\subsubsection*{Part b)} \vspace{-0.3cm}
+The algorithm below solves this form of knapsack problem with psuedocode of similar format to that of the class slides.
+
+\begin{verbatim}
+knapsack_sum(K, A[]){
+    N = length(A);
+    OPT[0...K] = False; // Initialize OPT
+    OPT[0] = True;       // Base Case
+    for i=1 to K:       // Dynamic Programming Interval
+        for a=0 to N-1:    // Check all elements of A
+            if i - A[a] >= 0 and OPT[i - A[a]] == True:
+                OPT[i] = True;
+                break;
+    return OPT[K]  // Return if a sum exists
+}
+\end{verbatim}
+%
+%
+\subsubsection*{Part c)} \vspace{-0.3cm}
+The algorithm above finds if there is a solution for all integers less than $K$. For each of these integers, the algorithm makes $N$ checks for a solution, where $N$ in the length of $A$. Combining this logic, the program must run $N$ times for each integer less than $K$, therefore $O(N \cdot K)$
+%
+%
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

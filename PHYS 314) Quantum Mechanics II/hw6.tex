@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{siunitx} % Units in math mode \SI{number}{\units}
+%\usepackage{amsmath} % Math, this document uses its determinant notation for the cross product, and for piecewise functions
+\usepackage{ifthen} % For defining commands with different cases
+\usepackage{mathtools} % For \tiny
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\usepackage{titlesec} % Section format redefining
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+
+% Redefine sections to remove spacing
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{}
+\titlespacing*{\section}{0pt}{0pt}{-0.3cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.3cm}
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 314 (Homework 6)}
+\vskip 0.6cm
+
+\section*{\underline{Problem 1}}
+Use Sommerfeld model \step Free electrons in infinite 3D well potential.
+\\ $U(x,y,z) = \left\{ \begin{array}{cc}
+0 & 0 < x \, \& \, y \, \& \, z < L \\
+\infty & x \, || \, y \, || \, z > L
+\end{array}  \right\}
+\hfill
+\left\{ \begin{array}{cc}
+X(x) = \sqrt{\frac{2}{L_x}} \sin\left(   \frac{n_x\pi}{L_x} x   \right) \\
+Y(y) = \sqrt{\frac{2}{L_y}} \sin\left(   \frac{n_y\pi}{L_y} y   \right) \\
+Z(z) = \sqrt{\frac{2}{L_z}} \sin\left(   \frac{n_z\pi}{L_z} z   \right) \\
+\end{array}  \right.
+%
+\\ E_{n_x, n_y, n_z} = \frac{\pi^2 \hbar^2}{2m_f} \left(   \left(   \frac{\pi n_x}{L_x}   \right)^2 + \left(   \frac{\pi n_y}{L_y}   \right)^2 + \left(   \frac{\pi n_z}{L_z}   \right)^2   \right)
+\hfill \text{Let } n_s = 2 \text{ be the \# of spin states}
+%
+%
+% Quantum solution for E_tot
+\\ E_{tot} = n_s \Sum{n_x, n_y, n_z}{} E_{n_x, n_y, n_z}
+= 2 \cdot \frac{\hbar^2}{2m_f} \Sum{i=1}{N} \vec{k}_i^2
+\hfill \text{where } \vec{k}_i^2 = \left(   \left(   \frac{n_x}{L_x}   \right)^2 + \left(   \frac{n_y}{L_y}   \right)^2 + \left(   \frac{n_z}{L_z}   \right)^2   \right)
+%
+% Substitute E_k
+\\ \text{Substitute } E_k = \frac{(\hbar k)^2}{2m_f} \approx c\hbar k
+\step E_{tot} = 2 \cdot c\hbar \Sum{i=1}{N} \vec{k}_i
+= 2 c\hbar \Sum{i=1}{N} N_k k
+%
+\\ \-\hspace{-1.0cm} \text{Let unit volume } V_1 = \Delta k_x \Delta k_y \Delta k_z = \frac{\pi^3}{L_x L_y L_z} = \frac{\pi^3}{V}
+\hfill \text{Since $N$ is large, edge cases are disregarded}
+%
+\\ E_{tot} \approx 2 c\hbar \Sum{i=1}{N} \frac{V_k}{V_1} k
+= 2 c\hbar \Sum{i=1}{N} \frac{4 \pi k^2 \Delta k}{8V_1} k
+= c\hbar \Sum{i=1}{N} \frac{\pi k^3 \Delta k}{\pi^3} V
+\approx \frac{c\hbar}{\pi^2} V \Int{0}{k_{Fermi}} k^3 \, dk
+= \frac{c\hbar}{4\pi^2} V k_F^4
+%
+\\ N_k = \frac{V_k}{V_1}
+\step \frac{N}{2} = \frac{1}{8V_1} \frac{4\pi}{3} k_f^3
+\step k_F = \left(  \frac{3\pi^2 N}{V}  \right)^\frac{1}{3}
+= \left(  3\pi^2 n_f  \right)^\frac{1}{3}
+%
+\\ E_{tot} = \frac{c\hbar}{4\pi^2} V \left(  3\pi^2 n_f  \right)^\frac{4}{3}
+= \frac{c\hbar}{4\pi^2} \frac{\left(  \frac{M}{2m_f}  \right)}{n_f} \left(  3\pi^2 n_f  \right)^\frac{4}{3}
+\step \boxed{   E_{tot} = \frac{c\hbar M}{8\pi^2 m_f} n_f^\frac{1}{3} \left(  3\pi^2  \right)^\frac{4}{3}   }$
+
+
+
+
+
+
+
+
+
+\vspace{1cm}
+\section*{\underline{Problem 2}}
+$P_f = -\der{E_{tot}}{V}
+= -\der{}{V} \left(   \frac{c\hbar M}{8\pi^2 m_f} n_f^\frac{1}{3} \left(  3\pi^2  \right)^\frac{4}{3}   \right)
+= \frac{1}{3} \left(   \frac{c\hbar}{4\pi^2} \left( \frac{N}{V} \right)^\frac{4}{3} \left(  3\pi^2  \right)^\frac{4}{3}
+\frac{c\hbar}{4\pi^2} \left( \frac{N}{V} \right)^\frac{4}{3} \left(  3\pi^2  \right)^\frac{4}{3}   \right)
+\hstep \boxed{   P_f = \frac{1}{3} \frac{E_{tot}}{V}   }$
+
+
+
+
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 3}}
+$\text{Classical Pressure: } F = ma = 0 = F_{P \, int} - F_{P \, ext} - F_g
+\step 0 = (P_{int} - P_{ext})S - \frac{GM \Delta m}{r^2}
+\\ \hstep \Delta P \cdot S = -\frac{GM \rho_m \Delta V}{r^2}
+\xrightarrow[\Delta r \rightarrow 0]{} dP = -\frac{G \rho_m}{r^2} \frac{4\pi \rho_m r^3}{3} \, dr
+\step \Int{P_{out}}{P_{c}} dP = -\frac{4 \pi G \rho_m^2}{3} \Int{R}{0} r \, dr
+\\ \step P_c - 0 = \frac{2 \pi G \rho_m^2 R^2}{3}
+\step P_c = \frac{2 \pi G R^2}{3} \left(   \frac{M}{\frac{4\pi}{3} R^3}   \right)^2
+= \frac{18 \pi GM^2 R^2}{48\pi^2 R^6}
+= \frac{3 \pi GM^2}{8\pi^2 R^4}
+%
+% Compare classical & quantum
+\\ P_c \leq P_f
+\step \frac{3 GM^2}{8\pi R^4} \leq \frac{1}{3} \frac{E_{tot}}{V}
+= \frac{N}{3V} \frac{c\hbar}{4\pi^2} n_f^\frac{1}{3} \left(  3\pi^2  \right)^\frac{4}{3}
+%
+\\ \step \frac{1}{R^4} \leq \frac{8\pi}{9 GM^2} \frac{c\hbar}{4\pi^2} n_f^\frac{4}{3} \left(  3\pi^2  \right)^\frac{4}{3}
+= \frac{2c\hbar \left(  3\pi^2  \right)^\frac{4}{3}}{9\pi GM^2} n_f^\frac{4}{3}
+%
+%
+% My work now on
+\\ M = \frac{4}{3}\pi R^3 \rho_m
+= \frac{4}{3}\pi \left( \frac{1}{R^4} \right)^\frac{3}{4} n_f (m_n + m_p + m_e)
+\step \frac{1}{R^4} = \left(  \frac{3}{8\pi m_f n_f} M  \right)^\frac{4}{3}
+%
+\\ \frac{1}{R^4} = \left(  \frac{3}{8\pi m_f n_f} M  \right)^\frac{4}{3} = \frac{2c\hbar}{9\pi GM^2} n_f^\frac{4}{3} \left(  3\pi^2  \right)^\frac{4}{3}
+\hstep \frac{3(3\pi^2)}{8\pi m_f n_f} M = \left(  \frac{2c\hbar}{9\pi G M}  \right)^\frac{3}{4} n_f
+%
+\\ \hstep M^\frac{2}{3} = \frac{2\hbar c}{9\pi G} \left(  \frac{9\pi}{8 m_f}  \right)^\frac{4}{3}
+%
+\hstep M = \left(   \frac{2 \hbar c }{9\pi G} \left(  \frac{9\pi}{8m_f}  \right)^\frac{4}{3}   \right)^\frac{3}{2}
+%
+% Plug in constants
+\\ M_{max} = \left(   \frac{2 (\hbarval) (\cval)}{9\pi (\Gval)} \left(  \frac{9\pi}{8 (\mpval)}  \right)^\frac{4}{3}   \right)^\frac{3}{2}
+\\ \step \boxed{   M_{max} = 8.662 \cdot 10^{29} \kgram = 0.437 M_\odot   }$
+
+
+
+
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 4}}
+%
+% Preface
+Use Sommerfeld model \hstep Free electrons in infinite 3D well potential.
+\\ $U(x,y) = \left\{ \begin{array}{cc}
+0 & 0 < x \, \& \, y < L \\
+\infty & x \, || \, y > L
+\end{array}  \right\}
+\hfill
+\left\{ \begin{array}{cc}
+X(x) = \sqrt{\frac{2}{L_x}} \sin\left(   \frac{n_x\pi}{L_x} x   \right) \\
+Y(y) = \sqrt{\frac{2}{L_y}} \sin\left(   \frac{n_y\pi}{L_y} y   \right) \\
+\end{array}  \right.
+%
+\\ E_{n_x, n_y} = \frac{\pi^2 \hbar^2}{2m_f} \left(   \left(   \frac{\pi n_x}{L_x}   \right)^2 + \left(   \frac{\pi n_y}{L_y}   \right)^2   \right)
+\hfill \text{Let } n_s = 2 \text{ be the \# of spin states}
+%
+%
+% Quantum solution for E_tot
+\\ E_{tot} = n_s \Sum{n_x, n_y}{} E_{n_x, n_y}
+= 2 \cdot \frac{\hbar^2}{2m_f} \Sum{i=1}{N} \vec{k}_i^2
+\hfill \text{where } \vec{k}_i^2 = \left(   \left(   \frac{n_x}{L_x}   \right)^2 + \left(   \frac{n_y}{L_y}   \right)^2   \right)
+%
+\\ \text{Let unit area } A_1 = \Delta k_x \Delta k_y = \frac{\pi^2}{L_x L_y} = \frac{\pi^2}{A}
+\hfill \text{Since $N$ is large, edge cases are disregarded}
+%
+\\ E_{tot} = \frac{\hbar^2}{m_f} \Sum{i=1}{N} N_k k^2
+\approx \frac{\hbar^2}{m_f} \Sum{i=1}{N} \frac{A_k}{A_1} k^2
+= \frac{\hbar^2}{m_f} \Sum{i=1}{N} \frac{2\pi k \Delta k}{4A_1} k^2
+= \frac{\hbar^2}{m_f} \Sum{i=1}{N} \frac{\pi k^3 \Delta k}{2\pi^2} A
+%
+\\ E_{tot} \approx \frac{\hbar^2}{2\pi m_f} A \Int{0}{k_{Fermi}} k^3 \, dk
+= \frac{\hbar^2 k_F^4}{8\pi m_f} A
+%
+\hfill \frac{N}{2} = \frac{1}{4A_1} \pi k_F^2 = \frac{A}{4\pi^2} \pi k_F^2
+\hstep k_F = \sqrt{\frac{2\pi N}{A}}
+%
+\\ E_{tot} = A \frac{\hbar^2}{8\pi m_f} \left(  \sqrt{\frac{2\pi N}{A}}  \right)^4
+\step \boxed{   E_{tot} = \frac{\pi \hbar^2}{2 m_f} \frac{N^2}{A}   }$
+
+
+
+
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 5}}
+
+
+\begin{figure}[h!]
+\centering
+\begin{minipage}[h!]{0.8\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Quantum Mechanics II/resources/Hw6_Atomic_Chain_0-15.pdf}
+    \label{fig:5-1}
+\end{minipage}
+%
+\-\vspace{-0.55cm}
+%
+\begin{minipage}[h!]{0.8\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Quantum Mechanics II/resources/Hw6_Atomic_Chain_0-50.pdf}
+    \label{fig:5-2}
+\end{minipage}
+\-\vspace{-0.8cm}
+\caption{Plot of allowed energy bands from the equation $f(z) = \cos(\phi) = \cos(z) + \beta\frac{\sin(z)}{z}$ for $\beta=5$. The top plot is zoomed in and shows the large unhallowed regions for small $z$ while the bottom plot is zoomed out and shows how the allowed regions become almost continuous. \uline{Part b)} $\boxed{z_{min}=2.28445}$}
+\label{fig:5}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+\end{document}

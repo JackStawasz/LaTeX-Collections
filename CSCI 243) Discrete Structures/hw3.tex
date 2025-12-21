@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+
+\usepackage{exscale}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{latexsym}
+\usepackage{times,mathptm}
+\usepackage{epsfig}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{mathpazo}
+\usepackage{amssymb}
+
+\textwidth 6.5truein          
+\textheight 9.5truein
+\oddsidemargin 0.0in
+\topmargin -0.5in
+\thispagestyle{empty} 
+
+\parindent 0pt          
+\parskip 0pt
+
+\begin{document}
+
+\begin{large}
+\centerline {\bf CSCI 243 -- Section 3 MWF}
+\centerline {\bf Homework 3}
+\centerline {\bf Jack Stawasz}
+% \centerline{\bf My name}
+\vskip .7cm
+
+\end{large}
+\vskip 0.5cm
+
+\begin{enumerate}
+
+\item Rewrite the following statements such that no negations appear outside a quantifier or expression involving a logical operators:
+
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item $\neg \exists y \exists x$ $P(x, y)$
+\\ $\forall y \neg \exists x$ $P(x, y)$
+\\ $\forall y \forall x$ $\neg P(x, y)$
+\\
+\item $\neg \exists y \forall x$ $(\neg Q(y) \vee R(x,y))$
+\\ $\forall y \neg \forall x$ $(\neg Q(y) \vee R(x,y))$
+\\ $\forall y \exists x$ $\neg (\neg Q(y) \vee R(x,y))$
+\\ $\forall y \exists x$ $(Q(y) \wedge \neg R(x,y))$
+\\
+\item $\neg \forall x \forall y$ $(P(x,y) \rightarrow Q(y))$
+\\ $\exists x \neg \forall y$ $(P(x,y) \rightarrow Q(y))$
+\\ $\exists x \exists y$ $\neg (P(x,y) \rightarrow Q(y))$
+\\ $\exists x \exists y$ $\neg (\neg P(x,y) \vee Q(y))$ (Implication rule)
+\\ $\exists x \exists y$ $(P(x,y) \wedge \neg Q(y))$
+\end{enumerate}
+
+\vskip 0.5cm
+\item Prove the following equivalence.
+
+\itemsep-0mm
+\hspace*{1cm}$\neg (\forall x$ $(\neg p(x) \wedge (\forall y$ $(q(y) \wedge \neg r (x, y))))) \equiv \exists x$ $(\neg p(x) \rightarrow$ $(\exists y$ $(q(y) \rightarrow r(x,y))))$
+\vspace{0.4cm}
+% Original
+\\ $\neg (\forall x$ $(\neg p(x) \wedge (\forall y$ $(q(y) \wedge \neg r (x, y)))))$ \hfill (Original)
+% Step 1
+\\ $\exists x$ $\neg (\neg p(x) \wedge (\forall y$ $(q(y) \wedge \neg r (x, y))))$ \hfill (DeMorgan Quantifier)
+% Step 2
+\\ $\exists x$ $(p(x) \vee \neg (\forall y$ $(q(y) \wedge \neg r (x, y))))$ \hfill (DeMorgan)
+% Step 3
+\\ $\exists x$ $(p(x) \vee (\exists y$ $\neg (q(y) \wedge \neg r (x, y))))$ \hfill (DeMorgan Quantifier)
+% Step 4
+\\ $\exists x$ $(p(x) \vee (\exists y$ $(\neg q(y) \vee r (x, y))))$ \hfill (DeMorgan)
+% Step 5
+\\ $\exists x$ $(p(x) \vee (\exists y$ $(q(y) \rightarrow r (x, y))))$ \hfill (Implication rule)
+% Step 6
+\\ $\exists x$ $(\neg p(x) \rightarrow (\exists y$ $(q(y) \rightarrow r (x, y))))$ \hfill (Implication rule)
+\vspace{0.2cm}
+% Statement
+\\ $\exists x$ $(\neg p(x) \rightarrow (\exists y$ $(q(y) \rightarrow r (x, y)))) \equiv \exists x$ $(\neg p(x) \rightarrow$ $(\exists y$ $(q(y) \rightarrow r(x,y))))$ \hfill Equivalence
+\vspace{0.4cm}
+
+\newpage
+
+\vskip 0.5cm
+\item Use rules of inference and/or logical equivalences to prove the following.
+
+\itemsep-0mm
+\hspace*{2cm} $(P \rightarrow Q) \wedge R$\\
+\hspace*{2cm} $\neg (R \wedge Q)$\\
+\hspace*{2cm} $S \rightarrow P$\\
+\hspace*{2cm} ---------------------\\
+\hspace*{2cm} $\therefore$ $\neg S$
+
+\begin{enumerate}
+\item[1.] $\neg (R \wedge Q)$ \hfill Premise
+\item[2.] $\neg R \vee \neg Q$ \hfill DeMorgan from (1)
+\item[3.] $(P \rightarrow Q) \wedge R$ \hfill Premise
+\item[4.] $R$ \hfill Simplification from (3)
+\item[5.] $\neg Q$ \hfill Disjunctive Syllogism using (2) and (4)
+\item[6.] $P \rightarrow Q$ \hfill Simplification from (3)
+\item[7.] $\neg P$ \hfill Modus Tollens using (5) and (6)
+\item[8.] $S \rightarrow P$ \hfill Premise
+\item[9.] $\neg S$ \hfill Modus Tollens using (6) and (7)
+\item[] Conclusion: $\neg S$
+\end{enumerate}
+
+
+
+\vskip 0.5cm
+\item Use rules of inference and/or logical equivalences to prove the following.
+
+\itemsep-0mm
+\hspace*{2cm} $\exists x$ $(q(x) \wedge r(x))$\\
+\hspace*{2cm} $\forall x$ $(q(x) \rightarrow p(x))$\\
+\hspace*{2cm} ---------------------\\
+\hspace*{2cm} $\therefore$ $\exists x$ $(p(x) \wedge r(x))$
+
+\begin{enumerate}
+\item[1.] $\exists x$ $(q(x) \wedge r(x))$ \hfill Premise
+\item[2.] $q(c) \wedge r(c)$ \hfill Existential Instantiation from (1)
+\item[3.] $q(c)$ \hfill Simplification from (2)
+\item[4.] $\forall x$ $(q(x) \rightarrow p(x))$ \hfill Premise
+\item[5.] $q(c) \rightarrow p(c)$ \hfill Universal Instantiation from (4)
+\item[6.] $p(c)$ \hfill Modus Ponens using (3) and (5)
+\item[7.] $r(c)$ \hfill Simplification from (2)
+\item[8.] $p(c) \wedge r(c)$ \hfill Conjugation using (6) and (7)
+\item[9.] $\exists x$ $(p(x) \wedge r(x))$ \hfill Existential Generalization from (8)
+\item[] Conclusion: $\exists x$ $(p(x) \wedge r(x))$
+\end{enumerate}
+
+
+
+\newpage
+
+\vskip 0.5cm
+\item After converting the premises and conclusion to predicate expressions, use the rules of inference and/or logical equivalences to prove the conclusion, where the domain of $x$ is all people.
+
+\itemsep-0mm
+\hspace*{2cm} Premises: \\
+\hspace*{3.8cm} Every teacher has a degree.\\
+\hspace*{3.8cm} Anyone who did not go to college is not a teacher.\\
+\hspace*{3.8cm} Someone is a teacher.\\
+\hspace*{2cm} Conclusion:  Someone went to college and has a degree.\\ \\
+\hspace*{2cm} Quantifiers: \\
+\hspace*{3.8cm} $T(x)$: x is a teacher \\
+\hspace*{3.8cm} $D(x)$: x has a degree \\
+\hspace*{3.8cm} $C(x)$: x has gone to college
+
+\begin{enumerate}
+\item[1.] $\forall x(T(x) \rightarrow D(x))$ \hfill Premise
+\item[2.] $\forall x(\neg C(x) \rightarrow \neg T(x))$ \hfill Premise
+\item[3.] $\exists x(T(x))$ \hfill Premise
+\item[4.] $T(c) \rightarrow D(c)$ \hfill Universal Instantiation from (1)
+\item[5.] $\neg C(c) \rightarrow \neg T(c)$ \hfill Universal Instantiation from (2)
+\item[6.] $T(c)$ \hfill Existential Instantiation from (3)
+\item[7.] $D(c)$ \hfill Modus Ponens using (4) and (6)
+\item[8.] $C(c)$ \hfill Modus Tollens using (5) and (6)
+\item[9.] $C(c) \wedge D(c)$ \hfill Conjugation using (7) and (8)
+\item[10.] $\exists x(C(c) \wedge D(c))$ \hfill Existential Generalization
+\item[] Conclusion: $\exists x(C(c) \wedge D(c))$ $\rightarrow$ Someone went to college and has a degree.
+\end{enumerate}
+
+
+
+\end{enumerate}
+
+\end{document}

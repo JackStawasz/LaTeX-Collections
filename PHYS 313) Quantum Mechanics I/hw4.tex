@@ -1,0 +1,458 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{siunitx} % Units in math mode \SI{number}{\units}
+\usepackage{amsmath} % Math, this document uses its determinant notation for the cross product, and for piecewise functions
+\usepackage{amssymb} % For the \therefore symbol
+\usepackage{dsfont} % For the identity operator \mathds{1}
+\usepackage{ifthen} % For defining commands with different cases
+
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\newcommand{\step}{\ensuremath{\quad \rightarrow \quad}} % My own custom rightarrow
+\newcommand{\hstep}{\ensuremath{\, \rightarrow \,}} % Less spacing for \step
+\newcommand{\lincombo}[2]{\left\{   \genfrac{}{}{0pt}{}{#1}{#2}   \right\}} % Function over function curly bracket linear combo
+
+% Custom Quantum
+\newcommand{\Bra}[1]{\ensuremath{\langle\mathbf{#1}|}}
+\newcommand{\Ket}[1]{\ensuremath{|\mathbf{#1}\rangle}}
+\newcommand{\Inner}[2]{\ensuremath{\langle\bold{#1}|\bold{#2}\rangle}}
+\newcommand{\Outer}[2]{\ensuremath{\Ket{#1}\Bra{#2}}}
+\newcommand{\Commutator}[2]{\ensuremath{   \left[   #1, #2   \right]   }}
+
+% Pauli Matrices
+\newcommand{\PauliX}{\ensuremath{   \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}   }}
+\newcommand{\PauliY}{\ensuremath{   \begin{bmatrix} 0 & -i \\ i & 0 \end{bmatrix}   }}
+\newcommand{\PauliZ}{\ensuremath{   \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}   }}
+
+% Angular Momentum Operators
+\newcommand{\Jx}[1]{
+    \ifthenelse{\equal{#1}{1/2}}{   \frac{\hbar}{2}\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{1}}{   \frac{\hbar}{\sqrt{2}}\begin{bmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{-1}}{   \begin{bmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{bmatrix}   }
+    {\text{Invalid Input}}    }}}
+\newcommand{\Jy}[1]{
+    \ifthenelse{\equal{#1}{1/2}}{   \frac{\hbar}{2}\begin{bmatrix} 0 & -i \\ i & 0 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{1}}{   \frac{\hbar}{\sqrt{2}}\begin{bmatrix} 0 & -i & 0 \\ i & 0 & -i \\ 0 & i & 0 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{-1}}{   \begin{bmatrix} 0 & -i & 0 \\ i & 0 & -i \\ 0 & i & 0 \end{bmatrix}   }
+    {\text{Invalid Input}}    }}}
+\newcommand{\Jz}[1]{
+    \ifthenelse{\equal{#1}{1/2}}{   \frac{\hbar}{2}\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{1}}{   \hbar\begin{bmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{-1}}{   \begin{bmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{bmatrix}   }
+    {\text{Invalid Input}}    }}}
+
+% Custom Calculus
+\newcommand{\parder}[2]{\ensuremath{  \frac{\partial #1}{\partial #2}  }}
+\newcommand{\secparder}[2]{\ensuremath{  \frac{\partial^2 #1}{\partial #2^2}  }}
+\newcommand{\Sum}[2]{\ensuremath{\displaystyle \sum_{#1}^{#2}}}
+\newcommand{\Int}[2]{$\ensuremath{\displaystyle \int_{#1}^{#2}}$}
+\newcommand{\Lim}[2]{$\ensuremath{\displaystyle \lim_{#1 \rightarrow #2}}$}
+
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 313 (Homework 4 / Chapter 3)}
+\vskip 0.6cm
+
+
+
+{\bf Problem 3.15}
+\\ \underline{Eigenvalues}
+\\ $\Hat{S_x} \Vec{v} = \lambda\Vec{v}$
+\hspace{1.5cm} $\det(\Hat{S_x} - \lambda\Hat{\mathds{1}}) =
+\frac{\hbar}{\sqrt{2}} \begin{vmatrix}
+-\lambda & 1 & 0\\
+1 & -\lambda & 1\\
+0 & 1 & -\lambda
+\end{vmatrix}
+= \frac{\hbar}{\sqrt{2}}(-\lambda(\lambda^2 - 1) - 1(-\lambda - 0) + 0)
+\\ \step = \frac{\hbar}{\sqrt{2}}(-\lambda^3 + 2\lambda) = 0
+\step \lambda(\lambda - \sqrt{2})(\lambda + \sqrt{2}) = 0
+\step \lambda = -\sqrt{2}, 0, +\sqrt{2}$
+%
+% Lambda -1
+\\ \underline{Eigenvector $\lambda = -\sqrt{2}$}
+\\ $(\Hat{S_x} + \sqrt{2}\Hat{\mathds{1}})\Vec{v} = 0
+\step \left[ \begin{array}{ccc|c}
+\sqrt{2} & 1 & 0 & 0\\
+1 & \sqrt{2} & 1 & 0\\
+0 & 1 & \sqrt{2} & 0
+\end{array} \right]
+\step \lincombo{\sqrt{2}v_1 + v_2 = 0}{v_2 + \sqrt{2}v_3 = 0}
+\step \lincombo{v_2 = -\sqrt{2}v_1}{v_3 = v_1}$
+\\ \hstep $v_1^2 + v_2^2 + v_3^2
+= v_1^2 + (-\sqrt{2}v_1)^2 + v_1^2
+= 4v_1^2 = 1
+\hstep v_1 = \frac{1}{2}$
+\hfill $\boxed{   \Ket{1,1}_x = \frac{1}{2}\Ket{+z} - \frac{\sqrt{2}}{2}\Ket{0}_z + \frac{1}{2}\Ket{-z}   }$
+%
+% Lambda 0
+\\ \underline{Eigenvector $\lambda = 0$}
+\\ $(\Hat{S_x} + 0\Hat{\mathds{1}})\Vec{v} = 0
+\step \left[ \begin{array}{ccc|c}
+0 & 1 & 0 & 0\\
+1 & 0 & 1 & 0\\
+0 & 1 & 0 & 0
+\end{array} \right]
+\step \lincombo{v_2 = 0}{v_1 + v_3 = 0}
+\step \lincombo{v_2 = 0}{v_3 = -v_1}$
+\\ \hstep $v_1^2 + v_2^2 + v_3^2
+= v_1^2 + 0 + v_1^2
+= 2v_1^2 = 1
+\hstep v_1 = \frac{1}{\sqrt{2}}$
+\hfill $\boxed{   \Ket{1,0}_x = \frac{1}{\sqrt{2}}\Ket{+z} + \frac{1}{\sqrt{2}}\Ket{-z}   }$
+%
+% Lambda +1
+\\ \underline{Eigenvector $\lambda = \sqrt{2}$}
+\\ $(\Hat{S_x} - \sqrt{2}\Hat{\mathds{1}})\Vec{v} = 0
+\step \left[ \begin{array}{ccc|c}
+-\sqrt{2} & 1 & 0 & 0\\
+1 & -\sqrt{2} & 1 & 0\\
+0 & 1 & -\sqrt{2} & 0
+\end{array} \right]
+\step \lincombo{-\sqrt{2}v_1 + v_2 = 0}{v_2 - \sqrt{2}v_3 = 0}
+\step \lincombo{v_2 = \sqrt{2}v_1}{v_3 = v_1}$
+\\ \hstep $v_1^2 + v_2^2 + v_3^2
+= v_1^2 + (\sqrt{2}v_1)^2 + v_1^2
+= 4v_1^2 = 1
+\hstep v_1 = \frac{1}{2}$
+\hfill $\boxed{   \Ket{1,-1}_x = \frac{1}{2}\Ket{+z} + \frac{\sqrt{2}}{2}\Ket{0}_z + \frac{1}{2}\Ket{-z}   }$
+
+
+
+
+\newpage
+
+{\bf Problem 3.16}
+\\ $P(\Hat{S_x} = 0) = |\Inner{0_x}{+z}|^2
+= \left| \begin{bmatrix}
+\frac{1}{\sqrt{2}} & 0 & \frac{1}{\sqrt{2}}
+\end{bmatrix}
+\begin{bmatrix}
+1 \\ 0 \\ 0
+\end{bmatrix}
+\right|^2
+= \left| \frac{1}{\sqrt{2}} \right|^2
+\step \boxed{   P(\Hat{S_x} = 0) = \frac{1}{2}   }$
+
+
+
+
+
+
+{\bf Problem 3.17}
+\\ \underline{Part a)}
+\\ $P_{+\hbar} = |\Inner{+z}{\psi}|^2 = \frac{1}{14}|1|^2 = \boxed{\frac{1}{14}}$
+\\ $P_{0z} = |\Inner{0_z}{\psi}|^2 = \frac{1}{14}|2|^2 = \boxed{\frac{2}{7}}$
+\\ $P_{-\hbar} = |\Inner{0_z}{\psi}|^2 = \frac{1}{14}|3i|^2 = \boxed{\frac{9}{14}}$
+\\ $\langle S_z \rangle = P_{+\hbar} \cdot \hbar + P_{0z} \cdot 0 + P_{-\hbar} \cdot -\hbar
+= \frac{1}{14}\hbar + 0 - \frac{9}{14}\hbar
+\step \boxed{   \langle S_z \rangle = -\frac{4}{7}\hbar   }$
+%
+%
+\\ \underline{Part b)}
+\\ $\langle S_x \rangle = \Bra{\psi} S_x \Ket{\psi}
+= \frac{1}{\sqrt{14}}\begin{bmatrix}
+1 & 2 & -3i
+\end{bmatrix} \Jx{1}
+\frac{1}{\sqrt{14}}\begin{bmatrix}
+1 \\ 2 \\ 3i
+\end{bmatrix}
+=
+\frac{\hbar}{14\sqrt{2}}\begin{bmatrix}
+1 & 2 & -3i
+\end{bmatrix}
+\begin{bmatrix}
+2 \\ 1+3i \\ 2
+\end{bmatrix}
+\\ \step \frac{\hbar}{14\sqrt{2}}(2 + (2+6i) - 6i)
+\step \boxed{   \langle S_x \rangle = \frac{2\hbar}{7\sqrt{2}}   }$
+%
+%
+\\ \underline{Part c)}
+\\ $P_{+x} = |\Inner{+x}{\psi}|^2 = \left|
+\begin{bmatrix}
+\frac{1}{2} & \frac{1}{\sqrt{2}} & \frac{1}{2}
+\end{bmatrix}
+\frac{1}{\sqrt{14}}
+\begin{bmatrix}
+1 \\ 2 \\ 3i
+\end{bmatrix}
+\right|^2
+= \frac{1}{14}\left|  \frac{1}{2} + \frac{2}{\sqrt{2}} + \frac{3i}{2}  \right|^2
+= \frac{1}{14}(\frac{1 + 4\sqrt{2} + 8}{4} - \frac{9i^2}{4})
+\\ \step \boxed{   P_{+x} = \frac{9 + 2\sqrt{2}}{28}   }$
+
+
+
+
+
+
+\newpage
+
+{\bf Problem 3.23}
+\\ Student Selected State: $\Ket{\frac{3}{2}, -\frac{3}{2}}$
+\\ $\Hat{S_x}\Ket{\frac{3}{2}, -\frac{3}{2}} =
+\frac{\hbar}{2}\begin{bmatrix}
+0 & \sqrt{3} & 0 & 0\\
+\sqrt{3} & 0 & 2 & 0\\
+0 & 2 & 0 & \sqrt{3}\\
+0 & 0 & \sqrt{3} & 0
+\end{bmatrix}
+\frac{1}{2\sqrt{2}}\begin{bmatrix}
+1 \\ -\sqrt{3} \\ \sqrt{3} \\ -1
+\end{bmatrix}
+= \frac{\hbar}{2} \frac{1}{2\sqrt{2}} \begin{bmatrix}
+-3 \\ \sqrt{3}+2\sqrt{3} \\ -2\sqrt{3}-\sqrt{3} \\ 3
+\end{bmatrix}
+= \frac{-3\hbar}{2} \left( \frac{1}{2\sqrt{2}}\begin{bmatrix}
+1 \\ -\sqrt{3} \\ \sqrt{3} \\ -1
+\end{bmatrix} \right)$
+\\ \step $\boxed{   \therefore \Ket{\frac{3}{2}, -\frac{3}{2}} \text{ is an eigenvalue of } \Hat{S_x}   }$
+\\ Properties: other states consist of values 1 and $\sqrt{3}$, and states are orthonormal
+
+
+
+
+
+{\bf Problem 3.24}
+\\ \underline{Part a)}
+\\ $1 = \Inner{\psi}{\psi} = N^2(-i^2 + 2^2 + 3^2 - (4i)^2) = 30N^2 \step \boxed{   N = \frac{1}{\sqrt{30}} 
+  }$
+%
+%
+\\ \underline{Part b)}
+\\ \-\hspace{-1cm} $\langle S_x \rangle = \Bra{\psi} \Hat{S_x} \Ket{\psi} =
+\frac{1}{\sqrt{30}}\begin{bmatrix}
+-i & 2 & 3 & -4i
+\end{bmatrix}
+\frac{\hbar}{2}\begin{bmatrix}
+0 & \sqrt{3} & 0 & 0\\
+\sqrt{3} & 0 & 2 & 0\\
+0 & 2 & 0 & \sqrt{3}\\
+0 & 0 & \sqrt{3} & 0
+\end{bmatrix}
+\frac{1}{\sqrt{30}}\begin{bmatrix}
+i \\ 2 \\ 3 \\ 4i
+\end{bmatrix}
+=
+\frac{\hbar}{60}\begin{bmatrix}
+-i & 2 & 3 & -4i
+\end{bmatrix}
+\begin{bmatrix}
+2\sqrt{3}\\
+6 + \sqrt{3}i\\
+4 + 4\sqrt{3}i\\
+3\sqrt{3}
+\end{bmatrix}
+\\ \step \frac{\hbar}{60}(-2\sqrt{3}i + (12+2\sqrt{3}i) + (12+12\sqrt{3}i) - 12\sqrt{3}i)
+= \frac{\hbar}{60}(24)
+\step \boxed{   \langle S_x \rangle = \frac{2\hbar}{5}   }$
+%
+%
+\\ \underline{Part c)}
+\\ $P\left(  \Hat{S_x}=+\frac{\hbar}{2}  \right) = |\Inner{\frac{3}{2}, \frac{1}{2}_x}{\psi}|^2
+= \left|
+\frac{1}{2\sqrt{2}}\begin{bmatrix}
+\sqrt{3} & 1 & -1 & -\sqrt{3}
+\end{bmatrix}
+\frac{1}{\sqrt{30}}\begin{bmatrix}
+i \\ 2 \\ 3 \\ 4i
+\end{bmatrix}
+\right|^2
+= \left|   \frac{1}{2\sqrt{60}} (\sqrt{3}i + 2 - 3 - 4\sqrt{3}i)   \right|^2
+\\ \step \left|   \frac{-(3\sqrt{3}i + 1)}{4\sqrt{15}}   \right|^2
+= \frac{27 - 3\sqrt{3}i + 3\sqrt{3}i + 1}{16(15)} = \frac{7}{60}
+\step \boxed{   P\left(  \Hat{S_x}=+\frac{\hbar}{2}  \right) = \frac{7}{60}   }$
+
+
+
+
+{\bf Assigned Problem Q1}
+\\ $[\Hat{\sigma_x} + i\Hat{\sigma_y}, \Hat{\sigma_x} - i\Hat{\sigma_y}]
+= (\Hat{\sigma_x} + i\Hat{\sigma_y})(\Hat{\sigma_x} - i\Hat{\sigma_y}) - (\Hat{\sigma_x} - i\Hat{\sigma_y})(\Hat{\sigma_x} + i\Hat{\sigma_y})
+\\ \step \big(   \Hat{\sigma_x}^2 - i\Hat{\sigma_x}\Hat{\sigma_y} + i\Hat{\sigma_y}\Hat{\sigma_x} - i^2\Hat{\sigma_y}^2   \big) - \big(   \Hat{\sigma_x}^2 + i\Hat{\sigma_x}\Hat{\sigma_y} - i\Hat{\sigma_y}\Hat{\sigma_x} - i^2\Hat{\sigma_y}^2   \big)
+\\ \step -i\Hat{\sigma_x}\Hat{\sigma_y} + i\Hat{\sigma_y}\Hat{\sigma_x} - i\Hat{\sigma_x}\Hat{\sigma_y} + i\Hat{\sigma_y}\Hat{\sigma_x}
+\, = \, 2i\Hat{\sigma_y}\Hat{\sigma_x} - 2i\Hat{\sigma_x}\Hat{\sigma_y}
+\, = \, 2i(-i\Hat{\sigma_z}) - 2i(i\Hat{\sigma_z})
+\\ \boxed{   [\Hat{\sigma_x} + i\Hat{\sigma_y}, \Hat{\sigma_x} - i\Hat{\sigma_y}] = 4\Hat{\sigma_z}   }$
+%
+%
+\\ $[\Hat{\sigma_x} + i\Hat{\sigma_y}, \Hat{\sigma_z}]
+\, = \, (\Hat{\sigma_x} + i\Hat{\sigma_y})(\Hat{\sigma_z}) - (\Hat{\sigma_z})(\Hat{\sigma_x} + i\Hat{\sigma_y})
+\, = \, \Hat{\sigma_x}\Hat{\sigma_z} + i\Hat{\sigma_y}\Hat{\sigma_z} - \Hat{\sigma_z}\Hat{\sigma_x} - i\Hat{\sigma_z}\Hat{\sigma_y}
+\\ \step (-i\Hat{\sigma_y}) + i(i\Hat{\sigma_x}) - (i\Hat{\sigma_y}) - i(-i\Hat{\sigma_x})
+\, = \, -i\Hat{\sigma_y} - \Hat{\sigma_x} - i\Hat{\sigma_y} - \Hat{\sigma_x}
+\step \boxed{   [\Hat{\sigma_x} + i\Hat{\sigma_y}, \Hat{\sigma_z}] = -2(\Hat{\sigma_x} + i\Hat{\sigma_y})   }$
+
+
+
+
+
+
+{\bf Assigned Problem Q2}
+\\ \underline{Part a)}
+\\ $\Commutator{\Hat{J_x}}{\Hat{J_y}}
+= \Hat{J_x}\Hat{J_y} - \Hat{J_y}\Hat{J_x}
+= \Jx{1}\Jy{1} - \Jy{1}\Jx{1}
+\\ \step \frac{\hbar^2}{2} \begin{bmatrix}
+i & 0 & -i\\
+0 & -i+i & 0\\
+i & 0 & -i
+\end{bmatrix}
+-
+\frac{\hbar^2}{2} \begin{bmatrix}
+-i & 0 & -i\\
+0 & -i+i & 0\\
+i & 0 & i
+\end{bmatrix}
+=
+\frac{\hbar^2}{2} \begin{bmatrix}
+2i & 0 & 0\\
+0 & 0 & 0\\
+0 & 0 & -2i
+\end{bmatrix}
+=
+i\hbar \left( \hbar
+\begin{bmatrix}
+1 & 0 & 0\\
+0 & 0 & 0\\
+0 & 0 & -1
+\end{bmatrix}
+\right)
+\\ \boxed{   \Commutator{\Hat{J_x}}{\Hat{J_y}} = i\hbar\Hat{J_z}   }$
+%
+%
+%
+\\ \underline{Part b)}
+\\ $\langle J_x^2 \rangle = \Bra{+z} \Hat{J_x}^2 \Ket{+z}
+= \begin{bmatrix}
+1 & 0 & 0
+\end{bmatrix} \left( \Jx{1} \right)^2
+\begin{bmatrix}
+1 \\ 0 \\ 0
+\end{bmatrix}
+=
+\frac{\hbar^2}{2} \begin{bmatrix}
+1 & 0 & 0
+\end{bmatrix}
+\begin{bmatrix}
+1 & 0 & 1\\
+0 & 2 & 0\\
+1 & 0 & 1
+\end{bmatrix}
+\begin{bmatrix}
+1 \\ 0 \\ 0
+\end{bmatrix}
+\\ \-\hspace{-1cm} \step
+\frac{\hbar^2}{2} \begin{bmatrix}
+1 & 0 & 0
+\end{bmatrix}
+\begin{bmatrix}
+1 \\ 0 \\ 1
+\end{bmatrix}
+= \frac{\hbar^2}{2}$
+\hfill $\langle J_x \rangle^2 = (\Bra{+z} \Hat{J_x} \Ket{+z})^2
+= \begin{bmatrix}
+1 & 0 & 0
+\end{bmatrix} \Jx{1}
+\begin{bmatrix}
+1 \\ 0 \\ 0
+\end{bmatrix}
+= 0$
+%
+\\ $\langle J_y^2 \rangle = \Bra{+z} \Hat{J_y}^2 \Ket{+z}
+= \begin{bmatrix}
+1 & 0 & 0
+\end{bmatrix} \left( \Jy{1} \right)^2
+\begin{bmatrix}
+1 \\ 0 \\ 0
+\end{bmatrix}
+=
+\frac{\hbar^2}{2} \begin{bmatrix}
+1 & 0 & 0
+\end{bmatrix}
+\begin{bmatrix}
+1 & 0 & -1\\
+0 & 2 & 0\\
+-1 & 0 & 1
+\end{bmatrix}
+\begin{bmatrix}
+1 \\ 0 \\ 0
+\end{bmatrix}
+\\ \-\hspace{-1cm} \step
+\frac{\hbar^2}{2} \begin{bmatrix}
+1 & 0 & 0
+\end{bmatrix}
+\begin{bmatrix}
+1 \\ 0 \\ -1
+\end{bmatrix}
+= \frac{\hbar^2}{2}$
+\hfill $\langle J_y \rangle^2 = (\Bra{+z} \Hat{J_y} \Ket{+z})^2
+= \begin{bmatrix}
+1 & 0 & 0
+\end{bmatrix} \Jy{1}
+\begin{bmatrix}
+1 \\ 0 \\ 0
+\end{bmatrix}
+= 0$
+%
+% Uncertainties
+\vspace{0.2cm}
+\\ $\Delta J_x = \sqrt{\langle J_x^2 \rangle - \langle J_x \rangle^2}
+= \sqrt{\frac{\hbar^2}{2} - 0} = \frac{\hbar}{\sqrt{2}}$
+\hfill $\Delta J_y = \sqrt{\langle J_y^2 \rangle - \langle J_y \rangle^2}
+= \sqrt{\frac{\hbar^2}{2} - 0} = \frac{\hbar}{\sqrt{2}}$
+\\ $|\Hat{J_z}| = \Bra{+z} J_z \Ket{+z} = \hbar \Inner{+z}{+z} = \hbar$
+\\ $\Delta J_x \Delta J_y \geq \frac{\hbar}{2} |\Hat{J_z}|
+\step \frac{\hbar}{\sqrt{2}} \cdot \frac{\hbar}{\sqrt{2}} \geq \frac{\hbar}{2} \cdot \hbar
+\step \boxed{   \frac{\hbar^2}{2} \geq \frac{\hbar^2}{2}   }$
+
+
+
+
+
+
+{\bf Assigned Problem Q3}
+\\ $P_1 = |\Inner{+z}{\psi}|^2 = \frac{1}{4}$
+\\ $P_2 = |\Inner{+y}{+z}|^2 = \left|
+\frac{1}{2}\begin{bmatrix}
+1 & -i & -1
+\end{bmatrix}
+\begin{bmatrix}
+1 \\ 0 \\ 0
+\end{bmatrix}
+\right|^2
+= \left| \frac{1}{2} \right|^2
+= \frac{1}{4}$
+\\ $P_3 = |\Inner{+z}{+y}|^2 = \left|
+\begin{bmatrix}
+1 & 0 & 0
+\end{bmatrix}
+\frac{1}{2} \begin{bmatrix}
+1 \\ i \\ -1
+\end{bmatrix}
+\right|^2
+= \left| \frac{1}{2} \right|^2
+= \frac{1}{4}$
+\\ $P = P_1 \cdot P_2 \cdot P_3
+= \frac{1}{4} \cdot \frac{1}{4} \cdot \frac{1}{4}
+= \boxed{  \frac{1}{64}  }$
+
+
+
+
+\end{document}
+% END DOCUMENT

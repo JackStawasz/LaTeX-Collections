@@ -1,0 +1,312 @@
+\documentclass[letterpaper,12pt]{article}
+\usepackage{tabularx} % extra features for tabular environment
+\usepackage{amsmath}  % improve math presentation
+\usepackage{graphicx} % takes care of graphic including machinery
+\usepackage[hmargin=2.2cm, top=1.8cm, bottom=2.2cm, letterpaper]{geometry} % reduces default margins
+\usepackage{cite}
+\usepackage[final]{hyperref} % adds hyper links inside the generated pdf file
+\hypersetup{
+	colorlinks=true,       % false: boxed links; true: colored links
+	linkcolor=blue,        % color of internal links
+	citecolor=blue,        % color of links to bibliography
+	filecolor=magenta,     % color of file links
+	urlcolor=blue         
+}
+\usepackage{subcaption} % for subfigures
+\usepackage{makecell} % For multiline cells
+\usepackage[toc,page]{appendix} % Appendix
+\usepackage{afterpage} % Page formatting
+
+% Custom Calculus
+\newcommand{\parder}[2]{\ensuremath{  \frac{\partial #1}{\partial #2}  }}
+\newcommand{\secparder}[2]{\ensuremath{  \frac{\partial^2 #1}{\partial #2^2}  }}
+\newcommand{\der}[2]{\ensuremath{  \frac{d#1}{d#2}  }}
+\newcommand{\secder}[2]{\ensuremath{  \frac{d^2#1}{d#2^2}  }}
+\newcommand{\Sum}[2]{\ensuremath{\displaystyle \sum_{#1}^{#2}}}
+\newcommand{\Int}[2]{$\ensuremath{\displaystyle \int_{#1}^{#2}}$}
+\newcommand{\Lim}[2]{$\ensuremath{\displaystyle \lim_{#1 \rightarrow #2}}$}
+
+
+
+\begin{document}
+
+\title{Electronics Lab \#1: Electronic Tools \& Power Distribution}
+\author{Jack Stawasz, Section 02 (Thursday)}
+\date{Feb 6, 2025}
+\maketitle
+
+\vspace{-0.9cm}
+
+
+\section{Introduction}
+
+The primary goals of Lab \#1, as outlined by ref~\cite{lab_instructions}, are to practice using lab equipment, such as the multimeter and resistors, and also to understand the station's breadboard, power supply, function generator, and oscilloscope. Task 1 explains basic tools and how to use them in the lab. Tasks 2-4 require implementing resistor logic to make resistance and voltage measurements. One piece of resistor logic comes from the voltage divider, a circuit that reduces the input voltage, which is especially useful for calibrating voltage signals~\cite{voltage_divider}. Task 5 involves handling digital devices (the function generator and scope) and transmitting their data. Proof of completion for all five tasks may be found in Appendix~\ref{A}.
+
+
+
+\section{Task \#1}
+
+For Task 1, the goal is to understand the workstation in the lab and the fundamentals of essential equipment. The class Teaching Assistants explained how the breadboard has long strips along each side intended for power, and that components should be connected to each other using the center holes, where each row of five holes is connected horizontally. The integrated power source is located above the breadboard, with the red source providing 5V, yellow and blue providing variable voltage between 1.3V and 15V, and black serving as ground. The function generator, on the other hand, provides an oscillating voltage. Lastly, the importance of grounding was explained and how it must be connected to the proper breadboard segment. Overall, task 1 taught breadboard dynamics, how to supply voltage, and how to properly ground a circuit.
+
+
+
+\section{Task \#2}
+
+In Task 2, the goal is to measure three resistors and compare the reading to the labeled value. I used a multimeter to measure the resistance of three resistors, as shown in Fig.~\ref{fig:2}. The comparison between measured and labeled values is shown in Table~\ref{tab:2}. It is important to note that resistor A is outside of its tolerance range on its label, however this is likely due to the rounding in the multimeter measurement. Task 2 was completed successfully, where all three resistors properly resembled their labeled resistance values.
+
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|c|}
+\hline
+Resistor & Measurement & Labeled Value & \% Difference from Label to Measurement \\
+\hline
+A & 420 $\Omega$ (Fig.~\ref{fig:2-1}) & 430$\pm 2 \% \, \Omega$ & 2.32 \% \\
+B & 21.62 k$\Omega$ (Fig.~\ref{fig:2-2}) & 22$\pm 5 \%$ k$\Omega$ & 1.73 \% \\
+C & 2.238 M$\Omega$ (Fig.~\ref{fig:2-3}) & 2.2$\pm 5 \%$ M$\Omega$ & 1.73 \% \\
+\hline
+\end{tabular}
+\caption{Precision resistance measurements compared to labeled values.}
+\label{tab:2}
+\end{table}
+
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[h!]{0.3\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 1/Pictures/Task 2-1.jpg}
+        \caption{Resistor A}
+        \label{fig:2-1}  
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.3\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 1/Pictures/Task 2-2.jpg}
+        \caption{Resistor B}
+        \label{fig:2-2}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.3\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 1/Pictures/Task 2-3.jpg}
+        \caption{Resistor C}
+        \label{fig:2-3}
+    \end{subfigure}
+\caption{Recorded measurement photos for resistors A, B, and C.}
+\label{fig:2}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+\newpage
+\section{Task \#3}
+
+The goal for Task 3 is to design a voltage divider to convert the input voltage $V_{in} = 12$ V into three separate output voltages, $V_{out} = 5\text{ V}, 3.3\text{ V}, 1.8\text{ V}$. I chose to use identical $R=2.2 \text{ k}\Omega$ resistors for the entire setup for ease of math and versatility of the resistor arrangement. Fig.~\ref{fig:3M} shows the setup for each target voltage while Fig.~\ref{fig:3} shows the real experimental measurement. It may have been more efficient to use less resistors with different resistance for the voltage divider, however the method I used still yielded voltages that are very close to the target voltages. Overall, Task 3 was completed with sufficient accuracy, where each measurement from the voltage divider was within 5\% of the target $V_{out}$.
+
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[h!]{0.4\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 1/Pictures/Task 3-0M.png}
+        \caption{Voltage Divider Setup}
+        \label{fig:3-0M}  
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.16\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 1/Pictures/Task 3-1M.png}
+        \caption{Target: $V_{out} = 5$ V}
+        \label{fig:3-1M}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.16\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 1/Pictures/Task 3-2M.png}
+        \caption{Target: $V_{out} = 3.3$ V}
+        \label{fig:3-2M}  
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.14\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 1/Pictures/Task 3-3M.png}
+        \caption{Target: $V_{out} = 1.8$ V}
+        \label{fig:3-3M}
+    \end{subfigure}
+
+\caption{Voltage divider setup and equivalent resistance setups for their respective target $V_{out}$.}
+\label{fig:3M}
+\end{figure}
+
+
+
+\begin{figure}[h!]
+    \begin{subfigure}[h!]{0.3\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 1/Pictures/Task 3-1.jpg}
+        \caption{Target: $V_{out} = 5$ V}
+        \label{fig:3-1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.3\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 1/Pictures/Task 3-2.jpg}
+        \caption{Target: $V_{out} = 3.3$ V}
+        \label{fig:3-2}  
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.3\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 1/Pictures/Task 3-3.jpg}
+        \caption{Target: $V_{out} = 1.8$ V}
+        \label{fig:3-3}
+    \end{subfigure}
+
+\caption{Recorded measurement photos for Task 3 for different target $V_{out}$.}
+\label{fig:3}
+\end{figure}
+
+
+
+
+
+
+
+
+
+\newpage
+\section{Task \#4}
+
+For Task 4, the goal is to discern the effects of different load resistances on the out voltage $V_{out}$ of a voltage divider. The input voltage $V_{in}$ is set to 12 V, just as it was for task 3, and the voltage divider resistors $R_1$ and $R_2$ both have a resistance of 22 k$\Omega$. The load effect on $V_{out}$ is tested for each resistor from task 2, then the value is compared to calculation using Eq.~\ref{eq:4} in Table~\ref{tab:4}. Simulations for the setup and calculations are provided in Fig.~\ref{fig:4-3M}.
+
+\begin{equation} \label{eq:4}
+V_{out} = \frac{R_2||R_L}{R_1 + R_2||R_L} V_{in}
+\end{equation}
+
+Theoretically, as the resistance of the load resistor increases, so should the stiffness of $V_{out}$ increase. While the unloaded and high resistance load cases worked as expected, measurements from resistors A and B provided a notable difference from simulation. The may be unaccounted physics for resistor A, since it is inadvisable to use such as small load for this voltage divider, however resistor B likely exposes error in the experimental design process by how different its measurement is from calculation. While the majority of task 2 had performed as expected and the voltage divider increased stiffness with load resistance, the measurement for resistor B proved faulty and should therefore be reevaluated.
+
+\begin{table}[h!]
+    \centering
+\begin{tabular}{|c|c|c|c|}
+\hline
+Load Resistor & Measured $V_{out}$ & Calculated $V_{out}$ & \% Difference from Calculation to Measurement \\
+\hline
+None & 5.95 V (Fig.~\ref{fig:4-0}) & 6.00 V & 0.8 \% \\
+A & 0.24 V (Fig.~\ref{fig:4-1}) & 0.22 V & 9.0 \% \\
+B & 1.16 V (Fig.~\ref{fig:4-2}) & 3.98 V & 70.8 \% \\
+C & 5.92 V (Fig.~\ref{fig:4-3}) & 5.97 V & 0.8 \% \\
+\hline
+\end{tabular}
+\caption{Measured out voltage from voltage from voltage divider compared to calculated out voltage.}
+\label{tab:4}
+\end{table}
+
+\afterpage{
+\clearpage
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[h!]{0.45\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 1/Pictures/Task 4-0.jpg}
+        \caption{No Load}
+        \label{fig:4-0}  
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.45\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 1/Pictures/Task 4-1.jpg}
+        \caption{Resistor A}
+        \label{fig:4-1}
+    \end{subfigure}
+\\
+    \begin{subfigure}[h!]{0.45\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 1/Pictures/Task 4-2.jpg}
+        \caption{Resistor B}
+        \label{fig:4-2}  
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.45\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 1/Pictures/Task 4-3.jpg}
+        \caption{Resistor C}
+        \label{fig:4-3}
+    \end{subfigure}
+
+\caption{Recorded measurement photos for Task 4 where resistors A, B, and C act as a load in the voltage divider.}
+\label{fig:4}
+\end{figure}
+\clearpage
+}
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[h!]{0.42\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 1/Pictures/Task 4-0M.png}
+        \caption{No Load}
+        \label{fig:4-0M}  
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.42\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 1/Pictures/Task 4-1M.png}
+        \caption{Resistor A}
+        \label{fig:4-1M}
+    \end{subfigure}
+\\
+    \begin{subfigure}[h!]{0.42\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 1/Pictures/Task 4-2M.png}
+        \caption{Resistor B}
+        \label{fig:4-2M}  
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.42\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 1/Pictures/Task 4-3M.png}
+        \caption{Resistor C}
+        \label{fig:4-3M}
+    \end{subfigure}
+
+\caption{Multisim simulations for Task 4 where resistors A, B, and C act as a load in the voltage divider.}
+\label{fig:4M}
+\end{figure}
+
+
+\newpage
+\section{Task \#5}
+For task 5, the goal is to verify that the settings on the function generator are properly read by the oscilloscope. First, I turned on the both oscilloscope and function generator and connected the generator to the scope's channel 2. Based on its presets, the function generator is expected to output a sine wave with a 1 kHz frequency. The scope reading, shown in Fig.~\ref{fig:task5}, displayed the sine wave to have a frequency of 999.946 Hz, a period of 1.003 ms, and a peak-to-peak voltage of 488 mV. The frequency and period display normal behavior of almost matching the set value, however the peak-to-peak voltage is slightly below the expected 500 mV, meaning it must have been mistakenly altered before being read by the scope. After taking a screenshot of the scope and transferring the image via usb, task 5 proves the function generator and oscilloscope to have remarkable accuracy while working in tandem.
+
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Electronics/Lab 1/Pictures/Task 5.PNG}
+    \caption{Oscilloscope screenshot of function generator direct input.}
+    \label{fig:task5}
+\end{figure}
+
+
+\begin{thebibliography}{99}
+%
+%
+\bibitem{lab_instructions}
+Electronics. ``Lab Assignments 01" \textit{PHYS 252}
+
+\bibitem{voltage_divider}
+Misakian, Martin. ``High Voltage Divider and Resistor Calibrations." NIST, available at \href{https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote1215.pdf}{https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote1215.pdf}. Accessed February 6, 2025.
+%
+%
+\end{thebibliography}
+
+\newpage
+\begin{appendices}
+\section{Signatures for Proof of Completion}
+\label{A}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Electronics/Lab 1/Pictures/Signatures.png}
+    \caption{TA Signatures. Note that all signatures were obtained January 30th.}
+    \label{fig:sigs}
+\end{figure}
+
+
+
+
+\end{appendices}
+
+
+
+
+\end{document}

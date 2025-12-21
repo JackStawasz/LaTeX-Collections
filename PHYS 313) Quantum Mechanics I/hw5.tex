@@ -1,0 +1,479 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{siunitx} % Units in math mode \SI{number}{\units}
+\usepackage{amsmath} % Math, this document uses its determinant notation for the cross product, and for piecewise functions
+\usepackage{amssymb} % For the \therefore symbol
+\usepackage{dsfont} % For the identity operator \mathds{1}
+\usepackage{ifthen} % For defining commands with different cases
+\usepackage{mathtools} % For \tiny
+
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\newcommand{\step}{\ensuremath{\quad \rightarrow \quad}} % My own custom rightarrow
+\newcommand{\hstep}{\ensuremath{\, \rightarrow \,}} % Less spacing for \step
+\newcommand{\lincombo}[2]{\left\{   \genfrac{}{}{0pt}{}{#1}{#2}   \right\}} % Function over function curly bracket linear combo
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+
+% Custom Quantum
+\newcommand{\Bra}[1]{\ensuremath{\langle\mathbf{#1}|}}
+\newcommand{\Ket}[1]{\ensuremath{|\mathbf{#1}\rangle}}
+\newcommand{\Inner}[2]{\ensuremath{\langle\bold{#1}|\bold{#2}\rangle}}
+\newcommand{\Outer}[2]{\ensuremath{\Ket{#1}\Bra{#2}}}
+\newcommand{\Commutator}[2]{\ensuremath{   \left[   #1, #2   \right]   }}
+
+% Pauli Matrices
+\newcommand{\PauliX}{\ensuremath{   \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}   }}
+\newcommand{\PauliY}{\ensuremath{   \begin{bmatrix} 0 & -i \\ i & 0 \end{bmatrix}   }}
+\newcommand{\PauliZ}{\ensuremath{   \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}   }}
+
+% Angular Momentum Operators
+\newcommand{\Jx}[1]{
+    \ifthenelse{\equal{#1}{1/2}}{   \frac{\hbar}{2}\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{1}}{   \frac{\hbar}{\sqrt{2}}\begin{bmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{-1}}{   \begin{bmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{bmatrix}   }
+    {\text{Invalid Input}}    }}}
+\newcommand{\Jy}[1]{
+    \ifthenelse{\equal{#1}{1/2}}{   \frac{\hbar}{2}\begin{bmatrix} 0 & -i \\ i & 0 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{1}}{   \frac{\hbar}{\sqrt{2}}\begin{bmatrix} 0 & -i & 0 \\ i & 0 & -i \\ 0 & i & 0 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{-1}}{   \begin{bmatrix} 0 & -i & 0 \\ i & 0 & -i \\ 0 & i & 0 \end{bmatrix}   }
+    {\text{Invalid Input}}    }}}
+\newcommand{\Jz}[1]{
+    \ifthenelse{\equal{#1}{1/2}}{   \frac{\hbar}{2}\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{1}}{   \hbar\begin{bmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{-1}}{   \begin{bmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{bmatrix}   }
+    {\text{Invalid Input}}    }}}
+\newcommand\SmallMatrix[1]{{%
+\renewcommand{\arraystretch}{0.8} % Decrease row spacing
+  \tiny\arraycolsep=0.3\arraycolsep\ensuremath{\begin{bmatrix}#1\end{bmatrix}}}
+  \renewcommand{\arraystretch}{1.0}}
+\newcommand{\expect}[1]{\ensuremath{\langle #1 \rangle}}
+
+% Custom Calculus
+\newcommand{\parder}[2]{\ensuremath{  \frac{\partial #1}{\partial #2}  }}
+\newcommand{\secparder}[2]{\ensuremath{  \frac{\partial^2 #1}{\partial #2^2}  }}
+\newcommand{\Sum}[2]{\ensuremath{\displaystyle \sum_{#1}^{#2}}}
+\newcommand{\Int}[2]{$\ensuremath{\displaystyle \int_{#1}^{#2}}$}
+\newcommand{\Lim}[2]{$\ensuremath{\displaystyle \lim_{#1 \rightarrow #2}}$}
+
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 313 (Homework 5 / Chapter 4\&5)}
+\vskip 0.6cm
+
+
+
+{\bf Problem 4.4}
+\\ $\Hat{H} = -\vec{\mu} \cdot \vec{B}
+= -\frac{gq}{2mc}\vec{\Hat{S}} \cdot \vec{B}
+= \frac{ge}{2mc} \Hat{S_x} B_0
+= \omega_0 \Hat{S_x}$
+\hfill $\Ket{\psi(\text{0})} = \Ket{+z}$
+\\ $\Hat{U}(t) = e^{-i\Hat{H}t / \hbar}
+= e^{-i \Hat{S_x} (\omega_0 t) / \hbar}
+= e^{-i \Hat{S_x} \phi / \hbar}
+= \Hat{R}(\phi \Hat{\textbf{i}})$
+\\ $\left|  \Bra{-z}\Hat{R}(\phi \Hat{\textbf{i}}) \Ket{+z}  \right|^2
+= \left|  \Bra{-z} \left(   \cos\left( \frac{\phi}{2} \right)\Ket{+z} - i\sin\left( \frac{\phi}{2} \right)\Ket{-z}   \right)  \right|^2
+= \left|   -i\sin\left( \frac{\phi}{2} \right)   \right|^2
+= \sin^2\left( \frac{\phi}{2} \right)$
+\\ $\langle \Hat{R}(\phi \Hat{\textbf{i}}) \rangle = \sin^2\left( \frac{\phi}{2} \right) = \frac{1}{4}
+\step \frac{\phi}{2} = \arcsin(\sqrt{\frac{1}{4}})
+\step \phi = \frac{\pi}{3}$
+\\ $t = \frac{l_0}{v_0} = \frac{\phi}{\omega}
+\step l_0 = \frac{v_0}{\omega}\phi
+\step \boxed{   l_0 = \frac{\pi v_0}{3\omega_0}   }$
+
+
+
+
+
+{\bf Problem 4.5}
+\\ $\hat{H} = -\vec{\mu} \cdot \vec{B}
+= \frac{ge}{2mc} \vec{\hat{S}} \cdot (B_0\cos\theta \hat{k} + B_0\sin\theta \hat{i})
+= \omega_0 (\hat{S_z}\cos\theta + \hat{S_x}\sin\theta)$
+\\ $\hat{U}(t) = e^{-i\Hat{H}t / \hbar}
+= e^{-i\phi (\hat{S_z}\cos\theta + \hat{S_x}\sin\theta) / \hbar}
+= e^{\frac{-i\phi}{2} \left(  \SmallMatrix{1&0\\0&-1} \cos\theta + \SmallMatrix{0&1\\1&0} \sin\theta  \right)}
+= e^{\frac{-i\phi}{2} \SmallMatrix{\cos\theta & \sin\theta \\ \sin\theta & -\cos\theta}}
+\\ \text{Let} \, \hat{\sigma} = \SmallMatrix{\cos\theta & \sin\theta \\ \sin\theta & -\cos\theta}
+\step 1 + \left( \frac{-i\phi}{2} \hat{\sigma} \right)
++ \frac{1}{2!}\left( \frac{-i\phi}{2} \hat{\sigma} \right)^2
++ \cdots
+= \hat{\mathds{1}} - \frac{\hat{\mathds{1}}}{2!}\left( \frac{\phi}{2} \right)^2 + \cdots
++ (-i\hat{\sigma}) \left(   \frac{\phi}{2} + \frac{1}{3!}\left( \frac{\phi}{2} \right)^3 + \cdots   \right)
+\\ \step \cos\left( \frac{\phi}{2} \right)\hat{\mathds{1}} - i\sin\left( \frac{\phi}{2} \right) \hat{\sigma}
+= \begin{bmatrix}
+\cos\left( \frac{\phi}{2} \right) - i\sin\left( \frac{\phi}{2} \right)\cos\theta   &   -i\sin\left( \frac{\phi}{2} \right)\sin\theta   \\
+-i\sin\left( \frac{\phi}{2} \right)\sin\theta   &   \cos\left( \frac{\phi}{2} \right) + i\sin\left( \frac{\phi}{2} \right)\cos\theta
+\end{bmatrix}
+\\ P\left(S_y=\frac{\hbar}{2}\right) = |\Bra{+y}\hat{U}(t)\Ket{+z}|^2
+= \left|
+\frac{1}{\sqrt{2}}\begin{bmatrix}
+1 & -i
+\end{bmatrix}
+\begin{bmatrix}
+\cos\left( \frac{\phi}{2} \right) - i\sin\left( \frac{\phi}{2} \right)\cos\theta   &   -i\sin\left( \frac{\phi}{2} \right)\sin\theta   \\
+-i\sin\left( \frac{\phi}{2} \right)\sin\theta   &   \cos\left( \frac{\phi}{2} \right) + i\sin\left( \frac{\phi}{2} \right)\cos\theta
+\end{bmatrix}
+\begin{bmatrix}
+1 \\ 0
+\end{bmatrix}
+\right|^2
+\\ \step
+\frac{1}{2} \left|
+\begin{bmatrix}
+1 & -i
+\end{bmatrix}
+\begin{bmatrix}
+\cos\left( \frac{\phi}{2} \right) - i\sin\left( \frac{\phi}{2} \right)\cos\theta   \\
+-i\sin\left( \frac{\phi}{2} \right)\sin\theta
+\end{bmatrix}
+\right|^2
+=
+\frac{1}{2} \left|
+\cos\left( \frac{\phi}{2} \right) - i\sin\left( \frac{\phi}{2} \right)\cos\theta
+- \sin\left( \frac{\phi}{2} \right)\sin\theta
+\right|^2
+\\ \step \frac{1}{2}(\cos^2\left( \frac{\phi}{2} \right)
++ i\cos\left( \frac{\phi}{2} \right)\sin\left( \frac{\phi}{2} \right)\cos\theta
+- \cos\left( \frac{\phi}{2} \right)\sin\left( \frac{\phi}{2} \right)\sin\theta
+- i\sin\left( \frac{\phi}{2} \right)\cos\theta\cos\left( \frac{\phi}{2} \right)
+- \sin^2\left( \frac{\phi}{2} \right)\cos^2\theta
+- i\sin\left( \frac{\phi}{2} \right)\cos\theta\sin\left( \frac{\phi}{2} \right)\sin\theta
+- \sin\left( \frac{\phi}{2} \right)\sin\theta\cos\left( \frac{\phi}{2} \right)
+- i\sin^2\left( \frac{\phi}{2} \right)\sin\theta\cos\theta
+- \sin^2\left( \frac{\phi}{2} \right)\sin^2\theta
+)
+\\ \step \boxed{   P\left(S_y=\frac{\hbar}{2}\right) = \frac{1}{2}(1 - \sin(\omega_0 T)\sin(\theta))   }$
+\\ $\theta = 0 \step P\left(S_y=\frac{\hbar}{2}\right) = \frac{1}{2}(1 - \sin(\omega_0 T)\cdot0) = \frac{1}{2}$
+\\ $\theta = \frac{\pi}{2} \step P\left(S_y=\frac{\hbar}{2}\right) = \frac{1}{2}(1 - \sin(\omega_0 T)\cdot1) = \frac{1 - \sin(\omega_0 T)}{2}$
+
+
+
+
+
+{\bf Problem 4.11}
+\\ $\Hat{H} = -\vec{\mu} \cdot \vec{B}
+= -\frac{gq}{2mc}\vec{\Hat{S}} \cdot (B_0 \hat{\textbf{k}})
+= \frac{ge}{2mc} \Hat{S_z} B_0
+= \omega_0 \Hat{S_z}$
+\\ $\Ket{\psi(\text{t})} = \Hat{U}(t)\Ket{\psi(\text{0})}
+= e^{-i\Hat{H}t / \hbar}\Ket{1, 1}_y
+= e^{-i\omega_0\Hat{S_z} t / \hbar} \left(   \frac{1}{2}\Ket{1,1} + \frac{i}{\sqrt{2}}\Ket{1,0} - \frac{1}{2}\Ket{1,-1}   \right)
+\\ \step \boxed{   \Ket{\psi(\text{t})} = \frac{e^{-i\omega_0t}}{2}\Ket{1,1} + \frac{i}{\sqrt{2}}\Ket{1,0} - \frac{e^{i\omega_0t}}{2}\Ket{1,-1}   }
+%
+%
+\\ \expect{\hat{S_x}} = \Bra{\psi(t)} \hat{S_x} \Ket{\psi(t)}
+= \begin{bmatrix}
+\frac{e^{i\omega_0t}}{2} & \frac{-i}{\sqrt{2}} & \frac{-e^{-i\omega_0t}}{2}
+\end{bmatrix}
+\Jx{1}
+\begin{bmatrix}
+\frac{e^{-i\omega_0t}}{2} \\ \frac{i}{\sqrt{2}} \\ \frac{-e^{i\omega_0t}}{2}
+\end{bmatrix}
+\\ \step \frac{\hbar}{\sqrt{2}} \begin{bmatrix}
+\frac{e^{i\omega_0t}}{2} & \frac{-i}{\sqrt{2}} & \frac{-e^{-i\omega_0t}}{2}
+\end{bmatrix}
+\begin{bmatrix}
+\frac{i}{\sqrt{2}} \\ \frac{e^{-i\omega_0t} - e^{i\omega_0t}}{2} \\ \frac{i}{\sqrt{2}}
+\end{bmatrix}
+= \frac{ie^{i\omega_0t} \hbar}{4} - \frac{i \hbar}{2}(\frac{e^{-i\omega_0t} - e^{i\omega_0t}}{2}) - \frac{ie^{i\omega_0t} \hbar}{4}
+\\ \step \frac{i^2\hbar}{2}\left(   \frac{e^{i\omega_0t} - e^{-i\omega_0t}}{2i}   \right) + \frac{i^2\hbar}{2}\left(   \frac{e^{i\omega_0t} - e^{-i\omega_0t}}{2i}   \right)
+\step \boxed{   \expect{\hat{S_x}} = -\hbar\sin(\omega_0t)   }
+%
+%
+\\ \expect{\hat{S_y}} = \Bra{\psi(t)} \hat{S_y} \Ket{\psi(t)}
+= \begin{bmatrix}
+\frac{e^{i\omega_0t}}{2} & \frac{-i}{\sqrt{2}} & \frac{-e^{-i\omega_0t}}{2}
+\end{bmatrix}
+\Jy{1}
+\begin{bmatrix}
+\frac{e^{-i\omega_0t}}{2} \\ \frac{i}{\sqrt{2}} \\ \frac{-e^{i\omega_0t}}{2}
+\end{bmatrix}
+\\ \step \frac{\hbar}{\sqrt{2}} \begin{bmatrix}
+\frac{e^{i\omega_0t}}{2} & \frac{-i}{\sqrt{2}} & \frac{-e^{-i\omega_0t}}{2}
+\end{bmatrix}
+\begin{bmatrix}
+\frac{1}{\sqrt{2}} \\ \frac{ie^{-i\omega_0t} + ie^{i\omega_0t}}{2} \\ \frac{-1}{\sqrt{2}}
+\end{bmatrix}
+= \frac{e^{\omega_0t} \hbar}{4} - \frac{i^2 \hbar}{2}(\frac{e^{i\omega_0t} + e^{-i\omega_0t}}{2}) + \frac{e^{i\omega_0t} \hbar}{4}
+\\ \step \frac{\hbar}{2}\left(   \frac{e^{i\omega_0t} + e^{-i\omega_0t}}{2}   \right) + \frac{\hbar}{2}\left(   \frac{e^{i\omega_0t} + e^{-i\omega_0t}}{2}   \right)
+\step \boxed{   \expect{\hat{S_y}} = \hbar\cos(\omega_0t)   }
+%
+%
+\\ \expect{\hat{S_z}} = \Bra{\psi(t)} \hat{S_z} \Ket{\psi(t)}
+= \begin{bmatrix}
+\frac{e^{i\omega_0t}}{2} & \frac{-i}{\sqrt{2}} & \frac{-e^{-i\omega_0t}}{2}
+\end{bmatrix}
+\Jz{1}
+\begin{bmatrix}
+\frac{e^{-i\omega_0t}}{2} \\ \frac{i}{\sqrt{2}} \\ \frac{-e^{i\omega_0t}}{2}
+\end{bmatrix}
+\\ \step \hbar \begin{bmatrix}
+\frac{e^{i\omega_0t}}{2} & \frac{-i}{\sqrt{2}} & \frac{-e^{-i\omega_0t}}{2}
+\end{bmatrix}
+\begin{bmatrix}
+\frac{e^{-i\omega_0t}}{2} \\ 0 \\ \frac{e^{i\omega_0t}}{2}
+\end{bmatrix}
+= \hbar(1 + 0 -1)
+\step \boxed{   \expect{S_z} = 0   }$
+
+
+
+
+
+\newpage
+
+{\bf Problem 4.13}
+\\ \underline{Eigenvalues}
+$\step \det(\hat{H} - \lambda \hat{\mathds{1}})
+=
+\left|  \begin{matrix}
+E_0 - \lambda & 0 & A\\
+0 & E_1 - \lambda & 0\\
+A & 0 & E_0 - \lambda
+\end{matrix}  \right|
+\\ \step (E_0 - \lambda)((E_1 - \lambda)(E_0 - \lambda) - 0) - 0 + A(0 - (E_1 - \lambda)A)
+= (E_1 - \lambda)(E_0 - \lambda)^2 - A^2(E_1 - \lambda)
+\\ \step (E_1 - \lambda)((E_0 - \lambda)^2 - A^2) = 0
+\step \lambda = E_1, E_0 + A, E_0 - A$
+%
+\\ \underline{Eigenvector $\lambda = E_1$}
+$\step (\hat{H} - E_1 \hat{\mathds{1}})\vec{v} = 0
+\step
+\left[ \begin{array}{ccc|c}
+E_0 - E_1 & 0 & A & 0\\
+0 & 0 & 0 & 0\\
+A & 0 & E_0 - E_1 & 0
+\end{array}\right]
+\\ \step \lincombo{(E_0 - E_1)v_1 + Av_3 = 0}{Av_1 + (E_0 - E_1)v_3 = 0}
+\step v_1 = 0, v_2 = 1, v_3 = 0
+\step \Ket{E_1} = \Ket{2}$
+%
+%
+\\ \underline{Eigenvector $\lambda = E_0+A$}
+$\step (\hat{H} - (E_0+A)\hat{\mathds{1}})\vec{v} = 0
+\step
+\left[ \begin{array}{ccc|c}
+-A & 0 & A & 0\\
+0 & E_1-E_0-A & 0 & 0\\
+A & 0 & -A & 0
+\end{array}\right]
+\\ \step \lincombo{-Av_1 + Av_3 = 0}{(E_1-E_0-A)v_2 = 0}
+\step v_1 = v_3 = \frac{1}{\sqrt{2}}, v_2 = 0
+\step \Ket{E_0+A} = \frac{1}{\sqrt{2}}\Ket{1} + \frac{1}{\sqrt{2}}\Ket{3}$
+%
+%
+\\ \underline{Eigenvector $\lambda = E_0-A$}
+$\step (\hat{H} - (E_0-A)\hat{\mathds{1}})\vec{v} = 0
+\step
+\left[ \begin{array}{ccc|c}
+A & 0 & A & 0\\
+0 & E_1-E_0+A & 0 & 0\\
+A & 0 & A & 0
+\end{array}\right]
+\\ \step \lincombo{Av_1 + Av_3 = 0}{(E_1-E_0+A)v_2 = 0}
+\step v_1 = -v_3 = \frac{1}{\sqrt{2}}, v_2 = 0
+\step \Ket{E_0-A} = \frac{1}{\sqrt{2}}\Ket{1} - \frac{1}{\sqrt{2}}\Ket{3}$
+%
+%
+\\ \underline{Part a)} \,\, $\Ket{\psi(0)} = \Ket{2}$
+\\ $\Ket{\psi(t)} = e^{-i\hat{H}t / \hbar} \Ket{2}
+= \boxed{   e^{-iE_1t / \hbar} \Ket{E_1}   }$
+%
+\\ \underline{Part b)} \,\, $\Ket{\psi(0)} = \Ket{3} = \frac{1}{\sqrt{2}}\Ket{E_0+A} - \frac{1}{\sqrt{2}}\Ket{E_0-A}$
+\\ $\Ket{\psi(t)} = e^{-i\hat{H}t / \hbar} \Ket{3}
+= \frac{e^{-i\hat{H}t / \hbar}}{\sqrt{2}}\Ket{E_0+A} - \frac{e^{-i\hat{H}t / \hbar}}{\sqrt{2}}\Ket{E_0-A}
+= \boxed{   \frac{e^{-i(E_0+A)t / \hbar}}{\sqrt{2}}\Ket{E_0+A} - \frac{e^{-i(E_0-A)t / \hbar}}{\sqrt{2}}\Ket{E_0-A}   }$
+
+
+
+
+\newpage
+
+{\bf Problem 5.1}
+\\ $\hat{H} = \frac{2A}{\hbar^2}\hat{\textbf{S}_1} \cdot \hat{\textbf{S}_2} + \omega_0 \hat{S}_{1z}
+= \frac{2A}{\hbar^2}(\hat{S}_{1x}\hat{S}_{2x} + \hat{S}_{1y}\hat{S}_{2y} + \hat{S}_{1z}\hat{S}_{2z}) + \omega_0 \hat{S}_1z
+\\ \step
+\frac{A}{\hbar^2}
+(\hat{S}_{1+} \hat{S}_{2-}
++ \hat{S}_{1-} \hat{S}_{2+}
++ 2\hat{S}_{1z} \hat{S}_{2z})
++ \omega_0 \hat{S}_{1z}$
+%
+% up up
+\\ \-\hspace{-1cm} $\hat{H}\Ket{\uparrow \uparrow} =
+(\frac{A}{\hbar^2}(\hat{S}_{1+} \hat{S}_{2-}
++ \hat{S}_{1-} \hat{S}_{2+}
++ \hat{S}_{1z} \hat{S}_{2z})
++ \omega_0 \hat{S}_{1z})\Ket{\uparrow \uparrow}
+= (\frac{A}{\hbar^2}(0 + 0 + 2\left(\frac{\hbar}{2}\right)^2) + \frac{\hbar \omega_0}{2})\Ket{\uparrow \uparrow}
+= \frac{A + \hbar \omega_0}{2} \Ket{\uparrow \uparrow}$
+% up down
+\\ \-\hspace{-1cm} $\hat{H}\Ket{\uparrow \downarrow} =
+(\frac{A}{\hbar^2}(\hat{S}_{1+} \hat{S}_{2-}
++ \hat{S}_{1-} \hat{S}_{2+}
++ \hat{S}_{1z} \hat{S}_{2z})
++ \omega_0 \hat{S}_{1z})\Ket{\uparrow \downarrow}
+= \frac{A}{\hbar^2}(\hbar^2\Ket{\downarrow \uparrow} - 2\left(\frac{\hbar}{2}\right)^2\Ket{\uparrow \downarrow}) + \frac{\hbar \omega_0}{2}\Ket{\uparrow \downarrow}
+\\ = \frac{-A + \hbar \omega_0}{2} \Ket{\uparrow \downarrow} + A\Ket{\downarrow \uparrow}$
+% down up
+\\ \-\hspace{-1cm} $\hat{H}\Ket{\downarrow \uparrow} =
+(\frac{A}{\hbar^2}(\hat{S}_{1+} \hat{S}_{2-}
++ \hat{S}_{1-} \hat{S}_{2+}
++ \hat{S}_{1z} \hat{S}_{2z})
++ \omega_0 \hat{S}_{1z})\Ket{\downarrow \uparrow}
+= \frac{A}{\hbar^2}(\hbar^2\Ket{\uparrow \downarrow} - 2\left(\frac{\hbar}{2}\right)^2\Ket{\downarrow \uparrow}) - \frac{\hbar \omega_0}{2}\Ket{\downarrow \uparrow}
+\\ = \frac{-A - \hbar \omega_0}{2} \Ket{\downarrow \uparrow} + A\Ket{\uparrow \downarrow}$
+% down down
+\\ \-\hspace{-1cm} $\hat{H}\Ket{\downarrow \downarrow} =
+(\frac{A}{\hbar^2}(\hat{S}_{1+} \hat{S}_{2-}
++ \hat{S}_{1-} \hat{S}_{2+}
++ \hat{S}_{1z} \hat{S}_{2z})
++ \omega_0 \hat{S}_{1z})\Ket{\downarrow \downarrow}
+= (\frac{A}{\hbar^2}(0 + 0 + 2\left(\frac{-\hbar}{2}\right)^2) - \frac{\hbar \omega_0}{2})\Ket{\downarrow \downarrow}
+= \frac{A - \hbar \omega_0}{2} \Ket{\downarrow \downarrow}$
+%
+%
+\\ $\hat{H} =
+\begin{bmatrix}
+\frac{A + \hbar \omega_0}{2} & 0 & 0 & 0\\
+0 & \frac{-A + \hbar \omega_0}{2} & A & 0\\
+0 & A & \frac{-A - \hbar \omega_0}{2} & 0\\
+0 & 0 & 0 & \frac{A - \hbar \omega_0}{2}
+\end{bmatrix}
+\\ 0 = \det(\hat{H} - E\hat{\mathds{1}}) = \frac{A + \hbar \omega_0 - 2E}{2}
+\left(     \frac{-A + \hbar \omega_0 - 2E}{2}
+\left(   \left( \frac{-A - \hbar \omega_0 - 2E}{2} \right)
+\left( \frac{A - \hbar \omega_0 - 2E}{2} \right)   \right)
+- A\left(   A\left( \frac{A - \hbar \omega_0 - 2E}{2} \right)   \right)     \right)
+%
+\\ \step \frac{A + \hbar \omega_0 - 2E}{2}
+\left(     \frac{-A + \hbar \omega_0 - 2E}{2}
+\left(   \left( \frac{-A - \hbar \omega_0 - 2E}{2} \right)
+\left( \frac{A - \hbar \omega_0 - 2E}{2} \right)   \right)
+- A^2\left( \frac{A - \hbar \omega_0 - 2E}{2} \right)     \right) = 0
+%
+\\ \frac{A + \hbar \omega_0 - 2E}{2} = 0
+\qquad \text{AND} \qquad \frac{A - \hbar \omega_0 - 2E}{2} = 0
+\step \boxed{   E = \frac{A \pm \hbar \omega_0}{2}   }
+%
+\\ \step \left( \frac{-A + \hbar\omega_0 - 2E}{2} \right)
+\left( \frac{-A - \hbar\omega_0 - 2E}{2} \right) - A^2 = 0
+%
+\\  \step 0 = A\hbar\omega_0 + 2AE
+- A\hbar\omega_0 - \hbar^2\omega_0^2 - 2\hbar\omega_0E
++ 2AE + 2\hbar\omega_0E + 4E^2
+= 4E^2 + 4AE - \hbar^2\omega_0^2
+%
+\\ \step E = \frac{-4A \pm \sqrt{(4A)^2 - 4(4)\hbar^2\omega_0^2}}{2(4)}
+\step \boxed{   E = \frac{-A \pm \sqrt{4A^2 + \hbar^2\omega_0^2}}{2}   }$
+%
+%
+\\ \underline{Limiting Case \, $A >> \hbar\omega_0$}
+\\ $E = \boxed{   \frac{A \pm \hbar \omega_0}{2} \approx \frac{A}{2}   }$
+\hfill $E = \frac{-A}{2} \pm A\sqrt{1 + \left(  \frac{\hbar\omega_0}{2A}  \right)^2}
+\approx \frac{-A}{2} \pm A\left(   1 + \frac{1}{2} \left(  \frac{\hbar\omega_0}{2A}  \right)^2   \right)
+= \boxed{   \frac{-A}{2} \pm A   }$
+%
+%
+\\ \underline{Limiting Case \, $A >> \hbar\omega_0$}
+\\ $E = \frac{A \pm \hbar \omega_0}{2} \approx \boxed{   \frac{\pm \hbar \omega_0}{2}   }$
+\hfill $E = \frac{-A}{2} \pm A\sqrt{1 + \left(  \frac{\hbar\omega_0}{2A}  \right)^2}
+\approx \frac{-A}{2} \pm \frac{\hbar\omega_0}{2}\left(   \frac{A}{\hbar\omega_0} + \frac{\hbar\omega_0}{4A}   \right)
+= \boxed{   \frac{-A}{2} \pm \frac{\hbar \omega_0}{2}   }$
+
+
+
+
+
+\newpage
+
+{\bf Problem 5.4}
+\\ \-\hspace{-1.7cm} $\Ket{\psi_{12}} = \Ket{+z, +z}
+= \frac{1}{\sqrt{2}}(\Ket{+x} + \Ket{-x}) \otimes \frac{1}{\sqrt{2}}(\Ket{+x} + \Ket{-x})
+= \frac{1}{2} (\Ket{+x,+x} + \Ket{-x,+x} + \Ket{+x,-x} + \Ket{-x,-x})$
+%
+%
+\\ $P(\Ket{1,1}_x) = |\Bra{1,1}_x\Ket{\psi}|^2
+= |\frac{1}{2}|^2
+\step \boxed{   P(\Ket{1,1}_x) = \frac{1}{4}   }
+\\ P(\Ket{1,0}_x) = |\Bra{1,0}_x\Ket{\psi}|^2
+= |\frac{1}{2}|^2 + |\frac{1}{2}|^2
+\step \boxed{   P(\Ket{1,0}_x) = \frac{1}{2}   }
+\\ P(\Ket{1,-1}_x) = |\Bra{1,-1}_x\Ket{\psi}|^2
+= |\frac{1}{2}|^2
+\step \boxed{   P(\Ket{1,-1}_x) = \frac{1}{4}   }$
+
+
+
+
+
+{\bf Problem 5.6}
+\\ Note: much of the same work is shown for problem 5.1 so less is shown here
+\\ $\hat{H}\Ket{\uparrow \uparrow} = \left(  \frac{A}{2} + \hbar\omega_0  \right)\Ket{\uparrow \uparrow}$
+\qquad $\hat{H}\Ket{\uparrow \downarrow} = \frac{-A}{2}\Ket{\uparrow \downarrow} + A\Ket{\downarrow \uparrow}$
+\\ $\hat{H}\Ket{\downarrow \uparrow} = \frac{-A}{2}\Ket{\downarrow \uparrow} + A\Ket{\uparrow \downarrow}$
+\qquad $\hat{H}\Ket{\downarrow \downarrow} = \left(  \frac{A}{2} - \hbar\omega_0  \right)\Ket{\downarrow \downarrow}$
+\\ $\hat{H} = \begin{bmatrix}
+\frac{A}{2} + \hbar\omega_0 & 0 & 0 & 0 \\
+0 & \frac{-A}{2} & A & 0 \\
+0 & A & \frac{-A}{2} & 0 \\
+0 & 0 & 0 & \frac{A}{2} - \hbar\omega_0
+\end{bmatrix}$
+\\ $0 = \det(\hat{H} - E\hat{\mathds{1}}) = \left(  \frac{A}{2} + \hbar\omega_0 - E  \right)
+\left(     \left(  \frac{-A}{2} - E  \right)\left(   \frac{-A}{2} - E  \right) \left(\frac{A}{2} - \hbar\omega_0 - E  \right) - A\left(   A\left(  \frac{A}{2} - \hbar\omega_0 - E  \right)   \right)     \right)
+\\ \step \left(  \frac{A}{2} + \hbar\omega_0 - E  \right) \left(  \frac{A}{2} - \hbar\omega_0 - E  \right) \left(     \left(  \frac{A}{2} + E  \right)^2 - A^2     \right) = 0
+%
+\\ \step \frac{A}{2} \pm \hbar\omega_0 - E = 0
+\step \boxed{   E = \frac{A}{2} \pm \hbar\omega_0   }
+\\ \step \left(  \frac{A}{2} + E  \right)^2 - A^2 = 0
+\step \frac{A}{2} + E = \pm A
+\step E = \pm A - \frac{A}{2}$
+
+
+
+
+
+\newpage
+
+{\bf Assigned Problem Q1}
+\\ $\hat{H} =
+\begin{bmatrix}
+E_0 + \frac{m_1^2c^4}{2E_0} & 0 \\
+0 & E_0 + \frac{m_2^2c^4}{2E_0}
+\end{bmatrix}$
+\hfill $\Ket{\nu_1} = \begin{bmatrix}1 \\ 0\end{bmatrix}$ and $\Ket{\nu_2} = \begin{bmatrix}0 \\ 1\end{bmatrix}$
+%
+%
+\\ $P(\nu_e \rightarrow \nu_e) = \left|  \Bra{\nu_e} \hat{U}(t) \Ket{\nu_e}  \right|^2
+= \left|  \Bra{\nu_e} e^{-i\hat{H}_\nu t / \hbar} (\cos\theta\Ket{\nu_1} - \sin\theta\Ket{\nu_2})  \right|^2
+\\ \step \left|  e^{-iE_1 t / \hbar}\cos\theta\Inner{\nu_e}{\nu_1} - e^{-iE_2 t / \hbar}\sin\theta\Inner{\nu_e}{\nu_2}  \right|^2
+= \left|  e^{-iE_1 t / \hbar}\cos^2\theta + e^{-iE_2 t / \hbar}\sin^2\theta  \right|^2
+\\ \step \cos^4\theta + e^{-i(E_1 - E_2) t / \hbar}\cos^2\theta \sin^2\theta + e^{i(E_1 - E_2) t / \hbar}\sin^2\theta\cos^2\theta + \sin^4\theta
+\\ \step (\cos^2\theta + \sin^2\theta)^2 - 2\cos^2\theta \sin^2\theta + 2\cos^2\theta \sin^2\theta \left(   \frac{e^{-i(E_1 - E_2) t / \hbar} + e^{i(E_1 - E_2) t / \hbar}}{2}   \right)
+\\ \step 1 - 2\cos^2\theta \sin^2\theta\left(   1 - \cos\left( \frac{(E_1 - E_2) t}{\hbar} \right)   \right)
+= 1 - 2(\frac{1}{4}\sin^2(2\theta))\left(   1 - \cos\left( \frac{\Delta m^2 c^4 t}{2E_0\hbar} \right)   \right)
+\\ \step 1 - \sin^2(2\theta)\left(   \frac{1 - \cos\left( \Delta m^2 c^4 \frac{ct}{2E_0\hbar c} \right)}{2}   \right)
+= \boxed{   1 - \sin^2(2\theta)\sin^2\left(   \Delta m^2 c^4 \frac{L}{4E_0\hbar c}   \right)   }$
+
+
+
+
+
+
+\end{document}
+% END DOCUMENT

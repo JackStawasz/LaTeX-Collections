@@ -1,0 +1,451 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{ifthen} % For defining commands with different cases
+\usepackage{mathtools} % For \tiny
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{1.5} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{1} % Array/Matrix/Table row spacing
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{adjustbox}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{enumitem}
+
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\Large}{}{0cm}{\underline}
+\titlespacing*{\section}{0pt}{0pt}{-0.05cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\large}{}{0cm}{\underline}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.05cm}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsubsection}{0pt}{0pt}{-0.05cm}
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 5.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline{\bf\Large{Jack Stawasz, CSCI 304 (Final Exam)}}
+\vskip 0.3cm
+
+
+\section*{Signature)}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Computer Organization/Resources/Signature.png}
+    \caption{Signature for Jack Stawasz. Note that my cheat sheet (front \& back side) has been submitted to the Hw4 assignment in blackboard. The required Y86 instruction set and IA register information is contained at the bottom of the back of the cheat sheet.}
+    \label{fig:signature}
+\end{figure}
+
+
+
+\vspace{0.3cm}
+\section*{Section I}
+{\setstretch{1.0}
+\begin{multicols}{2}
+\begin{enumerate}
+    \item \textbf{\large{F}}
+    \item \textbf{\large{T}}
+    \item \textbf{\large{T}}
+    \item \textbf{\large{F}}
+    \item \textbf{\large{F}}
+    \item \textbf{\large{T}}
+    \item \textbf{\large{T}}
+    \item \textbf{\large{T}}
+    \item \textbf{\large{T}}
+    \item \textbf{\large{F}}
+\end{enumerate}
+\end{multicols}
+}
+
+
+
+\vspace{0.5cm}
+\section*{Section II}
+
+{\setstretch{1.0}
+\begin{multicols}{2}
+\begin{enumerate}
+    % 1-5
+    \item \textbf{\large{B}}: 4GB
+    \item \textbf{\large{D}}: All above
+    \item \textbf{\large{A}}: No memory to memory transfer with a single instruction
+    \item \textbf{\large{C}}: Subtracts 4 from the stack pointer then stores a value onto the stack 
+    \item \textbf{\large{A}}: Moves the old base pointer onto the stack 
+
+    % 6-10
+    \item \textbf{\large{B}}: \texttt{ZF=0, SF=0, CF=1, OF=1}
+    %   1010 1100
+    %   1000 1010
+    % 1 0011 0110
+    \item \textbf{\large{D}}: \verb|~(SF ^ OF) & ~ZF|
+    \item \textbf{\large{C}}: Switch statement
+    \item \textbf{\large{D}}: All of the above
+    \item \textbf{\large{A}}: Register
+\end{enumerate}
+\end{multicols}
+}
+
+
+
+
+
+\newpage
+\section*{Section III}
+\subsection*{Question 1)}
+\begin{Explain}
+ISA stands for instruction set architecture. It defines what an instruction set, such as Y86 or IA-32, must contain in order to properly deliver code instructions to the CPU for execution. This allows for all ISAs to abstract the role that computer instructions take into a unified format. An ISA is stored in a computer system's documentation but \textbf{not} the hardware.
+\end{Explain}
+
+
+\subsection*{Question 2)}
+\begin{Explain}
+An instruction cycle contains the following steps: fetch (IF), decode (ID), use memory via addresses (MA), and execute (EXE). For $n$ instructions, executing sequentially requires $4n$ clock cycles while running concurrently (aka `pipeline' way) requires $n+3$ cycles. Therefore running 4 instructions takes 16 clock cycles sequentially yet only 7 cycles concurrently.
+\end{Explain}
+
+
+\subsection*{Question 3)} % CISC vs RISC
+{\setstretch{1.0}
+\begin{multicols}{2}
+\begin{enumerate}
+    \item \textbf{\large{C}}
+    \item \textbf{\large{R}}
+    \item \textbf{\large{C}}
+    \item \textbf{\large{R}}
+\end{enumerate}
+\end{multicols}
+}
+
+
+\subsection*{Question 4)}
+\texttt{\#define OP /} \step (division operator)
+
+
+\subsection*{Question 5)}
+{\setstretch{1.0}
+\begin{multicols}{2}
+\begin{enumerate}[label=\Alph*.]
+    \item \texttt{\%eax: 0x100}
+    \item \texttt{\%ecx: 0x11}
+    \item \texttt{\%ecx: 0x10}
+    \item Address: \texttt{0x104}, Value: \texttt{0xA8}
+\end{enumerate}
+\end{multicols}
+}
+
+
+\subsection*{Question 6)}
+{\setstretch{1.0}
+\begin{enumerate}
+    \item \verb|movl (%edx, %ecx, 4), %eax|
+    \item \verb|leal (%edx, %ecx, 4), %eax|
+    \item \verb|movl -4(%edx, %ecx, 4), %eax|
+\end{enumerate}
+}
+
+
+
+
+
+
+
+
+\newpage
+\section*{Section IV}
+
+\subsection*{Question 1)}
+{\setstretch{1.0}
+\begin{enumerate}[label=\alph*.]
+    \item Address: 
+    \item Flags: \texttt{SF=0, ZF=0, OF=0}
+    \item \verb|%ebx=12|
+    \item \texttt{30 F4 80 00 00 00}
+\end{enumerate}
+}
+
+
+\subsection*{Question 2)}
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|l|l|}
+\hline
+\textbf{Stage} & \textbf{Generic OP1 rA, rB} & \textbf{Specific:} \verb|addl %ebx, %eax| \\ \hline
+Fetch & icode:ifun $\gets$ M$_1$[PC] & icode=6, ifun=0  \\ \hline
+      & rA:rB $\gets$ M1[PC+1] & rA=0, rB=3  \\ \hline
+      & valP $\gets$ PC + 2 & valP=0x018  \\ \hline
+Decode & valA $\gets$ R[rA] & valA=0x5  \\ \hline
+       & valB $\gets$ R[rB] & valB=0x10  \\ \hline
+Execute & valE $\gets$ valB OP valA & valE=0x15  \\ \hline
+        & set CC & Z=0, S=0, O=0  \\ \hline
+Memory &  &  \\ \hline
+Write back & R[rB] $\gets$ valE & R[rB]=0x15  \\ \hline
+PC update & PC $\gets$ valP & PC=0x018  \\ \hline
+\end{tabular}
+\caption{Y86 instruction pipeline stages. The third column contains my answers.}
+\end{table}
+
+
+
+\subsection*{Question 3)}
+\texttt{0x200: a0 6f 80 08 02 00 00 10 30 f3 0a 00 00 00 90}
+\\ Note that \texttt{0x0a000000}==\$10 in Y86 little endian
+
+\begin{verbatim}
+0x200: pushl %esi
+0x202: call 0x208
+0x206: nop
+0x207: irmovl $10, $%ebx
+0x: ret
+\end{verbatim}
+
+
+
+
+
+
+
+\newpage
+\subsection*{Question 4)}
+{\setstretch{1.0}
+\begin{verbatim}
+Sum:    ___pushl___ %ebp 
+        rrmovl ___%esp___,%ebp 
+        mrmovl 8(%ebp),%ecx 
+        mrmovl _12_(%ebp),%edx  
+        __xorl__ %eax,%eax   
+        andl  %edx,%edx  
+        __je__  End 
+Loop:   __mrmovl__ (%ecx),%esi  
+        addl %esi,%eax           
+        irmovl __$1__,%ebx            
+        addl %ebx,%ecx           
+        irmovl $-1,%ebx           
+        addl %ebx,%edx           
+        __jne__  Loop              
+End:    rrmovl %ebp,%esp 
+        popl %ebp 
+        ret
+\end{verbatim}
+}
+
+
+
+
+\subsection*{Question 5)}
+{\setstretch{1.0}
+\begin{enumerate}
+    \item 1s complement of $a$ \step \textbf{\large{f)}} \texttt{a} $\wedge$ \texttt{(MIN\_INT + MAX\_INT)}
+    \item \texttt{a \& b} \step \textbf{\large{a)}} \texttt{\textasciitilde{}(\textasciitilde{}a | (b} $\wedge$ \texttt{(MIN\_INT + MAX\_INT)))  }
+    \item \texttt{a * 7} \step \textbf{\large{c)}} \verb|1 + (a << 3) + ~a|
+    \item \texttt{a / 4} \step \textbf{\large{i)}} \texttt{a >> 2}
+    \item \texttt{(a<0) ? 1 : -1} \step \textbf{\large{g)}} \texttt{\textasciitilde{}((a | (\textasciitilde{}a + 1)) >> W) \& 1}
+\end{enumerate}
+}
+
+
+
+
+
+
+\subsection*{Question 6)}
+{\setstretch{0.9}
+\begin{verbatim}
+typedef struct node { 
+    ____unsigned short____ x;  
+    ____unsigned short____ y;  
+    struct node *next;
+    struct node *prev;
+} node_t;
+ 
+node_t n;
+void func() {
+    node_t *m;
+    m = _____n.prev->next______;
+    m->y /= 16;
+    return;
+}
+\end{verbatim}
+}
+
+
+
+
+\subsection*{Question 7)}
+C) \texttt{fun6()}
+
+
+
+
+
+
+
+\subsection*{Question 8)}
+{\setstretch{1.0}
+\begin{verbatim}
+int looper (int n, int *a) { 
+    int i; 
+    int x = __0__; 
+    for (i = __0___; __i<n__; i++) { 
+        if (__a[i] > x__) { 
+            x = __x = a[i]__; 
+            }
+        __x++__; 
+    } 
+    return x; 
+}
+\end{verbatim}
+}
+
+
+
+
+
+
+\subsection*{Question 9)}
+{\setstretch{1.0}
+\begin{verbatim}
+int foo(int x, int y) { 
+    if (___x==0___) 
+        return ___y+1___; 
+    if (___y==0___) 
+        return ___x+1___; 
+    else 
+        return foo(__x-1__, __y__) * foo(__x__, __y-1__); 
+}
+\end{verbatim}
+}
+
+
+
+
+
+
+
+\subsection*{Question 10)}
+{\setstretch{1.0}
+\begin{verbatim}
+int switcher (int a, int b, int c){ 
+    int answer; 
+    switch(a) { 
+        case __5__: /*Case A*/ 
+            c = __b^15__; 
+            /*Fall through*/ 
+        case __0__: /*Case B*/ 
+            answer = ___c+112___; 
+            break; 
+        case _2__: /*Case C*/ 
+        case __7__: /*Case D*/ 
+            answer = __(c+b)*4__; 
+            break; 
+        case __4___: /*Case E*/ 
+            answer = __4__; 
+            break; 
+        default: 
+            answer = __b__; 
+    } 
+    return answer; 
+} 
+\end{verbatim}
+}
+
+
+
+
+
+
+
+\subsection*{Question 11)}
+\subsubsection*{Part a)}
+state:\verb|0x8(%ebx)|, timer:\verb|0xc(%ebx)|, interval:\verb|0x10(%ebx)|
+\\ AKA 2, 3, and 4 bytes before the base pointer
+
+
+\subsubsection*{Part b)}
+\begin{enumerate}
+    \item tick3 to tick13: decrement timer and return out of the function if the timer $>0$
+    \item tick15 to tick23: check if the state is red, if so set to green and return, if not set to yellow and continue the function
+    \item tick43 to tick51: resets timer to the interval and sets the state to red
+\end{enumerate}
+
+
+\subsubsection*{Part c)}
+\begin{Explain}
+The code addresses when the current state is either red or yellow. However, it does not have a switch case (aka compare \& jump logic) for green. Therefore, the code's bug is that the light will stay green indefinitely.
+\end{Explain}
+
+
+\subsubsection*{Part d)}
+\begin{Explain}
+Right after the \verb|cmp $0x1,%eax    jne 0x1f40<tick+38>| lines, I would insert a comparison check for when the state is green==\texttt{0x2}. When the state is green, it would have to meet some condition (such as waiting a set time) before changing the state to yellow. This would effectively fix the program and allow it to properly loop through all three states without getting stuck.
+\end{Explain}
+
+
+
+
+
+
+
+
+\newpage
+\section*{Section V) (Bonus)}
+\subsection*{Question 1)}
+
+\subsubsection*{Part a)}
+\begin{Explain}
+Issue 1: the 2d array's memory is allocated awkwardly by calling \texttt{malloc()} for $M$ rows thereby fragmenting the location of memory for each column. Issue 2: C is row-oriented so \texttt{array[k][j]} will assign values column-wise and thus require a much longer runtime.
+\end{Explain}
+
+\subsubsection*{Part b)}
+{\setstretch{1.0}
+\begin{verbatim}
+int* array = (int*) malloc(sizeof(int) * M * N); 
+for (int j = 0; j < N; ++j) { 
+    for (int k = 0; k < M; ++k) { 
+        array[j*N + k] = j + k; 
+    } 
+} 
+\end{verbatim}
+}
+
+
+
+
+\subsection*{Question 2)}
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+Cache  & m  & C    & B  & E   & S   & t  & s  & b \\ \hline
+1      & 32 & 1024 & 4  & 4   & 64  & 24 & 6  & 2  \\ \hline
+2      & 32 & 1024 & 4  & 256 & 1   & 30 & 0  & 2  \\ \hline
+3      & 32 & 1024 & 8  & 1   & 128 & 22 & 7  & 3  \\ \hline
+4      & 32 & 1024 & 8  & 128 & 1   & 29 & 0  & 3  \\ \hline
+5      & 32 & 1024 & 32 & 1   & 32  & 22 & 5  & 5  \\ \hline
+\end{tabular}
+\caption{Cache parameters: number of sets ($S$), tag bits ($t$), set index bits ($s$), and block offset bits ($b$).}
+\end{table}
+
+
+
+
+
+\end{document}

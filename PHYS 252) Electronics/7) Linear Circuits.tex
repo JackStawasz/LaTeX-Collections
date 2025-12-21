@@ -1,0 +1,348 @@
+\documentclass[letterpaper,12pt]{article}
+\usepackage{tabularx} % extra features for tabular environment
+\usepackage{amsmath}  % improve math presentation
+\usepackage{graphicx} % takes care of graphic including machinery
+\usepackage[hmargin=2.2cm, top=1.8cm, bottom=2.2cm, letterpaper]{geometry} % reduces default margins
+\usepackage{makecell} % For multiline cells
+\usepackage{multirow} % For multiline table rows
+
+% My packages
+\usepackage{labreport}
+\usepackage{mypackage}
+\usepackage{units}
+
+
+\begin{document}
+
+% Note that title must be different from assigned title
+\title{Electronics Lab \#7: Unity, Summation, and Weighted Linear Op-Amps}
+\author{Jack Stawasz, Section 02 (Thursday)}
+\date{Apr 10, 2025}
+\maketitle
+
+\vspace{-0.9cm}
+
+
+
+\section{Task \#1}\label{task1}
+The goal of \Task{1} is to construct a circuit that is able to switch between gains of $A_v = 1 \text{ and } -1$ to provide both unity and inverting op-amp capabilities. A typical inverter setup grounds the non-inverting lead and creates a feedback loop using a resistor to the inverting input. This inverter sets the following currents equal: \-\vspace{-0.15cm}
+\begin{equation}
+i_1 = -i_f \step \frac{V_{in}}{R_1} = -\frac{V_{out}}{R_f} \step A_v = -\frac{R_f}{R_1} = -1
+\end{equation}\-\vspace{-0.7cm}
+
+where $R_f=R_1$ are the feedback and input resistors and $V_{in}$ and $V_{out}$ are the input and output voltages. To convert this setup into a unity op-amp, the non-inverting lead is simply switched from ground to the input signal. This unity setup forces the following voltages to all be equivalent (due to the op-amp's virtual short between the inverting and non-inverting leads): \-\vspace{-0.1cm}
+\begin{equation}
+V_+ = V_{in} = V_- = V_{out} \step A_v = \frac{V_{out}}{V_{in}} = 1
+\end{equation}\-\vspace{-0.45cm}
+
+The setup shown in \Fig{1} implements the diagram \Fig{1M}, where the red jumper wire's top lead is connected either directly to the input or to ground in order to mimic the switch in the diagram. The data for DC input is acquired from DMM measurements while AC input data is collected from the scope images in \Fig{1S}. The data is compiled into \Tab{1}. The switch between unity and inverting settings worked to reverse the sign of the output signal, and the output voltage measurements for both DC and AC signals were within the error bars of their respective input signals. In conclusion, the circuit used for \Task{1} provides a simple and efficient way to switch the sign of an output signal for future applications; however, the effectiveness of the setup is subject to op-amp limitations such as distortion at high frequency and reduced gain for small loads.
+
+\vspace{0.3cm}
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c||c|c|c|}
+\hline
+\multirow{2}{*}{DC Input} & $V_{in}$ & Unity Op-Amp $V_{out}$ & Inverter Op-Amp $V_{out}$ \\
+ & $5.0 \pm 0.1 \volt$ & $5.041 \pm 0.001 \volt$ & $-5.024 \pm 0.001 \volt$ \\
+\hline
+\multirow{2}{*}{AC Input} & $V_{in}$ & Unity Op-Amp $V_{out}$ & Inverter Op-Amp $V_{out}$ \\
+ & $2.00 \pm 0.04 \volt$ & $2.00 \pm 0.04 \volt$ & $-2.00 \pm 0.04 \volt$ \\
+\hline
+\end{tabular}
+\caption{DC signal measurements for unity / inverter op-amp setups. The DC voltage error comes from the DMM and and power supply precision limitations for $V_{out}$ and $V_{in}$ respectively. The AC error comes from the scope precision limitations.}
+\label{tab:1}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\begin{minipage}[h!]{0.6\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 7/Pictures/Task 1.jpg}
+    \caption{Unity/inverter op-amp setup photo.}
+    \label{fig:1}
+\end{minipage}
+%
+\\
+%
+\begin{minipage}[h!]{0.8\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 7/Pictures/Task 1M.png}
+    \caption{Unity/inverter op-amp diagram. The switch position shown currently puts the setup in unity op-amp mode.}
+    \label{fig:1M}
+\end{minipage}
+\end{figure}
+
+
+
+\afterpage{
+\clearpage
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 7/Pictures/Task 1-1.png}
+    \caption{Unity output signal.}
+    \label{fig:1-1}
+\end{subfigure}
+\\
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 7/Pictures/Task 1-2.png}
+    \caption{Inverted output signal.}
+    \label{fig:1-2}
+\end{subfigure}
+%
+%
+\caption{Scope images of unity and inverted signals. Channel 1 is the input and channel 2 is the output.}
+\label{fig:1S}
+\end{figure}
+
+\clearpage
+}
+
+
+
+
+\newpage
+\section{Task \#2}\label{task2}
+The goals for \Task{2} are to build the provided weighted adder circuit and analyze the output signal given three identical inputs~\cite{lab_instructions}. The weighting process refers to a scale factor placed on each input, while the combination means to sum all the weighted inputs. The weighted sum can be used for modern applications such as calculating the superposition of quantum states~\cite{weighted_adder}. As a circuit, the weighted sum can be refered to as an adder where the output voltage $v_{out}$ is given by: \-\vspace{-0.25cm}
+
+\begin{equation}\label{eq:vout}
+v_{out} = \sum_{i=1}^{N} A_{v_i}v_{i, in}
+\end{equation}
+\-\vspace{-0.5cm}
+
+where $A_{v_i}$ is the gain for a single input $v_{i, in}$ and $N$ is the total number of summed inputs. The voltage gains for the given circuit are as follows: \-\vspace{-0.35cm}
+
+\begin{figure}[h!]
+\centering
+%
+\begin{minipage}{0.25\textwidth}
+\begin{equation}\label{eq:v+}
+A_{v_1} = -\frac{R_f}{R_1}
+\end{equation}
+\end{minipage}
+\hfill
+\begin{minipage}{0.25\textwidth}
+\begin{equation}
+A_{v_2} = -\frac{R_f}{R_2}
+\end{equation}
+\end{minipage}
+\hfill
+\begin{minipage}{0.4\textwidth}
+\begin{equation}\label{eq:v-}
+A_{v_3} = \left(  1 + \frac{R_f}{R_1 || R_2}  \right) \cdot \frac{R_4}{R_3 + R_4}
+\end{equation}
+\end{minipage}
+%
+\end{figure} \-\vspace{-0.9cm}
+
+The circuit setup is shown by \Fig{2} which implements the diagram \Fig{2M}. After calculating the voltage gains from the equations above using the values from the diagram below (rounded to the nearest tenth), the output voltage should theoretically be zero. The measurement in \Fig{2S} confirms this, as even though there is a small peak-to-peak voltage ($52 \pm 4 \mvolt$) it can be attributed to the error in both the input voltage and resistances. In conclusion, the weighted adder is an efficient way to combine signals; however, resistor precision should be optimized in future endeavors that require precise measurements, especially in cases where zero output is expected.
+
+\begin{figure}[h!]
+\centering
+\begin{minipage}[h!]{0.44\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 7/Pictures/Task 2.jpg}
+    \caption{Summation op-amp setup photo.}
+    \label{fig:2}
+\end{minipage}
+%
+\hfill
+%
+\begin{minipage}[h!]{0.55\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 7/Pictures/Task 2M.png}
+    \caption{Summation op-amp diagram.}
+    \label{fig:2M}
+\end{minipage}
+\end{figure}
+
+\afterpage{
+\clearpage
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Electronics/Lab 7/Pictures/Task 2.PNG}
+    \caption{Scope image of the output voltage for the \Task{2} circuit where $V_{out(p-p)} = 52 \pm 4 \mvolt$. The error comes from the scope precision limitations.}
+    \label{fig:2S}
+\end{figure}
+
+\clearpage
+}
+
+
+
+
+\newpage
+\section{Task \#3}\label{task3}
+The goal of \Task{3} is to design a circuit to achieve a weighted sum formula given two input voltages. While this task requires the use of an op-amp to add analog voltages, an alternative adder is the binary adder which uses saturated transistors to perform addition of two binary numbers~\cite{binary_adder}. While this is not useful for voltage control, it achieves the same theoretical effect of adding inputs and can gain precision through its scalability. For this task, the target output voltage formula is given by ~\cite{lab_instructions}: \-\vspace{-0.15cm}
+
+\begin{equation}\label{eq:weighted_adder}
+v_{out} = \frac{1}{5}v_1 - \frac{1}{3}v_2
+\end{equation}\-\vspace{-0.42cm}
+
+where the voltage gains $\frac{1}{5}$ and $\frac{1}{3}$ are achieved by adjusting the circuit's resistors to match the following equations: \-\vspace{-0.35cm}
+
+\begin{figure}[h!]
+\centering
+%
+\begin{minipage}{0.4\textwidth}
+\begin{equation}\label{eq:v+}
+A_{v_1} = -\frac{1}{3} = -\frac{R_f}{R_1}
+\end{equation}
+\end{minipage}
+\hfill
+\begin{minipage}{0.4\textwidth}
+\begin{equation}\label{eq:v-}
+A_{v_2} = \frac{1}{5} = \left(  1 + \frac{R_f}{R_1}  \right) \cdot \frac{R_3}{R_2 + R_3}
+\end{equation}
+\end{minipage}
+%
+\end{figure} \-\vspace{-0.85cm}
+
+The circuit setup is shown by \Fig{3} which implements the diagram in \Fig{3M}. The output signal data for various input signals $v_1$ and $v_2$ is collected from \Fig{3S} and compiled into \Tab{3}. The difference between the expected and measured voltage grows larger for smaller voltages because the error for the input voltages is large when compared to a small output. Therefore, while some difference percentages may be large it is well explained by the magnitude and accuracy of the input signals. However, all measurements seem to be shifted approximately $100 \mvolt$ above their expectations. In conclusion, \Task{3} presents the means to form an efficient weighted adder for two inputs, however it is important to maintain precision when the expected output approaches zero, as measurement uncertainties can dominate and lead to large relative errors.
+
+\afterpage{
+\clearpage
+
+\begin{figure}[h!]
+\centering
+\begin{minipage}[h!]{0.44\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 7/Pictures/Task 3.jpg}
+    \caption{Weighted adder op-amp setup photo.}
+    \label{fig:3}
+\end{minipage}
+%
+\hfill
+%
+\begin{minipage}[h!]{0.55\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 7/Pictures/Task 3M.png}
+    \caption{Weighted adder op-amp diagram.}
+    \label{fig:3M}
+\end{minipage}
+\end{figure}
+
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+Figure & Input 1 $V_{1p-p}$ & Input 2 $V_{2p-p}$ & Output $V_{out}$ & \Eq{weighted_adder} Expectation & \% Diff (expected vs measured) \\
+\hline
+\Fig{3-1} & $5.0 \pm 0.2 \volt$ & $2.96 \pm 0.04 \volt$ & $120 \pm 4 \mvolt$ & $ 13.333 \mvolt$ & $ 88 \%$ \\
+\Fig{3-2} & $10.0 \pm 0.2 \volt$ & $3.04 \pm 0.04 \volt$ & $1.12 \pm 0.04 \volt$ & $0.986 \volt$ & $ 11 \%$ \\
+\Fig{3-3} & $10.0 \pm 0.2 \volt$ & $1.48 \pm 0.04 \volt$ & $1.64 \pm 0.04 \volt$ & $1.507 \volt$ & $ 8 \%$ \\
+\Fig{3-4} & $2.48 \pm 0.04 \volt$ & $1.48 \pm 0.04 \volt$ & $120 \pm 4 \mvolt$ & $2.667 \mvolt$ & $ 97 \%$ \\
+\Fig{3-5} & $6.64 \pm 0.04 \volt$ & $2.44 \pm 0.04 \volt$ & $640 \pm 40 \mvolt$ & $514 \mvolt$ & $ 19 \%$ \\
+\Fig{3-6} & $1.88 \pm 0.04 \volt$ & $8.48 \pm 0.04 \volt$ & $-2.56 \pm 0.04 \volt$ & $-2.451 \volt$ & $ 4 \%$ \\
+\hline
+\end{tabular}
+\caption{Output voltages for a weighted adder for various input voltages $V_1$ and $V_2$. The errors come from scope precision limitations.}
+\label{tab:3}
+\end{table}
+
+\clearpage
+}
+
+
+\afterpage{
+\clearpage
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 7/Pictures/Task 3-1.png}
+    \caption{$V_1 = 5.0 \pm 0.2 \volt$ \,\,\&\,\, $V_2 = 2.96 \pm 0.04 \volt$}
+    \label{fig:3-1}
+\end{subfigure}
+\\
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 7/Pictures/Task 3-2.png}
+    \caption{$V_1 = 10.0 \pm 0.2 \volt$ \,\,\&\,\, $V_2 = 3.04 \pm 0.04 \volt$}
+    \label{fig:3-2}
+\end{subfigure}
+\\
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 7/Pictures/Task 3-3.png}
+    \caption{$V_1 = 10.0 \pm 0.2 \volt$ \,\,\&\,\, $V_2 = 1.48 \pm 0.04 \volt$}
+    \label{fig:3-3}
+\end{subfigure}
+\end{figure}
+%
+%
+%
+\begin{figure}[t]\ContinuedFloat
+\centering
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 7/Pictures/Task 3-4.png}
+    \caption{$V_1 = 2.48 \pm 0.04 \volt$ \,\,\&\,\, $V_2 = 1.48 \pm 0.04 \volt$}
+    \label{fig:3-4}
+\end{subfigure}
+\\
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 7/Pictures/Task 3-5.png}
+    \caption{$V_1 = 6.64 \pm 0.04 \volt$ \,\,\&\,\, $V_2 = 2.44 \pm 0.04 \volt$}
+    \label{fig:3-5}
+\end{subfigure}
+\\
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 7/Pictures/Task 3-6.png}
+    \caption{$V_1 = 1.88 \pm 0.04 \volt$ \,\,\&\,\, $V_2 = 8.48 \pm 0.04 \volt$}
+    \label{fig:3-6}
+\end{subfigure}
+%
+\-\vspace{-0.3cm}
+\caption{Scope images of the weighted adder output signal $V_{out}$ (Channel 3) for various input signals $V_1$ (Channel 1) \& $V_2$ (Channel 2). }
+\label{fig:3S}
+\end{figure}
+
+\clearpage
+}
+
+
+
+
+
+
+
+\newpage
+\begin{thebibliography}{99}
+%
+%
+\bibitem{lab_instructions}
+Electronics. ``Lab Assignments 7" \textit{PHYS 252}
+
+\bibitem{weighted_adder}
+Qiskit. ``WeightedAdder." IBM, available at \href{https://docs.quantum.ibm.com/api/qiskit/0.25/qiskit.circuit.library.WeightedAdder}{https://docs.quantum.ibm.com/api/qiskit/0.25/qiskit.circuit.library.WeightedAdder}. Accessed April 9, 2025.
+
+\bibitem{binary_adder}
+Electrical Engineering department. ``Adders \& Arithmetic Circuits." USC Viterbi School of Engineering, available at \href{https://bytes.usc.edu/files/ee109/slides/EE109Unit12_Adders.pdf}{https://bytes.usc.edu/files/ee109/slides/EE109Unit12\_Adders.pdf}. Accessed April 9, 2025.
+
+
+%
+%
+\end{thebibliography}
+
+
+\begin{appendices}
+\section{Signatures for Proof of Completion}
+\label{A}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Electronics/Lab 7/Pictures/Signatures.png}
+    \caption{TA Signatures. Note that all signatures were obtained on April 3, 2025.}
+    \label{fig:sigs}
+\end{figure}
+
+
+
+
+\end{appendices}
+
+
+
+
+\end{document}

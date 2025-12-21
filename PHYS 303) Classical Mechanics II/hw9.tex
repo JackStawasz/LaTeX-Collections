@@ -1,0 +1,281 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{\underline}
+\titlespacing*{\section}{0pt}{0pt}{-0.2cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.1cm}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsubsection}{0pt}{0pt}{-0.1cm}
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 303 (Homework 9)}
+\vskip 0.6cm
+
+
+
+
+\section*{Problem 1}
+$
+\vec{f}_S = \SigmaTensor d\vec{A}
+$
+$
+= \left[ \begin{array}{ccc}
+xz & z^2 & 0 \\
+z^2 & 0 & -y \\
+0 & -y & 0
+\end{array} \right] \hat{n} dA
+%
+= \begin{Mx}{ccc}
+(1)(1) & 1^2 & 0 \\
+1^2 & 0 & -(1) \\
+0 & -(1) & 0
+\end{Mx} \left(   \frac{\nabla \p{x^2 + y^2 + 2z^2 - 4} \big|_{(1,1,1)}}{\left|\left|   \nabla \p{x^2 + y^2 + 2z^2 - 4} \big|_{(1,1,1)}   \right|\right|}   \right) dA
+%
+\\ \step \frac{1}{2\sqrt{6}} \begin{Mx}{ccc}
+1 & 1 & 0 \\
+1 & 0 & -1 \\
+0 & -1 & 0
+\end{Mx}
+\begin{Mx}{c} 2 \\ 2 \\ 4 \end{Mx} dA
+%
+%
+\step \boxed{   \vec{f}_S = \frac{1}{\sqrt{6}} \begin{Mx}{c} 2 \\ -1 \\ -1 \end{Mx} dA   }
+%
+\\ \theta = \arccos\p{\frac{\hat{n} \cdot \vec{f}}{||\hat{n}|| ||\vec{f}||}}
+= \arccos\p{\frac{2 \cdot 2 + 2 \cdot (-1) + 4 \cdot (-1)}{(2\sqrt{6})(\sqrt{6})}}
+= \arccos\p{-\frac{1}{6}}
+\step \boxed{   \theta = 99.594^\circ   }
+$
+
+
+
+
+
+
+
+
+
+
+
+\vspace{0.1cm}
+\section*{Problem 2}
+$
+\vec{\nabla} \cdot \SigmaTensor + \vec{f} = 0
+\step 0 = \hat{z} \cdot \p{\vec{\nabla} \cdot \SigmaTensor} + \p{\hat{z} \cdot \p{f(z) \hat{z}}}
+= f(z) + \Sum{i}{} \parder{}{z} (\sigma_{i, z})
+\\ \xtstep{No shear}{only function of $z$} -\rho g + \der{\sigma_{zz}}{z} = 0
+\step \sigma_{zz}(z) = \Int{0}{z} \rho g dz
+= \rho g z + 0
+%
+\\ \sigma_c = \sigma_{zz}(h_{max}) = \rho g h_{max}
+\step h_{max} = \frac{\sigma_c}{\rho g}
+$
+
+\newcommand{\tightequal}[1]{\-\hspace{-#1cm}=\-\hspace{-#1cm}}
+
+\vspace{-0.1cm}
+\begin{minipage}[h!]{0.48\textwidth}
+\subsection*{(a) Earth} \vspace{-0.3cm}
+$
+h_{max} \tightequal{0.1} \frac{160 \,\Mpascal}{\p{2700 \,\frac{\kgram}{\meter^3}} \p{\gval}}
+\rightarrow \boxed{   h_{max} \tightequal{0.1} 6.043 \,\kmeter   }
+$
+\end{minipage}
+\hfill
+\begin{minipage}[h!]{0.48\textwidth}
+\subsection*{(b) Mars} \vspace{-0.3cm}
+$
+h_{max} \tightequal{0.11} \frac{160 \,\Mpascal}{\p{2700 \,\frac{\kgram}{\meter^3}} \p{\gmarsval}}
+\rightarrow \boxed{   h_{max} \tightequal{0.11} 15.896 \,\kmeter   }
+$
+\end{minipage}
+
+
+
+
+
+
+
+
+\vspace{0.1cm}
+\section*{Problem 3} \vspace{-0.2cm}
+\subsection*{Part 1)}
+$
+\mathds{E} = \frac{1}{2} \p{\vec{\nabla} \vec{u} + \p{\vec{\nabla} \vec{u}}^T}
+= \frac{1}{2} \Sum{i, j}{} \p{\parder{u_j}{r_i} + \parder{u_i}{r_j}} \hat{e}_{i, j}
+= \frac{1}{2} \p{w'(z) + w'(z)} \hat{e}_{zz}
+= \SmallMatrix{0&0&0\\ 0&0&0\\ 0&0&w'(z)\\}
+%
+\\ \SigmaTensor = \lambda \text{tr}[\mathds{E}] \mathds{1} + 2\mu \mathds{E}
+$
+$
+= \lambda w'(z) \SmallMatrix{1&0&0\\ 0&1&0\\ 0&0&1\\} + 2\mu \SmallMatrix{0&0&0\\ 0&0&0\\ 0&0&w'(z)\\}
+= \SmallMatrix{\lambda w'(z) & 0 & 0\\ 0 & \lambda w'(z) & 0\\ 0 & 0 & (\lambda + 2\mu) w'(z)\\}
+%
+%
+\\ \vec{f} + \vec{\nabla} \cdot \SigmaTensor = \vec{0}
+\step \rho g (-\hat{z}) + \vec{\nabla} \cdot \SmallMatrix{\lambda w'(z) & 0 & 0\\ 0 & \lambda w'(z) & 0\\ 0 & 0 & (\lambda + 2\mu) w'(z)\\} = \vec{0}
+\step \rho g \hat{z} = \SmallMatrix{0 \\ 0\\ (\lambda + 2\mu) w''(z)\\}
+\\ \step w''(z) = \frac{\rho g}{\lambda + 2\mu}
+\step w'(z) = \Int{z}{0} \frac{\rho g}{\lambda + 2\mu} dz
+= -\frac{\rho g}{\lambda + 2\mu} z
+%
+%
+\\ \text{Let } K_0 = \frac{\lambda}{\lambda + 2\mu}
+= \frac{\p{\frac{Y \nu}{(1 - 2\nu)(1 + \nu)}}}{\p{\frac{Y \nu}{(1 - 2\nu)(1 + \nu)}} + 2\p{\frac{Y}{2(1 + \nu)}}}
+= \frac{\frac{\nu}{(1 - 2\nu)(1 + \nu)}}{\frac{\nu}{(1 - 2\nu)(1 + \nu)} + \frac{(1 - 2\nu)}{(1 + \nu)(1 - 2\nu)}}
+\\ \step K_0 = \frac{\nu}{(1 - 2\nu)(1 + \nu)} \p{\frac{(1 - 2\nu)(1 + \nu)}{1 - \nu}}
+\step K_0 = \frac{\nu}{1 - \nu}
+%
+%
+\\ \SigmaTensor = \SmallMatrix{\sigma_{xx} & 0 & 0\\ 0 & \sigma_{yy} & 0\\ 0 & 0 & \sigma_{zz} \\}
+= \SmallMatrix{-\lambda \frac{\rho g}{\lambda + 2\mu} z & 0 & 0\\ 0 & -\lambda \frac{\rho g}{\lambda + 2\mu} z & 0\\ 0 & 0 & -(\lambda + 2\mu) \frac{\rho g}{\lambda + 2\mu} z \\}
+= \SmallMatrix{K_0 \sigma_{zz} & 0 & 0\\ 0 & K_0 \sigma_{zz} & 0\\ 0 & 0 & -\rho gz \\}
+%
+\hstep \boxed{   \left\{ \begin{array}{c}
+\sigma_{zz} = -\rho gz \\
+\sigma_{xx} = \sigma_{yy} = K_0 \sigma_{zz}
+\end{array}   \right.   }
+$
+
+
+
+\subsection*{Part 2)}
+\vspace{-0.1cm}
+$
+\sigma_{eq} = \sqrt{\frac{(\sigma_1 - \sigma_2)^2 + (\sigma_2 - \sigma_3)^2 + (\sigma_3 - \sigma_1)^2}{2}}
+= \frac{1}{\sqrt{2}}\sqrt{(\sigma_{zz} - K_0 \sigma_{zz})^2 + (K_0 \sigma_{zz} - K_0 \sigma_{zz})^2 + (K_0 \sigma_{zz} - \sigma_{zz})^2}
+\\ \hstep \sigma_{eq} = \frac{\sigma_{zz}}{\sqrt{2}}\sqrt{(1 - K_0)^2 + 0^2 + (K_0 - 1)^2}
+= -\rho gz(K_0 - 1)
+\\ \xstep{\sigma_{eq} = \sigma_c}{} \sigma_c = \rho gh_{\text{max}}(1 - K_0)
+\hstep \boxed{   h_{\text{max}} = \frac{\sigma_c}{(1 - K_0)\rho g}   }
+= \frac{\sigma_c}{\p{\frac{1 - \nu}{1 - \nu} - \frac{\nu}{1 - \nu}}\rho g}
+\hstep \boxed{    h_{\text{max}} = \frac{\sigma_c}{\rho g} \frac{1 - \nu}{1 - 2\nu}   }
+$
+
+
+
+\subsection*{Part 3)}
+
+\vspace{-0.2cm}
+\phantom{na}\hfill
+\begin{minipage}[h!]{0.4\textwidth}
+\subsubsection*{(i) Earth} \vspace{-0.3cm}
+$
+h_{max} = \frac{160 \,\Mpascal}{\p{2700 \,\frac{\kgram}{\meter^3}} \p{\gval}} \frac{1 - 0.25}{1 - 2(0.25)}
+\\ \step \boxed{   h_{max} = 9.064 \,\kmeter   }
+$
+\end{minipage}
+\hfill
+\begin{minipage}[h!]{0.4\textwidth}
+\subsubsection*{(ii) Mars} \vspace{-0.3cm}
+$
+h_{max} = \frac{160 \,\Mpascal}{\p{2700 \,\frac{\kgram}{\meter^3}} \p{\gmarsval}} \frac{1 - 0.25}{1 - 2(0.25)}
+\\ \step \boxed{   h_{max} = 23.843 \,\kmeter   }
+$
+\end{minipage}
+\hfill\phantom{na}
+
+\begin{Explain}
+The model in Problem 2 assumed no shear force. In Problem 3's model where the mountain is allowed to bulge outwards under compressive stress, the max height increases because the vertical stress gets ``redistributed" therefore reducing the vertical load that any one layer must carry.
+\end{Explain}
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section*{Problem 4}
+$
+Y = \frac{\sigma_{xx}}{\epsilon_{xx}}
+= \frac{\p{\frac{F}{A}}}{\p{\frac{\Delta L}{L}}}
+= \frac{F L}{\pi R^2 \Delta L}
+\hstep \boxed{   \Delta L = \frac{F L}{\pi R^2 Y}   }
+\hstep F = \p{\frac{\pi R^2 Y}{L}} \Delta L = k \Delta L
+\hstep \boxed{   k \equiv \frac{\pi R^2 Y}{L}   }
+$
+
+
+
+
+
+
+
+
+
+
+\vspace{0.3cm}
+\section*{Problem 5}
+Let $z$ be the uniaxial stress direction where $z=0$ is at the top of the cylinder.
+\subsection*{Part a)}
+$
+\sigma_{zz} = \frac{F(z)}{A}
+= \frac{m(z)g}{A}
+= \rho gz
+\step \boxed{   \sigma_{max} = \rho gL   }
+$
+\\ \begin{Explain}
+Maximum compressive stress occurs at bottom of cylinder ($z=L$).
+\end{Explain}
+
+
+\subsection*{Part b)}
+$
+\sigma_{zz} = \frac{F(z)}{A}
+= \frac{m(z)g}{A}
+= \rho g(L - z)
+\step \boxed{   \sigma_{max} = \rho gL   }
+$
+\\ \begin{Explain}
+Maximum tensile stress occurs at top of cylinder ($z=0$).
+\end{Explain}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

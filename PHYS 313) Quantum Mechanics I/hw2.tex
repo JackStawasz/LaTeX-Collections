@@ -1,0 +1,561 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{siunitx} % Units in math mode \SI{number}{\units}
+\usepackage{amsmath} % Math, this document uses its determinant notation for the cross product, and for piecewise functions
+\usepackage{amssymb} % For the \therefore symbol
+\usepackage{dsfont} % For the identity operator \mathds{1}
+
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\newcommand{\step}{\ensuremath{\quad \rightarrow \quad}} % My own custom rightarrow
+\newcommand{\hstep}{$\, \rightarrow \,$} % Less spacing for \step
+\newcommand{\lincombo}[2]{\left\{   \genfrac{}{}{0pt}{}{#1}{#2}   \right\}} % Function over function curly bracket linear combo
+
+% Custom Quantum
+\newcommand{\Bra}[1]{\ensuremath{\langle\bold{#1}|}}
+\newcommand{\Ket}[1]{\ensuremath{|\bold{#1}\rangle}}
+\newcommand{\Inner}[2]{\ensuremath{\langle\bold{#1}|\bold{#2}\rangle}}
+\newcommand{\Outer}[2]{\ensuremath{\Ket{#1}\Bra{#2}}}
+
+% Custom Calculus
+\newcommand{\parder}[2]{\ensuremath{  \frac{\partial #1}{\partial #2}  }}
+\newcommand{\secparder}[2]{\ensuremath{  \frac{\partial^2 #1}{\partial #2^2}  }}
+\newcommand{\Sum}[2]{\ensuremath{\displaystyle \sum_{#1}^{#2}}}
+\newcommand{\Int}[2]{$\ensuremath{\displaystyle \int_{#1}^{#2}}$}
+\newcommand{\Lim}[2]{$\ensuremath{\displaystyle \lim_{#1 \rightarrow #2}}$}
+
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 313 (Homework 2 / Chapter 2)}
+\vskip 0.6cm
+
+
+
+{\bf Problem 2.4}
+\\ $\Inner{+y}{+x} = \Inner{-y}{-x} =
+\frac{1}{\sqrt{2}} \begin{bmatrix}
+1 & \mp i
+\end{bmatrix}
+\frac{1}{\sqrt{2}} \begin{bmatrix}
+1 \\ \pm 1
+\end{bmatrix}
+= \frac{1-i}{2}$
+%
+\\ $\Inner{-y}{+x} = \Inner{+y}{-x} =
+\frac{1}{\sqrt{2}} \begin{bmatrix}
+1 & \pm i
+\end{bmatrix}
+\frac{1}{\sqrt{2}} \begin{bmatrix}
+1 \\ \pm 1
+\end{bmatrix}
+= \frac{1+i}{2}$
+%
+%
+\\ $\Ket{+x} = \Ket{+y}\Inner{+y}{+x} + \Ket{-y}\Inner{-y}{+x}
+= \frac{1-i}{2}\Ket{+y} + \frac{1+i}{2}\Ket{-y}
+\step \boxed{   \Ket{+x} \xrightarrow[\Ket{y}]{} \begin{bmatrix}
+\frac{1-i}{2} \\ \frac{1+i}{2}
+\end{bmatrix}   }$
+\\ $\Ket{-x} = \Ket{+y}\Inner{+y}{-x} + \Ket{-y}\Inner{-y}{-x}
+= \frac{1+i}{2}\Ket{+y} + \frac{1-i}{2}\Ket{-y}
+\step \boxed{   \Ket{-x} \xrightarrow[\Ket{y}]{} \begin{bmatrix}
+\frac{1+i}{2} \\ \frac{1-i}{2}
+\end{bmatrix}   }$
+
+
+
+
+
+{\bf Problem 2.6}
+\\ $R(\theta\textbf{j})\Ket{+z} = e^{-i\hat{J_y}\theta / \hbar} \Ket{+z}
+= \left(   1 + \left( \frac{-i\hat{J_y}\theta}{\hbar} \right) + \frac{1}{2!}\left( \frac{-i\hat{J_y}\theta}{\hbar} \right)^2 + \frac{1}{3!}\left( \frac{-i\hat{J_y}\theta}{\hbar} \right)^3 + \cdots   \right)\Ket{+z}
+\\ \step \left(   \Ket{+z} + \left( \frac{-i\theta}{\hbar} \right) \hat{J_y}\Ket{+z}
++ \frac{1}{2!}\left( \frac{-i\theta}{\hbar} \right)^2 \hat{J_y}^2\Ket{+z}
++ \frac{1}{3!}\left( \frac{-i\theta}{\hbar} \right)^3 \hat{J_y}^3\Ket{+z}
++ \cdots   \right)$
+%
+\\ Prep-Step 1: $\hat{J_y}\Ket{+z} = \frac{1}{\sqrt{2}}\hat{J_y}\Ket{+y} + \frac{1}{\sqrt{2}}\hat{J_y}\Ket{-y}
+= \frac{\hbar}{2\sqrt{2}}\Ket{+y} - \frac{\hbar}{2\sqrt{2}}\Ket{-y}
+\\ \step \frac{\hbar}{2\sqrt{2}} \left(   (\frac{1}{\sqrt{2}}\Ket{+z} + \frac{i}{\sqrt{2}}\Ket{-z}) - (\frac{1}{\sqrt{2}}\Ket{+z} - \frac{i}{\sqrt{2}}\Ket{-z})   \right)
+= \frac{\hbar}{4} \left(   0\Ket{+z} + 2i\Ket{-z}   \right)
+= \frac{i\hbar}{2}\Ket{-z}$
+%
+\\ Prep-Step 2: $\hat{J_y}\Ket{-z} = -\frac{i}{\sqrt{2}}\hat{J_y}\Ket{+y} + \frac{i}{\sqrt{2}}\hat{J_y}\Ket{-y}
+= -\frac{i\hbar}{2\sqrt{2}}\Ket{+y} - \frac{i\hbar}{2\sqrt{2}}\Ket{-y}
+\\ \step -\frac{i\hbar}{2\sqrt{2}} \left(   (\frac{1}{\sqrt{2}}\Ket{+z} + \frac{i}{\sqrt{2}}\Ket{-z}) + (\frac{1}{\sqrt{2}}\Ket{+z} - \frac{i}{\sqrt{2}}\Ket{-z})   \right)
+= \frac{-i\hbar}{4} \left(   2\Ket{+z} + 0\Ket{-z}  \right)
+= \frac{-i\hbar}{2}\Ket{+z}$
+%
+\\ Operator Recursion: $\hat{J_y}^{2n}\Ket{+z} = \left( \frac{\hbar}{2} \right)^{2n}\Ket{+z}$
+\qquad\&\qquad $\hat{J_y}^{2n+1}\Ket{+z} = i\left( \frac{\hbar}{2} \right)^{2n+1}\Ket{-z}$
+%
+\\ $R(\theta\textbf{j})\Ket{+z}
+= \left(   \Ket{+z} + i\left( \frac{-i\theta}{\hbar} \right) \left( \frac{\hbar}{2} \right)^{1} \Ket{-z}
++ \frac{1}{2!}\left( \frac{-i\theta}{\hbar} \right)^2 \left( \frac{\hbar}{2} \right)^{2} \Ket{+z}
++ \frac{i}{3!}\left( \frac{-i\theta}{\hbar} \right)^3 \left( \frac{\hbar}{2} \right)^{3} \Ket{-z}
++ \cdots   \right)
+\\ \step \left(   \Ket{+z}
++ \left( \frac{-i\theta}{2} \right) \Ket{+z}
++ \frac{1}{3!}\left( \frac{-i\theta}{2} \right)^3 \Ket{+z}
++ \frac{i}{2!}\left( \frac{-i\theta}{\hbar} \right)^2
++ \frac{i}{4!}\left( \frac{-i\theta}{\hbar} \right)^4
++ \cdots   \right)
+= \cos\frac{\theta}{2}\Ket{+z} + \sin\frac{\theta}{2}\Ket{-z}$
+%
+\\ $R(\frac{\pi}{2}\textbf{j})\Ket{+z}
+= \cos\frac{\pi}{4}\Ket{+z} + \sin\frac{\pi}{4}\Ket{-z}
+= \frac{1}{\sqrt{2}}\Ket{+z} + \frac{1}{\sqrt{2}}\Ket{-z}
+\step \boxed{   R(\frac{\pi}{2}\textbf{j})\Ket{+z} = \Ket{+x}   }$
+
+
+
+\newpage
+{\bf Problem 2.7}
+\\ $\hat{P_+} = \Outer{+z}{+z} =
+\begin{bmatrix}
+1 \\ 0
+\end{bmatrix}
+\begin{bmatrix}
+1 & 0
+\end{bmatrix}
+=
+\begin{bmatrix}
+1 & 0\\
+0 & 0
+\end{bmatrix}$
+%
+\hfill $\hat{P_-} = \Outer{-z}{-z} =
+\begin{bmatrix}
+0 \\ 1
+\end{bmatrix}
+\begin{bmatrix}
+0 & 1
+\end{bmatrix}
+=
+\begin{bmatrix}
+0 & 0\\
+0 & 1
+\end{bmatrix}$
+%
+% Transformation matrices
+\\ $T_{y \rightarrow z} =
+\begin{bmatrix}
+\Inner{+z}{+y} & \Inner{+z}{-y} \\
+\Inner{-z}{+y} & \Inner{+z}{+y}
+\end{bmatrix}
+=
+\frac{1}{\sqrt{2}}\begin{bmatrix}
+1 & 1 \\
+i & -i
+\end{bmatrix}$
+%
+\hfill $T_{z \rightarrow y} =
+\begin{bmatrix}
+\Inner{+y}{+z} & \Inner{+y}{-z} \\
+\Inner{-y}{+z} & \Inner{+y}{+z}
+\end{bmatrix}
+=
+\frac{1}{\sqrt{2}}\begin{bmatrix}
+1 & -i \\
+1 & i
+\end{bmatrix}$
+%
+% Find P+ and P- in y basis
+\\ \-\hspace{-2cm}$\hat{P_+} \big|_{\Ket{y}} = T_{z \rightarrow y} \hat{P_+}\big|_{\Ket{z}} T_{y \rightarrow z} =
+\frac{1}{\sqrt{2}}\begin{bmatrix} %T_{z \rightarrow y}
+1 & -i \\
+1 & i
+\end{bmatrix}
+\begin{bmatrix} %\hat{P_+}\big|_{\Ket{z}}
+1 & 0\\
+0 & 0
+\end{bmatrix}
+\frac{1}{\sqrt{2}}\begin{bmatrix} %T_{y \rightarrow z}
+1 & 1 \\
+i & -i
+\end{bmatrix}
+=
+\frac{1}{2}\begin{bmatrix} %T_{z \rightarrow y}
+1 & -i \\
+1 & i
+\end{bmatrix}
+\begin{bmatrix} %\hat{P_+}\big|_{\Ket{z}}
+1 & 1\\
+0 & 0
+\end{bmatrix}
+\step
+\boxed{   \hat{P_+} \big|_{\Ket{y}} =
+\frac{1}{2}\begin{bmatrix}
+1 & 1\\
+1 & 1
+\end{bmatrix}   }$
+%
+\\ \-\hspace{-2cm}$\hat{P_-} \big|_{\Ket{y}} = T_{z \rightarrow y} \hat{P_-}\big|_{\Ket{z}} T_{y \rightarrow z} =
+\frac{1}{\sqrt{2}}\begin{bmatrix} %T_{z \rightarrow y}
+1 & -i \\
+1 & i
+\end{bmatrix}
+\begin{bmatrix} %\hat{P_-}\big|_{\Ket{z}}
+0 & 0\\
+0 & 1
+\end{bmatrix}
+\frac{1}{\sqrt{2}}\begin{bmatrix} %T_{y \rightarrow z}
+1 & 1 \\
+i & -i
+\end{bmatrix}
+=
+\frac{1}{2}\begin{bmatrix} %T_{z \rightarrow y}
+1 & -i \\
+1 & i
+\end{bmatrix}
+\begin{bmatrix} %\hat{P_-}\big|_{\Ket{z}}
+0 & 0\\
+i & -i
+\end{bmatrix}
+\step
+\boxed{   \hat{P_-} \big|_{\Ket{y}} =
+\frac{1}{2}\begin{bmatrix}
+1 & -1\\
+-1 & 1
+\end{bmatrix}   }$
+%
+% Prove 2.51 and 2.52
+\vspace{0.2cm}
+\\ $\hat{P_+}^2 =
+\frac{1}{2}\begin{bmatrix}
+1 & 1\\
+1 & 1
+\end{bmatrix}
+\frac{1}{2}\begin{bmatrix}
+1 & 1\\
+1 & 1
+\end{bmatrix}
+=
+\frac{1}{4}\begin{bmatrix}
+2 & 2\\
+2 & 2
+\end{bmatrix}
+= \hat{P_+}$
+%
+\\ $\hat{P_-}^2 =
+\frac{1}{2}\begin{bmatrix}
+1 & -1\\
+-1 & 1
+\end{bmatrix}
+\frac{1}{2}\begin{bmatrix}
+1 & -1\\
+-1 & 1
+\end{bmatrix}
+=
+\frac{1}{4}\begin{bmatrix}
+2 & -2\\
+-2 & 2
+\end{bmatrix}
+= \hat{P_-}$
+%
+\vspace{0.2cm}
+\\ $\hat{P_+}\hat{P_-} =
+\begin{bmatrix}
+1 & 1\\
+1 & 1
+\end{bmatrix}
+\begin{bmatrix}
+1 & -1\\
+-1 & 1
+\end{bmatrix}
+=
+\begin{bmatrix}
+1-1 & -1+1\\
+1-1 & -1+1
+\end{bmatrix}
+=
+\begin{bmatrix}
+0 & 0\\
+0 & 0
+\end{bmatrix}
+= 0$
+%
+\\ $\hat{P_-}\hat{P_+} =
+\begin{bmatrix}
+1 & -1\\
+-1 & 1
+\end{bmatrix}
+\begin{bmatrix}
+1 & 1\\
+1 & 1
+\end{bmatrix}
+=
+\begin{bmatrix}
+1-1 & -1+1\\
+1-1 & -1+1
+\end{bmatrix}
+=
+\begin{bmatrix}
+0 & 0\\
+0 & 0
+\end{bmatrix}
+= 0$
+
+
+
+\newpage
+{\bf Problem 2.8}
+\\ $|\Inner{\psi}{\psi}|^2 =
+\left|
+\left( \frac{1}{\sqrt{5}} \begin{bmatrix}
+-i & 2
+\end{bmatrix} \right)
+\left( \frac{1}{\sqrt{5}} \begin{bmatrix}
+i \\ 2
+\end{bmatrix} \right)
+\right|^2
+=
+\left| \frac{1}{5} (-i^2 + 4) \right|^2
+= |1|^2
+\step \boxed{   |\Inner{\psi}{\psi}|^2 = 1   }$
+%
+\\ $|\Inner{\psi}{+x}|^2 =
+\left|
+\left( \frac{1}{\sqrt{5}} \begin{bmatrix}
+-i & 2
+\end{bmatrix} \right)
+\left( \frac{1}{\sqrt{2}} \begin{bmatrix}
+1 \\ 1
+\end{bmatrix} \right)
+\right|^2
+= \left|  \frac{1}{\sqrt{10}} (2-i)  \right|^2
+= \frac{1}{10}(4-i^2)
+\step \boxed{   |\Inner{\psi}{+x}|^2 = \frac{1}{2}   }$
+%
+\\ $|\Inner{\psi}{+y}|^2 =
+\left|
+\left( \frac{1}{\sqrt{5}} \begin{bmatrix}
+-i & 2
+\end{bmatrix} \right)
+\left( \frac{1}{\sqrt{2}} \begin{bmatrix}
+1 \\ i
+\end{bmatrix} \right)
+\right|^2
+= \left|  \frac{1}{\sqrt{10}} (-i + 2i)  \right|^2
+= \frac{1}{10} (-i^2)
+\step \boxed{   |\Inner{\psi}{+y}|^2 = \frac{1}{10}   }$
+
+
+
+\vspace{0.5cm}
+{\bf Problem 2.9}
+\\ $(\hat{A}\hat{B})^{\dag} =
+\left(
+\begin{bmatrix}
+1 & 2\\
+3 & 4
+\end{bmatrix}
+\begin{bmatrix}
+5 & 6\\
+7 & 8
+\end{bmatrix}
+\right)^{\dag}
+=
+\begin{bmatrix}
+19 & 22\\
+43 & 50
+\end{bmatrix}^{\dag}
+=
+\begin{bmatrix}
+19 & 43\\
+22 & 50
+\end{bmatrix}$
+%
+\\ $\hat{B}^{\dag} \hat{A}^{\dag} =
+\begin{bmatrix}
+5 & 6\\
+7 & 8
+\end{bmatrix}^{\dag}
+\begin{bmatrix}
+1 & 2\\
+3 & 4
+\end{bmatrix}^{\dag}
+=
+\begin{bmatrix}
+5 & 7\\
+6 & 8
+\end{bmatrix}
+\begin{bmatrix}
+1 & 3\\
+2 & 4
+\end{bmatrix}
+=
+\begin{bmatrix}
+19 & 43\\
+22 & 50
+\end{bmatrix}$
+%
+\\ $\boxed{   \therefore (\hat{A}\hat{B})^{\dag} = \hat{B}^{\dag} \hat{A}^{\dag}   }$
+
+
+
+
+\vspace{0.5cm}
+{\bf Assigned Problem Q1}
+\\ $\Outer{+n}{+n} + \Outer{-n}{-n} =
+\begin{bmatrix}
+\cos\left( \frac{\theta}{2} \right) \\ e^{i\phi}\sin\left( \frac{\theta}{2} \right)
+\end{bmatrix}
+\begin{bmatrix}
+\cos\left( \frac{\theta}{2} \right) & e^{-i\phi}\sin\left( \frac{\theta}{2} \right)
+\end{bmatrix}
++
+\begin{bmatrix}
+\sin\left( \frac{\theta}{2} \right) \\ -e^{i\phi}\cos\left( \frac{\theta}{2} \right)
+\end{bmatrix}
+\begin{bmatrix}
+\sin\left( \frac{\theta}{2} \right) & -e^{-i\phi}\cos\left( \frac{\theta}{2} \right)
+\end{bmatrix}
+\\ \step
+\begin{bmatrix}
+\cos^2\left( \frac{\theta}{2} \right)   &   \cos\left( \frac{\theta}{2} \right)e^{-i\phi}\sin\left( \frac{\theta}{2} \right) \\
+e^{i\phi}\sin\left( \frac{\theta}{2} \right)\cos\left( \frac{\theta}{2} \right)   &   \sin^2\left( \frac{\theta}{2} \right)
+\end{bmatrix}
++
+\begin{bmatrix}
+\sin^2\left( \frac{\theta}{2} \right)   &   -\sin\left( \frac{\theta}{2} \right)e^{-i\phi}\cos\left( \frac{\theta}{2} \right) \\
+-e^{i\phi}\cos\left( \frac{\theta}{2} \right)\sin\left( \frac{\theta}{2} \right)   &   \cos^2\left( \frac{\theta}{2} \right)
+\end{bmatrix}
+\vspace{0.2cm}
+\\ \step
+\begin{bmatrix}
+\cos^2\left( \frac{\theta}{2} \right) + \sin^2\left( \frac{\theta}{2} \right)   &   0 \\
+0   &   \sin^2\left( \frac{\theta}{2} \right) + \cos^2\left( \frac{\theta}{2} \right)
+\end{bmatrix}
+=
+\begin{bmatrix}
+1   &   0 \\
+0   &   1
+\end{bmatrix}
+\step \boxed{   \Outer{+n}{+n} + \Outer{-n}{-n} = \hat{\mathds{1}}   }$
+
+
+
+\newpage
+{\bf Assigned Problem Q2}
+\\ \underline{Part a)}
+\\ $\hat{J^2} = \hat{J_x^2} + \hat{J_y^2} + \hat{J_z^2}
+= \frac{\hbar^2}{4} \begin{bmatrix}
+0 & 1\\
+1 & 0
+\end{bmatrix}
+\begin{bmatrix}
+0 & 1\\
+1 & 0
+\end{bmatrix}
++
+\frac{\hbar^2}{4} \begin{bmatrix}
+0 & i\\
+-i & 0
+\end{bmatrix}
+\begin{bmatrix}
+0 & i\\
+-i & 0
+\end{bmatrix}
++
+\frac{\hbar^2}{4} \begin{bmatrix}
+1 & 0\\
+0 & -1
+\end{bmatrix}
+\begin{bmatrix}
+1 & 0\\
+0 & -1
+\end{bmatrix}
+\\ \step
+\frac{\hbar^2}{4} \left(
+\begin{bmatrix}
+1 & 0\\
+0 & 1
+\end{bmatrix}
++ \begin{bmatrix}
+1 & 0\\
+0 & 1
+\end{bmatrix}
++ \begin{bmatrix}
+1 & 0\\
+0 & 1
+\end{bmatrix}
+\right)
+\step \boxed{   \hat{J^2} = \frac{\hbar^2}{4} \begin{bmatrix}
+3 & 0\\
+0 & 3
+\end{bmatrix}   }$
+%
+\\ \underline{Part b)}
+\\ \-\hspace{-1cm} $\hat{J_\pm} = \hat{J_x} \pm i\hat{J_y} =
+\frac{\hbar}{2} \begin{bmatrix}
+0 & 1\\
+1 & 0
+\end{bmatrix}
+\pm
+\frac{i\hbar}{2} \begin{bmatrix}
+0 & -i\\
+i & 0
+\end{bmatrix}
+=
+\frac{\hbar}{2} \left(
+\begin{bmatrix}
+0 & 1\\
+1 & 0
+\end{bmatrix}
+\pm
+\begin{bmatrix}
+0 & 1\\
+-1 & 0
+\end{bmatrix}
+\right)
+\step \boxed{   \hat{J_+} =
+\begin{bmatrix}
+0 & \hbar\\
+0 & 0
+\end{bmatrix}
+, \quad
+\hat{J_-} =
+\begin{bmatrix}
+0 & 0\\
+\hbar & 0
+\end{bmatrix}
+}$
+%
+\\ \underline{Part c)}
+\\ $\hat{J_+}^\dag =
+\begin{bmatrix}
+0 & \hbar\\
+0 & 0
+\end{bmatrix}^{\dag}
+=
+\begin{bmatrix}
+0 & 0\\
+\hbar & 0
+\end{bmatrix}
+= \hat{J_-}$
+\step $\boxed{   \therefore \hat{J_+}^\dag = \hat{J_-}   }$
+
+
+
+
+
+
+
+
+
+\end{document}
+% END DOCUMENT

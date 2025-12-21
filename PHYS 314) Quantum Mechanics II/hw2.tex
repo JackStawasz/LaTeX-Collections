@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{siunitx} % Units in math mode \SI{number}{\units}
+%\usepackage{amsmath} % Math, this document uses its determinant notation for the cross product, and for piecewise functions
+\usepackage{ifthen} % For defining commands with different cases
+\usepackage{mathtools} % For \tiny
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 314 (Homework 2)}
+\vskip 0.6cm
+
+\section*{\underline{Problem 1}}
+$E_{n_x,n_y}^{(0)} = \frac{\pi^2\hbar^2}{2ma^2}(n_{x}^2 + n_{y}^2) = \epsilon_0 (n_{x}^2 + n_{y}^2)$
+\hfill $\psi_{n_x,n_y}^{(0)}(x,y) = \frac{1}{a} \sin\left(  \frac{n_x\pi}{2a} (x+a)  \right) \sin\left(  \frac{n_y\pi}{2a} (y+a)  \right)$
+%
+\\ $E_{n_x,n_y}^{(1)} = \Bra{\psi_{n_x,n_y}^{(0)}} \hat{H_1} \Ket{\psi_{n_x,n_y}^{(0)}}
+= u_1 \Int{-\infty}{\infty} \Int{-\infty}{\infty} \psi_{n_x,n_y}^{*(0)}(x,y) \delta(x)\delta(y) \psi_{n_x,n_y}^{(0)}(x,y) \, dx dy
+= u_1 |\psi_{n_x,n_y}^{(0)}(0,0)|^2$
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c||c|c|c|c|}
+\hline
+Energy & $2\epsilon_0$ & $5\epsilon_0$ & $8\epsilon_0$ & $10\epsilon_0$ \\
+\hline
+$(n_x, n_y)$ & (1,1) & (1,2) \& (2,1) & (2,2) & (1,3) \& (3,1) \\
+\hline
+\end{tabular}
+\vspace{-0.2cm}
+\caption{Four Lowest Energies}
+\end{table}
+
+$\-\hspace{-0.24cm} E_{1,3}^{(1)} = u_1 |\psi_{1,3}^{(0)}(0,0)|^2
+= \frac{u_1}{a^2} \sin^2\left(  \frac{\pi}{2a} (0+a)  \right) \sin^2\left(  \frac{3\pi}{2a} (0+a)  \right)
+= \frac{u_1}{a^2} \sin^2\left(  \frac{\pi}{2}  \right) \sin^2\left(  \frac{3\pi}{2}  \right)
+= \frac{u_1}{a^2}
+%
+\\ \-\hspace{-0.24cm} E_{3,1}^{(1)} = u_1 |\psi_{3,1}^{(0)}(0,0)|^2
+= \frac{u_1}{a^2} \sin^2\left(  \frac{3\pi}{2a} (0+a)  \right) \sin^2\left(  \frac{\pi}{2a} (0+a)  \right)
+= \frac{u_1}{a^2} \sin^2\left(  \frac{3\pi}{2}  \right) \sin^2\left(  \frac{\pi}{2}  \right)
+= \frac{u_1}{a^2}
+%
+%
+\\ \Tilde{V} = \begin{bmatrix}
+\Bra{\psi_{1,3}} U_1 \Ket{\psi_{1,3}} & \Bra{\psi_{1,3}} U_1 \Ket{\psi_{3,1}} \\
+\Bra{\psi_{3,1}} U_1 \Ket{\psi_{1,3}} & \Bra{\psi_{3,1}} U_1 \Ket{\psi_{3,1}} \\
+\end{bmatrix}
+= \frac{u_1}{a^2} \begin{bmatrix}
+1 & 1 \\
+1 & 1 \\
+\end{bmatrix}
+%
+\\ 0 = \det(\Tilde{V} - E^{(1)} \hat{\mathds{1}})
+= \det \left( \begin{bmatrix}
+\frac{u_1}{a^2}-E^{(1)} & \frac{u_1}{a^2} \\
+\frac{u_1}{a^2} & \frac{u_1}{a^2}-E^{(1)} \\
+\end{bmatrix} \right)
+= (\frac{u_1}{a^2}-E^{(1)})^2 - (\frac{u_1}{a^2})^2
+\hstep E^{(1)} = \frac{u_1}{a^2}, 0
+%
+%
+\vspace{0.15cm}
+\\ \Ket{\Psi_{E=\frac{u_1}{a^2}}} = \frac{1}{\sqrt{2}} \left(   \Ket{\psi_{1,3}} + \Ket{\psi_{3,1}}   \right)
+\\ \step \boxed{   \Psi_{E=\frac{u_1}{a^2}}(x,y) = \frac{1}{a\sqrt{2}} \left(
+\sin\left(  \frac{\pi}{2a} (x+a)  \right) \sin\left(  \frac{3\pi}{2a} (y+a)  \right)
++ \sin\left(  \frac{3\pi}{2a} (x+a)  \right) \sin\left(  \frac{\pi}{2a} (y+a)  \right)
+\right)   }
+%
+\\ \Ket{\Psi_{E=0}} = \frac{1}{\sqrt{2}} \left(   \Ket{\psi_{1,3}} - \Ket{\psi_{3,1}}   \right)
+\\ \step \boxed{   \Psi_{E=u_1/a^2}(x,y) = \frac{1}{a\sqrt{2}} \left(
+\sin\left(  \frac{\pi}{2a} (x+a)  \right) \sin\left(  \frac{3\pi}{2a} (y+a)  \right)
+- \sin\left(  \frac{3\pi}{2a} (x+a)  \right) \sin\left(  \frac{\pi}{2a} (y+a)  \right)
+\right)   }$
+%
+%
+\\ Degeneracy is $\boxed{\text{partially lifted}}$ because even though some of the new states have a different energy, there are still some states that are unperturbed ($E^{(1)} = 0$).
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 2}}
+$\hat{\Pi} \psi_{n,l,m}(r, \theta, \phi)
+= \hat{\Pi} (R_{n,l}(r) Y_{l,m}(\theta, \phi))
+= R_{n,l}(r) Y_{l,m}(\pi-\theta, \phi+\pi)$
+
+\begin{table}[h!]
+\-\hspace{-2.2cm}
+\begin{tabular}{|c||c|c|c|c|c|}
+\hline
+$(l,m)$ & (0,0) & (1,1) & (0,1) & (-1,1) & (2,2) \\
+\hline
+$\frac{\hat{\Pi} Y_{l,m}(\pi-\theta, \phi+\pi)}{Y_{l,m}(\theta, \phi)}$
+& $\frac{\hat{\Pi} \left( \Yzz \right)}{\Yzz} \scalebox{0.95}{=1}$
+& $\frac{\hat{\Pi} \left( \Yoo \right)}{\Yoo} \scalebox{0.95}{=-1}$
+& $\frac{\hat{\Pi} \left( \Yzo \right)}{\Yzo} \scalebox{0.95}{=1}$
+& $\frac{\hat{\Pi} \left( \Ynoo \right)}{\Ynoo} \scalebox{0.95}{=-1}$
+& $\frac{\hat{\Pi} \left( \Ytt \right)}{\Ytt} \scalebox{0.95}{=1}$\\
+\hline
+\end{tabular}
+\caption{Comparing operated spherical harmonic vs original form for varying (n,l,m).}
+\label{tab:harmonics}
+\end{table}
+
+While the radius magnitude remains unchanged, Table~\ref{tab:harmonics} shows that the spherical harmonics gain a negative sign whenever $l$ is odd. Therefore the parity operator multiplies the function by $(-1)^l$, or $\boxed{   \hat{\Pi}\Ket{n,l,m} = (-1)^l \Ket{n,l,m}   }$.
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 3}}
+$E_n^{(2)} = \Sum{n \neq 1}{} \frac{|\Bra{n} \hat{H_1} \Ket{1}|^2}{E_1 - E_n}
+= \Sum{n \neq 1}{} \frac{|\Bra{n} eE_z \hat{z} \Ket{1}|^2}{\frac{\pi^2 m e^4}{8 \epsilon_0 h^2} \left( \frac{1}{1} - \frac{1}{n} \right)}
+= \frac{8 \epsilon_0 h^2 E_z^2}{\pi^2 m e^2} \Bra{1} \hat{z} \Sum{n \neq 1}{} \frac{\Ket{n} \Bra{n} \hat{z} \Ket{1}}{1 - \frac{1}{n}}
+< \frac{2 a_0 E_z^2}{\pi^3} \Bra{1} \hat{z} \hat{\mathds{1}} \hat{z} \Ket{1} \frac{1}{1 - \frac{1}{2}}
+\\ \step \frac{2 a_0 E_z^2}{\pi^3} \Bra{1} \hat{z}^2 \Ket{1} (4)
+= \frac{8 a_0 E_z^2}{\pi^3} \Int{0}{\infty} \Int{0}{\pi} \Int{0}{2\pi} \psi_1^{*(0)}(r,\theta,\phi) (r\cos(\theta))^2 \psi_1^{(0)}(r,\theta,\phi) \, dV
+%
+\\ \step \frac{8 a_0 E_z^2}{\pi^3} \Int{0}{\infty} \Int{0}{\pi} \Int{0}{2\pi}
+\left(   \frac{1}{\sqrt{4\pi}}\frac{2}{a_0^{\frac{3}{2}}}e^{-r/a_0}   \right)
+r^2 \cos^2(\theta) \left(   \frac{1}{\sqrt{4\pi}}\frac{2}{a_0^{\frac{3}{2}}}e^{-r/a_0}   \right) (r^2 \sin(\theta) \, d\phi d\theta dr)
+%
+\\ \step \frac{8 a_0 E_z^2}{\pi^3} \frac{1}{2\pi a_0^3} \Int{0}{\infty} r^4 e^{-2r/a_0} \, dr
+\Int{0}{\pi} \cos^2(\theta)\sin(\theta) \, d\theta \Int{0}{2\pi} d\phi
+%
+= \frac{4 E_z^2}{\pi^4 a_0^2} (\frac{4!}{(2/a_0)^5}) (\frac{2}{3}) (2\pi)
+\\ \step \frac{16 E_z^2}{3 \pi^3 a_0^2} (\frac{24a_0^5}{32})
+\step \boxed{   E_n^{(2)} = \frac{4 a_0^3 E_z^2}{\pi^3}   }$ (overestimate)
+
+
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 4}}
+$(\hat{H_0} + \lambda\hat{H_1})(\Ket{\psi_\alpha^{(0)}} + \lambda\Ket{\psi_\alpha^{(1)}}) = (E_\alpha^{(0)} + \lambda E_\alpha^{(1)})(\Ket{\psi_\alpha^{(0)}} + \lambda\Ket{\psi_\alpha^{(1)}})
+%
+ \\ \step \hat{H_0}\Ket{\psi_\alpha^{(0)}} + \hat{H_1}\lambda^2\Ket{\psi_\alpha^{(1)}} + \lambda\hat{H_1}\Ket{\psi_\alpha^{(0)}} + \hat{H_0}\lambda\Ket{\psi_\alpha^{(1)}} = E_\alpha^{(0)}\lambda\Ket{\psi_\alpha^{(1)}} + \lambda E_\alpha^{(1)}\Ket{\psi_\alpha^{(0)}} + E_\alpha^{(0)}\Ket{\psi_\alpha^{(0)}} + \lambda^2 E_\alpha^{(1)}\Ket{\psi_\alpha^{(1)}}
+ %
+\\ \xrightarrow[(\lambda^1 \text{ terms})]{\text{first order}} \,\, \lambda\hat{H_1}\Ket{\psi_\alpha^{(0)}} + \lambda\hat{H_0}\Ket{\psi_\alpha^{(1)}} = \lambda E_\alpha^{(1)}\Ket{\psi_\alpha^{(0)}} + \lambda E_\alpha^{(0)}\Ket{\psi_\alpha^{(1)}}
+%
+\\ \step \Bra{\psi_\beta^{(0)}} \hat{H_1}\Ket{\psi_\alpha^{(0)}} + \Bra{\psi_\beta^{(0)}} \hat{H_0}\Ket{\psi_\alpha^{(1)}} = \Bra{\psi_\beta^{(0)}} E_\alpha^{(1)}\Ket{\psi_\alpha^{(0)}} + \Bra{\psi_\beta^{(0)}} E_\alpha^{(0)}\Ket{\psi_\alpha^{(1)}}
+%
+\\ \step \Bra{\psi_\beta^{(0)}} \hat{H_1}\Ket{\psi_\alpha^{(0)}} = E_\alpha^{(1)} \Inner{\psi_\beta^{(0)}}{\psi_\alpha^{(0)}}
+\xrightarrow[\text{then } \alpha = \beta]{\text{if } \Bra{\psi_\beta^{(0)}} \hat{H_1}\Ket{\psi_\alpha^{(0)}} \propto \delta_{\alpha\beta}} \Bra{\psi_{\alpha}^{(0)}} \hat{H_1}\Ket{\psi_\alpha^{(0)}} = E_\alpha^{(1)} \Inner{\psi_\alpha^{(0)}}{\psi_\alpha^{(0)}}
+%
+\\ \step \boxed{   E^{(1)} = \Bra{\psi_{\alpha}^{(0)}} \hat{H_1}\Ket{\psi_\alpha^{(0)}}   }$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}
+% END DOCUMENT

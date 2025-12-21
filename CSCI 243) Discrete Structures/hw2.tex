@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+
+\usepackage{exscale}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{latexsym}
+\usepackage{times,mathptm}
+\usepackage{epsfig}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{mathpazo}
+
+\textwidth 6.5truein          
+\textheight 9.5truein
+\oddsidemargin 0.0in
+\topmargin -0.5in
+\thispagestyle{empty} 
+
+\parindent 0pt          
+\parskip 0pt
+
+\begin{document}
+
+\begin{large}
+\centerline {\bf CSCI 243}
+\centerline {\bf Homework 2}
+\centerline {\bf Jack Stawasz}
+% \centerline{\bf My name}
+\vskip .7cm
+
+\end{large}
+Answer the following questions and show your work.  Your final submission must be completely your own work.
+\begin{enumerate}
+\item Proven logical equivalences:
+
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item $\neg ((p \rightarrow \neg q) \wedge q) \equiv p \vee \neg q$ (Premise)
+\\ $\neg (p \rightarrow \neg q) \vee \neg q \equiv p \vee \neg q$ (DeMorgan)
+\\ $\neg (\neg p \vee \neg q) \vee \neg q \equiv p \vee \neg q$ (implication rule)
+\\ $(p \wedge q) \vee \neg q \equiv p \vee \neg q$ (DeMorgan)
+\\ $(p \vee \neg q) \wedge (q \vee \neg q) \equiv p \vee \neg q$ (distributive)
+\\ $(p \vee \neg q) \wedge$ {\bf T} $\equiv p \vee \neg q$ (Negation law)
+\\ $p \vee \neg q \equiv p \vee \neg q$ (Identity Law)
+\vskip 0.2cm
+
+\item $(p \rightarrow (q \rightarrow p)) \wedge ((p \wedge \neg q) \rightarrow p) \equiv$ {\bf T} (Premise)
+\\ $(p \rightarrow (\neg q \vee p)) \wedge ((p \wedge \neg q) \rightarrow p) \equiv$ {\bf T} (Implication rule)
+\\ $(\neg p \vee (\neg q \vee p)) \wedge ((p \wedge \neg q) \rightarrow p) \equiv$ {\bf T} (Implication rule)
+\\ $((\neg p \vee p) \vee \neg q) \wedge ((p \wedge \neg q) \rightarrow p) \equiv$ {\bf T} (Commutative law)
+\\ $(${\bf T} $\vee \neg q) \wedge ((p \wedge \neg q) \rightarrow p) \equiv$ {\bf T} (Negation law)
+\\ {\bf T} $\wedge ((p \wedge \neg q) \rightarrow p) \equiv$ {\bf T} (Identity law)
+\\ {\bf T} $\wedge (\neg (p \wedge \neg q) \vee p) \equiv$ {\bf T} (Implication rule)
+\\ {\bf T} $\wedge ((\neg p \vee q) \vee p) \equiv$ {\bf T} (DeMorgan)
+\\ {\bf T} $\wedge (q \vee (p \vee \neg p)) \equiv$ {\bf T} (Commutative law)
+\\ {\bf T} $\wedge (q \vee $ {\bf T} $) \equiv$ {\bf T} (Negation law)
+\\ {\bf T} $\wedge $ {\bf T} $ \equiv$ {\bf T} (Identity law)
+\\ {\bf T} $\equiv$ {\bf T} (Idempotent law)
+\end{enumerate}
+
+\newpage
+
+\vskip 0.5cm
+\item Consider the following, where the domain for $x$ and $y$ is $\{-1, 1\}$:\\
+\\ \hspace*{2cm} $p(x,y): x = |y|$
+\\ \hspace*{2cm} $q(x): x < 0$ \\
+\\ Stated truth values:
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item $\forall x \exists y$ $p(x, y)$
+\\ False. When $x = -1$, there is no solution for this statement because $|y|$ must be positive.
+\\
+\item $\exists y \forall x$ $p(y, x)$
+\\ True. When $y = 1$, taking the absolute value of any and all $x$ in the domain will return $y$, therefore there does exist a $y$ to make the statement valid for all $x$.
+\\
+\item $\forall x \exists y$ $(q(y) \rightarrow p(x, y))$
+\\ False. When $x = -1$, there is no solution for $p(x,y)$ because $|y|$ must be positive, and since q(y) is is true for $x = -1$ then the implication holds a true implies false, which is a false statement.
+\\
+\item $\forall x \forall y$ $(p(x, y) \rightarrow q(x))$
+\\ False. When both $x$ and $y$ equal $1$, p(x,y) is true because $1 = |1|$, yet q(x) is false because $1 < 0$ is false. Therefore the implication is false since true cannot imply false.
+\\
+\item $\exists x \forall y$ $(q(x) \rightarrow p(x, y))$
+\\ True. If $x = 1$, then even though q(x) may be false if $x = 1$ the statement is still true because the implication in this statement allows for a false $q(x)$ to imply either a true or false $p(x,y)$.
+\end{enumerate}
+
+\newpage
+
+\item State the truth value of each of the following statements, given a domain of the integers 
+for $x$ and the positive integers for $y$.
+
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item $\forall x \exists y$ $(x^2 = y)$
+\\ False. Since zero is an integer, when $x = 0$ then no value of $y$ can be squared to equal zero.
+\\
+\item $\forall x \exists y$ $(x = y^2)$
+\\ False. Negative $x$ values cannot equal $y^2$ because the square of any number, including $y$, must be positive. Example: $x = -5$ \& $y = 2$, $-5 \neq (2)^2$
+\\
+\item $\exists x \forall y$ $(y^x = 1)$
+\\ True. Since zero is an integer, if $x = 0$ then the statement is true for all $y$.
+\\
+\item $\forall x$ $(x \neq 0 \rightarrow$ $\exists y$ $(xy > 1))$
+\\ False. When $x < 0$ is true, multiplying $x$ by any positive number $y$ will still result in a number less than $1$. This means that $x \neq 0$ is true yet there is no $y$ such that $(xy > 1))$, and since the statement includes a truth implying a false the statement is false.
+\\
+\item $\exists x \exists y$ $(((x + xy) < 1) \wedge ((x - xy) > 1))$
+\\ True. One pair of $x$ and $y$ is needed to prove this statement, and $x = -5$ \& $y = 5$ works. This is because $(x + xy) = -5 + 5(-5) = -30 < 1$ is true and
+\\ $(x - xy) = -5 - (5(-5)) = 20 > 1$ is also true.
+\end{enumerate}
+
+\vskip 0.5cm
+
+\item Given a domain of all people and the following predicates:
+\\ \hspace*{3cm} {$S(x)$}: $x$ is a student.
+\\ \hspace*{3cm} {$W(x)$}: $x$ lives in Williamsburg.
+\\ \hspace*{3cm} {$E(x,y)$}: $x$ emails $y$.
+
+Translated statements:
+
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item Some people $(x)$ living in Williamsburg are students.
+\\ $\exists x(W(x) \wedge S(x))$
+\\
+\item All students $(x)$ who live in Williamsburg email at least one other student $(y)$.
+\\ $\forall x \exists y((S(x) \wedge W(x)) \rightarrow (E(x,y) \wedge S(y)))$
+\\
+\item Nobody $(x)$ emails every student $(y)$.
+\\ $\neg \exists x (\forall y(E(x,y) \wedge S(y)))$
+\\
+\item There is someone $(x)$ who lives in Williamsburg whom no student $(y)$ emails.
+\\ $\exists x (\neg \forall y(W(x) \wedge S(y) \wedge E(y,x)))$
+\\
+\item No students $(x)$ who live in Williamsburg email themselves $(x)$.
+\\ $\neg \exists x(S(x) \wedge W(x) \wedge E(x,x))$
+\end{enumerate}
+
+
+\end{enumerate}
+
+\end{document}

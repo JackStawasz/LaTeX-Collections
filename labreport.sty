@@ -1,0 +1,29 @@
+\ProvidesPackage{mypackage}[2025/03/29 Custom LaTeX package]
+
+% Import Packages
+\usepackage[toc,page]{appendix} % Appendix
+\usepackage{afterpage} % Page formatting
+\usepackage{cite}
+\usepackage{titlesec} % For section formatting
+\usepackage[pdfstartview={XYZ 50 10 1.1}]{hyperref} % Starting pdf view, section 5.8 in https://mirror.math.princeton.edu/pub/CTAN/macros/latex/contrib/hyperref/doc/hyperref-doc.pdf
+% adds hyper links inside the generated pdf file
+\hypersetup{
+	colorlinks=true,       % false: boxed links; true: colored links
+	linkcolor=blue,        % color of internal links
+	citecolor=blue,        % color of links to bibliography
+	filecolor=magenta,     % color of file links
+	urlcolor=blue         
+}
+\usepackage{subcaption} % for subfigures
+
+% Change section formatting
+\titleformat{\section}[block]{\bfseries\large}{}{0em}{\uline}
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0em}{}
+
+% Simplified referencing commands
+\newcommand{\Fig}[1]{Fig.~\ref{fig:#1}}
+\newcommand{\Tab}[1]{Tab.~\ref{tab:#1}}
+\newcommand{\Eq}[1]{Eq.~\ref{eq:#1}}
+\newcommand{\Task}[1]{Task~\#\ref{task#1}}
+
+\endinput

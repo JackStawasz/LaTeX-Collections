@@ -1,0 +1,366 @@
+\documentclass[letterpaper,12pt]{article}
+\usepackage{tabularx} % extra features for tabular environment
+\usepackage{amsmath}  % improve math presentation
+\usepackage{graphicx} % takes care of graphic including machinery
+\usepackage[hmargin=2.2cm, top=1.8cm, bottom=2.2cm, letterpaper]{geometry} % reduces default margins
+\usepackage{cite}
+\usepackage[final]{hyperref} % adds hyper links inside the generated pdf file
+\hypersetup{
+	colorlinks=true,       % false: boxed links; true: colored links
+	linkcolor=blue,        % color of internal links
+	citecolor=blue,        % color of links to bibliography
+	filecolor=magenta,     % color of file links
+	urlcolor=blue         
+}
+\usepackage{subcaption} % for subfigures
+\usepackage{makecell} % For multiline cells
+\usepackage[toc,page]{appendix} % Appendix
+\usepackage{afterpage} % Page formatting
+
+% Electronics Commands
+\newcommand{\ohm}{\ensuremath{\Omega}} % Ohms
+\newcommand{\kohm}{k\ensuremath{\Omega}} % Kilo-Ohms
+
+
+\begin{document}
+
+% Note that title must be different from assigned title
+\title{Electronics Lab \#3: High-Pass Filter Analysis and Cutoff Frequency}
+\author{Jack Stawasz, Section 02 (Thursday)}
+\date{Feb 20, 2025}
+\maketitle
+
+\vspace{-0.9cm}
+
+
+\section{Task \#1}
+The goals for Task 1 are to measure capacitance with a multimeter and to calculate reactance for two example frequencies. For the measurements, Fig.~\ref{fig:1} shows how the multimeter is set to measure capacitance and connected to both terminals of the capacitor, where the positive lead must be connected to the longer capacitor wire for directional capacitors. The recorded values are presented in Tab.~\ref{tab:1-1}. The magnitude of the reactance $X_C$ is calculated with the equation
+
+\begin{equation} \label{eq:1}
+|X_C| = \frac{1}{2\pi f C}
+\end{equation}
+where $f$ is frequency and $C$ is capacitance. The reactance for the given example frequencies are displayed in Tab.~\ref{tab:1-2}. The capacitance values are surprisingly accurate given that capacitors often have a tolerance of 10 \% or more. Additionally, the calculated reactance values exhibit their inverse relationship with frequency and capacitance. In conclusion, measuring capacitance will be essential for future projects, and, in general, it should be assumed that impedance will increase for decreasing capacitance and vice versa.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c||c|c|c|}
+\hline
+Capacitor & Measurement & Label Value & \% Diff (Label vs. Measurement) \\
+\hline
+A & 92.4 $\mu$F (Fig.~\ref{fig:1-1}) & 100 $\mu$F & 7.6 \% \\
+B & 0.0988 $\mu$F (Fig.~\ref{fig:1-2}) & 0.1 $\mu$F & 1.2 \% \\
+C & 0.00994 $\mu$F (Fig.~\ref{fig:1-3}) & 0.01 $\mu$F & 0.6 \% \\
+\hline
+\end{tabular}
+\caption{Comparing labeled vs measured capacitance.}
+\label{tab:1-1}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c||c|c|}
+\hline
+Capacitor & Reactance at $f=100$ Hz & Reactance at $f=100$ kHz \\
+\hline
+A & 17.22 \ohm & 0.017 \ohm \\
+B & 16.12 \kohm & 16.12 \ohm \\
+C & 160.12 \kohm & 160.12 \ohm \\
+\hline
+\end{tabular}
+\caption{Calculated reactance for two example frequencies.}
+\label{tab:1-2}
+\end{table}
+
+\afterpage{
+\clearpage
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[h!]{0.31\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 3/Pictures/Task 1-1.jpg}
+        \caption{Capacitor A}
+        \label{fig:1-1}  
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.31\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 3/Pictures/Task 1-2.jpg}
+        \caption{Capacitor B}
+        \label{fig:1-2}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.31\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 3/Pictures/Task 1-3.jpg}
+        \caption{Capacitor C}
+        \label{fig:1-3}
+    \end{subfigure}
+\caption{Recorded measurement photos for Task 1 where capacitance is measured for three capacitors.}
+\label{fig:1}
+\end{figure}
+
+\clearpage
+}
+
+
+
+\newpage
+\section{Task \#2} \label{sect:2}
+The goals for Task 2 are to create a high-pass filter, calculate its cutoff frequency, and analyze how it affect output voltage at low frequency. The passive RC high-pass filter is designed to attenuate low-frequency signals (i.e. reducing out voltage) while allowing high-frequency signals to pass through relatively unaffected. This contrasts the active high-pass filter, which is able to amplify signals with the help of an external power source~\cite{high_pass_filter}. For this experiment, the filter is set up as shown in Fig.~\ref{fig:2M}. The function generator’s amplitude adjustment knob was set to coarse mode (pulled out), preventing fine control. As a result, the input voltage was 536 mV instead of the target 500 mV. Fig.~\ref{fig:2} shows the scope capture of the voltage waveforms, with channel 1 (yellow) being in voltage and channel 2 (blue) being out voltage. Each wave's peak-to-peak voltage measurements are listed in Tab.~\ref{tab:2}. The measurement is only slightly different from calculation for out voltage, indicating that the filter worked as expected. In conclusion, the high pass filter attenuated the voltage signal, however the in function generator amplitude should be controlled more accurately by setting the amplitude knob to precision mode (pushed in) for future experiments.
+
+\vspace{0.5cm}
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|c|}
+\hline
+Voltage Type & Measurement & Calculation & \% Diff (Calculation vs Measurement) \\
+\hline
+$V_{in}$ & 536 mV & 536 mV & n/a \\
+$V_{out}$ & 50.4 mV & 47.8 mV & 5.5 \%  \\
+\hline
+\end{tabular}
+\caption{Comparing in and out voltages to calculation. Note the adjustment to in voltage in both measurement and calculation described in section~\ref{sect:2}.}
+\label{tab:2}
+\end{table}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\linewidth]{Electronics/Lab 3/Pictures/Task 2M.png}
+    \caption{High-pass filter setup with measured component values.}
+    \label{fig:2M}
+\end{figure}
+
+\afterpage{
+\clearpage
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Electronics/Lab 3/Pictures/Task 2.PNG}
+    \caption{Scope screenshot of high-pass filter peak-to-peak in \& out voltages for $f=20$Hz and $V_{in(p-p)} = 536$mV.}
+    \label{fig:2}
+\end{figure}
+
+\clearpage
+}
+
+\newpage
+\section{Task \#3}
+The goals for Task 3 are to calculate the cutoff frequency $f_c$ and measure the voltage gain $A_V$ (regular and decibel). The cutoff frequency formula is
+
+\begin{equation}
+f_c = \frac{1}{2\pi RC}
+\end{equation}
+where $R$ and $C$ are the resistance and capacitance shown in Fig.~\ref{fig:2}. The formula for voltage gain and its decibel counterpart are given by
+
+\begin{figure}[h!]
+\centering
+%
+\begin{minipage}{0.35\textwidth}
+\begin{equation}
+A_V = \frac{V_{out}}{V_{in}}
+\end{equation}
+\end{minipage}
+%
+\hfill
+%
+\begin{minipage}{0.35\textwidth}
+\begin{equation}
+A_{VdB} = 20\log_{10}(A_V)
+\end{equation}
+\end{minipage}
+%
+\end{figure}
+Using these formulas, the values are calculated and shown in Tab.~\ref{tab:3}. The cutoff frequency proved to be within the necessary range and made it so that the voltage gain started to lost attenuation at this point (because $\omega=\frac{1}{RC}$). In conclusion, the cutoff frequency marks the transition between signal attenuation and relatively unmodified transmission and is an important reference point for future projects that either need minimal alteration or a heavily attenuated signal.
+
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c||c|c|c|}
+\hline
+Variable & Measurement & Expected Value & \% Diff (Expected vs Measurement) \\
+\hline
+Cutoff Frequency & 256.67 Hz & Between 200Hz-2000Hz & n/a \\
+Voltage Gain & 0.694 & $\frac{1}{\sqrt{2}} = 0.707$ & 1.9 \% \\
+Decibel Voltage Gain & -3.172 dB & -3.010 dB & 5.7 \% \\
+\hline
+\end{tabular}
+\caption{Measurements for cutoff frequency and voltage gain (at cutoff frequency) with comparisons to expected values (calculated when $\omega=\frac{1}{RC}$).}
+\label{tab:3}
+\end{table}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Electronics/Lab 3/Pictures/Task 3.PNG}
+    \caption{Recorded measurements of $V_{in}$ and $V_{out}$ at cutoff frequency $f_c \approx 260$Hz.}
+    \label{fig:3}
+\end{figure}
+
+\newpage
+\section{Task \#4}
+The goal for Task 4 is to measure the phase shift between in and out voltage waveforms for the circuit in Fig.~\ref{fig:2M}. The phase $\theta$ is calculated with
+
+\begin{equation}
+\theta = \tan\left(   \frac{|X_C|}{|R|}   \right) = \tan\left(   \frac{1}{\omega RC}   \right)
+\end{equation}
+where $C$ is capacitance and $R$ and $X_C$ are the real and complex components of impedance respectively. The phase measurements are recorded from Fig.~\ref{fig:4} and compared to calculation in Tab.~\ref{tab:4}. While the single scope screenshot shows a single value for the phase, in reality the phase measurement drifted by $\pm 3^\circ$, suggesting either limitations in the scope’s phase measurement precision or inconsistencies in the phase generation. In conclusion, this phase difference should be considered in the future for designing high-pass filter applications where precise input-output voltage synchronization is required.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+Measurement & Calculation & \% Diff (Calculation vs Measurement) \\
+$43.7^\circ$ & $45^\circ$ & 2.9\% \\
+\hline
+\end{tabular}
+\caption{Comparison of measured and calculated phase shift at cutoff frequency.}
+\label{tab:4}
+\end{table}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Electronics/Lab 3/Pictures/Task 4.PNG}
+    \caption{Phase angle $\theta=43.7^\circ$ at cutoff frequency $f_c \approx 260$Hz.}
+    \label{fig:4}
+\end{figure}
+
+\newpage
+\section{Task \#5}
+The goal for Task 5 is to create a Bode plot for the circuit in Fig.~\ref{fig:2M}. A Bode plot consists of both voltage gain and phase shift plotted against frequency, where the cutoff frequency marks the switch between small and large signal attenuation. The measurements at given frequencies are obtained from Fig.~\ref{fig:5}, presented in Tab.~\ref{tab:5}, and plotted in Fig.~\ref{fig:5P} where the orange dotted lines show the cutoff frequency and calculated $A_V$ and $\theta$ values at the cutoff frequency. The changing frequency affected the filter just as expected, with both the phase shift and attenuation decreasing with increasing frequency. In conclusion, the bode plot proves to be a useful tool for determining how frequency affects the gain and phase shift for voltage in dynamic circuits.
+
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+Frequency & $V_{p-p}$ & $\theta$ \\
+\hline
+$\frac{f_c}{10} = 30$ Hz & 76.0 mV & $86.6^\circ$ \\[0.15cm]
+$\frac{f_c}{5} = 50$ Hz & 116 mV & $85.0^\circ$ \\[0.15cm]
+$\frac{f_c}{2} = 130$ Hz & 248 mV & $61.2^\circ$ \\[0.15cm]
+$f_c = 260$ Hz & 372 mV & $48.2^\circ$ \\[0.15cm]
+$2f_c = 510$ Hz & 464 mV & $22.2^\circ$ \\[0.15cm]
+$5f_c = 1280$ Hz & 500 mV & $8.3^\circ$ \\[0.15cm]
+$10f_c = 2560$ Hz & 516 mV & $4.1^\circ$ \\
+\hline
+\end{tabular}
+\caption{Out voltage (peak-to-peak) for seven frequencies.}
+\label{tab:5}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+    \begin{subfigure}[h!]{0.49\textwidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 3/Pictures/Task 5-1P.pdf}
+    \caption{Gain $A_V$ Plot}
+    \label{fig:5-1P}
+    \end{subfigure}
+\hfill
+    \begin{subfigure}[h!]{0.49\textwidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 3/Pictures/Task 5-2P.pdf}
+    \caption{Phase $\theta$ Plot}
+    \label{fig:5-1P}
+    \end{subfigure}
+\caption{Bode plot of RC high-pass filter for seven frequencies.}
+\label{fig:5P}
+\end{figure}
+
+\afterpage{
+\clearpage
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[h!]{0.7\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 3/Pictures/Task 5-1.png}
+        \caption{$f = f_c / 10$}
+        \label{fig:5-1}  
+    \end{subfigure}
+\\
+    \begin{subfigure}[h!]{0.7\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 3/Pictures/Task 5-2.png}
+        \caption{$f = f_c / 5$}
+        \label{fig:5-2}  
+    \end{subfigure}
+\\
+    \begin{subfigure}[h!]{0.7\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 3/Pictures/Task 5-3.png}
+        \caption{$f = f_c / 2$}
+        \label{fig:5-3}  
+    \end{subfigure}
+\end{figure}
+%
+%
+%
+\begin{figure}\ContinuedFloat
+\centering
+    \begin{subfigure}[h!]{0.7\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 3/Pictures/Task 5-4.png}
+        \caption{$f = f_c$}
+        \label{fig:5-4}  
+    \end{subfigure}
+\\
+    \begin{subfigure}[h!]{0.7\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 3/Pictures/Task 5-5.png}
+        \caption{$f = 2f_c$}
+        \label{fig:5-5}  
+    \end{subfigure}
+\\     
+    \begin{subfigure}[h!]{0.7\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 3/Pictures/Task 5-6.png}
+        \caption{$f = 5f_c$}
+        \label{fig:5-6}  
+    \end{subfigure}
+\end{figure}
+%
+%
+%
+\begin{figure}\ContinuedFloat
+\centering
+    \begin{subfigure}[h!]{0.7\textwidth}
+        \includegraphics[width=\linewidth]{Electronics/Lab 3/Pictures/Task 5-7.png}
+        \caption{$f = 10f_c$}
+        \label{fig:5-7}  
+    \end{subfigure}
+\caption{Recorded measurement photos for Task 5 where output $V_{p-p}$ is measured for various frequencies. Note that time-axis scale is adjusted from Fig~\ref{fig:5-5} onward.}
+\label{fig:5}
+\end{figure}
+
+\clearpage
+}
+
+
+
+
+\newpage
+\begin{thebibliography}{99}
+%
+%
+\bibitem{lab_instructions}
+Electronics. ``Lab Assignments 03" \textit{PHYS 252}
+
+\bibitem{high_pass_filter}
+Mancini, Ron. ``High-Pass Filter Design." \textit{Op Amps for Everyone}, Texas Instruments Incorporated, 2002, pp. 16-21--16-26
+%
+%
+\end{thebibliography}
+
+
+\begin{appendices}
+\section{Signatures for Proof of Completion}
+\label{A}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Electronics/Lab 3/Pictures/Signatures.png}
+    \caption{TA Signatures. Note that all signatures were obtained February 13th.}
+    \label{fig:sigs}
+\end{figure}
+
+
+
+
+\end{appendices}
+
+
+
+
+\end{document}
+
+% TA questions: depth of intro, error analysis (is it just +/- digital increment), and how to address lab mistakes

@@ -1,0 +1,363 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{1.9} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+\usepackage{caption}
+
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{}
+\titlespacing*{\section}{0pt}{0pt}{-0.3cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.3cm}
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, CSCI 416 (Homework 1)}
+\vskip 0.3cm
+
+
+\section*{\underline{Exercise 2.12.2}}
+$
+\vec{x} \cdot \vec{y} = |x| |y| \cos\theta
+\step \theta = \arccos\left(   \frac{\vec{x} \cdot \vec{y}}{|x| |y|}   \right)
+= \arccos\left(   \frac{(1,2,3)^T \cdot (4,5,6)^T}{\sqrt{1^2 + 2^2 + 3^2} \sqrt{4^2 + 5^2 + 6^2}}   \right)
+= \arccos\left(   \frac{1 \cdot 4 + 2 \cdot 5 + 3 \cdot 6}{\sqrt{1 + 4 + 9} \sqrt{16 + 25 + 36}}   \right)
+\\ \step \theta = \arccos\left(   \frac{4 + 10 + 18}{\sqrt{14 \cdot 77}}   \right)
+= \arccos\left(   \frac{32}{7\sqrt{22}}   \right)
+\xtstep{Calculator}{} \boxed{   \theta = 0.226 \,\radian = 12.933^\circ   }
+$
+
+
+
+
+
+
+
+\vspace{-0.25cm}
+\section*{\underline{Exercise 2.12.13}}
+
+\vspace{-0.35cm}
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[h!]{0.31\linewidth}
+        \includegraphics[width=\linewidth]{AI & Machine Learning/Resources/2-12-13a.png}
+        \caption{\centering $\text{abs}(x_1) + \text{abs}(x_2) = 1$}
+        \label{fig:2-12-13a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.31\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{AI & Machine Learning/Resources/2-12-13b.png}
+        \caption{\centering $\sqrt{x_1^2 + x_2^2} = 1$}
+        \label{fig:2-12-13b}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.31\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{AI & Machine Learning/Resources/2-12-13c.png}
+        \caption{\centering $\text{max}\left(  \text{abs}(x_1), \text{abs}(x_2)  \right) = 1$}
+        \label{fig:2-12-13c}
+    \end{subfigure}
+\end{figure}
+
+
+
+
+
+
+
+\vspace{-0.5cm}
+\section*{\underline{Exercise 2.12.18}}
+\-\hspace{-1cm} Note that the sum of a vector's component magnitudes is always greater than any one component.
+
+\subsection*{\underline{Equation 2.8.2)}}
+\vspace{-0.7cm} \phantom{na} \hspace{3.5cm}
+$\magnitude{x}_\infty \leq \magnitude{x}_1 \leq n\magnitude{x}_\infty$
+%
+\\ $\magnitude{x}_1 = \Sum{i=1}{n} |x_i| \geq x_j$ for any $j$ (including $x_j = \text{max}(x) = \magnitude{x}_\infty$)
+\step $\magnitude{x}_\infty \leq \magnitude{x}_1$
+%
+\\ AND $\magnitude{x}_1 \leq \Sum{i=1}{n} \magnitude{x}_\infty
+= \magnitude{x}_\infty \Sum{i=1}{n} 1
+= n \magnitude{x}_\infty
+\step \magnitude{x}_1 \leq n \magnitude{x}_\infty
+$
+
+\subsection*{\underline{Equation 2.8.3)}}
+\vspace{-0.7cm} \phantom{na} \hspace{3.5cm}
+$\magnitude{x}_\infty \leq \magnitude{x}_2 \leq \sqrt{n}\magnitude{x}_\infty$
+%
+\\ $\magnitude{x}_2^2 = \Sum{i=1}{n} x_i^2 \geq x_j^2$ for any $j$
+\step $\left( \Sum{i=1}{n} x_i^2 \right)^\frac{1}{2} \geq (x_j^2)^\frac{1}{2}$
+\step $\magnitude{x}_\infty \leq \magnitude{x}_2$
+%
+\\ AND $\magnitude{x}_1 \leq \left(  \Sum{i=1}{n} \magnitude{x}_\infty^2  \right)^\frac{1}{2}
+= \left(  \magnitude{x}_\infty^2 \Sum{i=1}{n} 1  \right)^\frac{1}{2}
+= \sqrt{n} \magnitude{x}_\infty
+\step \magnitude{x}_1 \leq \sqrt{n} \magnitude{x}_\infty
+$
+
+
+\subsection*{\underline{Equation 2.8.4)}}
+\vspace{-0.7cm} \phantom{na} \hspace{3.5cm}
+$\magnitude{x}_2 \leq \magnitude{x}_1 \leq \sqrt{n}\magnitude{x}_2$
+%
+$
+\\ \magnitude{x}_2^2 = \Sum{i=1}{n} x_i^2
+\leq \left(   \Sum{i=1}{n} x_i   \right)^2 = \magnitude{x}_1^2
+\step \magnitude{x}_2^2 \leq \magnitude{x}_1^2
+\step \magnitude{x}_2 \leq \magnitude{x}_1
+%
+\\ \text{AND} \magnitude{x \cdot 1}_1 \xtstep{Cauchy-Schwarz}{Inequality} \magnitude{x}_1 \leq \sqrt{\Sum{i=1}{n} x_i^2} \sqrt{\Sum{i=1}{n} 1^2} = \sqrt{n} \magnitude{x}_2
+\step \magnitude{x}_1 \leq \sqrt{n} \magnitude{x}_2
+$
+
+
+
+
+
+
+
+
+
+
+\newpage
+\section*{\underline{Exercise 2.12.32}}
+% Section 2.10 defines 4 qualities of a "metric"
+Counterexample: let $x,y,z \in \mathds{R}^2$ have values as follows: \vspace{-0.2cm}
+\\ \phantom{na}
+\hfill $x = (1, 0)^T$
+\hfill $y = \p{\frac{\sqrt{3}}{2}, \frac{1}{2}}^T$
+\hfill $z = \p{\frac{\sqrt{2}}{2}, \frac{\sqrt{2}}{2}}^T$
+\hfill \phantom{na} \vspace{-0.2cm}
+\\ such that the triangle inequality is false, meaning $d(x,z) \nleq d(x,y) + d(y,z)$. Note that $x,y,z$ 
+were all sampled from the unit circle $\therefore$ their 2-norms $\magnitude{x}_2 = \magnitude{y}_2 = \magnitude{z}_2 = 1$.
+%
+$
+\vspace{0.24cm}
+\\ \cos(\theta_{xy}) = \frac{(1, 0) \cdot \p{\frac{\sqrt{3}}{2}, \frac{1}{2}}^T}{\magnitude{x}_2 \magnitude{y}_2}
+= \frac{\sqrt{3}}{2} + 0
+= \frac{\sqrt{3}}{2}
+\\ \cos(\theta_{yz}) = \frac{\p{\frac{\sqrt{3}}{2}, \frac{1}{2}} \cdot \p{\frac{\sqrt{2}}{2}, \frac{\sqrt{2}}{2}}^T}{\magnitude{y}_2 \magnitude{z}_2}
+= \frac{\sqrt{6}}{4} + \frac{\sqrt{2}}{4}
+= \frac{\sqrt{2} + \sqrt{6}}{4}
+\\ \cos(\theta_{xz}) = \frac{(1, 0) \cdot \p{\frac{\sqrt{2}}{2}, \frac{\sqrt{2}}{2}}^T}{\magnitude{x}_2 \magnitude{z}_2}
+= \frac{\sqrt{2}}{2} + 0
+= \frac{\sqrt{2}}{2}
+%
+%
+\\ \text{Proposition: } 1 - \cos(\theta_{xz}) \nleq \p{1 - \cos(\theta_{xy})} + \p{1 - \cos(\theta_{yz})}
+\\ \step 1 - \frac{\sqrt{2}}{2} \nleq \p{1 - \frac{\sqrt{3}}{2}} + \p{1 - \frac{\sqrt{2} + \sqrt{6}}{4}}
+\xtstep{Rounded Calculation}{} 0.292 \nleq 0.168
+\,\rightarrow\, \text{TRUE}
+$
+\vspace{-0.2cm}
+\\ The cosine distance is $\text{NOT a metric}$ because it does not satisfy the triangle inequality.
+
+
+
+
+
+
+
+\vspace{-0.25cm}
+\section*{\underline{Exercise 3.8.3}}
+\subsection*{\underline{Part 1)}}
+\vspace{-0.71cm}
+\phantom{na} \qquad \qquad $\boxed{O(t \cdot n)}$
+
+\subsection*{\underline{Part 2)}}
+\vspace{-0.71cm}
+\phantom{na} \qquad \qquad $\boxed{O(t \cdot n)}$
+
+\subsection*{\underline{Part 3)}}
+\vspace{-0.71cm}
+\phantom{na} \qquad \qquad $\boxed{O(t \cdot n)}$
+
+
+
+
+
+
+
+\vspace{0.1cm}
+\section*{\underline{Exercise 3.8.4}}
+\subsection*{\underline{Part 1)}}
+\vspace{-0.71cm}
+\phantom{na} \qquad \qquad $\boxed{   \text{6 neighbors}   }$
+
+\subsection*{\underline{Part 2)}}
+\vspace{-0.71cm}
+\phantom{na} \qquad \qquad $\boxed{   \text{9 neighbors}   }$
+
+\subsection*{\underline{Part 3)}}
+\vspace{-0.71cm}
+\phantom{na} \qquad \qquad $\boxed{   \text{11 neighbors}   }$
+
+
+
+
+
+
+
+
+\vspace{0.1cm}
+\section*{\underline{Exercise 4.9.1}} \vspace{0.1cm}
+$
+f(y) = \Sum{i=1}{n} (y_i - y)^2
+\hstep f'(y) = \der{}{y} \Sum{i=1}{n} (y_i - y)^2
+= 2(-1) \Sum{i=1}{n} (y_i - y)
+= 2 \Sum{i=1}{n} y - 2\Sum{i=1}{n} y_i
+%
+\\ \step f'(y) = 0 = 2 \Sum{i=1}{n} y - 2\Sum{i=1}{n} y_i
+\step \Sum{i=1}{n} y = \Sum{i=1}{n} y_i
+\step \boxed{   y = \frac{1}{n}\Sum{i=1}{n} y_i   }
+$
+\\ Since $\{ y_i \}$ is a set (vector) and $y$ is a scalar, it makes sense for the minimizer $y_*$ to be the mean of $\{ y_i \}$.
+
+
+
+
+
+
+
+
+
+\section*{\underline{Exercise 4.9.2}}
+
+\vspace{-0.8cm}
+\begin{figure}[h!]
+\begin{minipage}{0.48\linewidth}
+\centering
+\begin{equation}
+y_{lin} = \alpha_1 x + \alpha_0
+\end{equation}
+\vspace{-1cm}
+\caption*{Linear fit}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\linewidth}
+\centering
+\begin{equation}
+y_{quad} = \alpha_2 x^2 + \alpha_1 x + \alpha_0
+\end{equation}
+\vspace{-1cm}
+\caption*{Quadratic fit}
+\end{minipage}
+\vspace{-0.18cm}
+\caption{Formulas for linear and quadratic fits where $\alpha_i$ is the fitting coefficient of $x^i$.}
+\end{figure}
+\setstretch{1.4}
+The quadratic fit inherently contains the linear equation. Therefore, at its worst, the quadratic term can just let $\alpha_2 = 0$ in order to mimic the same least-square error of the linear. Otherwise, the added variability of the quadratic can allow the function to fit the data more closely, thereby potentially decreasing least-square error.
+
+
+
+
+
+
+
+\vspace{0.3cm}
+\section*{\underline{Exercise 4.9.3}}
+\vspace{0.1cm}
+Both the linear fit and parabolic fit matched the data to an extent indistinguishable to the human eye. However, the extrapolated data sometimes skewed ``off-course" from the trend within the training data. This overfitting varies in impact as shown by comparing Fig.~\ref{fig:4-9-3a} and Fig.~\ref{fig:4-9-3b}. See the modified python file in the ``Hw1 (Python)" Gradescope submission.
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[h!]{0.48\linewidth}
+        \includegraphics[width=\linewidth]{AI & Machine Learning/Resources/4-9-3a.png}
+        \vspace{-0.6cm}\caption{Well-behaved quadratic extrapolation}
+        \label{fig:4-9-3a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{AI & Machine Learning/Resources/4-9-3b.png}
+        \vspace{-0.6cm}\caption{Poor quadratic extrapolation}
+        \label{fig:4-9-3b}
+    \end{subfigure}
+\end{figure}
+
+
+
+
+
+
+\vspace{-0.3cm}
+\section*{\underline{Exercise 4.9.4}}
+\vspace{0.15cm}
+$
+\-\hspace{-0.5cm} 0 = \parder{F}{m} = \parder{}{m} \left(   \Sum{i=1}{n} \p{(mx_i + b) - y_i}^2   \right)
+= \Sum{i=1}{n} 2 x_i \p{(mx_i + b) - y_i}
+\hstep \Sum{i=1}{n} x_i y_i = \Sum{i=1}{n} (mx_i^2 + bx_i)
+%
+%
+\\ \-\hspace{-0.5cm} 0 = \parder{F}{b} = \parder{}{b} \left(   \Sum{i=1}{n} \p{(mx_i + b) - y_i}^2   \right)
+= \Sum{i=1}{n} 2 \p{(mx_i + b) - y_i}
+\hstep \Sum{i=1}{n} y_i = \Sum{i=1}{n} (mx_i + b)
+%
+%
+\\ \-\hspace{-0.5cm} \boxed{
+\text{Normal Eqs: }
+\left\{ \begin{array}{c}
+\Sum{i=1}{n} x_i y_i = \Sum{i=1}{n} (mx_i^2 + bx_i) \\
+\Sum{i=1}{n} y_i = \Sum{i=1}{n} (mx_i + b)
+\end{array} \right.
+\quad \text{OR} \quad
+\left[ \begin{array}{cc}
+\Sum{i=1}{n} x_i^2   &   \Sum{i=1}{n} x_i \\
+\Sum{i=1}{n} x_i   &   \Sum{i=1}{n} 1
+\end{array} \right]
+\left[ \begin{array}{c}
+m \\ b
+\end{array} \right]
+=
+\left[ \begin{array}{c}
+\Sum{i=1}{n} x_i y_i \\
+\Sum{i=1}{n} y_i
+\end{array} \right]
+}
+$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

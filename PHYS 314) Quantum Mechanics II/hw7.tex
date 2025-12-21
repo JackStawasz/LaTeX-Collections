@@ -1,0 +1,287 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{siunitx} % Units in math mode \SI{number}{\units}
+%\usepackage{amsmath} % Math, this document uses its determinant notation for the cross product, and for piecewise functions
+\usepackage{ifthen} % For defining commands with different cases
+\usepackage{mathtools} % For \tiny
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{}
+\titlespacing*{\section}{0pt}{0pt}{-0.3cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.3cm}
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 314 (Homework 7)}
+\vskip 0.6cm
+
+\section*{\underline{Problem 1}}
+% Preface
+Yukawa Potential: $V(r) = \beta \frac{e^{-\mu r}}{r}$
+\hfill Born Approximation: $V(\vec{r}) \approx V(r)$ (spherical potential)
+\\ Class Derived Equation: $f(\theta) = \frac{-2m}{\hbar^2} \frac{\beta}{\mu^2 + \kappa^2}$
+\hfill where $\kappa^2 = \left| \vec{k}' - \vec{k} \right|^2 = 4k^2\sin^2\left(  \frac{\theta}{2}  \right)$
+%
+% Scattering area
+\\ $\sigma = \Int{}{} \left| f(\theta) \right|^2 \, d\Omega
+= \frac{4m^2}{\hbar^4} \Int{0}{2\pi} d\phi \Int{0}{\pi} \left| \frac{\beta}{\mu^2 + \kappa^2} \right|^2 \sin(\theta) \, d\theta
+= \frac{8\pi m^2 \beta^2}{\hbar^4} \Int{0}{\pi} \frac{\sin(\theta)}{(\mu^2 + 4k^2\sin^2\left(  \frac{\theta}{2}  \right))^2} \, d\theta
+\\ \hstep \frac{8\pi m^2 \beta^2}{\hbar^4} \Int{\pi}{0} \frac{-\sin(\theta)}{(\mu^2 + 4k^2\left(  \frac{1 - \cos\left(2 \frac{\theta}{2}\right)}{2}  \right))^2} \, d\theta
+% U-sub
+\,\xrightarrow[du = -\sin(\theta) d\theta]{\text{Let } u=\cos(\theta)}\,
+\frac{8\pi m^2 \beta^2}{\hbar^4} \Int{-1}{1} \frac{1}{(\mu^2 + 2k^2(1-u))^2} \, du
+% W-sub
+\\ \,\xrightarrow[\frac{1}{-2k^2} dw = du]{\text{Let } w = \left(   \mu^2 + 2k^2(1-u)   \right)}\,
+\frac{8\pi m^2 \beta^2}{\hbar^4} \frac{1}{-2k^2} \Int{}{} \frac{1}{w^2} \, dw
+= \frac{-4\pi m^2 \beta^2}{\hbar^4 k^2} \left(   \frac{-1}{\mu^2 + 2k^2(1-u)}   \right) \Big|_{-1}^1
+\\ \step \boxed{   \sigma = \frac{4\pi m^2 \beta^2}{\hbar^4 k^2} \left(   \frac{1}{\mu^2} - \frac{1}{\mu^2 + 4k^2}   \right)   }$
+
+
+
+
+
+
+
+
+
+\-\vspace{1.5cm}
+\section*{\underline{Problem 2}}
+Rutherford Scattering Potential: $V(r) = \frac{\beta}{r}$ \quad (Yukawa potential for $\mu = 0$)
+\\ $\sigma_{Rutherford} = \Lim{\mu}{0} \left(  \frac{4\pi m^2 \beta^2}{\hbar^4 k^2} \left(   \frac{1}{\mu^2} - \frac{1}{\mu^2 + 4k^2}   \right)  \right)
+= \frac{4\pi m^2 \beta^2}{\hbar^4 k^2} \left(   \infty - \frac{1}{4k^2}   \right)
+\step \boxed{   \sigma_R = \infty   }$
+
+
+
+
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 3}}
+$f(\theta) = \frac{-2m}{\hbar^2 \kappa} \Int{0}{\infty} V(r') r' \sin(\kappa r') \, dr'
+= \frac{-2mV_0}{\hbar^2 \kappa} \Int{0}{a} r' \sin(\kappa r') \, dr'
+\\ \hstep \frac{-2mV_0}{\hbar^2 \kappa} \left(   \left(  \frac{r' \cos(\kappa r')}{\kappa}  \right) \Big|_0^a - \frac{1}{-\kappa}\Int{0}{a} \cos(\kappa r') \, dr'   \right)
+= \frac{-2mV_0}{\hbar^2 \kappa} \left(   \left(  \frac{a \cos(\kappa a)}{-\kappa} - 0  \right) + \frac{1}{\kappa^2} \sin(\kappa r') \Big|_0^a   \right)
+\\ \step f(\theta) = \frac{2mV_0}{\hbar^2 \kappa^2} \left(   a\cos(\kappa a) - \frac{1}{\kappa} \sin(\kappa a)   \right)
+%
+%
+\\ \text{Formulas: }
+\,\, \sin(\theta) = 2\sin\left( \frac{\theta}{2} \right)\cos\left( \frac{\theta}{2} \right)
+\hfill \lincombo{\text{Let } u=\kappa a}{du = ka\cos\left( \frac{\theta}{2} \right) \, d\theta}
+\step \lincombo{\kappa = \frac{u}{a}}{d\theta = \frac{du}{ka\cos\left( \frac{\theta}{2} \right)}}
+%
+% Scattering Area
+\\ \sigma = \Int{}{} \left|   f(\theta)   \right|^2 \, d\Omega
+= \frac{4m^2 V_0^2}{\hbar^4} \Int{0}{2\pi} d\phi \Int{0}{\pi} \left|   \frac{1}{\kappa^2} \left(   a\cos(\kappa a) - \frac{1}{\kappa} \sin(\kappa a)   \right)   \right|^2 \, \sin(\theta) d\theta
+% U-sub
+\\ \step \frac{8\pi m^2 V_0^2}{\hbar^4} \Int{2ka}{0} \left|   \frac{1}{\kappa^\frac{3}{2}} \left(   a\cos(u) - \frac{1}{\kappa} \sin(u)   \right)   \right|^2 \, \frac{\sin(\theta)}{2k\sin\left( \frac{\theta}{2} \right)} \, \frac{du}{ka\cos\left( \frac{\theta}{2} \right)}
+\\ \step \frac{-8\pi m^2 V_0^2}{\hbar^4} \Int{0}{2ka} \frac{a^3}{u^3} \left(   a^2\cos^2(u) + \frac{a^2}{u^2} \sin^2(u) - \frac{a^2}{u} \sin(u)\cos(u)   \right) \frac{2\cos\left( \frac{\theta}{2} \right)}{2k^2a\cos\left( \frac{\theta}{2} \right)} \, du
+\\ \step \frac{-8\pi m^2 a^4 V_0^2}{k^2 \hbar^4} \left(
+\Int{0}{2ka} \frac{\cos^2(u)}{u^3} \, du
++ \Int{0}{2ka} \frac{\sin^2(u)}{u^5} \, du
+- \Int{0}{2ka} \frac{\sin(u)\cos(u)}{u^4} \, du   \right)
+%
+% First Integral
+\-\vspace{1.0cm}
+\\ \text{First Integral} \step \Int{}{} \frac{\cos^2(u)}{u^3} \, du
+= \frac{1}{2} \Int{}{} \frac{1}{u^3} \, du + \frac{1}{2} \Int{}{} \frac{\cos(2u)}{u^3} \, du
+\\ \step \frac{1}{-4u^2} + \frac{1}{2}\left(   
+\left(  \frac{u^{-2}}{-2}  \right)(\cos(2u))
+- \left(  \frac{u^{-1}}{2}  \right)(-2\sin(2u))
++ \Int{}{} \left(  \frac{u^{-1}}{2}  \right)(-4\cos(2u)) \, du
+\right)
+\\ \step \frac{1}{-4u^2}
+- \frac{1}{4}u^{-2}\cos(2u)
++ \frac{1}{2}u^{-1}\sin(2u)
+- \Int{}{} u^{-1}\cos(2u) \, du
+%
+% Second Integral
+\-\vspace{0.3cm}
+\\ \text{Second Integral} \step  \Int{}{} \frac{\sin^2(u)}{u^5} \, du
+= \frac{1}{2} \Int{}{} \frac{1}{u^5} \, du - \frac{1}{2} \Int{}{} \frac{\cos(2u)}{u^5} \, du
+\\ \hstep \frac{1}{2} \Int{}{} \frac{1}{u^5} \, du - \frac{1}{2} \Bigg(
+\left(   \frac{u^{-4}}{-4} \right)(\cos(2u))
+- \left( \frac{u^{-3}}{12} \right)(-2\sin(2u))
++ \left( \frac{u^{-2}}{-24} \right)(-4\cos(2u))
+\\ + \hfill - \left(  \frac{u^{-1}}{24} \right)(8\sin(2u))
++ \Int{}{} \left(  \frac{u^{-1}}{24} \right)(16\cos(2u))
+\Bigg)
+\\ \hstep \frac{1}{-8u^4}
++\frac{1}{8} u^{-4} \cos(2u)
+- \frac{1}{12} u^{-3} \sin(2u)
+- \frac{1}{12} u^{-2} \cos(2u)
++ \frac{1}{6} u^{-1} \sin(2u)
++ \frac{1}{3} \Int{}{} u^{-1} \cos(2u) \, du
+%
+% Third Integral
+\-\vspace{0.3cm}
+\\ \text{Third Integral} \step \Int{}{} \frac{\sin(u)\cos(u)}{u^4} \, du
+= \frac{1}{2} \Int{}{} \frac{\sin(2u)}{u^4} \, du
+\\ \step \frac{1}{2} \left(
+\left(  \frac{u^{-3}}{-3}  \right)(\sin(2u))
+- \left(  \frac{u^{-2}}{6}  \right)(2\cos(2u))
++ \left(  \frac{u^{-1}}{-6}  \right)(-4\sin(2u))
+- \Int{}{} \left(  \frac{u^{-1}}{-6}  \right) (-8\cos(2u)) \, du
+\right)
+\\ \step 
+-\frac{1}{6}u^{-3}\sin(2u)
+- \frac{1}{6}u^{-2}\cos(2u)
++ \frac{1}{3}u^{-1}\sin(2u)
++ \frac{2}{3} \Int{}{} u^{-1} \cos(2u) \, du$
+%
+% Plug in
+\newpage
+$\sigma = \frac{-8\pi m^2 a^4 V_0^2}{k^2 \hbar^4} \Big(
+\frac{1}{-4}u^{-2}
+- \frac{1}{4}u^{-2}\cos(2u)
++ \frac{1}{2}u^{-1}\sin(2u)
+- \Int{}{} u^{-1}\cos(2u) \, du
++ \frac{1}{-8}u^{-4}
++\frac{1}{8} u^{-4} \cos(2u)
+- \frac{1}{12} u^{-3} \sin(2u)
+- \frac{1}{12} u^{-2} \cos(2u)
++ \frac{1}{6} u^{-1} \sin(2u)
++ \frac{1}{3} \Int{}{} u^{-1} \cos(2u) \, du
++ \frac{1}{6}u^{-3}\sin(2u)
++ \frac{1}{6}u^{-2}\cos(2u)
+- \frac{1}{3}u^{-1}\sin(2u)
++ \frac{2}{3} \Int{}{} u^{-1} \cos(2u) \, du
+\Big) \Big|_0^{2ka}
+\\ \step \frac{-8\pi m^2 a^4 V_0^2}{k^2 \hbar^4} \Big(
+\frac{1}{2}u^{-1}\sin(2u)
++ \frac{1}{6} u^{-1} \sin(2u)
+- \frac{1}{3}u^{-1}\sin(2u)
++ \frac{1}{-4}u^{-2}
+- \frac{1}{4}u^{-2}\cos(2u)
+- \frac{1}{12} u^{-2} \cos(2u)
++ \frac{1}{6}u^{-2}\cos(2u)
+- \frac{1}{12} u^{-3} \sin(2u)
++ \frac{1}{6}u^{-3}\sin(2u)
+- \frac{1}{8}u^{-4}
++\frac{1}{8} u^{-4} \cos(2u)
+\Big) \Big|_0^{2ka}
+\\ \step \frac{-8\pi m^2 a^4 V_0^2}{k^2 \hbar^4} \Big(
+\frac{1}{3}u^{-1}\sin(2u)
+- \frac{1}{4}u^{-2}(1+\cos(2u))
++ \frac{1}{12} u^{-3} \sin(2u)
+\Big) \Big|_0^{2ka}
+\\ \step \boxed{   \sigma = \frac{-4\pi m^2 a^4 V_0^2}{k^2 \hbar^4} \Big(
+\left(  \frac{1}{3 ka} + \frac{1}{48 k^3 a^3}  \right) \sin(4ka)
+- \frac{1}{8 k^2a^2}(3+\cos(4ka))
+\Big)   }$
+
+
+
+
+
+
+
+
+
+\-\vspace{1.5cm}
+\section*{\underline{Problem 4}}
+$f(\theta) = \frac{-2m}{\hbar^2 \kappa} \Int{0}{\infty} V(r') r' \sin(\kappa r') \, dr'
+= \frac{-2m\alpha}{\hbar^2 \kappa} \Int{0}{\infty} \delta(r'-a) r' \sin(\kappa r') \, dr'
+= \frac{-2ma\alpha}{\hbar^2} \left(   \frac{\sin(\kappa a)}{\kappa}   \right)
+%
+% Scattering Area
+\\ \sigma = \Int{}{} \left|   f(\theta)   \right|^2 \, d\Omega
+= \frac{4m^2 a^2 \alpha^2}{\hbar^4} \Int{0}{2\pi} d\phi \Int{0}{\pi} \left|    \frac{\sin(\kappa a)}{\kappa}   \right|^2 \sin(\theta) \, d\theta
+= \frac{8\pi m^2 a^2 \alpha^2}{\hbar^4} \Int{0}{\pi} \frac{\sin^2(\kappa a)}{\kappa^2} \sin(\theta) \, d\theta
+\\ \xrightarrow[\text{from prob. \#3}]{\text{Reuse u-sub}}
+\frac{8\pi m^2 a^2 \alpha^2}{\hbar^4} \Int{2ka}{0} \frac{a\sin^2(u)}{u} \frac{\sin(\theta)}{2k\sin\left(  \frac{\theta}{2}  \right)} \, \frac{du}{ka\cos\left(  \frac{\theta}{2}  \right)}
+= \frac{-8\pi m^2 a^3 \alpha^2}{\hbar^4} \Int{0}{2ka} \frac{\sin^2(u)}{u} \frac{2\cos\left(  \frac{\theta}{2}  \right)}{2k^2 a\cos\left(  \frac{\theta}{2}  \right)} \, du
+\\ \step \frac{-8\pi m^2 a^2 \alpha^2}{k^2\hbar^4} \left(   \frac{1}{2}\Int{0}{2ka} \frac{1}{u} \, du - \frac{1}{2}\Int{0}{2ka} \frac{\cos(2u)}{u} \, du   \right)
+= \frac{-4\pi m^2 a^2 \alpha^2}{k^2\hbar^4} \big(   \ln(u) - \text{Ci}(2u)   \big)\big|_{0}^{2ka}
+\\ \step \frac{-4\pi m^2 a^2 \alpha^2}{k^2\hbar^4} \Lim{\epsilon}{0} \big(   \ln(2ka) - \text{Ci}(4ka) - \ln(\epsilon) + \text{Ci}(\epsilon)   \big)
+\\ \step \boxed{   \sigma = \frac{-4\pi m^2 a^2 \alpha^2}{k^2\hbar^4} \Lim{\epsilon}{0} \big(   \ln(2ka) - \text{Ci}(4ka) - \gamma + \ln(2)   \big)   }
+\hfill \text{where } \gamma \approx 0.577$
+\\ The cosine integral ($\text{Ci}(x) = \Int{}{} \frac{\cos(x)}{x} \, dx$) minus the natural log of zero converges to $\gamma + \ln(2)$ where $\gamma$ is the Euler-Mascheroni constant (despite both $\ln(0)$ and $\text{Ci}(x)$ each diverging on their own).
+
+
+
+
+
+
+
+
+\vfill
+\section*{\underline{Problem 5}}
+%
+% Preface
+$\phantom{}
+\hfill V(x) = \left\{   \begin{array}{cc}
+0, & 0<x<L \\
+\infty & \text{otherwise} \\
+\end{array}   \right.
+\hfill \hat{\textbf{H}}_1(t) = \left\{   \begin{array}{cc}
+\alpha \delta\left(  x - \frac{L}{2}  \right), & 0<t<\tau \\
+0 & \text{otherwise} \\
+\end{array}   \right.
+\hfill \phantom{}
+\\ \phantom{}
+\hfill \psi_n^{(0)}(x) = \sqrt{\frac{2}{L}}\sin\left(  \frac{n\pi}{L} x  \right)
+\hfill \text{Ground state energy} \rightarrow n_i = n_1
+\hfill \phantom{}
+%
+% Complex probability amplitude
+\\ c_f = \delta_{fi} - \frac{i}{\hbar} \Int{-\infty}{t} e^{i \left( 
+ \frac{E_f - E_i}{\hbar}  \right) t'} \Bra{\psi_f} \hat{\textbf{H}}_1(t') \Ket{\psi_i} \, dt'
+\\ \step -\frac{i}{\hbar} \Int{0}{t} \Int{0}{L} e^{i \omega_f t'}
+\left(   \frac{2}{L}\sin\left(  \frac{n_f\pi}{L} x  \right) \sin\left(  \frac{n_i\pi}{L} x  \right)   \right)
+\alpha\delta\left( x-\frac{L}{2} \right) \, dt' dx
+\\ \step -\frac{2\alpha i}{L\hbar} \lincombo{1 \text{ for odd } n_f}{0 \text{ for even } n_f} \Int{0}{t} e^{i \omega_f t'} \, dt'
+= -\frac{2\alpha i}{L\hbar} \frac{1}{i \omega_f} \left( e^{i \omega_f t} - 1 \right)
+%
+% Probability
+\\ P_f(t) = |c_f|^2
+= \frac{4\alpha^2}{L^2\hbar^2\omega_f^2} \left( e^{i \omega_f t} - 1 \right) \left( e^{-i \omega_f t} - 1 \right)
+= \frac{4\alpha^2}{L^2\hbar^2\omega_f^2} \left( 1 + 1 - e^{i \omega_f t} - e^{-i \omega_f t} \right)
+\\ \step \frac{8\alpha^2}{L^2\hbar^2\omega_f^2} \left( 1 - \frac{e^{i \omega_f t} + e^{-i \omega_f t}}{2} \right)
+\step \boxed{  P_f(t) = \frac{8\alpha^2}{L^2\hbar^2\omega_f^2} \left( 1 - \cos(\omega_f t) \right)   }
+%
+% Part 2
+\\ P_f(t) = \left|   \delta_{fi} - \frac{i}{\hbar} \Int{-\infty}{t} e^{i \left(   \frac{E_f - E_i}{\hbar}  \right) t'} \Bra{\psi_f} \hat{\textbf{H}}_1(t') \Ket{\psi_i} \, dt'   \right|^2
+\xrightarrow[]{\hat{\textbf{H}}_1(t > \tau) = 0} \boxed{   P_f(t) = 0   }
+%
+% Part 3
+\\ \max(P_f(t)) \,\text{ when }\, 1 - \cos(\omega_f \tau) = 2
+\hfill \cos(\omega_f \tau) = -1
+\hfill \boxed{   \tau = \frac{\pi}{\omega_f} \,\text{ where }\, \omega_f = \frac{E_f - E_g}{\hbar}   }$
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

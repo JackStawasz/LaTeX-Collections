@@ -1,0 +1,84 @@
+\documentclass[12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{inconsolata}
+\usepackage{amsmath}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+
+\parindent 0pt          
+\parskip 0pt
+
+\begin{document}
+
+\centerline {\bf MATH 150}
+\centerline {\bf Spring 2024}
+\centerline {\bf Homework 1}
+\centerline{\bf Jack Stawasz}
+\vskip .7cm
+
+{\bf Exercise 1.1} Downloading R: The R software was easy to find online for download. However, there were many download options that made it quite tedious to get off to a swift start and begin using R.
+\vskip .7cm
+
+{\bf Exercise 1.2} CRAN Research: R is a language that can be used for graphing and graphical design. Packages are often used to extend the base capabilities of the R system and allow for a wide variety of usages that serve as visual representations of R data. One package that stands out is "ggm", developed by Giovanni M. Marchetti, Mathias Drton, and Kayvan Sadeghi. This package serves to combine the R language with traditional high level math techniques, such as multivariate analysis, un-directed and bi-directed computing, and independent structure computing after marginalization and conditioning .
+\vskip .7cm
+
+{\bf Exercise 2.1} The equation given can be set to represent a bank account that increases in monetary value according to an annual interest across a monthly compounding period of time. As such, the following variables may be assigned to their respective values: \textit{P} for the initial investment, \textit{r} for the annual rate of interest, \textit{n} for the number of months passed since the initial investment, and \textit{S} for the final sum of money after interest. In the calculation for \textit{S}, the annual rate is divided by 12 to match the units of time for the compounding periods, which is in months.
+\vskip .3cm
+\\ \texttt P = 100
+\\ \texttt r = 0.05
+\\ \texttt n = 24
+\\ \texttt{S = P * (1 + (r/12))^n}
+\\ \texttt S
+\\ \texttt{[1] 110.4941}
+\vskip .3cm
+\\ For the suggested scenario above, this means that the investor's initial payment of \$ 100 has grown at an annual rate of 5\% for a period of 24 months. Therefore, the investor's final sum according to this model is \$ 110.49 after rounding the calculated sum.
+\vskip .7cm
+
+{\bf Exercise 2.4} The following equation approaches Euler's number "e" for large values of n. This applies a all large values of n that are positive, including all positive integers.
+\vskip .3cm
+\centerline {$(1 + \frac{1}{n})^{n}$}
+\[
+    \lim_{n\to\infty} (1 + \frac{1}{n})^{n} = e = 2.71828...
+\]
+\vskip .3cm
+
+{\bf Exercise 3.1} EOQ Model with given values in R code:
+\\ \texttt D = 1000
+\\ \texttt K = 5
+\\ \texttt h = 0.25
+\\ \texttt Q = sqrt(((2 * D * K) / h))
+\\ \texttt Q
+\\ \texttt{[1] 200}
+\vskip .3cm
+
+Corporate Proposal:
+\\ \hspace{0.5in} Hello board of executives, I am here today to propose that your company adopt the EOQ model. This model takes into account your annual demand, fixed cost per order, and annual holding cost per item in order to calculate the optimal order quantity Q. One issue that your company currently possesses is that the company is losing millions of dollars by overstocking warehouses for a variety of the items sold by the company. Therefore, the EOQ model is highly likely to save the company money by finding a way to limit the amount that the company holds stock for their items in a reasonable and consistent manner. The prime benefits for adopting the EOQ model are both minimizing the costs of holding inventory stock for each item on sale as well as maximizing the amount of stock held.
+\\ \hspace{0.5in} The only change that will need to be implemented is how data is collected for the company. First of all, the annual demand will need to be calculated by requiring individual stores to tally their sales per item on an annual basis and upload this data to the company's servers. Next, there will need to be a more consistent fixed cost per order across company stores in order to ensure reliability that EOQ model calculations are applicable while keeping the fixed cost a constant. Finally, the warehouse expenses such as electricity, heating and air conditioning, and maintenance costs must be monitored by a company supervisor. After all this data has been collected, the company will be able to smoothly and efficiently adopt the EOQ model to be able to save on their holding costs for their stock inventory.
+\vskip .3cm
+Works Cited:
+\vskip .3cm
+\\Woolsey, J. (no date) Economic Order Quantity (EOQ) | www.dau.edu, Defense Acquisition University. Available at: https://www.dau.edu/index.php/acquipedia-article/economic-order-quantity-eoq (Accessed: 01 February 2024). 
+\vskip .3cm
+\\ Vipond, T. and Powel, S. (2023) EOQ, Corporate Finance Institute. Available at: https://corporatefinanceinstitute.com/resources/accounting/what-is-eoq-formula/ (Accessed: 31 January 2024). 
+\vskip .7cm
+
+{\bf Exercise 3.8} Heron's formula was developed by Heron of Alexandria. He lived during the first century AD in Egypt as a mathematician and physicist. Heron's formula has become Heron's most famous achievement. This formula provides the semi perimeter, which is then used to find the area of any triangle, with or without a right angle, so long as all of its side lengths are known.
+\vskip .3cm
+\\ R Code with Heron's formula, where a, b, and c are side lengths of a triangle:
+\\ \texttt a = 2
+\\ \texttt b = 3
+\\ \texttt c = 4
+\\ \texttt s = sqrt(a + b + c)
+\\ \texttt s
+\\ \texttt{[1] 3}
+\vskip .7cm
+
+{\bf Instructed Paragraph} The following is a 76 word paragraph that uses all unique words to describe methods of 3D printing.
+\\ There exist four 3D printing techniques: SLA, DLP, FDM, and SLS. Fuse Deposition Modeling uses solid heating, resulting in a rough surface, while Selective Laser Sintering employs heat to solidify powdered layers, taking moderate time. Stereolithography Apparatus features optical macers for smoother prints, albeit slower. DLP utilizes UV light for rapid creation, though less smooth than SLA. As technology evolves, new methods may emerge.
+
+\end{document}

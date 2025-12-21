@@ -1,0 +1,242 @@
+\documentclass[12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{inconsolata}
+\usepackage{amsmath}
+\usepackage{graphics} % Using figures
+\usepackage{graphicx} % Using figures part 2
+\usepackage{indentfirst} % Indentation
+
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{1.8} % Adjust the value to inc/dec line spacing
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage[left=3cm,right=2cm,top=3cm,bottom=3cm]{geometry}
+
+\newcommand{\pg}{\vspace{0.3cm} \-\hspace{1cm}}
+
+\parindent 0pt          
+\parskip 0pt
+
+\begin{document}
+
+Jack Stawasz
+\\ Professor Leemis
+\\ Data Driven Decision Making
+\\ 2 May 2024
+
+\vskip .7cm
+
+
+
+
+\centerline{Falling and it's Corresponding Drag Coefficient}
+\vspace{0.13cm}
+\pg Falling is a phenomenon that many are familiar with. When an object is dropped, it will descend quickly until it reaches the ground. Nevertheless, there are many factors that control even simple motions such as free fall. To find these factors, many controlled experiments must be conducted to find the unknowns in Newton's second law in order to understand the exact motion at every moment during this fall. This is because only one unknown variable can be present in order to be solved for. The aim of this investigation is to solve for the drag coefficient for various everyday objects and thereby better understand their motion.
+
+\vspace{0.5cm}
+Methodology\\ \-\hspace{1cm}
+The experiment consists of dropping three separate items, a snack box, a water bottle, and a tissue box. Each of these items, excluding the tissue box, has four different levels of mass, calculated in kilograms (see Appendix A), to analyze the effect of mass on the motion of the fall. The mass of the tissue box is held constant to provide more trial runs for a single trial type to yield more reliable results. In this experiment, the fall height and gravitational acceleration remain constant and the mass is intentionally changed between each trial type. The independent variable to be recorded is the averaged time duration, in seconds, of the fall between the repeated trials (see Appendix B). Once the experiment concludes, the values are used to calculate the resulting drag coefficient for each of the various objects (see Appendix C).
+
+\pg As for how the experiment has been conducted, the area between the third and fourth levels of the fifth stairwell of the lemon hall residence building served as the drop site and provided a drop height of three meters. Each trial was conducted as such: one researcher would hold one of the objects from the fourth floor, and when given a signal they would drop the object and start a stopwatch. A second researcher, on the third floor, would then await for the object to fall and catch it by using a jacket as a landing net. Upon hearing the impact of the object, the first researcher stops the timer and records the result of the trial. The second researcher then runs up the stairs to return the object and prepare for another trial. Each of the numerous trial types were given three repetitions, yet the tissue box was given twelve for reliability.
+
+\vspace{0.5cm}
+Results\\ \-\hspace{1cm}
+One of the first relationships to make is to ensure that there is a significant negative correlation between the mass and fall time for the collected data, meaning that the heavier objects would fall faster than the lighter objects. This ensures reliability in the data and demonstrates that human error in the timing and mass calculations did not affect the experiment to a debilitating capacity. The calculated values of correlation of -0.869 and -0.574 (see Appendix D) prove that there is enough negative correlation to trust the collected data. The graphs in Appendix E plot the fall time versus the mass to show the conclusion of the negative correlation visually, as shown by the negative slope for the linear model regression line of the mass/time data pairs.
+
+\pg Since the data has been proven reliable, the next step is to fulfill the goal of the experiment: to find the coefficient of drag. Since the most reliable spacial measurement is position, the most suitable choice of equation that involves the drag coefficient, $b$, is the equation solving for the height $y$  of each  falling object. While velocity and acceleration are difficult to record with precision, the formula position, $y(t) = v_T t + v_T \frac{m}{b}\left(  e^{-\frac{bt}{m}} - 1  \right)$ where $v_T = \frac{mg}{b}$, only holds  variables that can be calculated with a tape measure (given that the mass is calculated by density as in Appendix A). This equation is common knowledge as the solution for newton's second law in the presence of linear drag, although it can be re-derived by solving the following differential equation: $my'' = mg - by'$. However, the coefficient of drag cannot simply be isolated, therefore numerical methods must be applied to solve for the drag coefficient variable $b$. The most efficient method is to find the roots of the function where everything except $b$ is held to the constants provided by the experiment (see Appendix F). This process is repeated for all calculable cases of experiment to solve for the drag coefficient for each trial type. The final $b$ value will be the average of the solutions of such cases, since the drag coefficient does not depend on what the mass of the object is and therefore does not change under such condition.
+
+\pg With the drag coefficients having been found, it is now possible to plot the position as a function of time for each of the objects (see Appendix G). Normally, in the absence of drag, objects in free fall have a position graph that is purely quadratic and fall drastically faster, however the drag force slows down this motion so that the change in position eventually plateaus. To determine that importance of drag as time progresses, the position of an object experiencing drag is subtracted from the position of the same object as though it were not experiencing drag. Appendix H is the resulting graph of this difference that shows how much the true calculation, that accounts for drag, lags behind in position when compared to a calculation which does not account for drag. The lagging behind only intensifies as time goes on, since  the calculation without drag assumes that the object will forever continue to accelerate. The importance of including drag will vary based on both the mass and drag coefficient of the object, which is why the three experimental objects show different levels of importance for the drag force at different times.
+
+\pg The presence of drag raises a new occurrence for objects in free fall, which is terminal velocity ($v_T = \frac{mg}{b}$). Since there is more force opposing the velocity when speed is higher, the object will begin to slow down, but then since the object is slower there will be less force opposing gravity allowing the object to once again speed up. Once the object has reached  this point, it is called terminal velocity, where the net force has reached zero for that particular speed. This effect is demonstrated in Appendix G when the position graph seems to turn into a sloped line. A sloped line in a position graph means that the first derivative, velocity, is constant where $v=v_T$ and the second derivative, acceleration, is zero because there is now a net force of zero. The coefficient of drag and the mass of the object both determine the terminal velocity, including how much time it takes to reach this speed. The terminal velocity determines the impulse, or impact force, that the object feels after falling for any short period of time, meaning it is an important metric that requires the drag coefficient to be evaluated.
+
+
+\vspace{0.5cm}
+Applications\\ \-\hspace{1cm}
+Drag is not often accounted for in trivial cases, however in life or death scenarios it is crucial that all relevant factors are taken into the equation, including drag. For example, there is an inflatable jacket product for elderly people that serves as airbags for when an elderly person falls. In addition to the impact cushioning of this device, the designers also had to account for the falling itself and search for a way to slow it down. The most obvious choice is to use drag, since it is relatively easy to increase the coefficient of drag by simply inflating the airbags in the device earlier than impact to increase the cross sectional area of the falling person. A cost-benefit analysis of the angle at which to start inflating would have to be performed to ensure the airbags do not accidentally trigger for everyday range of motion, nonetheless calculating drag and using it for this product proves to be very advantageous.
+
+\pg One other case where drag is a key factor is in sky diving. The drag force is inherit to a sky diver's safety, and proper control over the drag coefficient is necessary to ensure that this safety is present. The parachute in which the sky diver uses to save themselves from their plummet must be of adequate size to provide a slow enough terminal velocity to land. Although this application is also a balancing act for the drag force, since too slow of a descent would motivate later deploys for parachutes and increase the danger for a mistake to happen. In this way, it is important to find the most precise parachute size to best suit the needs for sky divers.
+
+\vspace{0.5cm}
+Further Discussion\\ \-\hspace{1cm}
+The experiment performed sets a practical example for how to determine the drag coefficient, however there are many more influences on the falling of objects and objects experiencing drag forces. For example, the buoyant force, $F_{buoy} = \frac{1}{2} \rho A C v^2$, is a force that accounts for the inertial mass in the way of an object moving through a fluid. Mass, by Newton's third law, is the property of matter that determines the unwillingness to move. Since air has mass, it will want to resist from being pushed away from the trajectory of an object moving through it and therefore slow down the object. The slowing effect makes any objects seeking to move through the air reduce its velocity proportionally to the cross sectional area $A$ that is perpendicular to the direction of travel. The buoyant force comes with its own constant, $C$, unique to for each different type of falling object. In essence, the buoyant force is only necessary for cases where Reynolds flow is present or non-linear motion overtakes linear motion.
+
+\pg Another factor worth investigating for an experiment for free fall is the presence of higher order drag coefficients. The drag coefficient is the scalar multiplier for the force that depends on an object's velocity $v$, otherwise known as the first derivative of position or the vector of motion. In reality, there are an infinity of drag coefficients because drag can depend on any power of velocity and then form as a linear combination, although for practical purposes only the first two largest coefficients are acknowledged corresponding with the first and second powers of velocity. Most of the other drag coefficients tend towards zero, although another common drag coefficient that can be analyzed analytically is the term that multiplies $v^2$, or quadratic drag.
+
+\pg The drag coefficient may also be able to change with time, no longer allowing it to stay constant. This is the case for unstable geometries, such as that of a sheet of paper. A piece of paper twists and turns as it falls, drastically increasing and decreasing the area the the air has to push against to resist the direction of motion of the paper. Such case is classified as "chaotic motion", where slight changes to the initial angle of release or initial velocity may claim larger liberties over unintended consequences. This is similar to the motion of a double pendulum which demonstrates the coupling of rotational oscillations per orthonormal coordinate in a much more direct manner.
+
+\vspace{0.5cm}
+Summary of Findings\\ \-\hspace{1cm}
+The drag coefficient is an elusive quantity that can only be found by experimentation. It is an inference for many of the miscellaneous forces involved and an account for the geometric properties of an object moving through a fluid. The simplest way to find this coefficient for various everyday objects is to measure mass, distance, and time in order to perform calculation. This way, only the variables that can be measured with the most precision are involved, as velocity and acceleration measurements are not able to be measured with as much certainty due to the nature of the devices that measure them. With the process set out by this experiment, it is now quite clear as to how to set an experiment to find the drag coefficient and to use it in applications where it is necessary.
+
+\newpage
+\textbf{Appendix A}
+\begin{verbatim}
+s.mass = (c(0, 4, 8, 12) * 0.018) + (689 * (0.21*0.15*0.45 - 0.2095*0.1495*0.4495))
+w.mass = (c(0, 0.04, 0.08, 0.12) * pi*(0.045^2) * 971.8)
++             + (951 * pi * (0.22*(0.045^2) - 0.20*(0.043^2)))
+t.mass = (200 * 0.00139) + (689 * (0.13*0.11*0.11))
+> s.mass
+[1] 0.06652131 0.13852131 0.21052131 0.28252131
+> w.mass
+[1] 0.2261655 0.4734584 0.7207514 0.9680444
+> t.mass
+[1] 1.361797
+\end{verbatim}
+
+\vspace{0.5cm}
+
+\textbf{Appendix B}
+\begin{verbatim}
+s0 = mean(1.10, 1.08, 0.86)
+s4 = mean(0.83, 0.85, 0.88)
+s8 = mean(0.85, 0.83, 0.76)
+s12 = mean(0.76, 0.70, 0.68)
+snack = c(s0, s4, s8, s12)
+w0 = mean(0.85, 0.76, 0.81)
+w4 = mean(0.86, 0.80, 0.73)
+w8 = mean(0.66, 0.82, 0.70)
+w12 = mean(0.78, 0.78, 0.85)
+water = c(w0, w4, w8, w12)
+tissue = mean(0.86, 0.95, 0.90, 0.88, 0.85, 0.83, 0.94, 0.90, 0.68, 0.81, 0.80, 0.78)
+\end{verbatim}
+
+\newpage
+
+\textbf{Appendix C}
+\begin{verbatim}
+pos.func <- function(b, t, y, m, g) {
+y - ((m * g / b) * t + (m^2 * g / b^2) * (exp(-b * t / m) - 1))
+}
+y = 3
+g = 9.8
+s.b = c()
+for(i in 1:3) {
+  t = snack[i]
+  m = s.mass[i]
+  s.b = c(s.b, uniroot(f = pos.func, interval = c(0.001, 100), t=t, y=y, m=m, g=g)$root)
+}
+\end{verbatim}
+
+\vspace{0.5cm}
+
+\textbf{Appendix D}
+\begin{verbatim}
+> print(paste("Snack Box Mass / Fall Time Correllation", cor(s.mass, snack)))
+[1] "Snack Box Mass / Fall Time Correllation -0.869729643074421"
+> print(paste("Water Bottle Mass / Fall Time Correllation", cor(w.mass, water)))
+[1] "Water Bottle Mass / Fall Time Correllation -0.57439647039408"
+\end{verbatim}
+
+\newpage
+
+\textbf{Appendix E}
+\begin{figure}[h!]
+\begin{center}
+    \includegraphics[width=10cm]{dddm/resources/final.snacktime.png}
+    \label{FIG:determ}    
+\end{center}
+\end{figure}
+
+\begin{figure}[h!]
+\begin{center}
+    \includegraphics[width=10cm]{dddm/resources/final.watertime.png}
+    \label{FIG:determ}    
+\end{center}
+\end{figure}
+
+\newpage
+
+\textbf{Appendix F}
+\begin{verbatim}
+pos.func <- function(b, t, y, m, g) {
+  y - ((m * g / b) * t + (m^2 * g / b^2) * (exp(-b * t / m) - 1))
+}
+y = 3
+g = 9.8
+w.b = c()
+for(i in 1:2) {
+  t = water[i]
+  m = w.mass[i]
+  w.b = c(w.b, uniroot(f = pos.func, interval = c(0.001, 100), t = t, y = y, m = m, g = g)$root)
+}
+> print(paste("Snack Box Drag Coefficient:", mean(s.b)))
+[1] "Snack Box Drag Coefficient: 0.113547856694325"
+> print(paste("Water Bottle Drag Coefficient:", mean(w.b)))
+[1] "Water Bottle Drag Coefficient: 0.232956484352155"
+> print(paste("Tissue Box Drag Coefficient:", mean(t.b)))
+[1] "Tissue Box Drag Coefficient: 0.943275738290604"
+\end{verbatim}
+
+\newpage
+
+\textbf{Appendix G}
+\begin{figure}[h!]
+\begin{center}
+    \includegraphics[width=9cm]{dddm/resources/final.snackposition.png}
+    \label{FIG:determ}    
+\end{center}
+\end{figure}
+
+\begin{figure}[h!]
+\begin{center}
+    \includegraphics[width=9cm]{dddm/resources/final.waterposition.png}
+    \label{FIG:determ}    
+\end{center}
+\end{figure}
+
+\begin{figure}[h!]
+\begin{center}
+    \includegraphics[width=9cm]{dddm/resources/final.tissueposition.png}
+    \label{FIG:determ}    
+\end{center}
+\end{figure}
+
+\newpage
+
+\textbf{Appendix H}
+\begin{figure}[h!]
+\begin{center}
+    \includegraphics[width=9cm]{dddm/resources/final.comparison.png}
+    \label{FIG:determ}    
+\end{center}
+\end{figure}
+
+\vspace{3cm}
+
+\textbf{Appendix of Physics}
+\\ $\rho_{air} = 1.177 \, \frac{\text{kg}}{\text{m}^3}$
+\hspace{1cm} $\rho_{water} = 951 \frac{\text{kg}}{\text{m}^3}$
+\hspace{1cm} $\rho_{cardbd} = 689 \, \frac{\text{kg}}{\text{m}^3}$
+\hspace{1cm} $m_{snack} = 0.018 \, \text{kg}$
+\\
+\\ $a(t) = ge^{-\frac{bt}{m}}$
+\hspace{1cm} $v(t) = v_T \left( 1 - e^{-\frac{bt}{m}} \right)$
+\hspace{1cm} $y(t) = v_T t + v_T \frac{m}{b}\left(  e^{-\frac{bt}{m}} - 1  \right)$
+\hspace{1cm} $v_T = \frac{mg}{b}$
+\\
+\\ $F_g = G \frac{mM_E}{\vec{r_E}^2} = m\vec{g}$
+\hspace{1cm} $F_{buoy} = \frac{1}{2} \rho_{air} A C v^2$
+\hspace{1cm} $F_{lin} = -b\vec{v}$
+
+
+
+\newpage
+\centerline{Works Cited}
+\vspace{0.5cm}
+Chuan Tang a. “The Development of Anti-Fall Functional Clothing for Elderly.” Global Health Journal, Elsevier, 31 Oct. 2023, sciencedirect.com/science/article/pii/S241464472300088X. Accessed 1 May 2024.
+\\
+\\ Czernia, Dominik, and Bogna Szyk. “Air Density Calculator.” Omni Calculator, Omni Calculator, 4 Mar. 2024, omnicalculator.com/physics/air-density\#what-is-the-density-of-air. Accessed 1 May 2024.
+\\
+\\ “Density of Plastics: Technical Properties.” Density of Plastics Material: Technical Properties Table, omnexus.specialchem.com/polymer-property/density. Accessed 1 May 2024.
+\\
+\\ “Drag Force and Terminal Speed.” Physics LibreTexts, Libretexts, 12 Sept. 2022, \\phys.libretexts.org/Bookshelves/UniversityPhysics/University\_Physics\_(OpenStax)/\\Book\%3A\_University\_Physics\_I\_Mechanics\_Sound\_Oscillations\_and\_Waves\_(OpenStax)\\/06\%3A\_Applications\_of\_Newton’s\_Laws/6.07\%3A\_Drag\_Force\_and\_Terminal\_Speed. Accessed 1 May 2024.
+\\
+\\ “What Is Buoyant Force? (Article) | Fluids.” Khan Academy, Khan Academy, \\khanacademy.org/science/physics/fluids/buoyant-force-and-archimedes-principle/a/buoyant-force-and-archimedes-principle-article. Accessed 1 May 2024.
+
+
+
+
+
+
+
+\end{document}

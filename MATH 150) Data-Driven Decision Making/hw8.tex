@@ -1,0 +1,208 @@
+\documentclass[12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{inconsolata}
+\usepackage{amsmath}
+\usepackage{graphics} % Using figures
+\usepackage{graphicx} % Using figures part 2
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+
+\parindent 0pt          
+\parskip 0pt
+
+\begin{document}
+
+\centerline {\bf MATH 150}
+\centerline {\bf Spring 2024}
+\centerline {\bf Homework 8}
+\centerline{\bf Jack Stawasz}
+\vskip .7cm
+
+
+
+
+{\bf Exercise 24.1} The first function multiplies the numbers of a vector of odd numbers from one to $n$. The second function multiplies $n$ by the previous odd number recursively, this occurs until the previous odd number is no longer positive. Both of these functions successfully calculate and return the double factorial of $n$.
+
+\begin{verbatim}
+double.factorial = function(n) prod(seq(1, n, by=2))
+double.factorial2 = function(n) if(n<0) 1 else n * double.factorial2(n-2)
+\end{verbatim}
+
+
+
+{\bf Exercise 24.2} The Fibonacci sequence is calculated by adding the previous two numbers of the sequence. Since this recurrence relation depends on two previous numbers, two base cases must be established. This program calculates the sequence $a_n$ where $a_0 = 0$ and $a_1 = 1$. Although writing this function in one line reduces readability, it increases brevity and directness for a well-known procedure.
+
+\begin{verbatim}
+Fib = function(n) if(n==0) 0 else if(n==1) 1 else return(Fib(n-1) + Fib(n-2))
+\end{verbatim}
+
+
+
+{\bf Exercise 24.3} The Collatz conjecture is calculated for $n=1,2,3,...,1000$ and each value is stored in a vector $x$. If every value value in $x$ is a one, then adding the values in $x$ should equal the length of $x$ therefore making their ration equal to one.
+
+\begin{verbatim}
+f = function(n) {
+  if(n==1) 1
+  else if(n %% 2 == 0) f(n/2)
+  else f(3*n + 1)
+}
+x = c()
+for(n in 1:1000) {
+  x = c(x, f(n))
+}
+> print(sum(x) / length(x))
+[1] 1
+\end{verbatim}
+
+
+
+{\bf 24.3 Instructed Paragraph} The Collatz conjecture supposedly turns every positive integer into a one through a recursive process with a base case for the number one and recursive cases for other even or odd integers. This occurs due to Collatz orbits, which fall into a pattern that leads them to another number that the conjecture holds true for. Despite the popularity of the conjecture, it has yet to be proven for the domain of all positive integers to this day. However, it has been confirmed by computers for positive integers between one and the magnitude of $10^{20}$. There are also other recurrence relations that hold similar conditions and have the same state of being unproven, such as parity sequences, cyclical properties for odd numbered rational denominators, and performing the Collatz conjecture in reverse.
+
+
+\newpage
+
+{\bf Exercise 25.1} This recurrence relation is fulfilled for the first ten elements of $x$. Although a recursive function could accomplish this task, it would require more memory to find multiple values of this relation since the function would have to recur over every previous term to get the next term instead of only looking at one previous term. The values here are stored in the vector $x$ via appending the value to the end of $x$.
+
+\begin{verbatim}
+x = c(12)
+for(i in 1:9) {
+  x = c(x, (66 * x[i-1]) %% 401)
+}
+> print(x)
+[1]  12 391 142 149 210 226  79   1  66
+\end{verbatim}
+
+
+
+{\bf Exercise 25.2} For this and all upcoming Monte Carlo simulations, \texttt{nrep} is set to an appropriately large number to loop through numerous trials. In this die rolling simulation, if each number is to appear exactly once then the sorted list of outcomes should be the same as the vector \texttt{1:6}. When this occurs, a counter is incremented, and in the end dividing this \texttt{count} by \texttt{nrep} yields the probability for every number on a die being rolled once during six rolls. The result makes sense since the simulation resembles the analytical result of $\frac{6!}{6^6} = 0.01543.$
+
+\begin{verbatim}
+nrep = 1000000
+count = 0
+for(i in 1:nrep) {
+  x = sort(sample(1:6, 6, replace = TRUE))
+  if(all(x==1:6)) count = count + 1
+}
+> print(count / nrep)
+[1] 0.015516
+\end{verbatim}
+
+
+
+{\bf Exercise 25.9} For a single trial, ten numbers are chosen across a uniform distribution through the real numbers from zero to one. Then, after taking the product of these ten numbers, the product is stored in a vector $x$. To obtain the 90th percentile from discrete data, the element that is 90\% of the length of the sorted list $x$ is returned.
+
+\begin{verbatim}
+nrep = 100000
+x = c()
+for(i in 1:nrep) {
+  trial = prod(runif(10, min = 0, max = 1))
+  x = c(x, trial)
+}
+> print(sort(x)[floor(nrep * 0.9)])
+[1] 0.001992823
+\end{verbatim}
+
+
+\newpage
+
+{\bf Exercise 25.14} For a single trial, the coin is tossed 50 times with aa failing chance of $1-p$ and success chance of $p$. The longest run of heads, or successes, is tallied manually by looping through the tosses, adding one to the \texttt{run} counter for heads, and setting \texttt{run} to zero if a tails flip breaks the streak. Although the \texttt{rle()} function serves the same purpose, a manual approach was taken to demonstrate the complexity of the problem. This trial is repeated \texttt{nrep} times and the outcomes are stored in the vector $x$. This experiment is repeated for all probabilities between 0.1 and 0.9 by steps of 0.1. The means of these experiments are taken and stored in the vector $y$ to be printed as the final result.
+
+\begin{verbatim}
+nrep = 10000
+x = c()
+y = c()
+for(p in seq(0.1, 0.9, by=0.1)) {
+  for(n in 1:nrep) {
+    trial = sample(0:1, 50, replace=TRUE, prob=c(1-p, p))
+    run = 0
+    longest = 0
+    for(i in 1:50) {
+      if(trial[i]) {
+        run = run+1
+        if(run>longest) longest=run
+      }
+      else run=0
+    }
+    x = c(x, longest)
+  }
+  y = c(y, mean(x))
+}
+> print(y)
+[1] 1.398800 1.787550 2.178833 2.595875 3.078040 3.654383 4.383771 5.397637 7.067889
+\end{verbatim}
+
+\newpage
+
+{\bf Exercise 25.15} For each trial, first the doors are set, the car is placed, and a choice is made. These three steps are independent of one another. Then, out of the unchosen doors that do not contain a car, one of these doors are removed (shown in code by updating the doors vector). In this scenario, the contestant switches doors, meaning they pick the only door that is not their original choice or the revealed door. Finally the answer is revealed, and after repeating the trial multiple times the probability of winning the car after switching doors comes out to be 2/3.
+
+\begin{verbatim}
+nrep = 100000
+count = 0
+for(i in 1:nrep) {
+  doors = 1:3
+  car = sample(doors, 1)
+  choice = sample(doors, 1)
+  
+  unknowns = doors[doors != choice & doors != car]
+  if(length(unknowns)>1) remove=sample(unknowns, 1) else remove=unknowns
+  doors = doors[doors != remove]
+  
+  choice = doors[doors != choice]
+  if(car==choice) count = count+1
+}
+> print(count / nrep)
+[1] 0.66857
+\end{verbatim}
+
+\newpage
+
+{\bf Exercise 25.18} The vector $x$ serves as the independent variable of days that this realization occurs over. The vector $y$ starts with the initial value of 100 and either increases or decreases by one randomly for each \texttt{day}. The random incrementing or decrementing is due to the addition of the standard normal random variate, which has a mean of zero and standard deviation of one (as shown by \texttt{rnorm} parameters). The plot creates lines for $y$ as a function of $x$ with appropriate axes and title labels.
+
+\begin{figure}[h!]
+\begin{center}
+    \includegraphics[width=10cm]{dddm/resources/25.18.png}
+    \label{FIG:determ}    
+\end{center}
+\end{figure}
+
+\begin{verbatim}
+y = c(100)
+x = 1:200
+for(day in x) {
+  y = c(y, y[day-1] + sample(c(-1,1), 1))
+}
+plot(y ~ x, type="l", main="Kate's Random Walk", xlab="Days", ylab="Value")
+\end{verbatim}
+
+
+
+
+{\bf Exercise 25.29} The realizations of the triangle side lengths $A$, $B$, and $C$ are made \texttt{nrep} times. The corresponding side lengths have their  perimeters  and areas calculated according to the given formulas, then the mean of these values is returned.
+
+\begin{verbatim}
+nrep = 10000000
+A = runif(nrep, 2, 3)
+B = runif(nrep, 3, 4)
+C = runif(nrep, 4, 5)
+perimeters = A + B + C
+s = perimeters / 2
+areas = sqrt(s * (s-A) * (s-B) * (s-C))
+> print(mean(perimeters))
+[1] 10.50004
+> print(mean(areas))
+[1] 4.244064
+\end{verbatim}
+
+
+
+
+
+
+
+
+\end{document}

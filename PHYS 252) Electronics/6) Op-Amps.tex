@@ -1,0 +1,575 @@
+\documentclass[letterpaper,12pt]{article}
+\usepackage{tabularx} % extra features for tabular environment
+\usepackage{graphicx} % takes care of graphic including machinery
+\usepackage[hmargin=2.2cm, top=1.8cm, bottom=2.2cm, letterpaper]{geometry} % reduces default margins
+\usepackage{makecell} % For multiline cells
+
+% My packages
+\usepackage{labreport}
+\usepackage{mypackage}
+\usepackage{units}
+
+
+
+
+\begin{document}
+
+% Note that title must be different from assigned title
+\title{Electronics Lab \#6: Voltage Buffer Op-Amp Frequency and Load Variation Performance}
+\author{Jack Stawasz, Section 02 (Thursday)}
+\date{Apr 3, 2025}
+\maketitle
+
+\vspace{-1.4cm}
+
+
+
+\section{Task \#1} \label{task1}
+The goals for \Task{1} are to place a LM741 op-amp firmly between two breadboard columns and to identify its key characteristics from its online datasheet. The key characteristics chosen to analyze for this task are: the slew rate (maximum rate of voltage change), the power bandwidth (frequency at which signal becomes distorted), and the short-circuit output current (maximum allowed current draw). The power bandwidth is calculated as follows: \-\vspace{-0.25cm}
+\begin{equation}\label{eq:1}
+f_{max} = \frac{\text{SR}}{2\pi V_p}
+\end{equation} \-\vspace{-0.5cm}
+
+It is best to use an op-amp with a large slew rate for applications that require low-noise and a high power bandwidth~\cite{low_noise}. The op-amp placement is shown in \Fig{1-1}, the pin numbering system is shown in \Fig{1-2}, and the characteristic values are shown in \Tab{1}. In conclusion, the op-amp datasheet provides useful information on the limitations of the LM741 and allows for a better understanding of the operational conditions.
+
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|ccc|}
+\hline
+Slew Rate SR & = & $0.5 \srunit$ \\
+Power Bandwidth $f_{max}$ & = & $79.58 \khertz$ \\
+Short-Circuit Output Current $I_{OS}$ & = & $25 \mamp$ \\
+\hline
+\end{tabular}
+\caption{LM741 characteristic values obtained from the datasheet \cite{LM741_datasheet}.}
+\label{tab:1}
+\end{table}
+
+
+\afterpage{
+\clearpage
+
+\begin{figure}[h!]
+\centering
+\begin{minipage}[h!]{0.8\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 1.jpg}
+    \caption{Photo of LM471 on breadboard.}
+    \label{fig:1-1}
+\end{minipage}
+%
+\\
+%
+\begin{minipage}{0.9\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 1M.png}
+    \caption{Schematic of LM741 pin numbering \cite{LM741_datasheet}.}
+    \label{fig:1-2}
+\end{minipage}
+\end{figure}
+
+\clearpage
+}
+
+
+
+
+
+\newpage
+\section{Task \#2}\label{task2}
+The goal for \Task{2} is to observe how increasing an voltage follower's input frequency distorts a sine wave into a triangular wave. The first step is to build the voltage buffer by setting the voltage at the power rails V$^+$ and V$^-$, providing the non-inverting input signal, and connecting the output to both the inverting signal and to ground. By sending the output to the inverting signal, a feedback loop is created that ensures $V_{out}=V_{in}$, however the ability for the loop to keep up is determined by the slew rate of the op-amp.
+
+\par The physical setup photo is show in \Fig{2} which implements diagram \Fig{2M}, however the load resistor is replaced with an open for \Task{2}. The sine wave distortion effect is demonstrated by the scope images in \Fig{2S}. The point where the sine wave distorts into a perfect triangle wave is subjective, it is important to note that the wave begins to deform at the power bandwidth in \Fig{2-2} and loses the round peaks in \Fig{2-7}. The slew rate in \Task{1} is therefore verified because of how the distortion begins at the power bandwidth. In conclusion, signal distortion in a voltage follower starts at the power bandwidth (determined by the op-amp's slew rate) and continues to increase until an input sine wave becomes an output triangle wave.
+
+
+\begin{figure}[h!]
+\centering
+\begin{minipage}[h!]{0.45\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 2.jpg}
+    \caption{Voltage follower circuit setup photo.}
+    \label{fig:2}
+\end{minipage}
+%
+\hfill
+%
+\begin{minipage}[h!]{0.54\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 2M.png}
+    \caption{Voltage follower circuit diagram. Note that frequency varies for \Task{2}.}
+    \label{fig:2M}
+\end{minipage}
+\end{figure}
+
+
+
+
+\afterpage{
+\clearpage
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 2-1.png}
+    \caption{$f = 50.0 \pm 0.5 \khertz$}
+    \label{fig:2-1}
+\end{subfigure}
+\\
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 2-2.png}
+    \caption{$f = 80.0 \pm 0.5 \khertz$ (power bandwidth)}
+    \label{fig:2-2}
+\end{subfigure}
+\\
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 2-3.png}
+    \caption{$f = 100.0 \pm 0.5 \khertz$}
+    \label{fig:2-3}
+\end{subfigure}
+\end{figure}
+%
+%
+%
+\begin{figure}[t]\ContinuedFloat
+\centering
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 2-4.png}
+    \caption{$f = 110.0 \pm 0.5 \khertz$}
+    \label{fig:2-4}
+\end{subfigure}
+\\
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 2-5.png}
+    \caption{$f = 120.0 \pm 0.5 \khertz$}
+    \label{fig:2-5}
+\end{subfigure}
+\\
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 2-6.png}
+    \caption{$f = 130.0 \pm 0.5 \khertz$}
+    \label{fig:2-6}
+\end{subfigure}
+\end{figure}
+%
+%
+%
+\begin{figure}[t]\ContinuedFloat
+\centering
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 2-7.png}
+    \caption{$f = 140.0 \pm 0.5 \khertz$}
+    \label{fig:2-7}
+\end{subfigure}
+\\
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 2-8.png}
+    \caption{$f = 150.0 \pm 0.5 \khertz$}
+    \label{fig:2-8}
+\end{subfigure}
+\\
+\begin{subfigure}[t]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 2-9.png}
+    \caption{$f = 160.0 \pm 0.5 \khertz$}
+    \label{fig:2-9}
+\end{subfigure}
+%
+\-\vspace{-0.4cm}
+\caption{Scope images displaying the effect of frequency on signal distortion. Channel 1 is the input and channel 2 is the output. Note that the error in frequency comes from the fluctuations in the scope measurement.}
+\label{fig:2S}
+\end{figure}
+
+\clearpage
+}
+
+
+
+
+
+
+\newpage
+\section{Task \#3}\label{task3}
+The goals for \Task{3} are to plot the peak output voltage against load resistance for a voltage follower and to experimentally calculate the short-circuit output current from that data. The goal of a voltage follower is to maintain a steady output voltage; however, if the load resistance is too small then the op-amp reaches its maximum current $I_{OS}$. As per Ohm's Law $V_{out}=I_{OS}R_L$, as long as the load resistance is small then the current will remain constant and the output voltage will depend linearly on the load resistance.
+
+\par The setup in \Fig{3} implements the diagram in \Fig{2M} (the same diagram as \Task{2} but now with the load inserted). The measurements for \Task{3} are obtained from \Fig{3S}, compiled in \Tab{3}, and plotted in \Fig{3-1P}. Plot \Fig{3-2P} extracts the linear subset of \Fig{3-1P} that is within the region where current is at its maximum. As expected, the max current remains constant and is found by the slope of voltage vs resistance and yields $I_{OS}=21 \pm 1 \mamp$. This measurement is 16\% smaller than the datasheet suggests, but it provides the benefit of safety in that it improves the prevention of power over-consumption and overheating \cite{LM741_datasheet}. In conclusion, the voltage follower reaches unity gain as load resistance increases, and while the maximum current draw is less than what is labeled on the datasheet it remains within a reasonable margin, likely due to manufacturing tolerances or protective design considerations. For future experiments, a large enough load resistance should be used to avoid reaching the op-amp's internal current limit.
+
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Electronics/Lab 6/Pictures/Task 3.jpg}
+    \caption{Loaded voltage follower circuit setup photo. The frequency is held fixed at $f=100 \hertz$.}
+    \label{fig:3}
+\end{figure}
+
+
+\afterpage{
+\clearpage
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+Load Resistance $R_L$ & Maximum Output Voltage $V_{OM}$ & Measurement Photo \\
+\hline
+$15.2 \pm 0.1 \ohm$ & $0.46 \pm 0.02 \pm 0.02 \volt$ & \Fig{3-1} \\
+$20.0 \pm 0.1 \ohm$ & $0.58 \pm 0.02 \volt$ & \Fig{3-2} \\
+$30.0 \pm 0.1 \ohm$ & $0.8 \pm 0.02 \volt$ & \Fig{3-3} \\
+$39.8 \pm 0.1 \ohm$ & $0.98 \pm 0.02 \volt$ & \Fig{3-4} \\
+$47.0 \pm 0.1 \ohm$ & $1.00 \pm 0.02 \volt$ & \Fig{3-5} \\
+$63.0 \pm 0.1 \ohm$ & $1.00 \pm 0.02 \volt$ & \Fig{3-6} \\
+$73.0 \pm 0.1 \ohm$ & $0.98 \pm 0.02 \volt$ & \Fig{3-7} \\
+$76.7 \pm 0.1 \ohm$ & $1.00 \pm 0.02 \volt$ & \Fig{3-8} \\
+$98.9 \pm 0.1 \ohm$ & $1.00 \pm 0.02 \volt$ & \Fig{3-9} \\
+$500.6 \pm 0.01 \ohm$ & $1.00 \pm 0.02 \volt$ & \Fig{3-10} \\
+$0.986 \pm 0.001 \kohm$ & $1.00 \pm 0.02 \volt$ & \Fig{3-11} \\
+$5.025 \pm 0.001 \kohm$ & $0.98 \pm 0.02 \volt$ & \Fig{3-12} \\
+$9.90 \pm 0.01 \kohm$ & $0.98 \pm 0.02 \volt$ & \Fig{3-13} \\
+$19.78 \pm 0.01 \kohm$ & $0.98 \pm 0.02 \volt$ & \Fig{3-14} \\
+\hline
+\end{tabular}
+\caption{Peak voltage measurements for varying load resistances. Note that the errors in resistance and voltage come from the DMM and scope precision limitations respectively.}
+\label{tab:3}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\begin{minipage}[h!]{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 3-1P.pdf}
+    \caption{Peak Voltage vs Load Resistance plot for \Tab{3} data.}
+    \label{fig:3-1P}
+\end{minipage}
+%
+\hfill
+%
+\begin{minipage}[h!]{0.50\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 3-2P.pdf}
+    \caption{Linear plot fit from subset of \Fig{3-1P} data, where the slope represents $I_{OS}$. The reduced chi-squared value from the fit is $\chi^2_{\nu} = 0.698$.}
+    \label{fig:3-2P}
+\end{minipage}
+\end{figure}
+
+\clearpage
+}
+
+
+
+\afterpage{
+\clearpage
+
+\begin{figure}[h!]
+\centering
+\begin{subfigure}[h!]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 3-1.png}
+    \caption{$R_L = 15.2 \pm 0.1 \ohm$}
+    \label{fig:3-1}
+\end{subfigure}
+\\
+\begin{subfigure}[h!]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 3-2.png}
+    \caption{$R_L = 20.0 \pm 0.1 \ohm$}
+    \label{fig:3-2}
+\end{subfigure}
+\\
+\begin{subfigure}[h!]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 3-3.png}
+    \caption{$R_L = 30.0 \pm 0.1 \ohm$}
+    \label{fig:3-3}
+\end{subfigure}
+\end{figure}
+%
+%
+%
+\begin{figure}[h!]\ContinuedFloat
+\centering
+\begin{subfigure}[h!]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 3-4.png}
+    \caption{$R_L = 39.8 \pm 0.1 \ohm$}
+    \label{fig:3-4}
+\end{subfigure}
+\\
+\begin{subfigure}[h!]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 3-5.png}
+    \caption{$R_L = 47.0 \pm 0.1 \ohm$}
+    \label{fig:3-5}
+\end{subfigure}
+\\
+\begin{subfigure}[h!]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 3-6.png}
+    \caption{$R_L = 63.0 \pm 0.1 \ohm$}
+    \label{fig:3-6}
+\end{subfigure}
+\end{figure}
+%
+%
+%
+\begin{figure}[h!]\ContinuedFloat
+\centering
+\begin{subfigure}[h!]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 3-7.png}
+    \caption{$R_L = 73.0 \pm 0.1 \ohm$}
+    \label{fig:3-7}
+\end{subfigure}
+\\
+\begin{subfigure}[h!]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 3-8.png}
+    \caption{$R_L = 76.7 \pm 0.1 \ohm$}
+    \label{fig:3-8}
+\end{subfigure}
+\\
+\begin{subfigure}[h!]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 3-9.png}
+    \caption{$R_L = 98.9 \pm 0.1 \ohm$}
+    \label{fig:3-9}
+\end{subfigure}
+\end{figure}
+%
+%
+%
+\begin{figure}[h!]\ContinuedFloat
+\centering
+\begin{subfigure}[h!]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 3-10.png}
+    \caption{$R_L = 500.6 \pm 0.1 \ohm$}
+    \label{fig:3-10}
+\end{subfigure}
+\\
+\begin{subfigure}[h!]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 3-11.png}
+    \caption{$R_L = 0.986 \pm 0.001 \kohm$}
+    \label{fig:3-11}
+\end{subfigure}
+\\
+\begin{subfigure}[h!]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 3-12.png}
+    \caption{$R_L = 5.025 \pm 0.001 \kohm$}
+    \label{fig:3-12}
+\end{subfigure}
+\end{figure}
+%
+%
+%
+\begin{figure}[h!]\ContinuedFloat
+\centering
+\begin{subfigure}[h!]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 3-13.png}
+    \caption{$R_L = 9.90 \pm 0.01 \kohm$}
+    \label{fig:3-13}
+\end{subfigure}
+\\
+\begin{subfigure}[h!]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 3-14.png}
+    \caption{$R_L = 19.78 \pm 0.01 \kohm$}
+    \label{fig:3-14}
+\end{subfigure}
+%
+\caption{Scope images displaying the effect of load resistance on output peak voltage. Channel 1 is the input and channel 2 is the output. Note that the error in resistance comes from the DMM precision limitations.}
+\label{fig:3S}
+\end{figure}
+
+\clearpage
+}
+
+
+
+\newpage
+\section{Task \#4}\label{task4}
+The goal for \Task{4} is to analyze how frequency affects the output peak voltage in a voltage follower. The theory is that the input signal will become distorted according to the slew rate, just as \Task{2}, however since the voltage follower is now loaded the distortion will also cause a voltage drop. The setup for this task is identical to that of \Task{3} (\Fig{3} implementing \Fig{2M}) except for the load resistance being held fixed at $R_L = 2 \kohm$. The measurements shown in \Tab{4} are plotted in \Fig{4P}. For small frequencies, the gain remains at unity as expected. On the other hand, once frequency passes the power bandwidth the gain drops significantly from the distortion effect. In conclusion, it is important to remember that the voltage follower is no longer able to keep the input signal equal to the output signal at frequencies beyond the power bandwidth; therefore only frequencies below the power bandwidth should be used to prevent unintended attenuation.
+
+
+
+\vspace{0.8cm}
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+Frequency $f$ & Maximum Output Voltage $V_{out}$ & Measurement Photo \\
+\hline
+$10.0 \pm 0.1 \hertz$ & $0.96 \pm 0.02 \volt$ & \Fig{4-1}\\
+$100 \pm 1 \hertz$ & $0.99 \pm 0.02 \volt$ & \Fig{4-2}\\
+$500 \pm 5 \hertz$ & $0.97 \pm 0.02 \volt$ & \Fig{4-3}\\
+$1.00 \pm 0.01 \khertz$ & $0.97 \pm 0.02 \volt$ & \Fig{4-4}\\
+$5.00 \pm 0.05 \khertz$ & $0.96 \pm 0.02 \volt$ & \Fig{4-5}\\
+$10.00 \pm 0.05 \khertz$ & $0.96 \pm 0.02 \volt$ & \Fig{4-6}\\
+$20.0 \pm 0.3 \khertz$ & $0.95 \pm 0.02 \volt$ & \Fig{4-7}\\
+$50.0 \pm 0.5 \khertz$ & $0.96 \pm 0.02 \volt$ & \Fig{4-8}\\
+$80.0 \pm 0.5 \khertz$ & $0.96 \pm 0.02 \volt$ & \Fig{4-9}\\
+$100.0 \pm 0.5 \khertz$ & $0.96 \pm 0.02 \volt$ & \Fig{4-10}\\
+$500 \pm 5 \khertz$ & $0.29 \pm 0.02 \volt$ & \Fig{4-11}\\
+$800 \pm 5 \khertz$ & $0.19 \pm 0.02 \volt$ & \Fig{4-12}\\
+$1.00 \pm 0.01 \Mhertz$ & $0.17 \pm 0.02 \volt$ & \Fig{4-13}\\
+\hline
+\end{tabular}
+\caption{Peak voltage measurements for varying frequencies. Note that all errors come from the fluctuations in the scope measurements.}
+\label{tab:4}
+\end{table}
+
+\afterpage{
+\clearpage
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Task 4P.pdf}
+    \caption{Peak Voltage vs Frequency plot from \Tab{4} data.}
+    \label{fig:4P}
+\end{figure}
+
+\clearpage
+}
+
+
+\afterpage{
+\clearpage
+
+\begin{figure}[h!]
+\centering
+\begin{subfigure}[h!]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 4-1.png}
+    \caption{$f = 10.0 \pm 0.1 \hertz$}
+    \label{fig:4-1}
+\end{subfigure}
+\\
+\begin{subfigure}[h!]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 4-2.png}
+    \caption{$f = 100 \pm 1 \hertz$}
+    \label{fig:4-2}
+\end{subfigure}
+\\
+\begin{subfigure}[h!]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 4-3.png}
+    \caption{$f = 500 \pm 5 \hertz$}
+    \label{fig:4-3}
+\end{subfigure}
+\end{figure}
+%
+%
+%
+\begin{figure}[h!]\ContinuedFloat
+\centering
+\begin{subfigure}[h!]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 4-4.png}
+    \caption{$f = 1.00 \pm 0.01 \khertz$}
+    \label{fig:4-4}
+\end{subfigure}
+\\
+\begin{subfigure}[h!]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 4-5.png}
+    \caption{$f = 5.00 \pm 0.05 \khertz$}
+    \label{fig:4-5}
+\end{subfigure}
+\\
+\begin{subfigure}[h!]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 4-6.png}
+    \caption{$f = 10.00 \pm 0.05 \khertz$}
+    \label{fig:4-6}
+\end{subfigure}
+\end{figure}
+%
+%
+%
+\begin{figure}[h!]\ContinuedFloat
+\centering
+\begin{subfigure}[h!]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 4-7.png}
+    \caption{$f = 20.0 \pm 0.3 \khertz$}
+    \label{fig:4-7}
+\end{subfigure}
+\\
+\begin{subfigure}[h!]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 4-8.png}
+    \caption{$f = 50.0 \pm 0.5 \khertz$}
+    \label{fig:4-8}
+\end{subfigure}
+\\
+\begin{subfigure}[h!]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 4-9.png}
+    \caption{$f = 80.0 \pm 0.5 \khertz$}
+    \label{fig:4-9}
+\end{subfigure}
+\end{figure}
+%
+%
+%
+\begin{figure}[h!]\ContinuedFloat
+\centering
+\begin{subfigure}[h!]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 4-10.png}
+    \caption{$f = 100.0 \pm 0.5 \khertz$}
+    \label{fig:4-10}
+\end{subfigure}
+\\
+\begin{subfigure}[h!]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 4-11.png}
+    \caption{$f = 500 \pm 5 \khertz$}
+    \label{fig:4-11}
+\end{subfigure}
+\\
+\begin{subfigure}[h!]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 4-12.png}
+    \caption{$f = 800 \pm 5 \khertz$}
+    \label{fig:4-12}
+\end{subfigure}
+\end{figure}
+%
+%
+%
+\begin{figure}[h!]\ContinuedFloat
+\centering
+\begin{subfigure}[h!]{0.7\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 6/Pictures/Task 4-13.png}
+    \caption{$f = 1.00 \pm 0.01 \Mhertz$}
+    \label{fig:4-13}
+\end{subfigure}
+%
+\caption{Scope images displaying the effect of frequency on voltage gain. Channel 1 is the input and channel 2 is the output. Note that the error in frequency comes from the scope precision limitations.}
+\label{fig:4S}
+\end{figure}
+
+\clearpage
+}
+
+
+
+
+
+
+
+
+\newpage
+\begin{thebibliography}{99}
+%
+%
+\bibitem{lab_instructions}
+Electronics. ``Lab Assignments 6" \textit{PHYS 252}
+
+\bibitem{LM741_datasheet}
+Texas Instruments. ``LM741 Operational Amplifier." Available at \href{https://www.ti.com/lit/ds/symlink/lm741.pdf}{https://www.ti.com/lit/ds/symlink/lm741.pdf}. Accessed March 27, 2025.
+
+\bibitem{low_noise}
+Zhong, Guixiong. ``Low Noise Operational Amplifiers." Harvard, Available at \href{https://ece.umaine.edu/wp-content/uploads/sites/203/2012/05/Guixiong_Zhong_ECE547Report.pdf}{https://ece.umaine.edu/wp-content/uploads/sites/203/2012/05/Guixiong\_Zhong\_ECE547Report.pdf}. Accessed April 1, 2025.
+%
+%
+\end{thebibliography}
+
+
+\begin{appendices}
+\section{Signatures for Proof of Completion}
+\label{A}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Electronics/Lab 6/Pictures/Signatures.png}
+    \caption{TA Signatures. Note that all signatures were obtained on March 27, 2025.}
+    \label{fig:sigs}
+\end{figure}
+
+
+
+
+\end{appendices}
+
+
+
+
+\end{document}

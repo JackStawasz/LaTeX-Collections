@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{siunitx} % Units in math mode \SI{number}{\units}
+\usepackage{amsmath} % Math, this document uses its determinant notation for the cross product
+\usepackage{graphics} % Using figures
+\usepackage{graphicx} % Using figures part 2
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{1.6} % Adjust the value to inc/dec line spacing
+\newcommand{\step}{$\quad \rightarrow \quad$} % My own custom rightarrow
+
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+{\bf Problem 5.2}
+\\ $U(r) = A \left(   \left(  e^{(R-r)/S} - 1    \right)^2 - 1   \right)$
+\\ $\frac{dU}{dr} = 2A \left(    e^{(R-r)/S} - 1    \right) \left(   -\frac{1}{S}e^{(R-r)/S}   \right)$
+\\ $0 = -\frac{2A}{S} \left(    e^{2(R-r_0)/S} - e^{(R-r_0)/S}    \right)$
+\\ $e^{(R-r_0)/S} = e^{2(R-r_0)/S}$
+\\ $(R-r_0)/S = 2(R-r_0)/S$
+\\ $0 = R-r_0 \quad \rightarrow \quad r_0 = R$
+\\ $U(x) = A \left(   \left(  e^{(R-(R+x))/S} - 1    \right)^2 - 1   \right)$
+\hfill Let $x=r-r_0$
+\\ $U(x) = U(0) + \frac{dU}{dx}|_{x=0} x + \frac{1}{2!} \frac{d^2U}{dx^2}|_{x=0} x^2 + ...$
+\\ $U(x) = A \left(   \left(  e^{-(0)/S} - 1    \right)^2 - 1   \right)
++ (2A) \left(    e^{-(0)/S} - 1    \right) \left(   -\frac{1}{S}e^{-(0)/S}   \right)x
+\\ \-\hspace{1cm} + \left(\frac{2A}{2!}\right) \left(    (e^{-(0)/S} - 1)(\frac{1}{S^2}e^{-(0)/S}) + (-\frac{1}{S}e^{-(0)/S})(-\frac{1}{S} e^{-(0)/S})   \right)x^2 + ...$
+\\ $U(x) = A \left(   \left(  1 - 1    \right)^2 - 1   \right)
++ 2A \left(    1 - 1    \right) \left(   -\frac{1}{S}   \right)x
++ A \left(    (1 - 1) (\frac{1}{S^2}) + (-\frac{1}{S})(-\frac{1}{S})   \right)x^2 + ...$
+\\ $U(x) = A \left(   0 - 1   \right) + 0x + A \left(    0 + \frac{1}{S^2}   \right)x^2 + ...$
+\\ $\boxed{  U(x) = -A + \frac{1}{2} \left( \frac{2A}{S^2} \right) x^2  } + ...$
+\\ $k = \frac{2A}{S^2}$
+
+\begin{figure}[h!]
+\begin{center}
+    \includegraphics[width=10cm]{Classical Mechanics/resources/5.2.png}
+    \label{FIG:determ}    
+\end{center}
+\end{figure}
+
+
+
+
+
+% newpage
+\newpage
+% newpage
+
+{\bf Problem 5.4}
+\\ $U = mg \Delta h = mg(h - h_0)$
+\\ $U = mg((l_0 + R\phi)\cos(\phi) - R\sin(\phi))$
+\\ $U = mg(l_0\cos(\phi) + R\phi\cos(\phi) - R\sin(\phi))$
+\\ Small angle approximation
+\\ $U \approx mg(l_0(1 - \frac{\phi}{2}) + R\phi(1- \frac{\phi}{2}) - R\phi)$
+\\ $U \approx mg(l_0 - l_0\frac{\phi}{2} + R\phi - R\frac{\phi^2}{2} - R\phi)$
+\\ $U \approx mgl_0 - \frac{mgl_0}{2}\phi^2$
+\hfill $k=mgl_0$
+\\ Setting the zero potential
+\\ $\boxed{  U \approx \frac{1}{2}k\phi^2  }$
+
+\begin{figure}[h!]
+\begin{center}
+    \includegraphics[width=10cm]{Classical Mechanics/resources/5.4.png}
+    \label{FIG:determ}    
+\end{center}
+\end{figure}
+
+
+
+
+
+
+% newpage
+\newpage
+% newpage
+
+{\bf Problem 5.5}
+\\ $x(t) = \boxed{  C_1 e^{i \omega t} + C_2 e^{-i \omega t}  }
+\\ = C_1 (\cos(\omega t) + i\sin(\omega t)) + C_2 (\cos(-\omega t) + i\sin(-\omega t))
+\\ = C_1 \cos(\omega t) + C_1 i\sin(\omega t) + C_2 \cos(\omega t) - C_2 i\sin(\omega t))
+\\ = (C_1 + C_2) \cos(\omega t) + (C_1 - C_2) i\sin(\omega t)$
+\hfill $B_1 = (C_1 + C_2)$ \, and \, $B_2 = (C_1 - C_2) i$
+\\ $= \boxed{  B_1 \cos(\omega t) + B_2 \sin(\omega t)  }$
+\hfill $B_1 = A \cos(\delta)$ \, and \, $B_2 = A \sin(\delta)$
+\\ $= (A \cos(\delta)) \cos(\omega t) + (A \sin(\delta)) \sin(\omega t)$
+\\ $= \boxed{  A\cos(\omega t - \delta)   }$ \,\, (angle subtraction identity)
+\\ $= Re \left(   A\cos(\omega t - \delta) + i\sin(\omega t - \delta)   \right)$
+\\ $= Re \left(   A e^{-\delta} e^{i\omega t}   \right)$
+\hfill $C = A e^{-\delta}$
+\\ $= \boxed{  Re \left(   C e^{i\omega t}   \right)  }$
+\\ $= \frac{C e^{i\omega t} + C^* e^{-i\omega t}}{2}$
+\hfill $C_1 = \frac{C}{2}$ \, and \, $C_2 = \frac{C^*}{2}$
+\\ $= \boxed{  C_1 e^{i \omega t} + C_2 e^{-i \omega t}  }$
+
+
+
+
+
+
+
+% newpage
+\newpage
+% newpage
+
+{\bf Problem 5.6}
+\\ $x(t) = A\cos(\omega t - \delta)$
+\\ \step New amplitude: $2x_0$
+\\ \step Omega: unchanged
+\\ \step Initial condition: $x(0) = x_0$
+\\ $x(0) = x_0 = 2x_0\cos(\omega (0) - \delta)$
+\\ $\frac{1}{2} = \cos(-\delta)$
+\\ $\delta = \frac{\pi}{3}$
+\\ $\boxed{  x(t) = 2x_0\cos(\omega t - \frac{\pi}{3})  }$
+
+
+
+
+
+
+% newpage
+\newpage
+% newpage
+
+{\bf Problem 5.13}
+\\ $U(r) = U_0 \left(   \frac{r}{R} + \lambda^2\frac{R}{r}   \right)$
+\\ $\frac{dU}{dr} = U_0 \left(   \frac{1}{R} - \lambda^2\frac{R}{r^2}   \right)$
+\\ $0 = U_0 \left(   \frac{1}{R} - \lambda^2\frac{R}{r_0^2}   \right)$
+\\ $\boxed{  r_0 = \lambda R   }$
+\\ $U(r) = U_0 \left(   \frac{r}{R} + \lambda^2\frac{R}{r}   \right)$
+\\ $U(r) = U(r_0) + \frac{dU}{dr}|_{r=r_0} (r-r_0) + \frac{1}{2!} \frac{d^2U}{dr^2}|_{r=r_0} (r-r_0)^2 +...$
+\\ $U(r) = U_0 \left(   \frac{r_0}{R} + \lambda^2\frac{R}{r_0}   \right)
++ 0(r-r_0) + \frac{1}{2}U_0 \left(   0 + \lambda^2\frac{2R}{r_0^3}   \right) (r-r_0)^2 +...$
+\hfill Let $x=r-r_0$
+\\ $U(x) = U_0 \left(   \lambda + \lambda   \right)
++ U_0 \left(   \frac{1}{\lambda R^2}   \right) x^2 +...$
+\\ $\boxed{  U(x) = (2 \lambda U_0) + \frac{1}{2}\left(  \frac{2U_0}{\lambda R^2}  \right) x^2  } +...$
+\\ $\boxed{  \omega = \sqrt{\frac{k}{m}} = \sqrt{\frac{2U_0}{m \lambda R^2}}  }$
+
+
+
+
+% newpage
+\newpage
+% newpage
+
+{\bf Problem 5.16}
+\\ Note: coordinates chosen such that $x$ is  not shifted and $y$ is shifted $\delta = \frac{\pi}{2}$
+\\ Isotropic $\rightarrow \omega_x = \omega_y$
+\\
+$\begin{cases}
+x(t) = A_x \cos(\omega t)
+\\ y(t) = A_y \cos(\omega t - \frac{\pi}{2}) = A_y \sin(\omega t)
+\end{cases}$
+\\ Coerce equations to ellipse form \step $\left(  \frac{x}{A_x}   \right)^2 + \left(  \frac{y}{A_y}   \right)^2 = \cos^2(\omega t) + \sin^2(\omega t) = 1$
+
+
+
+
+
+
+
+% newpage
+\newpage
+% newpage
+
+{\bf Problem 5.19}
+\\ $F_x = -F_{left}\cos\theta + F_{right}\cos\theta$
+\\ $F_x = -k\left[     (1 - \frac{a}{\sqrt{(a+x)^2 + y^2}})(a+x) - (1 - \frac{a}{\sqrt{(a-x)^2 + y^2}})(a-x)     \right]$
+\\ $F_x = -k\left[     (1 - \frac{a}{\sqrt{(a+x)^2 + y^2}})(a+x) - (1 - \frac{a}{\sqrt{(a-x)^2 + y^2}})(a-x)     \right]$
+\\ $F_x = -k(2x + \frac{l_0(x^2 + y^2)}{a^3}x)$  \step small angles \step $F_x = -2kx$
+\\ $F_y = -F_{top}\sin\theta + F_{bottom}\sin\theta$
+\\ $F_y = -k\left[     (1 - \frac{l_0}{\sqrt{(a+x)^2 + y^2}})y - (1 - \frac{l_0}{\sqrt{(a-x)^2 + y^2}})y     \right]$
+$F_y = -2k(1 - \frac{l_0}{a})y$
+\\ $U(x,y) = \displaystyle \int_0^x$ $F_x dx + \displaystyle \int_0^y$ $F_y dy$
+\\ $U(x,y) = -kx - k(1 - \frac{l_0}{a})y^2$
+\\ $U(x,y) = \frac{1}{2} \left(   2kx^2 + 2k(1 - \frac{l_0}{a})y^2   \right)$
+\\ Substitute $x^2 \rightarrow x^2 + y^2$ and $y^2 \rightarrow x^2 + y^2$ since x and y movement affect each other
+\\ $U(x,y) = \frac{1}{2} \left(   2k(x^2 + y^2) + 2k(1 - \frac{l_0}{a})(x^2 + y^2)   \right)$
+\\ $U(r) = \frac{1}{2} \left(   2k + 2k(1 - \frac{l_0}{a})   \right) r^2$
+\\ $k' = \boxed{  2k\left(  \frac{2a - l_0}{a}  \right)  }$-
+
+
+
+
+
+
+
+
+
+
+\end{document}
+% END DOCUMENT

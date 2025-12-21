@@ -1,0 +1,424 @@
+\documentclass[letterpaper,12pt]{article}
+\usepackage{tabularx} % extra features for tabular environment
+\usepackage{amsmath}  % improve math presentation
+\usepackage{graphicx} % takes care of graphic including machinery
+\usepackage[hmargin=2.2cm, top=1.8cm, bottom=2.2cm, letterpaper]{geometry} % reduces default margins
+\usepackage{makecell} % For multiline cells
+
+% My packages
+\usepackage{labreport}
+\usepackage{mypackage}
+\usepackage{units}
+
+
+\begin{document}
+
+% Note that title must be different from assigned title
+\title{Electronics Lab \#9: The Schmitt Trigger and Relaxation Oscillator}
+\author{Jack Stawasz, Section 02 (Thursday)}
+\date{Apr 24, 2025}
+\maketitle
+
+\vspace{-0.9cm}
+
+
+
+\section{Task \#1}\label{task1}
+The goals for \Task{1} are to construct a simple inverting comparator circuit and to measure the comparator's swing range. By default, an op-amp already functions as a comparator because it will amplify any signal above the reference voltage to the rail voltage (unless there is a stabilizing negative feedback loop). Therefore, the simplest inverting comparator design consists of an op-amp with an AC signal going into the inverting lead and a grounded non-inverting lead. Theoretically, an input sine wave should output an inverted square wave the swings between the rail voltages with a peak-to-peak voltage of \-\vspace{-0.2cm}
+\begin{equation} \label{eq:1}
+V_{swing} = V_{max} - V_{min}
+\end{equation} \-\vspace{-0.6cm}
+
+The setup in \Fig{1} implements the diagram in \Fig{1M}. The input and output waveforms are displayed in \Fig{1S} while the voltage swing measurements are displayed in \Tab{1}. While the voltage swing measurements differ greatly compared to their rail-voltage expectations, this is to be expected when working with standard lab-grade op-amps. Only high-quality op-amps are able to output signals that approach the full range of their supply voltages. Standard op-amps, such as the $\mu$A741, have numerous internal transistors that will either saturate before the rail voltage is reached or provide internal voltage drops, therefore limiting the minimum and maximum voltages~\cite{ua741_datasheet}. In conclusion, a simple comparator can be made by directing an input into an op-amp configured without a feedback loop; however, it is important to recognize that the resulting swing voltage will fall short of the rail-to-rail voltage range for most practical op-amps.
+
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|ccc|ccc|}
+\hline
+\multicolumn{3}{|c|}{Measurement} & \multicolumn{3}{|c|}{Expectation} \\
+\hline
+$V_{max}$ &=& $8.52 \pm 0.04 \volt$ & $V_{max} = V_{CC}$ &=& $9.02 \volt$ \\
+$V_{min}$ &=& $2.00 \pm 0.04 \volt$ & $V_{min} = V_{CE}$ &=& $0.00 \volt$ \\
+$V_{swing}$ &=& $7.04 \pm 0.08 \volt$ & $V_{swing} = V_{CC}-V_{CE}$ &=& $9.02 \volt$ \\
+\hline
+\end{tabular}
+\caption{Comparator voltage swing measurements collected from cursor measurements of the scope image in \Fig{1S}. The voltage error comes from scope precision limitations.}
+\label{tab:1}
+\end{table}
+
+
+
+
+\afterpage{
+\clearpage
+
+\begin{figure}[h!]
+\centering
+\begin{minipage}[h!]{0.42\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 9/Pictures/Task 1.jpg}
+    \caption{Comparator circuit setup photo.}
+    \label{fig:1}
+\end{minipage}
+%
+\hfill
+%
+\begin{minipage}[h!]{0.57\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 9/Pictures/Task 1M.png}
+    \caption{Comparator circuit diagram.}
+    \label{fig:1M}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Electronics/Lab 9/Pictures/Task 1.PNG}
+    \caption{Scope images from a comparator circuit. Channel 1 displays the input waveform and channel 2 displays the output waveform.}
+    \label{fig:1S}
+\end{figure}
+
+\clearpage
+}
+
+
+
+
+
+\afterpage{
+\clearpage
+
+
+
+\clearpage
+}
+
+
+
+
+
+
+
+\newpage
+\section{Task \#2}\label{task2}
+The goals for \Task{2} are to construct a Schmitt trigger circuit and to measure its hysteresis and output duty cycle. The Schmitt trigger is often used for clock signals or Pulse Width Modulation (PWM) for controlling timing or setting LED brightness without changing the applied voltage~\cite{schmitt_trigger}. The requirements for the Schmitt trigger in this task are to have a reference voltage of $V_{ref} = 3\volt$ and a hysteresis $H<1$ given by 
+\-\vspace{-0.2cm}
+\begin{equation} \label{eq:1}
+H = V_{UTP} - V_{LTP} = V_{max} \left(   \frac{R_2}{R_2 + R_1||R_f} - \frac{R_2||R_f}{R_1 + R_2||R_f}   \right)
+\end{equation} \-\vspace{-0.5cm}
+
+where $V_{UTP}$ and $V_{LTP}$ are the upper and lower tipping points respectively, $V_{max}$ is the saturated voltage (measured as $V_{max}$ in \Task{1}), and $R_1$, $R_2$, and $R_3$ are the resistors for the \Task{2} circuit. The setup in \Fig{2} implements the diagram in \Fig{2M}. The waveforms and measurements are displayed in \Fig{2S} and summarized in \Tab{2}. For the most part, the measurements match the calculations. The duty cycle of the inverted output proves that the input spends more time below the $3\volt$ reference than above it. However, due to the hysteresis being so small relative to the amplitude of the input, the resulting hysteresis precision is very small despite having a high accuracy. In conclusion, the Schmitt trigger for \Task{3} successfully introduced hysteresis for removing noise when converting a noisy analog signal into a clean digital signal; however, in the future the hysteresis should be larger so as to further clean the signal and be able to be measured with greater precision.
+
+
+
+\begin{figure}[h!]
+\centering
+\begin{minipage}[h!]{0.45\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 9/Pictures/Task 2.jpg}
+    \caption{Schmitt trigger setup photo.}
+    \label{fig:2}
+\end{minipage}
+%
+\hfill
+%
+\begin{minipage}[h!]{0.53\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 9/Pictures/Task 2M.png}
+    \caption{Schmitt trigger diagram.}
+    \label{fig:2M}
+\end{minipage}
+\end{figure}
+
+
+\afterpage{
+\clearpage
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|cc|c|c|c|}
+\hline
+Variable & & Measurement & Expectation & \% Diff (expected vs measured) \\
+\hline
+Upper Tipping Point & $V_{UTP}$ & $3.06 \pm 0.02 \volt$   &   $2.900 \volt$ & $5.37 \%$ \\
+Lower Tipping Point & $V_{LTP}$ & $2.94 \pm 0.02 \volt$   &   $2.780 \volt$ & $5.59 \%$ \\
+Hysteresis          & $H$       & $120 \pm 20 \mvolt$     &   $119 \mvolt$ & $0.83 \%$ \\
+Duty Cycle          & $D$       & $70.52 \pm 1 \%$              &   $71.78 \%$ & $-1.77 \%$ \\
+\hline
+\end{tabular}
+\caption{Schmitt trigger measurements obtained from \Fig{2S} compared with calculated expectation values. The measurement errors come from scope precision limitations.}
+\label{tab:2}
+\end{table}
+
+\-\vspace{-1.18cm}
+
+\begin{figure}[h!]
+\centering
+\begin{minipage}[h!]{0.7\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 9/Pictures/Task 2-1.PNG}
+    \caption{Waveform image for duty cycle measurement.}
+    \label{fig:2-1}
+\end{minipage}
+%
+\\
+%
+\begin{minipage}[h!]{0.7\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 9/Pictures/Task 2-2.PNG}
+    \caption{Cursor measurements for finding the lower tipping point (cursor 1), upper tipping point (cursor 2), and hysteresis (delta between cursors).}
+    \label{fig:2-2}
+\end{minipage}
+\-\vspace{-0.25cm}
+%
+\caption{Scope images from a Schmitt trigger circuit. Channel 1 displays the input waveform and channel 2 displays the output waveform.}
+\label{fig:2S}
+\end{figure}
+
+\clearpage
+}
+
+
+
+
+
+\newpage
+\section{Task \#3}\label{task3}
+The goals for \Task{3} are to add two LEDs to the Schmitt trigger from \Task{2}, one to light up for the output's up-time and one for the down-time, and to measure the output voltages for when each light is on. LEDs are useful to highlight low frequency oscillation, especially for square waves such as the output of a comparator or oscillator. For high frequencies, however, the lights become less useful indicators due to flicker fusion, the point in which humans can no longer perceive blinking and instead see a constant brightness~\cite{flicker_fusion}. The setup in \Fig{3} implements the diagram in \Fig{3M}. The blue LED is set to turn on when $v_{in} > V_{UTP}$, and the red is set to turn on when $v_{in} > V_{LTP}$ (note that the output is inverted compared to the input). The voltage measurements on the LEDs are shown in \Fig{3S} and compiled into \Tab{3}. The output voltages closely match the swing voltages from \Task{1} in \Tab{1}; however, the \Task{3} measurements are likely slightly lower due to the added load resistance reducing the output voltage. Additionally, the LED voltage drops act as expected, where the red and blue LEDs each have the voltage drop of their respective color~\cite{led_color}. In conclusion, the added LEDs for \Task{3} serve to highlight the oscillation and duty cycle timing of the Schmitt trigger, but for future circuits the load resistance should be optimized to maximize LED brightness without reducing the output voltage too much.
+
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|ccc|}
+\hline
+Variable & \multicolumn{3}{|c|}{Measurement} \\
+\hline
+Blue LED on Output & $V_{blue}$ &=& $1.873 \pm 0.001 \volt$ \\
+Red LED on Output & $V_{red}$ &=& $8.19 \pm 0.01 \volt$ \\
+Blue LED Voltage Drop & $\Delta V_{blue}$ &=& $2.44 \pm 0.01 \volt$ \\
+Red LED Voltage Drop & $\Delta V_{red}$ &=& $1.78 \pm 0.01 \volt$ \\
+\hline
+\end{tabular}
+\caption{LED-indicated Schmitt trigger output voltages and LED voltage drops. The error comes from the multimeter precision limitations.}
+\label{tab:3}
+\end{table}
+
+
+\afterpage{
+\clearpage
+
+\begin{figure}[h!]
+\centering
+\begin{minipage}[h!]{0.9\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 9/Pictures/Task 3.jpg}
+    \caption{LED-indicated Schmitt trigger setup photo.}
+    \label{fig:3}
+\end{minipage}
+%
+\\
+%
+\begin{minipage}[h!]{0.9\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 9/Pictures/Task 3M.png}
+    \caption{LED-indicated Schmitt trigger diagram.}
+    \label{fig:3M}
+\end{minipage}
+\end{figure}
+
+\clearpage
+}
+
+
+\afterpage{
+\clearpage
+
+\begin{figure}[h!]
+\centering
+\begin{minipage}[h!]{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 9/Pictures/Task 3-1.jpg}
+    \label{fig:3-1}
+\end{minipage}
+%
+\hfill
+%
+\begin{minipage}[h!]{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 9/Pictures/Task 3-2.jpg}
+    \label{fig:3-2}
+\end{minipage}
+%
+\caption{Schmitt trigger output voltage measurement photos for when the blue (left) and red (right) LEDs are on.}
+\label{fig:3S}
+\end{figure}
+
+\clearpage
+}
+
+
+
+
+
+
+
+
+\newpage
+\section{Task \#4}\label{task4}
+The goals for \Task{4} are to construct an oscillator by modifying the LED-indicated Schmitt trigger in \Task{3} and to measure the frequency of the oscillator. The goal of an oscillator is to transform a DC source into an AC output. By introducing capacitance and negative feedback, the capacitor will serve as a substitute to an AC input and will either charge or discharge proportional to exponential decay depending on the state of the output (high or low voltage region). The feedback resistor slows this process by limiting current. The frequency of the oscillator is given by
+\-\vspace{-0.16cm}
+\begin{equation} \label{eq:1}
+f = \frac{1}{T} = \left(  R_f C \left( 1 + \frac{2R_1}{R_3} \right)  \right)^{-1}
+\end{equation} \-\vspace{-0.45cm}
+
+where $T$ is the period, $R_f$ is the feedback resistance, and $C$ is the capacitance. The setup in \Fig{4} implements the diagram in \Fig{4M}. The values $R_f$ and $C$ are chosen according to \Eq{1} to maintain a visible blinking period for the lights (values shown in \Tab{4}). The frequency ended up being fairly larger than the expectation, likely due to the incredibly large capacitance. The large capacitor may develop significant voltage and cause current spikes that the op-amp cannot sink/source effectively, leading to non-ideal or unstable behavior such as increased frequency. In conclusion, the oscillator is an efficient method of converting a DC signal to an AC signal; however, it is best to limit the capacitance as to avoid building up large charges and forcing the op-amp to act unexpectedly.
+
+
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+Measurement & Expected & \% Diff (expected vs measured) \\
+$f=0.096 \pm 0.001$ & $f=0.056 \hertz$ & $48.55 \%$ \\
+\hline
+\end{tabular}
+\caption{Oscillator frequency measurement and expectation values. The error comes from scope precision limitations.}
+\label{tab:4}
+\end{table}
+
+
+\afterpage{
+\clearpage
+
+\begin{figure}[h!]
+\centering
+\begin{minipage}[h!]{0.83\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 9/Pictures/Task 4.jpg}
+    \caption{Oscillator setup photo.}
+    \label{fig:4}
+\end{minipage}
+%
+\-\vspace{0.8cm}
+%
+\begin{minipage}[h!]{0.83\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 9/Pictures/Task 4M.png}
+    \caption{Oscillator diagram. The negative feedback wire is highlighted green. Compared to the diagram \Fig{3M} for \Task{3}, the positive feedback resistor has been renamed from $R_f$ to $R_3$.}
+    \label{fig:4M}
+\end{minipage}
+\end{figure}
+
+\clearpage
+}
+
+\afterpage{
+\clearpage
+
+\begin{figure}[h!]
+\centering
+\begin{minipage}[h!]{0.85\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 9/Pictures/Task 4-1S.png}
+    \label{fig:4-1S}
+\end{minipage}
+%
+\\
+%
+\begin{minipage}[h!]{0.85\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 9/Pictures/Task 4-2S.png}
+    \label{fig:4-2S}
+\end{minipage}
+%
+\-\vspace{-0.85cm}
+\caption{Simulated oscillator circuit waveforms: capacitor input (top) and op-amp output (bottom). Note to grader: Robin has announced via blackboard that a simulation may replace scope screenshots for \Task{4}.}
+\label{fig:4S}
+\end{figure}
+%
+%
+\-\vspace{-1cm}
+%
+%
+\begin{figure}[h!]
+\centering
+\begin{minipage}[h!]{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 9/Pictures/Task 4-1.jpg}
+    \label{fig:4-1}
+\end{minipage}
+%
+\hfill
+%
+\begin{minipage}[h!]{0.43\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 9/Pictures/Task 4-2.jpg}
+    \label{fig:4-2}
+\end{minipage}
+%
+\-\vspace{-0.85cm}
+\caption{Oscillator output voltage measurement photos for when the blue (left) and red (right) LEDs are on.}
+\label{fig:4mm}
+\end{figure}
+
+\clearpage
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+\begin{thebibliography}{99}
+%
+%
+\bibitem{lab_instructions}
+Electronics. ``Lab Assignments 9" \textit{PHYS 252}
+
+\bibitem{ua741_datasheet}
+Texas Instruments. ``$\mu$A741 General-Purpose Operational Amplifiers." Available at \href{https://www.ti.com/lit/ds/symlink/ua741.pdf}{https://www.ti.com/lit/ds/symlink/ua741.pdf}. Accessed March 27, 2025.
+
+\bibitem{schmitt_trigger}
+De Marcellis, Andrea, Giuseppe Ferri, and Paolo Mantenuto. ``A CCII‐based Non‐inverting Schmitt Trigger and Its Application as Astable Multivibrator for Capacitive Sensor Interfacing.” International journal of circuit theory and applications 45.8 (2017): 1060–1076. Accessed April 22, 2025.
+
+\bibitem{flicker_fusion}
+Mankowska, Marcinkowska, et al. ``Critical Flicker Fusion Frequency: A Narrative Review." NIH National Library of Medicine, available at \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC8537539/}{https://pmc.ncbi.nlm.nih.gov/articles/PMC8537539/}. Accessed April 22, 2025.
+
+\bibitem{led_color}
+Building Technologies Program. ``LED Color Characteristics ." US Department of Energy, available at \href{https://www1.eere.energy.gov/buildings/publications/pdfs/ssl/led-color-characteristics-factsheet.pdf}{https://www1.eere.energy.gov/buildings/publications/pdfs/ssl/led-color-characteristics-factsheet.pdf}. Accessed April 23, 2025.
+%
+%
+\end{thebibliography}
+
+\begin{appendices}
+\section{Signatures for Proof of Completion}
+\label{A}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Electronics/Lab 9/Pictures/Signatures.png}
+    \caption{TA Signatures. Note that all signatures were obtained on April 17, 2025.}
+    \label{fig:sigs}
+\end{figure}
+
+
+
+
+\end{appendices}
+
+
+
+
+\end{document}

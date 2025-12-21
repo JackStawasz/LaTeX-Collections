@@ -1,0 +1,552 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{ifthen} % For defining commands with different cases
+\usepackage{mathtools} % For \tiny
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{1.9} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+\usepackage{caption}
+ \usepackage{hyperref}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{}
+\titlespacing*{\section}{0pt}{0pt}{-0.3cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.3cm}
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 5.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, CSCI 304 (Homework 1)}
+\vskip 0.3cm
+
+
+\section*{\underline{Problem 1)}}
+
+\subsection{\underline{Site \#1}}
+\vspace{-0.52cm} \phantom{na} \hspace{2.5cm} \href{https://www.cs.princeton.edu/courses/archive/fall22/cos217/lectures/15_Assembly1.pdf}{www.cs.princeton.edu}
+\\ Assembly code is not portable; this fact only makes it more important to learn. Each machine has its own specifications for how data should be handled such as negative values being represented with B2T or B2S or large integers being represented by big or little endian-ness. While binary code contains this information, it lacks the human readability of visualizing code through line separation and English translation. Assembly, on the other hand, provides this translation by mapping binary commands to commands such as `ADD' or `MOV'.
+
+\subsection{\underline{Site \#2}}
+\vspace{-0.52cm} \phantom{na} \hspace{2.5cm} \href{https://flint.cs.yale.edu/cs421/papers/art-of-asm/pdf/FORWARD.PDF}{flint.cs.yale.edu}
+\\ Assembly's greatest strength is in its speed. Assembly bypasses the process of translating from a high-level language to low-level via compiler and then finally to assembler. According to this website, it is possible for experienced programmers to achieve up to 5 to 10 times speed for certain applications. While it may be more tedious to write in assembly, well-written assembly code is guaranteed to outperform the exact same well-written code in C.
+
+\subsection{\underline{Site \#3}}
+\vspace{-0.52cm} \phantom{na} \hspace{2.5cm} \href{https://www.geeksforgeeks.org/computer-organization-architecture/what-is-assembly-language/}{www.geeksforgeeks.org}
+\\ Assembly allows for programmers to directly interact with a computer's hard drive. It does this by making mnemonic codes for certain binary operations, such as `MOV' for moving data or `ADD' for addition. These low level commands port directly into the ALU, or arithmetic logic unit, to execute desired tasks. Some useful shortcuts in assembly include labels and macros which allow for the simplest of variable/memory storage via text-replacement-like coding.
+
+\subsection{\underline{Site \#4}}
+\vspace{-0.52cm} \phantom{na} \hspace{2.5cm} \href{https://tutsmaster.org/advantages-and-disadvantages-of-assembly-language/}{tutsmaster.org}
+\\ Assembly is compact. This allows for smaller execution modules that take up less space in memory due to the extensive and complete control over register management. The increased control enables better communication with hardware such as the CPU and external connections. This is especially useful for communicating with electronics with very specific data formatting not achievable by high-level languages that ignore the details of memory management.
+
+\subsection{\underline{Site \#5}}
+\vspace{-0.52cm} \phantom{na} \hspace{2.5cm} \href{https://courses.cs.washington.edu/courses/cse390b/21sp/readings/assembly.html}{courses.cs.washington.edu}
+\\ Assembly code looks like ``jiberish", although understanding it is essential for understanding the most basic binary operations. In is nonsensical to those without hint as to its format, despite understanding its goals. However, understanding assembly can provide a basis for all other coding concepts such as control flow and conditional statements. The way that assembly uses an instructions set rather than an english syntax allows it to accomplish tasks without superfluous abstraction while maintaining a one-to-one relationship with binary code.
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 2)}}
+\subsection*{\underline{Part a) Address Bus}}
+The set of electrical wires which request memory via binary addresses.
+
+\subsection*{\underline{Part b) Data Bus}}
+The set of electrical wires which transfer simple data such as integers, floats, and characters.
+
+\subsection*{\underline{Part c) Word Size}}
+The smallest amount of information contained by a single unit, or `word', of data. Typical word sizes are 32-bit or 64-bit which are set by the physical widths of the registers and buses.
+
+\subsection*{\underline{Part d) Pipelining}}
+Overlapping CPU execution operations to optimize for time efficiency.
+
+\subsection*{\underline{Part e) Address Alignment}}
+The process of limiting data to be stored in contiguous, non-overlapping memory. This means that two integer's data should not be spread across 3 bytes of memory with 1 shared byte, they should each have their own independent bytes to store their memory.
+
+\subsection*{\underline{Part f) ISA (instruction set architecture)}}
+ISA is a category of rule sets for software to interact with the CPU. It defines requirements for the processor state, the format for code execution instructions, and the effect of instructions on the processor state.
+
+\subsection*{\underline{Part g) Load/Store Architecture}}
+A type of ISA that specifies that operations are required to first load data from memory into registers, then perform the desired operations on said registers, and finally store the result back into memory.
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 3)}}
+\subsection*{\underline{Part a)}}
+$
+(12345)_6
+= 1 \cdot 6^4 + 2 \cdot 6^3 + 3 \cdot 6^2 + 4 \cdot 6^1 + 5 \cdot 6^0
+= 1296 + 432 + 108 + 24 + 5
+= \boxed{   (1865)_{10}   }
+$
+
+\subsection*{\underline{Part b)}}
+$
+(12345)_7
+= 1 \cdot 7^4 + 2 \cdot 7^3 + 3 \cdot 7^2 + 4 \cdot 7^1 + 5 \cdot 7^0
+= 2401 + 686 + 147 + 28 + 5
+= \boxed{   (3267)_{10}   }
+$
+
+\subsection*{\underline{Part c)}}
+$
+(12345)_9
+= 1 \cdot 9^4 + 2 \cdot 9^3 + 3 \cdot 9^2 + 4 \cdot 9^1 + 5 \cdot 9^0
+= 6561 + 1458 + 243 + 36 + 5
+= \boxed{   (8303)_{10}   }
+$
+
+\subsection*{\underline{Part d)}}
+$
+(1010020321)_4
+= 1 \cdot 4^9 + 0 \cdot 4^8 + 1 \cdot 4^7 + 0 \cdot 4^6 + 0 \cdot 4^5 + 2 \cdot 4^4 + 0 \cdot 4^3 + 3 \cdot 4^2 + 2 \cdot 4^1 + 1 \cdot 4^0
+\\ = 262144 + 0 + 16384 + 0 + 0 + 512 + 0 + 48 + 8 + 1
+= \boxed{   (279097)_{10}   }
+$
+
+\subsection*{\underline{Part e)}}
+$
+(122010211)_3
+= 1 \cdot 3^8 + 2 \cdot 3^7 + 2 \cdot 3^6 + 0 \cdot 3^5 + 1 \cdot 3^4 + 0 \cdot 3^3 + 2 \cdot 3^2 + 1 \cdot 3^1 + 1 \cdot 3^0
+\\ = 6561 + 4374 + 1458 + 0 + 81 + 0 + 18 + 3 + 1
+= \boxed{   (12496)_{10}   }
+$
+
+
+
+
+
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 4)}}
+\vspace{0.1cm}
+\begin{Explain}
+Let $x \, Ry$ be a decimal number $(x)_{10}$ with remainder $(y)_b$ in base $b$. The final representation of the input number in basis $b$ will be the reversed concatenation of the remainders $y$.
+\end{Explain}
+
+
+\subsection*{\underline{Part a)}}
+$
+1231 \div 4 = 307 \, R3
+\step 307 \div 4 = 75 \, R3
+\step 75 \div 4 = 19 \, R0
+\step 19 \div 4 = 4 \, R3
+\\ \step 4 \div 4 = 1 \, R0
+\step 1 \div 4 = 0 \, R1
+\step \boxed{   (1231)_{10} = (103033)_4   }
+$
+
+\subsection*{\underline{Part b)}}
+$
+1231 \div 8 = 153 \, R7
+\step 153 \div 8 = 19 \, R1
+\step 19 \div 8 = 2 \, R3
+\\ \step 2 \div 8 = 0 \, R2
+\step \boxed{   (1231)_{10} = (2317)_8   }
+$
+
+\subsection*{\underline{Part c)}}
+$
+99999 \div 2 = 49999 \, R1
+\step 49999 \div 2 = 24999 \, R1
+\step 24999 \div 2 = 12499 \, R1
+%
+\\ 12499 \div 2 = 5249 \, R1
+\step 5249 \div 2 = 3124 \, R1
+\step 3124 \div 2 = 1552 \, R0
+%
+\\ 1552 \div 2 = 781 \, R0
+\step 781 \div 2 = 390 \, R1
+\step 390 \div 2 = 195 \, R0
+%
+\\ 195 \div 2 = 97 \, R1
+\step 97 \div 2 = 48 \, R1
+\step 48 \div 2 = 24 \, R0
+%
+\\ 24 \div 2 = 12 \, R0
+\step 12 \div 2 = 5 \, R0
+\step 5 \div 2 = 3 \, R0
+%
+\\ 3 \div 2 = 1 \, R1
+\step 1 \div 2 = 0 \, R1
+\step \boxed{   (99999)_{10} = (11000011010011111)_2   }
+$
+
+\subsection*{\underline{Part d)}}
+$
+5987321 \div 6 = 997886 \, R5
+\step 997885 \div 6 = 166314 \, R2
+\step 166314 \div 6 = 27719 \, R0
+%
+\\ 27719 \div 6 = 4619 \, R5
+\step 4619 \div 6 = 769 \, R5
+\step 769 \div 6 = 128 \, R1
+%
+\\ 128 \div 6 = 21 \, R2
+\step 21 \div 6 = 3 \, R3
+\step 3 \div 6 = 0 \, R3
+\step \boxed{   (5987351)_{10} = (332155025)_6   }
+$
+
+\subsection*{\underline{Part e)}}
+$
+55555 \div 5 = 11111 \, R0
+\step 11111 \div 5 = 2222 \, R1
+\step 2222 \div 5 = 444 \, R2
+%
+\\ 444 \div 5 = 88 \, R4
+\step 88 \div 5 = 17 \, R3
+\step 17 \div 5 = 3 \, R2
+%
+\\ 3 \div 5 = 0 \, R3
+\step  \boxed{   (55555)_{10} = (3234210)_5   }
+$
+
+
+
+
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 5)}}
+$10_X = X_{10}$ is always true because both representations simple hold the value $X$. $10_X$ states that the number holds one of the base value and zero singular values (the default "ones place"). $X_{10}$ is another way of representing $X$, the only difference is that this representation is in the decimal base system, but the base does not alter single digit numbers because it only changes how digit strings are interpreted.
+
+
+
+
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 6)}}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+Row \# & HEX & OCT \\
+\hline
+1 & \texttt{0o800000} & \texttt{0x40000000} \\
+2 & \texttt{0o880000} & \texttt{0x42000000} \\
+3 & \texttt{0o800000} & \texttt{0x40000000} \\
+4 & \texttt{0oEA8400} & \texttt{0x72502000} \\
+5 & \texttt{0oAB4EA5} & \texttt{0x52647245} \\
+6 & \texttt{0oAA2AD5} & \texttt{0x52425325} \\
+7 & \texttt{0oAA2A85} & \texttt{0x52425205} \\
+8 & \texttt{0oEA2687} & \texttt{0x72423207} \\
+9 & \texttt{0o000001} & \texttt{0x00000001} \\
+10 & \texttt{0o000801} & \texttt{0x00004001} \\
+11 & \texttt{0o101403} & \texttt{0x04012003} \\
+12 & \texttt{0o001000} & \texttt{0x00010000} \\
+13 & \texttt{0o171000} & \texttt{0x05610000} \\
+14 & \texttt{0o143AA8} & \texttt{0x05035250} \\
+15 & \texttt{0o1712B4} & \texttt{0x05611264} \\
+16 & \texttt{0o1112A4} & \texttt{0x04211244} \\
+17 & \texttt{0o1713A4} & \texttt{0x05611644} \\
+\hline
+\end{tabular}
+\caption{Conversion from binary image to hex \& octal representations. Technique: bunch row-wise pixels into groups of 4 (3) to convert to hexadecimal (octal) where each grouping is a single digit in the new base. Note that octal numbers are preceeded with \textt{0o} and hex numbers are preceeded with \texttt{0x}.}
+\label{tab:p5}
+\end{table}
+
+
+
+
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 7)}}
+
+\begin{minipage}{0.3\textwidth}
+\begin{enumerate}
+    \item 0xAB124CD1
+    \item 0x002AF567
+    \item 0x0009A0C5
+    \item 0x00000001
+    \item 0x0123ABCD
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}{0.58\textwidth}
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+Byte Order & Big Endian & Little Endian \\
+\hline
+0x200 & AB & D1 \\
+0x201 & 12 & 4C \\
+0x201 & 4C & 12 \\
+0x202 & D1 & AB \\
+0x203 & 00 & 67 \\
+0x204 & 2A & F5 \\
+0x205 & F5 & 2A \\
+0x206 & 67 & 00 \\
+0x207 & 00 & C5 \\
+0x208 & 09 & A0 \\
+0x209 & A0 & 09 \\
+0x210 & C5 & 00 \\
+0x211 & 00 & 01 \\
+0x212 & 00 & 00 \\
+0x213 & 00 & 00 \\
+0x214 & 01 & 00 \\
+0x215 & 01 & CD \\
+0x215 & 23 & AB \\
+0x217 & AB & 23 \\
+0x218 & CD & 01 \\
+\hline
+\end{tabular}
+\label{tab:p7}
+\end{minipage}
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+\section*{\underline{Problem 8)}}
+
+\subsection*{\underline{Code:}}
+\begin{verbatim}
+#include <stdlib.h>
+#include <stdio.h>
+#include <limits.h>
+
+int main() {
+    printf("Unsigned Values: \n");
+    printf("Minimum/Maximum character value %u / %u\n", 0, UCHAR_MAX);
+    printf("Minimum/Maximum short integer value %u / %u\n", 0, USHRT_MAX);
+    printf("Minimum/Maximum integer value %u / %u\n", 0, UINT_MAX);
+    printf("Minimum/Maximum long integer value %lu / %lu\n", 0, ULONG_MAX);
+
+    printf("Signed Values: \n");
+    printf("Minimum/Maximum character value %d / %d\n", CHAR_MIN, CHAR_MAX);
+    printf("Minimum/Maximum short integer value %d / %d\n", SHRT_MIN, SHRT_MAX);
+    printf("Minimum/Maximum integer value %d / %d\n", INT_MIN, INT_MAX);
+    printf("Minimum/Maximum long integer value %ld / %ld\n", LONG_MIN, LONG_MAX);
+}
+\end{verbatim}
+
+\subsection*{\underline{Output:}}
+\begin{verbatim}
+Unsigned Values: 
+Minimum/Maximum character value 0 / 255
+Minimum/Maximum short integer value 0 / 65535
+Minimum/Maximum integer value 0 / 4294967295
+Minimum/Maximum long integer value 0 / 18446744073709551615
+Signed Values: 
+Minimum/Maximum character value -128 / 127
+Minimum/Maximum short integer value -32768 / 32767
+Minimum/Maximum integer value -2147483648 / 2147483647
+Minimum/Maximum long integer value -9223372036854775808 / 9223372036854775807
+\end{verbatim}
+
+
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 9)}}
+\subsection*{\underline{Section 1)}}
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\subsection*{\underline{Part a)}}
+\vspace{-0.5cm} \phantom{na} \hspace{2cm}
+$\boxed{   (13107)_{10}   }$
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\subsection*{\underline{Part b)}}
+\vspace{-0.5cm} \phantom{na} \hspace{2cm}
+$\boxed{   (+13107)_{10}   }$
+\end{minipage}
+%
+%
+\begin{minipage}[t]{0.48\textwidth}
+\subsection*{\underline{Part c)}}
+\vspace{-0.5cm} \phantom{na} \hspace{2cm}
+$\boxed{   (+13107)_{10}   }$
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\subsection*{\underline{Part d)}}
+\vspace{-0.5cm} \phantom{na} \hspace{2cm}
+$\boxed{   (+13107)_{10}   }$
+\end{minipage}
+
+
+
+
+\subsection*{\underline{Section 2)}}
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\subsection*{\underline{Part a)}}
+\vspace{-0.5cm} \phantom{na} \hspace{2cm}
+$\boxed{(45875)_{10}}$
+% 1 \cdot 2^{15} + 0 \cdot 2^{14} + 1 \cdot 2^{13} + 1 \cdot 2^{12} + 0 \cdot 2^{11} + 0 \cdot 2^{10} + 1 \cdot 2^9 + 1 \cdot 2^8 + 0 \cdot 2^7 + 0 \cdot 2^5 + 1 \cdot 2^5 + 1 \cdot 2^4 + 0 \cdot 2^3 + 0 \cdot 2^2 + 1 \cdot 2^1 + 1 \cdot 2^0
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.48\textwidth} % Bit Flipped: 0100 1100 1100 1100
+% Original: 1011 0011 0011 0011
+\subsection*{\underline{Part b)}}
+\vspace{-0.5cm} \phantom{na} \hspace{2cm}
+$\boxed{   (-19661)_{10}   }$
+\end{minipage}
+%
+%
+\begin{minipage}[t]{0.48\textwidth}
+\subsection*{\underline{Part c)}}
+\vspace{-0.5cm} \phantom{na} \hspace{2cm}
+$\boxed{   (-19660)_{10}   }$
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\subsection*{\underline{Part d)}}
+\vspace{-0.5cm} \phantom{na} \hspace{2cm}
+$\boxed{   (-13107)_{10}   }$
+\end{minipage}
+
+
+
+% IMPORTANT: 15-bit word size even for decimal conversions
+\subsection*{\underline{Section 3)}} % Binary: 1100 0111
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\subsection*{\underline{Part a)}}
+\vspace{-0.5cm} \phantom{na} \hspace{2cm}
+$\boxed{   (\text{00C7})_{16}   }$
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\subsection*{\underline{Part b)}}
+\vspace{-0.5cm} \phantom{na} \hspace{2cm}
+$\boxed{   (\text{00C7})_{16}   }$
+\end{minipage}
+%
+%
+\begin{minipage}[t]{0.48\textwidth}
+\subsection*{\underline{Part c)}}
+\vspace{-0.5cm} \phantom{na} \hspace{2cm}
+$\boxed{   (\text{00C7})_{16}   }$
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\subsection*{\underline{Part d)}}
+\vspace{-0.5cm} \phantom{na} \hspace{2cm}
+$\boxed{   (\text{00C7})_{16}   }$
+\end{minipage}
+
+
+
+
+\subsection*{\underline{Section 4)}} % 0000 0000 0111 1011
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\subsection*{\underline{Part a)}}
+\vspace{-0.5cm} \phantom{na} \hspace{2cm}
+$\boxed{\text{Not Applicable}}$
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\subsection*{\underline{Part b)}}
+\vspace{-0.5cm} \phantom{na} \hspace{2cm}
+$\boxed{   (FF85)_{16}   }$
+\end{minipage}
+%
+%
+\begin{minipage}[t]{0.48\textwidth}
+\subsection*{\underline{Part c)}}
+\vspace{-0.5cm} \phantom{na} \hspace{2cm}
+$\boxed{   (FF84)_{16}   }$
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\subsection*{\underline{Part d)}}
+\vspace{-0.5cm} \phantom{na} \hspace{2cm}
+$\boxed{   (\text{807B})_{16}   }$
+\end{minipage}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

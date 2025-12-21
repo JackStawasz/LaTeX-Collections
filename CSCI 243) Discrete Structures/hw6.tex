@@ -1,0 +1,268 @@
+\documentclass[11pt]{article}
+
+\usepackage{exscale}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{latexsym}
+\usepackage{times,mathptm}
+\usepackage{epsfig}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{mathpazo}
+\usepackage{amssymb}
+\usepackage{mathtools}
+
+\textwidth 6.5truein          
+\textheight 9.5truein
+\oddsidemargin 0.0in
+\topmargin -0.5in
+\thispagestyle{empty} 
+
+\parindent 0pt          
+\parskip 0pt
+
+\begin{document}
+
+\begin{large}
+\centerline {\bf CSCI 243 -- Section 3 MWF}
+\centerline {\bf Homework 6}
+\centerline {\bf Jack Stawasz}
+\vskip .7cm
+
+\bf Due: beginning of class, Wednesday, 3/20/24
+\end{large}
+\vskip 0.5cm
+Answer the following questions and show your work.  Your final submission must be completely your own work.
+
+\begin{enumerate}
+
+\item {[2 points each]} For functions listed in (a) and (b), determine the inverse. For (c), find the compositions.
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item $f(x) = 2x - 10$ with a domain of integers and codomain of even integers
+\vspace{0.05cm}
+\\ $x = 2y - 10$
+\vspace{0.05cm}
+\\ $x + 10 = 2y$
+\vspace{0.05cm}
+\\ $f^{-1}(x) = \frac{1}{2}x + 5$
+\\
+\item $g(x) = \frac{x}{x-1}$  with unspecified but valid domain and codomain in $R$
+\vspace{0.05cm}
+\\ $x = \frac{y}{y-1}$
+\vspace{0.05cm}
+\\ $xy - x = y$
+\vspace{0.05cm}
+\\ $xy - y = x$
+\vspace{0.05cm}
+\\ $y(x - 1) = x$
+\vspace{0.05cm}
+\\ $f^{-1}(x) = \frac{x}{x-1}$
+\\
+\item Find $f \circ g$ and $g \circ f$.
+\vspace{0.15cm}
+\\ $f(g(x)) = 2\left( \frac{x}{x-1} \right) - 10
+= \frac{2x}{x-1} - 10$
+\vspace{0.15cm}
+\\ $g(f(x)) = \frac{(2x - 10)}{(2x - 10) - 1}
+= \frac{2x - 10}{2x - 11}$
+\\
+\end{enumerate}
+
+\vskip 0.5cm
+\item {[2 points each]}  Let $A = \{x \in {\bf R} \vert -1 \le x \le 1\}$ and $B = \bf W$.  Is each of the following finite, countably infinite, or uncountable?
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item $A$
+\\ Uncountable
+\item $A \cap B$
+\\ Finite
+\item $A - B$
+\\ Uncountable
+\item $B - A$
+\\ Countably Infinite
+\item$B \cup Z^-$
+\\ Countably Infinite
+\end{enumerate}
+
+
+
+
+
+
+% newpage
+\newpage
+% newpage
+
+
+
+
+
+
+
+\vskip 0.5cm
+\item {[3 points each]}  Find {\bf AB} and {\bf BA} using the following matrices:
+
+\begin{align*}
+{\bf A} &= 
+\begin{bmatrix*}[r]
+1 & -2 & 0 \\
+3 & 2 & 1 \\
+2 & 0 & -1
+\end{bmatrix*}
+&
+{\bf B} = 
+\begin{bmatrix*}[r]
+2 & 0 & 1 \\
+2 & -3 & 0 \\
+-1 & 0 & -1
+\end{bmatrix*}
+\end{align*}
+
+% AB  multiplication
+{\bf AB} $= 
+\begin{bmatrix*}[r]
+1(2) - 2(2) + 0(-1) & 1(0) - 2(-3) + 0(0) & 1(1) - 2(0) + 0(-1) \\
+3(2) + 2(2) + 1(-1) & 3(0) + 2(-3) + 1(0) & 3(1) + 2(0) + 1(-1) \\
+2(2) + 0(2) - 1(-1) & 2(0) + 0(-3) - 1(0) & 2(1) + 0(0) - 1(-1)
+\end{bmatrix*}$
+\\
+{\bf AB} $= 
+\begin{bmatrix*}[r]
+2 - 4 + 0 & 0 + 6 + 0 & 1 + 0 + 0 \\
+6 + 4 - 1 & 0 - 6 + 0 & 3 + 0 - 1 \\
+4 + 0 + 1 & 0 + 0 - 0 & 2 + 0 + 1
+\end{bmatrix*}$
+$= 
+\begin{bmatrix*}[r]
+-2 & 6 & 1 \\
+9 & -6 & 2 \\
+5 & 0 & 3
+\end{bmatrix*}$
+\\
+% BA  multiplication
+{\bf BA} $= 
+\begin{bmatrix*}[r]
+2(1) + 0(3) + 1(2) & 2(-2) + 0(2) + 1(0) & 2(0) + 0(1) + 1(-1) \\
+2(1) - 3(3) + 0(2) & 2(-2) - 3(2) + 0(0) & 2(0) - 3(1) + 0(-1) \\
+-1(1) + 0(3) - 1(2) & -1(-2) + 0(2) - 1(0) & -1(0) + 0(1) - 1(-1)
+\end{bmatrix*}$
+\\
+{\bf BA} $= 
+\begin{bmatrix*}[r]
+2 + 0 + 2 & -4 + 0 + 0 & 0 + 0 - 1 \\
+2 - 9 + 0 & -4 - 6 + 0 & 0 - 3 + 0 \\
+-1 + 0 - 2 & 2 + 0 - 0 & 0 + 0 + 1
+\end{bmatrix*}$
+$= 
+\begin{bmatrix*}[r]
+4 & -4 & -1 \\
+-7 & -10 & -3 \\
+-3 & 2 & 1
+\end{bmatrix*}$
+
+
+\vskip 0.5cm
+\item {[2 points each]}  Answer the following questions using the matrices below.
+
+\begin{align*}
+{\bf A} &= 
+\begin{bmatrix*}[r]
+0 & 0 & 1 \\
+0 & 1 & 1 \\
+1 & 1 & 0
+\end{bmatrix*}
+&
+{\bf B} = 
+\begin{bmatrix*}[r]
+1 & 1 & 0 \\
+1 & 0 & 0 \\
+0 & 1 & 1
+\end{bmatrix*}
+\end{align*}
+
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item $\bf B^t = 
+\begin{bmatrix*}[r]
+1 & 1 & 0 \\
+1 & 0 & 1 \\
+0 & 0 & 1
+\end{bmatrix*}$
+
+\item Is {\bf A} symmetric?  Is {\bf B} symmetric?
+\\ A: Yes, $\bf A = A^t$
+\\ B: No, $\bf B \neq B^t$
+
+\item $\bf A \vee \bf B = 
+\begin{bmatrix*}[r]
+1 & 1 & 1 \\
+1 & 1 & 1 \\
+1 & 1 & 1
+\end{bmatrix*}$
+
+\item $\bf A \wedge \bf B = 
+\begin{bmatrix*}[r]
+0 & 0 & 0 \\
+0 & 0 & 0 \\
+0 & 1 & 0
+\end{bmatrix*}$
+
+\item $\bf A \odot \bf B = 
+\begin{bmatrix*}[r]
+0 & 1 & 1 \\
+1 & 1 & 1 \\
+1 & 1 & 0
+\end{bmatrix*}$
+
+\item$\bf B^{[3]} = 
+\begin{bmatrix*}[r]
+1 & 1 & 0 \\
+1 & 1 & 0 \\
+1 & 1 & 1
+\end{bmatrix*}$
+
+\end{enumerate}
+
+
+
+
+
+
+
+
+% newpage
+\newpage
+% newpage
+
+
+
+
+
+
+
+
+\item {[8 points each]}  Consider the following functions:
+
+\hspace*{1cm} $f_1(n) = 6n^{3/2}$ \\
+\hspace*{1cm} $f_2(n) = 64$ \\
+\hspace*{1cm} $f_3(n) = 2n^2 + n^3\log n$ \\
+\hspace*{1cm} $f_4(n) = 3n \log n$ \\
+\hspace*{1cm} $f_5(n) = 6 \sqrt n$ \\
+\hspace*{1cm} $f_6(n) = 4n^5 - 7n^4$ \\
+\hspace*{1cm} $f_7(n) = n + 2\log n$ \\
+\hspace*{1cm} $f_8(n) = 16n^2$
+
+\begin{enumerate}[label=\alph*.]
+\item For each function, find the tightest big-O bound.
+\\
+\\ $O_1(n^{3/2}), \quad O_2(1), \quad O_3(n^3 \log n), \quad O_4(n \log n), \quad O_5(\sqrt{n}), \quad O_6(n^5), \quad O_7(n), \quad O_8(n^2)$
+\\
+\item Order the functions from slowest growing to fastest growing (you need only list them by function name, e.g., $f_2$).
+\\
+\\ $f_2, \quad f_5, \quad f_7, \quad f_4, \quad f_1, \quad f_8, \quad f_3, \quad f_6$
+\end{enumerate}
+
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,404 @@
+\documentclass[letterpaper,12pt]{article}
+\usepackage{tabularx} % extra features for tabular environment
+\usepackage{amsmath}  % improve math presentation
+\usepackage{graphicx} % takes care of graphic including machinery
+\usepackage[hmargin=2.2cm, top=1.8cm, bottom=2.2cm, letterpaper]{geometry} % reduces default margins
+\usepackage{cite}
+\usepackage[final]{hyperref} % adds hyper links inside the generated pdf file
+\hypersetup{
+	colorlinks=true,       % false: boxed links; true: colored links
+	linkcolor=blue,        % color of internal links
+	citecolor=blue,        % color of links to bibliography
+	filecolor=magenta,     % color of file links
+	urlcolor=blue         
+}
+\usepackage{subcaption} % for subfigures
+\usepackage{makecell} % For multiline cells
+\usepackage[toc,page]{appendix} % Appendix
+\usepackage{afterpage} % Page formatting
+
+\usepackage{units} % My package for units (for easier text in math mode)
+
+% Lab Report Commands
+\newcommand{\Fig}[1]{Fig.~\ref{fig:#1}}
+\newcommand{\Tab}[1]{Tab.~\ref{tab:#1}}
+\newcommand{\Eq}[1]{Eq.~\ref{eq:#1}}
+\newcommand{\Task}[1]{Task~\#\ref{task#1}}
+
+
+
+\begin{document}
+
+% Note that title must be different from assigned title
+\title{Electronics Lab \#5: Stable AC Signal Amplification with Transistors}
+\author{Jack Stawasz, Section 02 (Thursday)}
+\date{Mar 20, 2025}
+\maketitle
+
+\vspace{-0.9cm}
+
+
+
+\section{Task \#1}\label{task1}
+The goal for \Task{1} is to measure the knee voltage across all terminal pairing combinations for the 2N3904 and 2N3906 transistors. A transistor consists of three layers of semiconductor, alternating between positive and negative doping (either NPN or PNP). As such, a measurement from a positive terminal to a negative terminal should act similar to a diode and present the knee voltage characteristic. This characteristic is useful for knowing when the transistor becomes saturated. The knee voltage measurements in \Fig{1} are summarized in \Tab{1}. As expected, each PN junction measurement shows the typical knee voltage for silicon semiconductors ($\approx 0.7 \volt$). However, the measurements clearly shows the PNP transistor having larger knee voltages than the NPN transistor. One possible explanation for this is that the NPN transistor is doped with electrons which allows for greater mobility and lower voltage, while the PNP transistor is doped with holes creating a slightly greater voltage. In conclusion, transistors exhibit similar properties to that of diodes across their PN junctions, and this trait will be useful for determining saturation in the transistor.
+
+
+
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|c|}
+\hline
++ & - & 2N3904 (NPN) & 2N3906 (PNP) \\
+\hline
+B & C & $692 \pm 1 \mvolt$ (\Fig{1-1}) & OL \\
+B & E & $676 \pm 1 \mvolt$ (\Fig{1-2}) & OL \\
+C & E & OL & OL \\
+C & B & OL & OL \\
+E & B & OL & $725 \pm 1 \mvolt$ (\Fig{1-3}) \\
+E & C & OL & $730 \pm 1 \mvolt$ (\Fig{1-4}) \\
+\hline
+\end{tabular}
+\caption{NPN and PNP transistor knee voltages where ``OL" means no knee voltage detected. The error comes from the precision limitations of the DMM.}
+\label{tab:1}
+\end{table}
+
+\afterpage{
+\clearpage
+
+\begin{figure}[h!]
+\centering
+%
+\begin{subfigure}[h!]{0.5\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 5/Pictures/Task 1-1.jpg}
+    \caption{NPN B-C}
+    \label{fig:1-1}
+\end{subfigure}
+\hfill
+\begin{subfigure}[h!]{0.45\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 5/Pictures/Task 1-2.jpg}
+    \caption{NPN B-E}
+    \label{fig:1-2}
+\end{subfigure}
+\\
+\begin{subfigure}[h!]{0.5\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 5/Pictures/Task 1-3.jpg}
+    \caption{PNP E-B}
+    \label{fig:1-3}
+\end{subfigure}
+\hfill
+\begin{subfigure}[h!]{0.45\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 5/Pictures/Task 1-4.jpg}
+    \caption{PNP E-C}
+    \label{fig:1-4}
+\end{subfigure}
+%
+\caption{Transistor knee voltage measurement photos for NPN and PNP transistors across relevant terminals (where a knee voltage is present).}
+\label{fig:1}
+\end{figure}
+
+\clearpage
+}
+
+
+
+
+
+
+\newpage
+\section{Task \#2}\label{task2}
+
+The goal for \Task{2} is to design and construct a voltage divider bias circuit to provide a 2N3904 transistor with stable conditions for operation. The bias circuit is designed to place the transistor in the active region (as opposed to passive and cutoff regions) to enable voltage amplification. Lab 5 does not concern the power and heat issues with BJTs, however these issues are magnified for applications such as high-frequency ultrasound technology and should be addressed for real-world application~\cite{dc_bias}. The circuit in \Fig{2} implements the diagram in \Fig{2M} based on the guidelines in \Tab{2-1}. Relevant circuit measurements are displayed in \Tab{2-2}. The DC beta gain $\beta$ and its error $\Delta \beta$ are calculated as follows:
+\-\vspace{-0.5cm}
+\begin{figure}[h!]
+\centering
+%
+\begin{minipage}{0.4\textwidth}
+\begin{equation}
+\beta = \frac{I_C}{I_B}
+\end{equation}
+\end{minipage}
+%
+\hfill
+%
+\begin{minipage}{0.4\textwidth}
+\begin{equation}
+\Delta \beta = \beta \left(   \frac{\Delta I_C}{I_C} + \frac{\Delta I_B}{I_B}   \right)
+\end{equation}
+\end{minipage}
+%
+\end{figure} \-\vspace{-0.25cm}
+
+To ensure the transistor is properly biased, it is best to compare the beta value to the datasheet and to ensure the transistor is non-saturated. For the measured beta value $\beta=178.9 \pm 6.2$, it is well within datasheet specifications which states that it should fall between values 100 and 300~\cite{NPN_datasheet}. To check for saturation, since $I_C > I_B$ it is clear that the transistor is in the active region and is not saturated~\cite{textbook}. In conclusion, the voltage divider is a compact way to bias a transistor into the active region and will be useful for implementations that amplify voltage signals.
+
+
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|}
+\hline
+$V_{CC} = 5\volt$ \\
+All $R > 300 \ohm$ \\
+$R_1 || R_2 < 0.1\beta R_E$ \\
+$I_{R1} < I_C$ \\
+$V_E \approx 0.1V_{CC}$ \\
+$V_{CE} \approx 0.5V_{CC}$ \\
+\hline
+\end{tabular}
+\caption{Voltage divider bias circuit construction requirements.}
+\label{tab:2-1}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|ccc|}
+\hline
+
+\hline
+DC Beta Gain                & $\beta$ & = &        $178.9 \pm 6.2$ \\
+Parallel Resistance         & $R_1 || R_2$ & = &   $15.03 \pm 0.01 \kohm$ \\
+R1 Current                  & $I_{R1}$ & = &       $61.3 \pm 0.1 \uamp$ \\
+Collector Current           & $I_C$ & = &          $518.9 \pm 0.1 \uamp$ \\
+Base Current                & $I_B$ & = &          $2.9 \pm 0.1 \uamp$ \\
+Emitter Current             & $I_E$ & = &          $479.4 \pm 0.1 \uamp$ \\
+Base Voltage                & $V_B$ & = &          $1.16 \pm 0.01 \volt$ \\
+Collector Voltage           & $V_C$ & = &          $2.93 \pm 0.01 \volt$ \\
+Collector-Emitter Voltage   & $V_{CE}$ & = &       $2.41 \pm 0.01 \volt$ \\
+Emitter Voltage             & $V_E$ & = &          $0.51 \pm 0.01 \volt$ \\
+\hline
+\end{tabular}
+\caption{Voltage divider bias circuit characteristic measurements. The error bars come from the precision limitations of the DMM.}
+\label{tab:2-2}
+\end{table}
+
+
+
+
+\afterpage{
+\clearpage
+
+\begin{figure}[h!]
+%
+\begin{minipage}{0.55\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 5/Pictures/Task 2.jpg}
+    \caption{Voltage divider bias circuit setup photo.}
+    \label{fig:2}
+\end{minipage}
+\hfill
+\begin{minipage}{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Electronics/Lab 5/Pictures/Task 2M.png}
+    \caption{Voltage divider bias circuit diagram with measured resistances and DC voltage displayed.}
+    \label{fig:2M}
+\end{minipage}
+%
+\end{figure}
+
+\clearpage
+}
+
+
+
+
+
+
+\newpage
+\section{Task \#3}\label{task3}
+The goal for Task 3 is to build upon the biased circuit from Task 2 to provide stable CE (collector-emitter) amplification for a weak AC signal. Theoretically, since the transistor is already biased from Task 2, running an AC voltage through the base should result in the signal being amplified as it reaches the collector. However, to coupling capacitors are required to maintain the signal, one directly after the AC voltage source to act as a high-pass filter and one in parallel with the emitter resistor to bypass the emitter's effect on the voltage gain. The voltage gain $A_v$ and its error $\Delta A_v$ are calculated as follows:
+\-\vspace{-0.5cm}
+\begin{figure}[h!]
+\centering
+%
+\begin{minipage}{0.4\textwidth}
+\begin{equation} \label{eq:3-1}
+A_v = \frac{V_C}{V_{in}}
+\end{equation}
+\end{minipage}
+%
+\hfill
+%
+\begin{minipage}{0.4\textwidth}
+\begin{equation} \label{eq:3-2}
+\Delta A_v = A_v \left(   \frac{\Delta V_C}{V_C} + \frac{\Delta V_{in}}{V_{in}}   \right)
+\end{equation}
+\end{minipage}
+%
+\label{eq:3}
+\end{figure} \-\vspace{-0.35cm}
+
+The CE amplifier circuit in \Fig{3} implements the diagram in \Fig{3M}. Relevant circuit measurements are measured in \Fig{3S} and displayed in \Tab{3}. The DC offset is present from $V_C$ in table \Tab{2-2}, where the influence of the DC voltage source is unchanged. The phase difference between the collector and input voltage is due to the fact that as $I_C$ increases $V_C$ will decrease based on the formula 
+\-\vspace{-0.25cm}
+\begin{equation}
+V_C = V_{CC} - I_C R_C
+\end{equation} \-\vspace{-0.7cm}
+
+Finally, the voltage gain is greater than 40 which proves successful amplification. In conclusion, Task 3 proves how a biased transistor is able to amplify AC voltage signals, which will be useful in the future for processing weak external AC signals.
+
+
+\vspace{0.5cm}
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|c|}
+\hline
+Output Wave $V_{C(pk-pk)}$ & DC Offset & Phase ($V_C$ vs $V_{in}$) & $A_{v(open)}$ \\
+$1.96 \pm 0.04\volt$ & $2.96 \pm 0.04 \volt$ & $177.9 \pm 0.1^\circ$ & $53.3 \pm 1.4$ \\
+\hline
+\end{tabular}
+\caption{Amplified signal measurements. The error bars come from the precision limitations of the scope.}
+\label{tab:3}
+\end{table}
+
+\afterpage{
+\clearpage
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Electronics/Lab 5/Pictures/Task 3.jpg}
+    \caption{CE amplification circuit setup photo.}
+    \label{fig:3}
+\end{figure}
+
+\newpage
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Electronics/Lab 5/Pictures/Task 3M.png}
+    \caption{AC voltage amplification circuit diagram with measured resistances, capacitances, and AC input.}
+    \label{fig:3M}
+\end{figure}
+\-\vspace{-0.5cm}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Electronics/Lab 5/Pictures/Task 3S.PNG}
+    \caption{Scope image from unloaded voltage amplifier. Channel 1 shows $V_{in}$ from the AC voltage source in \Fig{3} while Channel 2 shows the collector voltage $V_C$.}
+    \label{fig:3S}
+\end{figure}
+
+\clearpage
+}
+
+
+
+
+
+
+\newpage
+\section{Task \#4}\label{task4}
+The goal for Task 4 is to analyze the effect the load resistance has on the voltage gain of a CE amplifier. Compared to Task 3, the voltage gain at the load should be less than the open voltage gain because $R_L$ will draw current and reduce the collector voltage. The loaded CE amplifier circuit in \Fig{4} implements the diagram in \Fig{4M}. The input, collector, and load voltages ($V_{in}$, $V_C$, $V_L$ respectively) as well as the voltage gain $A_v$ (calculated in \Eq{3-1}) of the circuit are measured in \Fig{4S} and displayed in \Tab{3}. For the most part, the load resistance has the expected effects: larger loads increase the voltage gain, while smaller loads decrease it (due to the load resistance forming a voltage divider that draws current). However, the input voltage appears to have fluctuated between tests. In the future, it is important to keep this variable constant to avoid affecting the experimental results. In conclusion, adding a load to the CE amplifier reduces voltage gain unless the load resistance is sufficiently large.
+
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Load Resistance & $V_{in}$ & $V_C$ & $V_L$ & $A_v = \frac{V_L}{V_{in}}$ \\
+\hline
+$R_L = 297.2 \pm 0.1 \ohm$ (\Fig{4-1S})     & $42 \pm 2 \mvolt$ & $200 \pm 2 \mvolt$ & $156 \pm 2 \mvolt$ & $3.71 \pm 0.22$ \\
+$R_L = 1.990 \pm 0.001 \kohm$ (\Fig{4-2S})  & $40 \pm 2 \mvolt$ & $720 \pm 2 \mvolt$ & $720 \pm 2 \mvolt$ & $18 \pm 1$ \\
+$R_L = 10.03 \pm 0.01 \kohm$ (\Fig{4-3S})   & $36 \pm 2 \mvolt$ & $1.52 \pm 0.04 \volt$ & $1.46 \pm 0.04 \volt$ & $40.6 \pm 3.4$ \\
+\hline
+\end{tabular}
+\caption{Circuit voltages and voltage gain for varied load resistances. The error bars come from the precision limitations of the scope.}
+\label{tab:4}
+\end{table}
+
+
+\afterpage{
+\clearpage
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Electronics/Lab 5/Pictures/Task 4.jpg}
+    \caption{Loaded AC voltage amplification circuit setup photo.}
+    \label{fig:4}
+\end{figure}
+
+\newpage
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Electronics/Lab 5/Pictures/Task 4M.png}
+    \caption{Loaded AC voltage amplification circuit diagram with measured resistances, capacitances, and AC input.}
+    \label{fig:4M}
+\end{figure}
+
+\newpage
+\begin{figure}[h!]
+\centering
+%
+\begin{subfigure}[h!]{0.68\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 5/Pictures/Task 4-1S.PNG}
+    \caption{$R_L = 297.2 \pm 0.1 \ohm$}
+    \label{fig:4-1S}
+\end{subfigure}
+%
+\begin{subfigure}[h!]{0.68\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 5/Pictures/Task 4-2S.PNG}
+    \caption{$R_L = 1.990 \pm 0.001 \kohm$}
+    \label{fig:4-2S}
+\end{subfigure}
+%
+\begin{subfigure}[h!]{0.68\linewidth}
+    \includegraphics[width=\linewidth]{Electronics/Lab 5/Pictures/Task 4-3S.PNG}
+    \caption{$R_L = 10.03 \pm 0.01 \kohm$}
+    \label{fig:4-3S}
+\end{subfigure}
+%
+\caption{Scope images from voltage amplifier with varying load resistances 
+$R_L$. Channel 1 shows load voltage $V_L$, channel 2 shows input voltage $V_{in}$, and channel 3 shows collector voltage $V_C$.}
+\label{fig:4S}
+\end{figure}
+
+\clearpage
+}
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+\begin{thebibliography}{99}
+%
+%
+\bibitem{lab_instructions}
+Electronics. ``Lab Assignments 5" \textit{PHYS 252}
+
+\bibitem{dc_bias}
+Choi, Hojong. ``Stacked Transistor Bias Circuit of Class-B Amplifier for Portable Ultrasound Systems." NIH National Library of Medicine, available at \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC6929050/}{https://pmc.ncbi.nlm.nih.gov/articles/PMC6929050/}. Accessed March 12, 2025.
+
+\bibitem{NPN_datasheet}
+Onsemi. ``NPN General - Purpose Amplifier." Semiconductor Components Industries, available at \href{https://www.onsemi.com/download/data-sheet/pdf/2n3904-d.pdf}{https://www.onsemi.com/download/data-sheet/pdf/2n3904-d.pdf}. Accessed March 17, 2025.
+
+\bibitem{textbook}
+Malvino, Albert, and David Bates. "Electronic Principles 8th ed." McGraw-Hill Education, 2015.
+%
+%
+\end{thebibliography}
+
+
+\begin{appendices}
+\section{Signatures for Proof of Completion}
+\label{A}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Electronics/Lab 5/Pictures/Signatures.png}
+    \caption{TA Signatures. Note that all signatures were obtained on March 6th.}
+    \label{fig:sigs}
+\end{figure}
+
+
+
+
+\end{appendices}
+
+
+
+
+\end{document}

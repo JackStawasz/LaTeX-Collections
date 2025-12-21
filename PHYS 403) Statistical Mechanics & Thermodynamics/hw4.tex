@@ -1,0 +1,352 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{}
+\titlespacing*{\section}{0pt}{0pt}{-0.3cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.1cm}
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 403 (Homework 4)}
+\vskip 0.3cm
+
+
+
+\section*{\underline{Problem 1 (aka 3.3)}}
+\subsection*{\underline{Part a)}}
+$
+P = \frac{\text{\# of same number showing}}{\text{\# of total outcomes}}
+= \frac{6}{6 \cdot 6}
+\step \boxed{P = \frac{1}{6}}
+$
+
+\vspace{-0.1cm}
+\subsection*{\underline{Part b)}}
+$
+P = \frac{\p{\text{die 1 \# of outcomes$<$5}} \times \p{\text{die 2 \# of outcomes$<$5}}}{\text{\# of total outcomes}}
+= \frac{4 \cdot 4}{6 \cdot 6}
+= \frac{16}{36}
+\step \boxed{P = \frac{4}{9}}
+$
+
+\vspace{-0.1cm}
+\subsection*{\underline{Part c)}}
+$
+P = \frac{\p{\text{die 1 \# of even outcomes}} \times \p{\text{die 2 \# of even outcomes}}}{\text{\# of total outcomes}}
+= \frac{3 \cdot 3}{6 \cdot 6}
+= \frac{9}{36}
+\step \boxed{P = \frac{1}{4}}
+$
+
+\vspace{-0.1cm}
+\subsection*{\underline{Part d)}}
+$
+P = \frac{2 \times \p{\text{\# of factors for 12 between two dice}}}{\text{\# of total outcomes}}
+= \frac{4}{6 \cdot 6}
+= \frac{4}{36}
+\step \boxed{P = \frac{1}{9}}
+$
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 2 (aka 3.5)}}
+\subsection*{\underline{Part a)}}
+Fair die average value prediction: $
+\frac{1}{6}(1) + \frac{1}{6}(2) + \frac{1}{6}(3) + \frac{1}{6}(4) + \frac{1}{6}(5) + \frac{1}{6}(6)
+\step \boxed{   \bar{A} = 3.5   }
+$
+
+\subsection*{\underline{Part b)}}
+$
+\bar{A} = \frac{23(1) + 28(2) + 30(3) + 21(4) + 23(5) + 25(6)}{23 + 28 + 30 + 21 + 23 + 25}
+\step \boxed{   \bar{A} = 3.453   }
+$
+
+
+
+
+
+
+
+\section*{\underline{Problem 3}}
+$
+P(n, x) = \choose{n}{x} p^x (1-p)^{n-x}
+\step P(5, 4) = \choose{5}{4} \p{\frac{2}{3}}^4 \p{1 - \frac{2}{3}}^{5-4}
+\\ \step P = \frac{16}{81} \left( \frac{5!}{4! (5-4)!} \right) \p{\frac{1}{3}}^1
+= \frac{16}{243} \left( \frac{5}{1!} \right)
+\step \boxed{   P = \frac{80}{243}   }
+$
+
+
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 4 (aka 3.15)}}
+
+\subsection*{\underline{Part a)}}
+\vspace{-0.3cm}
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|cccccc|}
+\hline
+\multirow{2}{*}{Sum: 11} & Combinations & (1,4,6) & (2,3,6) & (1,5,5) & (2,4,5) & (3,3,5) & (3,4,4) \\
+ & Permutation Count & 6 & 6 & 3 & 6 & 3 & 3 \\
+\hline
+\multirow{2}{*}{Sum: 12} & Combinations & (1,5,6) & (2,4,6) & (3,3,6) & (2,5,5) & (3,4,5) & (4,4,4) \\
+ & Permutation Count & 6 & 6 & 3 & 3 & 6 & 1 \\
+\hline
+\end{tabular}
+\vspace{-0.3cm}
+\caption{Permutation count per combination for rolling 3 dice resulting in a sum of 11 or 12.}
+\label{tab:p2}
+\end{table}
+
+$
+P_{11} = \frac{\text{\# of sums to 11}}{\text{\# of total outcomes}}
+= \frac{27}{6 \cdot 6 \cdot 6}
+\step \boxed{P_{11} = \frac{1}{8}}
+%
+\\ P_{12} = \frac{\text{\# of sums to 12}}{\text{\# of total outcomes}}
+= \frac{25}{6 \cdot 6 \cdot 6}
+\step \boxed{P_{12} = \frac{25}{216}}
+$
+
+\subsection*{\underline{Part b)}}
+\begin{Explain}
+The proposition that achieving the sums 11 and 12 are equally likely is false because it neglects to account for permutations in which die rolls which number. Because dice rolls are distinguishable, degeneracy, in the physical sense, does not take place meaning that the outcome of rolling a 1 and a 2 is counted separately that the outcome of rolling a 2 and a 1.
+\end{Explain}
+
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 5 (aka 3.33)}}
+\subsection*{\underline{Part a)}} \vspace{-0.2cm}
+\-\hspace{-0.4cm} Largest value of $\ln(N!)$ able to computed by Desmos Graphing Calculator: $\ln(170!) = 706.573$
+
+
+\subsection*{\underline{Part b)}}
+\vspace{-0.2cm}
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|ccc|ccc|c|}
+\hline
+\multirow{3}{*}{$N$} & \multicolumn{8}{|c|}{Formula} \\
+ \cline{2-9}
+ & $\ln(N!)$ & \multicolumn{3}{|c|}{$N\ln(N) - N + \frac{1}{2}\ln(2\pi N)$} & \multicolumn{3}{|c|}{$N\ln(N) - N$} & $\frac{1}{2}\ln(2\pi N)$ \\
+ & Value & Value & Error & Error \% & Value & Error & Error \% & Value\\
+\hline
+5 & 4.787 & 4.771 & 0.017 & 0.348 \% & 3.047 & 1.740 & 36.35 \% & 1.724 \\
+10 & 15.104 & 15.096 & $8.331 \cdot 10^{-3}$ & 0.055 \% & 13.026 & 2.079 & 13.761 \% & 2.070 \\
+20 & 42.336 & 42.331 & $4.166 \cdot 10^{-3}$ & $9.841 \cdot 10^{-3}$ \% & 39.915 & 2.421 & 5.719 \% & 2.419 \\
+50 & 148.478 & 148.476 & $1.667 \cdot 10^{-3}$ & $1.122 \cdot 10^{-3}$ \% & 145.601 & 2.877 & 1.937 \% & 2.875 \\
+\hline
+\end{tabular}
+\vspace{-0.1cm}
+\caption{Values of $\ln(N!)$, two Stirling approximation forms, and the difference between the approximation forms. Errors have been comparing approximations to the exact value.}
+\label{tab:p5b}
+\end{table}
+
+
+\vspace{-0.2cm}
+\subsection*{\underline{Part c)}}
+\vspace{-0.1cm}
+$
+\der{}{x} \ln(x!) \approx \der{}{x} \p{ x\ln(x) - x }
+= \ln(x) + x\p{\frac{1}{x}} - 1
+\step \boxed{   \der{}{x} \ln(x!) \approx \ln(x) \,\text{ for }\, x \gg 1   }
+$
+
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 6 (aka 3.34)}}
+\subsection*{\underline{Part a)}}
+Uniform density means equal probabilities across partition \step $\boxed{p_{x \in V_1} = \frac{V_1}{V}}$
+
+
+\subsection*{\underline{Part b)}}
+$
+P(N_1) = \choose{N}{N_1} p^N_1 (1 - p)^{N - N_1}
+= \choose{N}{N_1} p_1^{N_1} p_2^{N_2}
+\step \boxed{   P(N_1, N_2) = \choose{N}{N_1} \p{\frac{V_1}{V}}^{N_1} \p{\frac{V_2}{V}}^{N_2}   }
+$
+
+
+\subsection*{\underline{Part c)}} \vspace{-0.15cm}
+$
+\langle N \rangle = pN
+\step \boxed{   \bar{N_1} = \frac{V_1}{V}N   \quad \& \quad   \bar{N_2} = \frac{V_2}{V}N   }
+$
+
+
+\subsection*{\underline{Part d)}} \vspace{-0.15cm}
+Textbook Eq 3.99: \quad $
+\sigma^2 = pqN
+\step \sigma = \sqrt{p(1-p)N}
+\step \boxed{   \sigma = \sqrt{\frac{V_1}{V}\p{1 - \frac{V_1}{V}}N}   }
+$
+
+
+
+
+
+
+
+
+\vspace{0.5cm}
+\section*{\underline{Problem 7 (aka 3.36)}}
+% This one requires you to download the simulation “stp RandomWalk1D.jar” from the text’s WWW site (directly at: https://www.compadre.org/stp/items/detail.cfm?ID=8161; get the .jar file and the supplemental documentation file stp RandomWalk1D.pdf)}
+\subsection*{\underline{Part a)}}
+\begin{Explain}
+No, a single trial $x$ has significance in describing the likelihoods of possible outcomes. On the other hand, averaging allows for determining the most likely outcome for binomial-like distributions. However, if the outcome distribution is bimodal, such as possible spin states $S_z = \pm \frac{1}{2}$, then the average no longer represents the most likely outcome but still displays which outcomes are weighted more heavily.
+\end{Explain}
+
+
+\subsection*{\underline{Part b)}}
+\begin{Explain}
+No, the exact result for the probability cannot be obtained through Monte Carlo simulation because it incorporates randomness. Hypothetically, the walker in this simulation could miraculously choose to walk in the same direction for every trial without turning backwards. This would not be representative of the true underlying probability distribution.
+\end{Explain}
+
+
+\subsection*{\underline{Part c)}}
+\begin{Explain}
+As $N$ grows large, the shape of the binomial distribution begins to resemble a delta function. This is because the probabilities of outcomes to occur at positive/negative extrema (+N and -N) decrease exponentially with $N$.
+\end{Explain}
+
+
+\subsection*{\underline{Part d)}}
+\begin{Explain}
+The most probable value of $x$ is $\bar{x} = 0$ for $N=16$ or $N=32$ at $p=1/2$. The standard deviation provides a rough estimate for the half of the Full Width at Half Maximum, meaning FWHM$_{N=16} = 2\sigma = 2\sqrt{16} = 8$ and FWHM$_{N=32} = 2\sigma = 2\sqrt{32} = 8\sqrt{2}$.
+\end{Explain}
+
+
+\subsection*{\underline{Part e)}}
+\begin{Explain}
+As more walks are added to the simulation, the graph for the counts of each outcome becomes smoother and increases in resemblance to the binomial distribution.
+\end{Explain}
+
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 8 (aka 3.39)}}
+\subsection*{\underline{Part a)}} \vspace{0.1cm}
+$
+\-\hspace{-1cm} 1 = \Int{-\infty}{\infty} p(x) \, dx
+= \Int{-\infty}{0} 0 \, dx + \Int{0}{\infty} \p{A e^{-\lambda x}} \, dx
+= A \p{\frac{e^{-\lambda x}}{-\lambda}} \big|_0^\infty
+= \frac{-A}{\lambda} (e^{-\infty} - e^0)
+= \frac{A}{\lambda}
+\hstep \boxed{   A = \lambda   }
+$
+
+
+\subsection*{\underline{Part b)}}
+\-\hspace{-1cm}$
+\bar{x} = \Int{-\infty}{\infty} x \cdot p(x) \, dx
+= 0 + \Int{0}{\infty} x \lambda e^{-\lambda x} \, dx
+\xstep{\text{Let } \alpha = \lambda x}{}
+\Int{0}{\infty} \alpha^{2-1} e^{-\alpha} \, \frac{d\alpha}{\lambda}
+= \frac{1}{\lambda} \Gamma(2)
+\hstep \boxed{   \bar{x} = \frac{1}{\lambda}   }
+$
+
+
+\subsection*{\underline{Part c)}}
+\-\hspace{-1cm}$
+\bar{x^2} = \Int{-\infty}{\infty} x^2 \cdot p(x) \, dx
+= 0 + \Int{0}{\infty} x^2 \lambda e^{-\lambda x} \, dx
+\xstep{\text{Let } \alpha = \lambda x}{}
+\Int{0}{\infty} \frac{\alpha^{3-1}}{\lambda} e^{-\alpha} \, \frac{d\alpha}{\lambda}
+= \frac{1}{\lambda} \Gamma(3)
+\hstep \boxed{   \bar{x^2} = \frac{2}{\lambda^2}   }
+$
+
+
+\subsection*{\underline{Part d)}}
+\-\hspace{-1cm}$
+p(1 < x < 2) = \Int{1}{2} p(x) \, dx
+= \Int{1}{2} \lambda e^{-\lambda x} \, dx
+= \p{-e^{-x}}\big|_1^2
+= e^{-1} - e^{-2}
+\step \boxed{   p(1 < x < 2) = \frac{e - 1}{e^2} = 0.233   }
+$
+
+
+\subsection*{\underline{Part e)}}
+\-\hspace{-1cm}$
+p(x < 0.3) = \Int{-\infty}{0.3} p(x) \, dx
+= 0 + \Int{0}{0.3} \lambda e^{-\lambda x} \, dx
+= \p{-e^{-x}}\big|_0^{0.3}
+= e^{0} - e^{-0.3}
+\hstep \boxed{   p(x < 0.3) = 1 - \frac{1}{e^{0.3}} = 0.259   }
+$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

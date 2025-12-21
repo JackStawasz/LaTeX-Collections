@@ -1,0 +1,249 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{\underline}
+\titlespacing*{\section}{0pt}{0pt}{-0.1cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.1cm}
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 403 (Homework 7)}
+\vskip 0.3cm
+
+
+
+\section*{Problem 1 (aka 4.53)}
+%  Consider a system in equilibrium with a heat bath at temperature T and a particle reservoir at chemical potential µ. The system has a minimum of one particle and a maximum of four distinguishable particles. The particles in the system do not interact and can be in one of two states with energies zero or ∆. Determine the (grand) partition function of the system.
+$
+Z_G = \Sum{i}{} e^{-\beta (E_i - \mu N_i)}
+= \Sum{N=1}{4} e^{\beta \mu N} Z_N
+= \Sum{N=1}{4} e^{\beta \mu N} (1 + e^{-\beta \Delta})^N
+%
+\\ \step \boxed{   Z = e^{\beta \mu} (1 + e^{-\beta \Delta}) + e^{2\beta \mu} (1 + e^{-\beta \Delta})^2 + e^{3\beta \mu} (1 + e^{-\beta \Delta})^3 + e^{4\beta \mu} (1 + e^{-\beta \Delta})^4   }
+$
+
+
+
+
+
+
+
+
+
+\vspace{0.5cm}
+\section*{Problem 2}
+% Use equation (6.26) from the text to find the pressure equation of state and the mean energy of an ideal gas.
+$
+\text{Given: } F = -kT\ln(Z_N)
+= -kTN\left(   \ln\p{\frac{V}{N}} + \frac{3}{2}\ln\p{\frac{2\pi m k T}{h^2}} + 1   \right)
+%
+%
+\\ P = -\p{\parder{F}{V}}_{T, N}
+= kTN\left(   \p{\parder{}{V}}_{T, N} \ln\p{\frac{V}{N}}   \right)
+\step P = kTN \p{\frac{1}{V}}
+\step \boxed{   PV = NkT   }
+%
+%
+\\ F = E - TS
+\step E = F + T\p{-\parder{F}{T}}_{V, N}
+\\ \step E = \cancel{-kTN\left(   \ln\p{\frac{V}{N}} + \frac{3}{2}\ln\p{\frac{2\pi m k T}{h^2}} + 1   \right)}
+- T\left(   -kN \p{   T\p{\frac{3}{2}\frac{1}{T}} + \cancel{\ln\p{\frac{V}{N}} + \frac{3}{2}\ln\p{\frac{2\pi m k T}{h^2}} + 1}   }   \right)
+%
+\\ E = -T\p{-kN \p{\frac{3}{2} \frac{1}{T}}}
+\step \boxed{   E = \frac{3}{2} NkT   }
+$
+
+
+
+
+
+
+
+\vspace{0.5cm}
+\section*{Problem 3 (aka 6.46)}
+\subsection*{Part a)}
+$
+Z_{\text{rot}} = \Sum{j=0}{\infty} (2j+1)e^{-\beta \epsilon(j)}
+\step \boxed{   Z_{\text{rot}} = \Sum{j=0}{\infty} (2j+1) e^{-\frac{\hbar^2}{2I kT} j(j+1) }   }
+$
+
+
+\subsection*{Part b)}
+$
+Z_{\text{rot}} \approx \Int{0}{\infty} (2j+1) e^{-\frac{\hbar^2}{2I kT} j(j+1) } \,dj
+\xstep{\text{Let } u = j^2 + j}{du = 2j + 1} \Int{0}{\infty} e^{-\frac{\hbar^2}{2I kT} u } \,du
+\\ \step -\frac{2I kT}{\hbar^2} \left(    e^{-\frac{\hbar^2}{2I kT} u }   \right)\Big|_{u=0}^{u=\infty}
+= -\frac{2I kT}{\hbar^2} \p{e^{-\infty} - e^0}
+\step Z_{\text{rot}} = \frac{2I kT}{\hbar^2}
+%
+\\ C_{\text{rot}} = \p{\parder{E}{T}}_{V, N}
+= \p{\parder{}{T}}_{V, N} \p{-\parder{\p{\ln(Z_{\text{rot}}^N)}}{\beta}}
+= -\p{\parder{}{T}}_{V, N} \parder{}{\beta} N \ln\left(   \frac{2I}{\hbar^2} \frac{1}{\beta}   \right)
+\\ \step -N \p{\parder{}{T}}_{V, N} \p{   -\frac{1}{\beta}   }
+= Nk \p{\parder{T}{T}}_{V, N}
+\step \boxed{   C_{\text{rot}} = Nk   }
+$
+
+
+
+\newpage
+\subsection*{Part c)}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Statistical Mechanics/resources/hw7p3c.png}
+    \caption{Plot for $C_{\text{rot}} \,\left[ \frac{\joule}{\kelvin} \right]$ vs $T \,[\kelvin]$ for $T_{\text{rot}} = 15 \,\kelvin$ and $k = 3 \,\frac{\joule}{\kelvin}$. Notice that the heat capacity begins to significantly asymptote for $T \gg T_{\text{rot}}$ while low temperatures $T \ll T_{\text{rot}}$, with high ground state population, contain a much lower heat capacity.}
+    \label{fig:p3c}
+\end{figure}
+
+
+
+
+
+
+
+\vspace{0.5cm}
+\section*{Problem 4 (aka 6.6)}
+\subsection*{Part a)}
+$
+\-\hspace{-0.5cm} \mu = \parder{F}{N}
+= \parder{}{N} \left(   -kTN\left(   \ln\p{\frac{V}{N}} + \frac{3}{2}\ln\p{\frac{2\pi m k T}{h^2}} + 1   \right)   \right)
+= -kT\left(   \ln\p{\frac{V}{N}} + \frac{3}{2}\ln\p{\frac{2\pi m k T}{h^2}} + 1   \right)
+- kTN\left(   -\frac{1}{N}   \right)
+%
+\\ \step \mu = -kT\left(   \ln\p{\frac{V}{N}} + \frac{3}{2}\ln\p{\frac{2\pi m k T}{h^2}}   \right)
+\step \boxed{   \mu = -kT \ln\left(   \frac{V}{N} \p{\frac{2\pi m k T}{h^2}}^\frac{3}{2}   \right)   }
+$
+
+
+
+\subsection*{Part b)}
+\begin{Explain}
+As shown in part a, chemical potential is proportional to density: $\mu \propto \ln\p{\frac{V}{N}}$. Therefore, a high chemical potential \textit{implies} a high density
+\end{Explain}
+
+
+
+
+\subsection*{Part c)}
+$
+\text{Given (from Prob 6.5): }
+S = Nk\left(   \ln\p{\frac{V}{N}} + \frac{3}{2}\ln\p{\frac{2\pi m kT}{h^2}} + \frac{5}{2}   \right)
+%
+\\ S = \p{\molval} \p{\boltzmannval} \left(   \ln\p{\frac{2.24 \cdot 10^{-2} \,\meter^3}{\molval}} + \frac{3}{2}\ln\p{\frac{2\pi (6.65 \cdot 10^{-27} \,\kgram) \p{\boltzmannval} (273 \,\kelvin)}{\p{\planckval}^2}} + \frac{5}{2}   \right)
+%
+\\ \mu = -\p{\boltzmannval}(273 \,\kelvin) \ln\left(   \frac{2.24 \cdot 10^{-2} \,\meter^3}{\molval} \p{\frac{2\pi (6.65 \cdot 10^{-27} \,\kgram) \p{\boltzmannval} (273 \,\kelvin)}{\p{\planckval}^2}}^\frac{3}{2}   \right)
+%
+%
+\\ \phantom{na}
+\hfill \step \boxed{   S = 124.250 \,\frac{\joule}{\kelvin}   }
+\hfill \step \boxed{   \mu = 1.018 \cdot 10^{-19} \,\joule   }
+\hfill \phantom{na}
+$
+
+
+
+
+
+
+
+\vspace{0.5cm}
+\section*{Problem 5 (aka 6.24)}
+\subsection*{Part a)}
+$
+u(\nu) = \frac{8\pi h \nu^3}{c^3} \frac{d\nu}{e^{\beta h \nu} - 1}
+\step u(\lambda) = \frac{8\pi h \p{\frac{c}{\lambda}}^3}{c^3} \frac{\abs{d\p{\frac{c}{\lambda}}}}{e^{\beta h \p{\frac{c}{\lambda}}} - 1}
+= \frac{8\pi h}{\lambda^3} \frac{\abs{   \p{-\frac{c}{\lambda^2}} d\lambda   }}{e^{\beta \frac{hc}{\lambda}} - 1}
+%
+\step \boxed{   u(\lambda) = \frac{8\pi hc}{\lambda^5} \frac{d\lambda}{e^{\frac{hc}{kT \lambda}} - 1}   }
+$
+
+
+\subsection*{Part b)}
+$
+\text{Taylor Expand: } e^x - 1
+= \left(  1 + x + \frac{1}{2!}x^2 + \dots  \right) - 1
+= x + \frac{1}{2!}x^2 + \dots
+\approx x \,\quad \text{for large } x
+%
+\\ u(\lambda) = \frac{8\pi hc}{\lambda^5} \frac{d\lambda}{e^{\frac{hc}{kT \lambda}} - 1}
+\approx \frac{8\pi hc}{\lambda^5} \frac{d\lambda}{\p{\frac{hc}{kT \lambda}}}
+\step \boxed{   u(\lambda) = \frac{8\pi kT}{\lambda^4} d\lambda   }
+\qquad u(\lambda) \text{ has no $h$ dependence}
+$
+
+
+
+\subsection*{Part c)}
+\begin{Explain}
+Classically, the spectral energy density grows rapidly for short wavelengths: $u(\lambda) \propto \frac{1}{\lambda^4}$. Therefore, the classical result implies that short wavelengths radiate infinite energy which is physically impossible.
+\end{Explain}
+
+
+
+
+\subsection*{Part d)} \vspace{-0.25cm}
+Part d is excluded as per homework instructions.
+
+
+
+
+
+
+
+\vspace{0.5cm}
+\section*{Problem 6 (aka 6.28)}
+$
+\text{Given: } \ln\p{1 + e^{-\beta(\epsilon - \mu)}}
+\xstep{T \rightarrow 0}{} -\beta(\epsilon - \mu)
+\xstep{\mu(T=0) = \epsilon_F}{} -\beta(\epsilon - \epsilon_F)
+%
+\\ \Omega = -kT \Int{0}{\infty} g(\epsilon) \ln\p{1 + e^{-\beta(\epsilon - \epsilon_F)}} d\epsilon
+\xstep{T \rightarrow 0}{} \Omega = -kT \Int{0}{\epsilon_F} g(\epsilon) \p{-\beta(\epsilon - \epsilon_F)} d\epsilon
+%
+\\ \step \Omega = kT \Int{0}{\epsilon_F} \p{\frac{(2m)^\frac{3}{2} V}{2\pi^2 \hbar^3} \epsilon^\frac{1}{2}} \frac{1}{kT}(\epsilon - \epsilon_F) d\epsilon
+\step \boxed{   \Omega = \frac{(2m)^\frac{3}{2} V}{2\pi^2 \hbar^3} \Int{0}{\epsilon_F} \epsilon^\frac{1}{2}(\epsilon - \epsilon_F) d\epsilon   }
+%
+%
+\\ P = -\p{\parder{\Omega}{V}}_{T, \mu}
+\step \boxed{   P = \frac{(2m)^\frac{3}{2}}{2\pi^2 \hbar^3} \Int{0}{\epsilon_F} \epsilon^\frac{1}{2}(\epsilon - \epsilon_F) d\epsilon   }
+$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

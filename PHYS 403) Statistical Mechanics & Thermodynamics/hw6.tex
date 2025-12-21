@@ -1,0 +1,223 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{}
+\titlespacing*{\section}{0pt}{0pt}{-0.1cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.1cm}
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 403 (Homework 6)}
+\vskip 0.2cm
+
+
+
+\section*{\underline{Problem 1 (aka 4.41)}}
+$
+Z_A \cdot Z_B = \p{\Sum{s_A}{} e^{-\beta_A E_{s_A}}} \p{\Sum{s_B}{} e^{-\beta_B E_{s_B}}}
+= \Sum{s_A}{} \Sum{s_B}{} e^{-\beta_A E_{s_A} - \beta_B E_{s_B}}
+%
+\\ \xstep{T_A = T_B = T}{\therefore \beta_A = \beta_B = \beta}
+\Sum{s_A}{} \Sum{s_B}{} e^{-\beta \p{E_{s_A} + E_{s_B}}}
+\xstep{\text{Let } E_{s_{AB}} = E_{s_A} + E_{s_B}}{}
+\Sum{s_{AB}}{} e^{-\beta E_s}
+= Z_{AB}
+$
+
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 2}} \vspace{-0.3cm}
+\subsection*{\underline{Part a)}} \vspace{-0.1cm}
+$
+\frac{P(E_1)}{P(E_0)}
+= \frac{\left(   \frac{e^{-\beta E_1}}{Z}   \right)}{\left(   \frac{e^{-\beta E_0}}{Z}   \right)}
+= \frac{e^{-\beta \hbar \omega \p{1 + \frac{1}{2}}}}{e^{-\beta \hbar \omega \p{0 + \frac{1}{2}}}}
+= e^{-\frac{3}{2}\beta \hbar \omega} \cdot e^{\frac{1}{2}\beta \hbar \omega}
+\step \boxed{   \frac{P(E_1)}{P(E_0)} = e^{-\frac{\hbar\omega}{k T}} \approx 0   }
+\quad \p{\text{when } \frac{\hbar\omega}{k T} \gg 1}
+$
+
+
+\subsection*{\underline{Part b)}} \vspace{-0.1cm}
+$
+\overline{E} = \Sum{E_s \in \{ E_0, E_1 \}}{} P(E_s) \cdot E_s
+= \frac{e^{-\beta E_1}}{Z} E_1 + \frac{e^{-\beta E_0}}{Z} E_0
+= \frac{\hbar\omega}{\Sum{E_s \in \{ E_0, E_1 \}}{} e^{-\beta E_s}} \left(   e^{-\beta\hbar\omega \p{\frac{3}{2}}}\p{\frac{3}{2}} + e^{-\beta\hbar\omega \p{\frac{1}{2}}}\p{\frac{1}{2}}   \right)
+%
+\\ \step \hbar\omega \left(   \frac{\frac{3}{2}e^{-\frac{3}{2}\beta\hbar\omega} + \frac{1}{2}e^{-\frac{1}{2}\beta\hbar\omega}}{e^{-\frac{3}{2}\beta\hbar\omega} + e^{-\frac{1}{2}\beta\hbar\omega}}   \right)
+= \frac{1}{2}\hbar\omega \left(   \frac{3e^{-\beta\hbar\omega} + 1}{e^{-\beta\hbar\omega} + 1}   \right)
+%
+\step \boxed{   \overline{E}(T) = \frac{1}{2}\hbar\omega \left(   \frac{3e^{-\frac{\hbar\omega}{kT}} + 1}{e^{-\frac{\hbar\omega}{kT}} + 1}   \right)   }
+$
+
+
+
+
+
+\vspace{0.1cm}
+\section*{\underline{Problem 3 (aka 4.42)}} \vspace{-0.3cm}
+\subsection*{\underline{Part a)}} \vspace{-0.3cm}
+$
+S = k\ln(\Omega)
+= k\ln\big( g(E) \Delta E \big)
+= k\ln\big( g(E) \big) + \cancelto{0}{k\ln\big( \Delta E \big)}
+\hstep \boxed{   S = k\ln\left( c\p{V - bN}^N \p{E + \frac{N^2 a}{V}}^{\frac{3}{2} N} \right)   }
+$
+
+
+\vspace{-0.1cm}
+\subsection*{\underline{Part b)}} \vspace{-0.15cm}
+$
+\frac{1}{T} = \p{\parder{S}{E}}_{V, N}
+= \p{\parder{}{E}}_{V, N} \left(   k\ln\left( c\p{V - bN}^N \p{E + \frac{N^2 a}{V}}^{\frac{3}{2} N} \right)   \right)
+\vspace{-0.15cm}
+\\ \hstep k \p{\parder{}{E}}_{V, N} \left(   \ln(c) + N\ln\p{V - bN} + \frac{3}{2}N\ln\p{E + \frac{N^2 a}{V}}   \right)
+= \frac{3}{2}Nk \p{\frac{1}{E + \frac{N^2 a}{V}}}
+\hstep \boxed{   T = \frac{E + \frac{N^2 a}{V}}{\frac{3}{2}Nk}   }
+$
+
+
+\vspace{-0.1cm}
+\subsection*{\underline{Part c)}} \vspace{-0.15cm}
+$
+T = \frac{E + \frac{N^2 a}{V}}{\frac{3}{2}Nk}
+\step E + \frac{N^2 a}{V} = \frac{3}{2}NkT
+\step \boxed{   E = \frac{3}{2}NkT - \frac{N^2 a}{V}   }
+$
+
+
+\subsection*{\underline{Part d)}} \vspace{-0.15cm}
+$
+P = -\p{\parder{F}{V}}_{T, N}
+= -\p{\parder{}{V}}_{T, N} \p{\frac{3}{2}NkT - \frac{N^2 a}{V} - kT \ln\left( c\p{V - bN}^N \p{E + \frac{N^2 a}{V}}^{\frac{3}{2} N} \right)}
+\\ \step P = -\p{\frac{N^2 a}{V^2} - \frac{NkT}{V - bN}}
+\step \boxed{   P = \frac{NkT}{V - bN} - a\rho^2   }
+$
+
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 4 (aka 4.49)}}
+$
+\overline{E} = x \Delta
+= \Sum{s}{} E_s P_s
+= 0 \cdot p_1 + \Delta \cdot p_2
+= \Delta \cdot \p{\frac{e^{-\beta \Delta}}{Z_1}}
+= \frac{\Delta \cdot e^{-\beta \Delta}}{1 + e^{-\beta \Delta}}
+= \frac{\Delta}{e^{\beta \Delta} + 1}
+\hstep x = \frac{1}{e^{\beta \Delta} + 1}
+%
+\\ \step e^{\frac{\Delta}{kT}} + 1 = \frac{1}{x}
+\step \frac{\Delta}{kT} = \ln\p{\frac{1}{x} - 1}
+\step T = \frac{\Delta}{k\ln\p{\frac{1}{x} - 1}}
+%
+\\ p_1 = \frac{e^{-\beta (0)}}{Z_1}
+= \frac{1}{1 + e^{-\frac{\Delta}{k\p{\frac{\Delta}{k\ln\p{\frac{1}{x} - 1}}}}}}
+= \frac{1}{1 + e^{-\ln\p{\frac{1}{x} - 1}}}
+= \frac{1}{1 + \frac{1}{\frac{1}{x} - 1}}
+\step p_1 = 1 - x
+%
+\\ p_2 = \frac{e^{-\beta (\Delta)}}{Z_1}
+= \frac{e^{-\beta \Delta}}{1 + e^{-\beta \Delta}}
+= \frac{1}{e^{\beta \Delta} + 1}
+= \frac{1}{e^{\ln\p{\frac{1}{x} - 1}} + 1}
+= \frac{1}{\frac{1}{x} - 1 + 1}
+\step p_2 = x
+$
+
+
+
+\begin{table}[h!]
+\centering
+{\setstretch{1.5}
+\begin{tabular}{|c|ccc|}
+\hline
+$\overline{E}$ & $p_1$ & $p_2$ & $T$ \\
+\hline
+$0.2 \Delta$ & 0.8 & 0.2 & 0.721 $\frac{\Delta}{k}$ \\
+$0.4 \Delta$ & 0.6 & 0.4 & 2.466 $\frac{\Delta}{k}$ \\
+$0.5 \Delta$ & 0.5 & 0.5 & $\infty \frac{\Delta}{k}$ \\
+$0.6 \Delta$ & 0.4 & 0.6 & -2.466 $\frac{\Delta}{k}$ \\
+$\Delta$ & 0 & 1 & 0 \\
+\hline
+\end{tabular}}
+\caption{Probabilities for ground $(p_1)$ and excited $(p_2)$ states and their corresponding temperatures $(T)$ for various mean energies $(\overline{E})$. Note that at maximum temperature (lowest entropy/information) the ground and excited state are equaly populated ($x=0.5$).}
+\label{tab:p4}
+\end{table}
+
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 5}}
+$
+Z_N = \Sum{s}{} e^{-\beta E_s}
+= \Sum{E_1 \in \{ 0, \epsilon \}}{} \Sum{E_2 \in \{ 0, \epsilon \}}{} \cdots \Sum{E_N \in \{ 0, \epsilon \}}{} e^{-\beta \p{E_1 + E_2 + \cdots + E_N}}
+= \Sum{E_1 \in \{ 0, \epsilon \}}{} \Sum{E_2 \in \{ 0, \epsilon \}}{} \cdots \Sum{E_N \in \{ 0, \epsilon \}}{} \left(   \prod_{i=1}^{N} e^{-\beta E_i}   \right)
+%
+\\ \step Z_N = \prod_{i=1}^{N} \left(   \Sum{E_i \in \{ 0, \epsilon \}}{} e^{-\beta E_i}   \right)
+= \prod_{i=1}^{N} Z_1
+\step \boxed{   Z_N = \p{Z_1}^N   }
+$
+
+\vspace{0.1cm}
+\\ \begin{Explain}
+For indistinguishable particles, the number of microstates turns from a permutation problem (ordering is accounted for) to a combination problem (ordering fundamentally irrelevant). Using fundamental probability theory, there are $N!$ permutations per combination, so to transfer from one to another one must divide by this factor: $\boxed{   Z_{1, \text{boson}}^N = \frac{Z_{1, \text{fermion}}^N}{N!}   }$
+\end{Explain}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

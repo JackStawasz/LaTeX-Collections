@@ -1,0 +1,299 @@
+\documentclass[12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{inconsolata}
+\usepackage{amsmath}
+\usepackage{graphics} % Using figures
+\usepackage{graphicx} % Using figures part 2
+\usepackage{indentfirst} % Indentation
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+
+\parindent 0pt          
+\parskip 0pt
+
+\begin{document}
+
+\centerline {\bf MATH 150}
+\centerline {\bf Spring 2024}
+\centerline {\bf Homework 6}
+\centerline{\bf Jack Stawasz}
+\vskip .7cm
+
+{\bf Exercise 20.1} The default plot-time for \texttt{plot} is a scatterplot that graphs the second column of a data frame as a function of the first column for a two-column data frame. Since \texttt{cars} is already formatted in a way that satisfied the desired plot for this problem, the default parameters suffice to create this plot.
+
+\begin{verbatim}
+plot(cars)
+\end{verbatim}
+
+\begin{figure}[h!]
+\begin{center}
+    \includegraphics[width=10cm]{dddm/resources/20.1.png}
+    \label{FIG:determ}    
+\end{center}
+\end{figure}
+
+
+
+
+
+
+{\bf Exercise 20.3} First, the data frame is set. Then, using the function parameter of \texttt{boxplot}, the \texttt{breaks} are set as a function of \texttt{wool} or \texttt{tension}, therefore compiling box plots for every unique input from one of those two column vectors. In this case, since there are two types of wool two plots will be made there, and three plots will be made from the three types of tension. (Plots shown on next page).
+
+\begin{verbatim}
+boxplot(breaks ~ wool, data = warpbreaks, main="Breaks by Type of Wool",
++       col=c("#00B5D5", "#FF4015"))
+
+boxplot(breaks ~ tension, data = warpbreaks, main="Breaks by Level of Tension",
++       col=c("#00B5D5", "#FF4015", "#2FB42C"))
+\end{verbatim}
+
+\begin{figure}[h!]
+\begin{center}
+    \includegraphics[width=10cm]{dddm/resources/20.3a.png}
+    \label{FIG:determ}    
+\end{center}
+\end{figure}
+
+\begin{figure}[h!]
+\begin{center}
+    \includegraphics[width=10cm]{dddm/resources/20.3b.png}
+    \label{FIG:determ}    
+\end{center}
+\end{figure}
+
+{\bf 20.3 Instructed Paragraph} The "warpbreaks" experiment tested six different types of wool yarn (two varieties each put under three levels of tension) to see how many breakages would occur during a weaving process of the yarn. A warp break is when the yarn snaps when being forced to bend around a corner of fabric or when being woven over or under another section of yarn. The info in the dataset is a useful reference to the ideal type and tension of yarn to avoid making fabrics with defects due to warp breaks.
+
+
+
+
+
+
+
+\newpage
+
+{\bf Exercise 20.8} My guesses as for which pairs would be least and most correlated were that the sepal statistics would correlate to each other, the petal statistics would also correlate to each other, and that the sepal and petal statistics would not correlate to each other. However, the correlation matrix proves that the sepal length matches trends with the petal variables and that the sepal width does not correlate positively with any  other variable. The correlation off a variable with  respect  to itself will always be 100\%, as such the diagonal of the \texttt{cor} matrix is ignored.
+
+\begin{verbatim}
+> pairs(iris)
+> cor(iris[1:4])
+             Sepal.Length Sepal.Width Petal.Length Petal.Width
+Sepal.Length    1.0000000  -0.1175698    0.8717538   0.8179411
+Sepal.Width    -0.1175698   1.0000000   -0.4284401  -0.3661259
+Petal.Length    0.8717538  -0.4284401    1.0000000   0.9628654
+Petal.Width     0.8179411  -0.3661259    0.9628654   1.0000000
+\end{verbatim}
+
+
+
+
+
+\newpage
+
+{\bf Exercise 20.12} The kernel density estimator takes in discrete observations and forms a continuous approximation for the probability density function. This way, it is easy to tell the relative chance for a certain type of magnitude of earthquake to occur. To split the data frame into two lines, the magnitude column was selected such that the condition of having longitudes greater or less than 175 is applied to their respective variable.
+
+\begin{verbatim}
+east = density(quakes[["mag"]][quakes[["long"]] < 175])
+west = density(quakes[["mag"]][quakes[["long"]] > 175])
+
+plot(east, col="red")
+lines(west, col="blue")
+\end{verbatim}
+
+\begin{figure}[h!]
+\begin{center}
+    \includegraphics[width=10cm]{dddm/resources/20.12.png}
+    \label{FIG:determ}    
+\end{center}
+\end{figure}
+
+
+
+
+
+
+{\bf Exercise 21.5} The Gamma function is plotted as shown on the given interval. The vertical asymptotes at which gamma is undefined are created using \texttt{abline} by setting three vertical lines that arre dotted and the color black. (Plot shown on next page).
+
+\begin{verbatim}
+plot(gamma, main="Gamma Function", xlim=c(-3,4), ylim=c(-6,6),
++       xlab="x", ylab="\u0393(x)", axes=TRUE)
+abline(v = c(-3, -2, -1), col = "black", lty = "dotted")
+\end{verbatim}
+
+\begin{figure}[h!]
+\begin{center}
+    \includegraphics[width=10cm]{dddm/resources/21.5.png}
+    \label{FIG:determ}    
+\end{center}
+\end{figure}
+
+
+
+
+
+{\bf Exercise 21.6} A replica of a continuous variable \texttt{rate} is created by creating a sequence vector with small increments between values. Then, the dependent variable \texttt{final.balance} is calculated using the \texttt{balance} function. Finally, the \texttt{final.balance} is plotted as a function of \texttt{rate}. (Plot shown on next page).
+
+\begin{verbatim}
+balance = function(deposit=1000, rate=0.05, years=30) {
+  return(deposit * (1 + rate)^years)
+}
+rate = seq(0.01, 0.09, by=0.0001)
+final.balance = balance(1000, rates, 20)
+plot(rate, final.balance, main="Final Balance vs Interest Rate")
+\end{verbatim}
+
+\begin{figure}[h!]
+\begin{center}
+    \includegraphics[width=10cm]{dddm/resources/21.6.png}
+    \label{FIG:determ}    
+\end{center}
+\end{figure}
+
+
+
+
+
+{\bf Exercise 21.8} A replica of a continuous variable \texttt{x} is created by creating a sequence vector with small increments between values. Then, an empty plot is set up. Finally, a line is created in as a function of \texttt{x}, where  the \texttt{ifelse} function determines the relationship with \texttt{x} by checking if the input is less than one or not. (Plot shown on next page).
+
+\begin{verbatim}
+x = seq(-2, 3, by=0.001)
+plot(NA, xlim=c(-2,3), ylim=c(-2,9), xlab="x", ylab="f(x)")
+lines(x, ifelse(x<1, x^2, x))
+\end{verbatim}
+
+\begin{figure}[h!]
+\begin{center}
+    \includegraphics[width=10cm]{dddm/resources/21.8.png}
+    \label{FIG:determ}    
+\end{center}
+\end{figure}
+
+
+
+
+
+{\bf Exercise 21.10} The variable \texttt{x} replicates a continuous variable, and  \texttt{y} is set as the given function  of \texttt{x}. The function line is then plotted as shown below. (Plot shown on next page).
+
+\begin{verbatim}
+x = seq(-2, 3, by=0.001)
+y = (x-1)*(x+1)*(x-2)
+plot(NA, xlim=c(-2,3), ylim=c(-12,8), xlab="x", ylab="f(x)")
+lines(x, y)
+\end{verbatim}
+
+\begin{figure}[h!]
+\begin{center}
+    \includegraphics[width=10cm]{dddm/resources/21.10.png}
+    \label{FIG:determ}    
+\end{center}
+\end{figure}
+
+
+
+
+
+{\bf Exercise 21.13} First, the time series for \texttt{LakeHuron} is plotted. To create a polygon that closes the region under the line, the coordinates are set to the x and y values of the plot, where x spans the time domain and y starts and ends at zero. (Plot shown on next page).
+
+\begin{verbatim}
+plot.ts(LakeHuron, main = "Lake Huron Water Level", xlab = "Year", ylab = "Water Level")
+x = c(1875, time(LakeHuron), 1972)
+y = c(0, LakeHuron, 0)
+polygon(x, y, col = "gray")
+\end{verbatim}
+
+\begin{figure}[h!]
+\begin{center}
+    \includegraphics[width=10cm]{dddm/resources/21.13.png}
+    \label{FIG:determ}    
+\end{center}
+\end{figure}
+
+
+
+
+
+{\bf Exercise 21.16} The data frame \texttt{cars} is plotted as shown. The origin is included by setting the x and y limits to start at zero. The background is set by setting the parameter \texttt{bg} to a string color, in this case gray. Lastly, horizontal and vertical lines are created at the tick markers of the plot by creating a grid overlay on top of the plotting region. (Plot shown on next page).
+
+\begin{verbatim}
+plot(cars, xlim=c(0,25), ylim=c(0,120))
+par(bg="gray")
+grid(col="white")
+\end{verbatim}
+
+\begin{figure}[h!]
+\begin{center}
+    \includegraphics[width=10cm]{dddm/resources/21.16.png}
+    \label{FIG:determ}    
+\end{center}
+\end{figure}
+
+
+
+\newpage
+
+{\bf Exercise 21.23} The convex hull of a set of data pairs finds the minimal number of points required to draw a polygon that encompasses every other data pair. After finding these points and plotting the required data, the \texttt{lines} function connects the points together to form the convex hull polygon. (Plot shown on next page).
+
+\begin{verbatim}
+hull = chull(faithful$waiting, faithful$eruptions)
+plot(faithful$waiting, faithful$eruptions, xlab="Wait Time (mins)", ylab="Eruptions", main="Eruptions per Waiting Time")
+lines(faithful$waiting[hull], faithful$eruptions[hull], col = "red")
+\end{verbatim}
+
+\begin{figure}[h!]
+\begin{center}
+    \includegraphics[width=10cm]{dddm/resources/21.23.png}
+    \label{FIG:determ}    
+\end{center}
+\end{figure}
+
+
+
+\newpage
+
+{\bf Exercise 21.24} The histogram is created as instructed. The \texttt{dnorm} function is used to plot the normal distribution by creating a curve based on the sample mean and standard deviation of the dataset \texttt{precip}.
+
+\begin{verbatim}
+hist(precip, probability=TRUE)
+curve(dnorm(x, mean(precip), sd(precip)), col = "blue", lwd = 2, add = TRUE)
+\end{verbatim}
+
+\begin{figure}[h!]
+\begin{center}
+    \includegraphics[width=10cm]{dddm/resources/21.24.png}
+    \label{FIG:determ}    
+\end{center}
+\end{figure}
+
+
+
+\newpage
+
+\centerline{\bf Project Summary}
+\vspace{0.2cm}
+\-\hspace{1cm} The semester project will be finding the coefficients of drag for numerous objects. This will entail an experiment where a sheet of paper, a tissue box, a near-empty water bottle, and a full water-bottle will all be dropped ten times each, and the times that they took to fall will be recorded. The data from the experiment will be stored as a data frame in R, and the resultant time to be used for calculation will be the mean of the times for each object. After measuring the objects' constant mass, volume, and cross-sectional area perpendicular to the falling velocity, then after some solving Newton's differential second equation the drag coefficient will be able to be isolated and discovered.
+\\
+\\ \-\hspace{1cm} It is necessary to consider the potential sources of error in this experiment. First, it is important to note that there will be human error, as this times recorded for this experiment are subject to very minute changes, and the inaccuracy of using a stopwatch based on human reaction time may not be ignored. Next, other dissipative energies such as heat, sound, or air friction may change the kinetic energy of the object, leading it to fall faster or slower and change its falling time. Finally, some of the objects may change their geometry  by folding or rotating in the air (such as the paper), thus changing their cross-sectional area and causing a steep change in their fall time. Although these factors may change the true mathematical coefficient of drag, taking them into account will provide a  more realistic mathematical value in conditions where chaos and instability are to be expected.
+\\
+\\ \-\hspace{1cm} The goal of this experiment is to understand the innate property of falling for different every-day objects through data collection and analysis. Many people are only able to make guesses upon how objects drop and only focus on initial and terminal velocity, however with the use of physics it is possible to understand the complete motion of the fall as well. After discovering these quantities by using a simple experiment, they can be used as known constants for complex situations, such as finding the aerodynamics of a paper airplane or determining the amount of shock absorption a water bottle manufacturer should build into their products. Essentially, this simple experiment aims to set a process for which to figure out how to understand the more difficult aspects of drag and buoyancy.
+
+
+
+
+
+
+%As seen in Figure~\ref{FIG:determ}, there is a deterministic relationship between $x$ and $y$. %Figure~\ref{FIG:determ} is for referencing a numbered figure
+
+%\begin{figure}[h!] %"h" here, "t" top, "b" bottom, "!" emphasize location command priority
+%\begin{center}
+%    \includegraphics[width=10cm]{file_name_here} % Recommended only one width/height measurement so the other can auto-resize, {} holds the file name to be searched in the directory
+%    \caption{A deterministic relationship between $x$ and $y$}
+%    \label{FIG:determ}    
+%\end{center}
+%\end{figure}
+
+
+\end{document}

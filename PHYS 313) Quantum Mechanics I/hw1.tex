@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{siunitx} % Units in math mode \SI{number}{\units}
+\usepackage{amsmath} % Math, this document uses its determinant notation for the cross product, and for piecewise functions
+\usepackage{amssymb} % For the \therefore symbol
+
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\newcommand{\step}{\ensuremath{\quad \rightarrow \quad}} % My own custom rightarrow
+\newcommand{\hstep}{$\, \rightarrow \,$} % Less spacing for \step
+\newcommand{\lincombo}[2]{\left\{   \genfrac{}{}{0pt}{}{#1}{#2}   \right\}} % Function over function curly bracket linear combo
+\newcommand{\Sum}[2]{\ensuremath{\displaystyle \sum_{#1}^{#2}}}
+\newcommand{\Int}[2]{$\ensuremath{\displaystyle \int_{#1}^{#2}}$}
+\newcommand{\Lim}[2]{$\ensuremath{\displaystyle \lim_{#1 \rightarrow #2}}$}
+\newcommand{\Bra}[1]{\ensuremath{\langle\bold{#1}|}}
+\newcommand{\Ket}[1]{\ensuremath{|\bold{#1}\rangle}}
+\newcommand{\Inner}[2]{\ensuremath{\langle\bold{#1}|\bold{#2}\rangle}}
+
+\newcommand{\parder}[2]{\ensuremath{  \frac{\partial #1}{\partial #2}  }}
+\newcommand{\secparder}[2]{\ensuremath{  \frac{\partial^2 #1}{\partial #2^2}  }}
+
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 313 (Homework 1 / Chapter 1)}
+\vskip 0.6cm
+
+
+
+{\bf Problem 1.3} $\Ket{+n} = \cos\frac{\theta}{2}\Ket{+z} + e^{i\phi}\sin\frac{\theta}{2}\Ket{-z}$
+\\ Part a) For $\theta=\frac{\pi}{2} \, \& \,\phi=0$: \quad $\Ket{+n}
+= \cos\frac{\pi}{4}\Ket{+z} + e^{0}\sin\frac{\pi}{4}\Ket{-z}
+= \frac{1}{\sqrt{2}}\Ket{+z} + \frac{1}{\sqrt{2}}\Ket{-z}
+= \boxed{  \Ket{+x}  }$
+\\ \-\hspace{1.4cm} For $\theta=\frac{\pi}{2} \, \& \, \phi=\frac{\pi}{2}$: \quad $\Ket{+n}
+= \cos\frac{\pi}{4}\Ket{+z} + e^{i\frac{\pi}{2}}\sin\frac{\pi}{4}\Ket{-z}
+= \frac{1}{\sqrt{2}}\Ket{+z} + \frac{i}{\sqrt{2}}\Ket{-z}
+= \boxed{  \Ket{+y}  }$
+%
+%
+\\ Part b) $P(S_z=\frac{\hslash}{2}) = |c_+|^2 = |cos\frac{\theta}{2}|^2
+= \boxed{   \cos^2\left(\frac{\theta}{2}\right)   }$
+\\ \-\hspace{1.4cm} $P(S_z=\frac{-\hslash}{2}) = |c_-|^2 = |e^{i\phi}\sin\frac{\theta}{2}|^2
+= \boxed{   \sin^2\left(\frac{\theta}{2}\right)   }$
+
+
+
+{\bf Problem 1.6}
+\\ $\langle +\textbf{n} | -\textbf{n} \rangle
+= \left(   \cos(\frac{\theta}{2}) \Bra{+z}  +  e^{-i\phi} \sin(\frac{\theta}{2}) \Bra{-z} \right)
+\left(   \sin(\frac{\theta}{2}) \Ket{+z} -  e^{i\phi} \cos(\frac{\theta}{2}) \Ket{-z}   \right)$
+\\ \step $\cos(\frac{\theta}{2})\sin(\frac{\theta}{2}) \Inner{+z}{+z} - 0
+- e^{-i\phi}\sin(\frac{\theta}{2})e^{-i\phi} \cos(\frac{\theta}{2}) \Inner{-z}{-z} + 0
+= \cos(\frac{\theta}{2})\sin(\frac{\theta}{2})
+- \sin(\frac{\theta}{2})\cos(\frac{\theta}{2})$
+\step $\cos(\frac{\theta}{2})\sin(\frac{\theta}{2}) - \cos(\frac{\theta}{2})\sin(\frac{\theta}{2}) = 0$
+\step $\boxed{   \Inner{+n}{-n} = 0   }$
+
+
+{\bf Problem 1.7}
+\\ Part a) $P = P_{+n} \cdot P_{-z}
+= |\Inner{+n}{+z}|^2 \cdot |\Inner{-z}{+n}|^2
+\\ \step |\cos(\frac{\theta}{2})\Inner{+z}{+z} + e^{-i\phi}\sin(\frac{\theta}{2}\Inner{-z}{+z})|^2 \cdot |\cos(\frac{\theta}{2})\Inner{-z}{+z} + e^{-i\phi}\sin(\frac{\theta}{2})\Inner{-z}{-z}|^2$
+\\ $\step |\cos(\frac{\theta}{2})|^2 \cdot |e^{-i\phi}\sin(\frac{\theta}{2})|^2$
+\step $\boxed{   \cos^2(\frac{\theta}{2}) \sin^2(\frac{\theta}{2})   }$
+\\ 
+%
+%
+\\ Part b) $\boxed{   \theta=90^{\circ} = \frac{\pi}{2} \, \text{rad}   }$ (wrt z-axis): this theta orients the spin orthogonal to the z-axis therefore returning the particles to having a $\boxed{0.5}$ chance to be spin down and survive the third measurement.
+%
+%
+\\ Part c) $\boxed{0 \, \text{particles}}$: all the particles entering the second SGz will be spin up which will be filtered out by the second SGz.
+
+
+\newpage
+
+{\bf Problem 1.13}
+\\ Probability of $a_i$: $|e^{i\delta} c_i|^2 = e^{i\delta}e^{-i\delta}c_i^*c_i = \boxed{|c_i|^2}$
+\\ Expectation value: $\langle A \rangle = \Sum{n}{} |e^{i\delta} c_n|^2 a_n = \boxed{\Sum{n}{} |c_n|^2 a_n}$
+
+
+
+
+
+{\bf Problem 1.14}
+\\ $|\Inner{+z}{\psi}|^2 = 0.36 = \frac{9}{25} \step c_{+z} = \frac{3}{5}$
+\hfill $|\Inner{-z}{\psi}|^2 = 0.64 = \frac{16}{25} \step c_{-z} = \frac{4}{5} e^{i\phi}$
+\\ $\Ket{\psi} = c_{+z}\Ket{+z} + c_{-z}\Ket{-z}
+= \frac{c_{+z}}{\sqrt{2}}(\Ket{+x} + \Ket{-x}) + \frac{c_{-z}}{\sqrt{2}}(\Ket{+x} - \Ket{-x})
+= \frac{c_{+z} + c_{-z}}{\sqrt{2}}\Ket{+x} + \frac{c_{+z} - c_{-z}}{\sqrt{2}}\Ket{-x}$
+%
+\\ $|\Inner{+x}{\psi}|^2 = 0.5
+\step \left( \frac{c_{+z} + c_{-z}}{\sqrt{2}} \right)\left( \frac{c_{+z} + c_{-z}}{\sqrt{2}} \right)^*
+= \frac{1}{2}(\frac{3}{5} + \frac{4}{5}e^{i\phi})(\frac{3}{5} + \frac{4}{5}e^{-i\phi})
+\\ \step \frac{1}{2}(\frac{9}{25} + \frac{16}{25}e^{i\phi - i\phi} + \frac{12}{25}e^{i\phi} + \frac{12}{25}e^{-i\phi})
+= \frac{1}{2}\left(  1 + \frac{6}{25}\cos(\phi)  \right) = 0.5$
+\step $1 + \frac{6}{25}\cos(\phi) = 1$
+\step $\cos(\phi) = 0$
+\step $\phi = \frac{\pi}{2}$,
+\quad $e^{i\phi} = e^{i\frac{\pi}{2}} = i$
+%
+\hfill $\boxed{   \Ket{\psi} = \frac{3}{5}\Ket{+z} + \frac{4i}{5}\Ket{-z}   }$
+
+
+
+
+
+
+{\bf Assigned Problem Q1}
+\\ Part a) $|4|^2 + |-3i|^2 = 16 + (-3i)(3i) = 16 + 9 = 25$ \step Problem: the total probability of event does not sum to 1. Solution: multiply wave function by factor of $\boxed{\frac{1}{5}}$
+%
+%
+\\ Part b) $\Ket{\psi} = \frac{4}{5}\Ket{+z} - \frac{3i}{5}\Ket{-z}
+= \frac{4}{5\sqrt{2}}(\Ket{+x} + \Ket{-x}) - \frac{3i}{5\sqrt{2}}(\Ket{+x} - \Ket{-x})
+= \frac{4 - 3i}{5\sqrt{2}}\Ket{+x} + \frac{4 + 3i}{5\sqrt{2}}\Ket{-x}$
+
+
+
+$\langle S_x \rangle = \Sum{n}{} |c_n|^2 a_n
+= \frac{\hslash}{2} \left(   \Big| \frac{4 - 3i}{5\sqrt{2}} \Big|^2 - \Big| \frac{4 + 3i}{5\sqrt{2}} \Big|^2   \right)
+= \frac{\hslash}{2} \left(   \frac{16+9}{50} - \frac{16+9}{50}   \right)$
+\step $\boxed{   \langle S_x \rangle = 0   }$
+%
+\\ $\langle S_x^2 \rangle = \Sum{n}{} |c_n|^2 a_n^2
+= \frac{\hslash^2}{4} \left(   \Big| \frac{4 - 3i}{5\sqrt{2}} \Big|^2 + \Big| \frac{4 + 3i}{5\sqrt{2}} \Big|^2   \right)
+= \frac{\hslash^2}{4} \left(   \frac{16+9}{50} + \frac{16+9}{50}   \right)
+= \frac{\hslash^2}{4}$
+\\ $\Delta S_x = \sqrt{\langle S_x^2 \rangle + \langle S_x \rangle^2}
+= \sqrt{\frac{\hslash^2}{4} + 0}
+\step \boxed{   \Delta S_x = \frac{\hslash}{2}   }$
+
+
+
+\end{document}
+% END DOCUMENT

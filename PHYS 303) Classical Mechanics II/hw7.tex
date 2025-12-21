@@ -1,0 +1,437 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{}
+\titlespacing*{\section}{0pt}{0pt}{-0.3cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.1cm}
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 303 (Homework 7)}
+\vskip 0.6cm
+
+
+
+For coupled oscillator questions, the form $\det(\mathds{K} - \omega^2 \mathds{M}) = 0$ is derived when:
+$\\ \mathds{Z}(t) = \begin{Mx}{c}  z_1 \\ z_2  \end{Mx}
+= \begin{Mx}{c}  A_1 \\ A_2  \end{Mx} e^{i\omega t}$
+\quad where\quad $
+\mathds{X}(t) = \text{Re} \big( \mathds{Z}(t) \big)
+\text{ and } \ddot{\mathds{X}} = -\omega^2 \mathds{X}
+$
+\\ Normal modes are expressed as linear combinations with scaler coefficients $s_1$ and $s_2$.
+
+
+\section*{\underline{Problem 1}} \vspace{-0.27cm}
+\subsection*{\underline{Part a)}} \vspace{-0.27cm}
+The friction exerts a linear deceleration and rotational torque on the sphere.
+$
+\\ M\ddot{\vec{x}} = \vec{F}_\mu
+= \mu M |\vec{g}| \p{-\hat{x}}
+\step \ddot{x} = -\mu (-g)
+\step \dot{x}(t) = -\mu g t + V
+%
+\\ I \vec{\alpha} = \vec{R} \times \vec{F}_\mu
+\step \alpha = \ddot{\phi} = \frac{\mu MgR}{I}
+\step \ddot{\phi} = \frac{\mu g (MR)}{\frac{2}{5}M R^2}
+= \frac{5\mu g}{2R}
+\step \dot{\phi}(t) = \frac{5\mu g}{2R}t
+%
+\\ \dot{x}(t_0) = R\dot{\phi}(t_0)
+\step -\mu g t_0 + V = \frac{5\mu g}{2R} Rt_0
+\step V = \p{\frac{5\mu g}{2} + \mu g}t_0
+\step \boxed{   t_0 = \frac{2V}{7\mu g}   }
+$
+
+\vspace{-0.2cm}
+\subsection*{\underline{Part b)}} \vspace{-0.27cm}
+$
+\dot{x}(t_0) = -\mu g \p{\frac{2V}{7\mu g}} + V
+= V - \frac{2}{7}V
+\step \boxed{   \dot{x}(t_0) = \frac{5}{7}V   }
+$
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 2}} \vspace{-0.2cm}
+\subsection*{\underline{Part a)}} \vspace{-0.2cm}
+$
+\left\{   \begin{array}{c}
+m_1 \ddot{x}_1 = -k_1 x_1 + k_2 (x_2 - x_1) \\
+m_2 \ddot{x}_2 = -k_2 (x_2 - x_1) \\
+\end{array}   \right.
+\hstep
+\boxed{   \left\{   \begin{array}{c}
+m\ddot{x}_1 = -k (2x_1 - x_2) \\
+m\ddot{x}_2 = -k (-x_1 + x_2) \\
+\end{array}   \right.   }
+$
+
+
+\vspace{-0.2cm}
+\subsection*{\underline{Part b)}} \vspace{-0.4cm}
+$
+\mathds{M}\ddot{\mathds{X}} = -\mathds{K} \mathds{X}
+\hstep m\begin{Mx}{cc}
+1 & 0 \\
+0 & 1 \\
+\end{Mx} \begin{Mx}{c}  \ddot{x}_1 \\ \ddot{x}_2  \end{Mx}
+= -k \begin{Mx}{cc}
+2 & -1 \\
+-1 & 1 \\
+\end{Mx}
+\begin{Mx}{c}  x_1 \\ x_2  \end{Mx}
+%
+\\ 0 = \det\p{\mathds{K} - \omega^2 \mathds{M}}
+= \det\left(   \begin{Mx}{cc}
+2k - m\omega^2 & -k \\
+-k & k - m\omega^2 \\
+\end{Mx}   \right)
+= (2k - m\omega^2)(k - m\omega^2) - (-k)(-k)
+\\ \step 0 = 2k^2 - 3km \omega^2 + m^2\omega^4 - k^2
+= \p{m^2} \omega^4 + \p{-3km} \omega^2 + k^2
+\hstep \omega^2 = \frac{3km \pm \sqrt{(-3km)^2 - 4(m^2)(k^2)}}{2(m^2)}
+\\ \step \omega^2 = \frac{3km \pm \sqrt{5m^2 k^2}}{2m^2}
+= \frac{3k \pm \sqrt{5} k}{2m}
+\hstep \boxed{   \omega_1 = \sqrt{\p{\frac{3 + \sqrt{5}}{2}} \frac{k}{m}} \,\,\&\,\, \omega_2 = \sqrt{\p{\frac{3 - \sqrt{5}}{2}} \frac{k}{m}}   }
+\\ \text{Note that the $\omega^4$ equation has 4 mathematical solutions, but two pairs are identical in the}
+\\ \text{sense of forward/backward wave propagation (i.e.\ Re$\p{e^{i\omega t}}$ is physically analogous to Re$\p{e^{-i\omega t}}$)}
+$
+
+
+
+\subsection*{\underline{Part c)}}
+$
+\mathds{K} - \p{\frac{3 + \sqrt{5}}{2}} \frac{k}{m} \mathds{M} = \vec{0} \step
+\begin{Mx}{cc|c}
+2k - m\p{\frac{3 + \sqrt{5}}{2}}\frac{k}{m} & -k & 0 \\
+-k & k - m\p{\frac{3 + \sqrt{5}}{2}}\frac{k}{m} & 0
+\end{Mx}
+\hstep
+\begin{Mx}{cc|c}
+\frac{-1 + \sqrt{5}}{2} & 1 & 0 \\
+1 & \frac{1 + \sqrt{5}}{2} & 0
+\end{Mx}
+%
+\\ \step \frac{-1 + \sqrt{5}}{2}x_1 + x_2 = 0
+\xstep{\text{Let } x_2 = 1}{} x_2 = \frac{1 - \sqrt{5}}{2}
+%
+%
+\\ \mathds{K} - \p{\frac{3 - \sqrt{5}}{2}} \frac{k}{m} \mathds{M} = \vec{0} \step
+\begin{Mx}{cc|c}
+2k - m\p{\frac{3 - \sqrt{5}}{2}}\frac{k}{m} & -k & 0 \\
+-k & k - m\p{\frac{3 - \sqrt{5}}{2}}\frac{k}{m} & 0
+\end{Mx}
+\hstep
+\begin{Mx}{cc|c}
+\frac{1 + \sqrt{5}}{2} & 1 & 0 \\
+1 & \frac{1 + \sqrt{5}}{2} & 0
+\end{Mx}
+%
+\\ \step \frac{1 + \sqrt{5}}{2}x_1 + x_2 = 0
+\xstep{\text{Let } x_2 = -1}{} x_2 = \frac{1 + \sqrt{5}}{2}
+%
+%
+\\ \boxed{
+\begin{Mx}{c}   x \\ \phi   \end{Mx}
+= s_1\begin{Mx}{c}   1 \\ \frac{1 - \sqrt{5}}{2}   \end{Mx} \cos(\omega_1 t + \delta_1)
++ s_2\begin{Mx}{c}   -1 \\ \frac{1 + \sqrt{5}}{2}   \end{Mx} \cos(\omega_2 t + \delta_2)
+}
+\text{ where $s_1 \in \mathds{R}$ and $s_2 \in \mathds{R}$}
+$
+\\ The high and low frequency modes $\left(     \omega_1 = \sqrt{\p{\frac{3 + \sqrt{5}}{2}} \frac{k}{m}} \,\text{ and }\, \omega_2 = \sqrt{\p{\frac{3 - \sqrt{5}}{2}} \frac{k}{m}}     \right)$ represent out-of-phase and in-phase oscillations respectively, meaning their velocities primarily have different or opposite signs.
+
+
+
+
+
+
+
+
+
+
+\vspace{0.5cm}
+\section*{\underline{Problem 3}}
+\subsection*{\underline{Part a)}}
+Let the pendulum's cartesian coordinates be $X = x + L\sin(\phi)$ and $Y = L\cos(\phi)$
+$
+\\ \mathcal{L} = T - U
+= \frac{1}{2}m\dot{x}^2 + \frac{1}{2}M \p{\dot{X}^2 + \dot{Y}^2} - \left( \frac{1}{2}kx^2 + MgL (1 - \cos(\phi)) \right)
+\\ \step \frac{1}{2}m\dot{x}^2 + \frac{1}{2}M \p{(\dot{x} + L\dot{\phi}\cos(\phi))^2 + (-L \dot{\phi} \sin(\phi))^2} - \left( \frac{1}{2}kx^2 + MgL (1 - \cos(\phi)) \right)
+%
+\\ \-\hspace{-0.5cm} \xstep{\sin(\phi) \approx \phi}{\cos(\phi) \approx 1 - \frac{\phi^2}{2}} \-\hspace{-0.2cm}
+\frac{1}{2}m\dot{x}^2 + \frac{1}{2}M \p{\dot{x}^2 + 2L\dot{x}\dot{\phi} + L^2\dot{\phi}^2 \p{\cos^2(\phi) + \sin^2(\phi)}} - \frac{1}{2}kx^2 - MgL \p{1 - \p{1 - \frac{\phi^2}{2}}}
+\\ \step \boxed{   \mathcal{L} = \frac{1}{2}(M + m)\dot{x}^2 + ML\dot{x}\dot{\phi} + \frac{1}{2}M L^2\dot{\phi}^2 - \frac{1}{2}kx^2 - \frac{1}{2}MgL\phi^2   }
+$
+
+
+\subsection*{\underline{Part b)}}
+$
+\left\{   \begin{array}{c}
+\der{}{t}\p{\parder{\mathcal{L}}{\dot{x}}} = \parder{\mathcal{L}}{x}   \\
+\der{}{t}\p{\parder{\mathcal{L}}{\dot{\phi}}} = \parder{\mathcal{L}}{\phi}
+\end{array}   \right.
+\hstep
+\left\{   \begin{array}{c}
+\der{}{t}\p{(M + m)\dot{x} + ML\dot{\phi}} = -kx   \\
+\der{}{t} \p{ML\dot{x} + M L^2\dot{\phi}} = -MgL\phi
+\end{array}   \right.
+\hstep
+\boxed{   \left\{   \begin{array}{c}
+(M + m)\ddot{x} + ML\ddot{\phi} = -kx   \\
+\ddot{x} + L\ddot{\phi} = -g\phi
+\end{array}   \right.   }
+$
+
+
+\subsection*{\underline{Part c)}}
+$
+\left\{   \begin{array}{c}
+(1 + 1)\ddot{x} + (1)(1)\ddot{\phi} = -(2)x   \\
+(1)(1)\ddot{x} + (1)(1)^2\ddot{\phi} = -(1)(1)(1)\phi
+\end{array}   \right.
+\step
+\left\{   \begin{array}{c}
+2\ddot{x} + \ddot{\phi} = -2x   \\
+\ddot{x} + \ddot{\phi} = -\phi
+\end{array}   \right.
+%
+\\ \mathds{M}\ddot{\mathds{X}} = -\mathds{K}\mathds{X}
+\step
+\begin{Mx}{cc}
+2 & 1 \\
+1 & 1 \\
+\end{Mx}
+\begin{Mx}{c}   \ddot{x} \\ \ddot{\phi}   \end{Mx}
+= -\begin{Mx}{cc}
+2 & 0 \\
+0 & 1 \\
+\end{Mx}
+\begin{Mx}{c}   x \\ \phi   \end{Mx}
+%
+\\ \hstep
+\left(   -\omega^2 \begin{Mx}{cc}
+2 & 1 \\
+1 & 1 \\
+\end{Mx}
++ \begin{Mx}{cc}
+2 & 0 \\
+0 & 1 \\
+\end{Mx}   \right)  \mathds{Z}
+= \begin{Mx}{c}   0 \\ 0   \end{Mx}
+\hstep \det\left(   \begin{Mx}{cc}
+-2\omega^2 + 2 & -\omega^2 \\
+-\omega^2 & -\omega^2 + 1 \\
+\end{Mx}   \right)
+= 0
+%
+\\ \step 0 = \p{-2\omega^2 + 2}\p{-\omega^2 + 1} - \p{-\omega^2}\p{-\omega^2}
+= \p{2\omega^4 - 2\omega^2 - 2\omega^2 + 2} - \omega^4
+= \omega^4 - 4\omega^2 + 2
+%
+\\ \step \omega^2 = \frac{4 \pm \sqrt{(-4)^2 - 4(1)(2)}}{2(1)}
+= \frac{4 \pm \sqrt{16 - 8}}{2}
+= 2 \pm \sqrt{2}
+\step \boxed{   \omega_1 = \sqrt{2 + \sqrt{2}} \,\,\&\,\, \omega_2 = \sqrt{2 - \sqrt{2}}   }
+%
+%
+%
+\\ \mathds{K} - \p{2 + \sqrt{2}} \mathds{M} = \vec{0}
+\hstep \begin{Mx}{cc|c}
+2 - \p{2 + \sqrt{2}}(2) & 0 - \p{2 + \sqrt{2}} & 0 \\
+0 - \p{2 + \sqrt{2}} & 1 - \p{2 + \sqrt{2}} & 0
+\end{Mx}
+\hstep \begin{Mx}{cc|c}
+-2 - 2\sqrt{2} & -2 - \sqrt{2} & 0 \\
+-2 - \sqrt{2} & -1 - \sqrt{2} & 0
+\end{Mx}
+\\ \step \p{2 + 2\sqrt{2}}a_1 + \p{2 + \sqrt{2}}a_2 = 0
+\xstep{\text{Let } a_1 = 1}{} a_2 = -\p{\frac{2 + 2\sqrt{2}}{2 + \sqrt{2}}}
+%
+\\ \mathds{K} - \p{2 - \sqrt{2}} \mathds{M} = \vec{0}
+\hstep \begin{Mx}{cc|c}
+2 - \p{2 - \sqrt{2}}(2) & 0 - \p{2 + \sqrt{2}} & 0 \\
+0 - \p{2 + \sqrt{2}} & 1 - \p{2 - \sqrt{2}} & 0
+\end{Mx}
+\hstep \begin{Mx}{cc|c}
+-2 + 2\sqrt{2} & -2 - \sqrt{2} & 0 \\
+-2 - \sqrt{2} & -1 + \sqrt{2} & 0
+\end{Mx}
+\\ \step \p{2 - 2\sqrt{2}}a_1 + \p{2 - \sqrt{2}}a_2 = 0
+\xstep{\text{Let } a_1 = 1}{} a_2 = -\p{\frac{2 - 2\sqrt{2}}{2 - \sqrt{2}}}
+%
+%
+\\ \boxed{
+\begin{Mx}{c}   x \\ \phi   \end{Mx}
+= s_1\begin{Mx}{c}   1 \\ -\p{\frac{2 + 2\sqrt{2}}{2 + \sqrt{2}}}   \end{Mx} \cos(\omega_1 t + \delta_1)
++ s_2\begin{Mx}{c}   1 \\ -\p{\frac{2 - 2\sqrt{2}}{2 - \sqrt{2}}}   \end{Mx} \cos(\omega_2 t + \delta_2)
+}
+\text{ where $s_1 \in \mathds{R}$ and $s_2 \in \mathds{R}$}
+$
+
+
+
+
+
+
+
+
+
+
+
+\vspace{0.5cm}
+\section*{\underline{Problem 4}}
+\subsection*{\underline{Part a)}}
+$
+\mathcal{L} = T - U
+\\ \-\hspace{-1cm} \hstep \frac{1}{2}m \p{\dot{X}_1^2 + \dot{Y}_1^2} + \frac{1}{2}m \p{\dot{X}_2^2 + \dot{Y}_2^2} - \Big(   \frac{1}{2}k\p{X_2 - X_1}^2 + mgL(1-\cos(\phi_1)) + mgL(1-\cos(\phi_2))   \Big)
+%
+\\ \xstep{\sin(\phi) \approx \phi}{\cos(\phi) \approx 1 - \frac{\phi^2}{2}} \-\hspace{-0.3cm}
+\frac{1}{2}m L^2 \p{\dot{\phi}_1 \p{\sin^2(\phi_1) + \cos^2(\phi_1)} + \dot{\phi}_2 \p{\sin^2(\phi_2) + \cos^2(\phi_2)}} \\ \phantom{na}\hfill   - \frac{1}{2}kL^2 \p{\sin(\phi_2) - \sin(\phi_1)}^2 - \frac{1}{2}mgL\p{\phi_1^2 + \phi_2^2}
+%
+\\ \step \boxed{   \mathcal{L} = \frac{L}{2} \left(     m L \p{\dot{\phi}_1 + \dot{\phi}_2} - mg\p{\phi_1^2 + \phi_2^2} - kL \p{\phi_2 - \phi_1}^2     \right)   }
+$
+
+
+\subsection*{\underline{Part b)}}
+$
+\left\{   \begin{array}{c}
+\der{}{t}\p{\parder{\mathcal{L}}{\dot{\phi_1}}} = \parder{\mathcal{L}}{\phi_1}   \\
+\der{}{t}\p{\parder{\mathcal{L}}{\dot{\phi_2}}} = \parder{\mathcal{L}}{\phi_2}
+\end{array}   \right.
+\step
+\left\{   \begin{array}{c}
+\frac{L}{2} \der{}{t} \left(     2mL\dot{\phi}_1     \right) = \frac{L}{2} \left(     -2mg\phi_1 - 2kL(\phi_2 - \phi_1)(-1)     \right)     \\
+\frac{L}{2} \der{}{t} \left(     2mL\dot{\phi}_2     \right) = \frac{L}{2} \left(     -2mg\phi_2 - 2kL(\phi_2 - \phi_1)     \right)
+\end{array}   \right.
+\\ \step
+\left\{   \begin{array}{c}
+mL\ddot{\phi}_1 = -mg\phi_1 + kL(\phi_2 - \phi_1)     \\
+mL\ddot{\phi}_2 = -mg\phi_2 - kL(\phi_2 - \phi_1)
+\end{array}   \right.
+%
+%
+%
+\\ \mathds{M}\ddot{\Phi} = -\mathds{K}\Phi
+\step mL \begin{Mx}{cc}
+1 & 0 \\
+0 & 1
+\end{Mx}
+\begin{Mx}{c}     \ddot{\phi}_1 \\ \ddot{\phi}_2     \end{Mx}
+= -\begin{Mx}{cc}
+kL + mg & -kL \\
+-kL & kL + mg
+\end{Mx}
+\begin{Mx}{c}     \phi_1 \\ \phi_2     \end{Mx}
+%
+\\ \left(
+\begin{Mx}{cc}
+kL + mg & -kL \\
+-kL & kL + mg
+\end{Mx}
+- mL \omega^2 \begin{Mx}{cc}
+1 & 0 \\
+0 & 1
+\end{Mx}
+\right)  \mathds{Z}
+= \begin{Mx}{c}   0 \\ 0   \end{Mx}
+%
+\\ \hstep
+\det \left(   \begin{Mx}{cc}
+kL + mg - mL \omega^2 & -kL \\
+-kL & kL + mg - mL \omega^2
+\end{Mx}   \right) = 0
+\\ \hstep 0 = (kL + mg - mL \omega^2)(kL + mg - mL \omega^2) - (-kL)(-kL)
+\\ \step \Big(   k^2L^2 + mgkL - mkL^2 \omega^2 + mgkL + m^2g^2 - m^2 gL \omega^2 - mkL^2 \omega^2 - m^2gL \omega^2 + m^2L^2 \omega^4   \Big) - k^2L^2
+\\ \step 2mgkL - 2mkL^2 \omega^2 - 2m^2 gL \omega^2 + m^2L^2 \omega^4
+= \p{m^2L^2} \omega^4 - 2mL \p{kL + mg}\omega^2 + mg\p{2kL + mg}
+%
+\\ \step \omega^2 = \frac{2mL \p{kL + mg} \pm \sqrt{\p{-2mL \p{kL + mg}}^2 - 4\p{m^2L^2}\p{mg\p{2kL + mg}}}}{2\p{m^2 L^2}}
+= \frac{kL + mg \pm \sqrt{\p{kL + mg}^2 - mg\p{2kL + mg}}}{m L}
+\\ \step \frac{kL + mg \pm kL}{mL}
+\step \boxed{   \omega_1 = \sqrt{\frac{g}{L}}   \quad\&\quad   \omega_2 = \sqrt{\frac{2kL + mg}{mL}}   }
+%
+%
+%
+\\ \mathds{K} - \frac{g}{L} \mathds{M} = \vec{0}
+\step \begin{Mx}{cc|c}
+kL + mg - \p{\frac{g}{L}}mL & -kL & 0 \\
+-kL & kL + mg - \p{\frac{g}{L}}mL & 0
+\end{Mx}
+\\ \step kLa_1 - kLa_2 = 0
+\xstep{\text{Let } a_1=1}{} a_2 = 1
+%
+\\ \mathds{K} - \frac{2kL + mg}{mL} \mathds{M} = \vec{0}
+\step \begin{Mx}{cc|c}
+kL + mg - mL \p{\frac{2kL + mg}{mL}} & -kL & 0 \\
+-kL & kL + mg - mL \p{\frac{2kL + mg}{mL}} & 0
+\end{Mx}
+\\ \step
+\begin{Mx}{cc|c}
+-kL & -kL & 0 \\
+-kL & -kL & 0
+\end{Mx}
+\step -kLa_1 - kLa_2 = 0
+\xstep{\text{Let } a_1=1}{} a_2 = -1
+%
+%
+%
+\\ \boxed{
+\begin{Mx}{c}   \phi_1 \\ \phi_2   \end{Mx}
+= s_1\begin{Mx}{c}   1 \\ 1   \end{Mx} \cos(\omega_1 t + \delta_1)
++ s_2\begin{Mx}{c}   1 \\ -1   \end{Mx} \cos(\omega_2 t + \delta_2)
+}
+\text{ where $s_1 \in \mathds{R}$ and $s_2 \in \mathds{R}$}
+$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

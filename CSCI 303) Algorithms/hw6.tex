@@ -1,0 +1,110 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{multirow} % For combining table cells into larger cells
+\usepackage[margin=3.2cm, top=1.8cm, letterpaper]{geometry} % this shaves off default margins which are too big
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{1.5} % Adjust the value to inc/dec line spacing
+\usepackage{subcaption} % for subfigures
+\usepackage{graphicx}
+
+% Table Colors
+\usepackage[table]{xcolor}
+\newcommand{\three}[0]{\cellcolor[HTML]{6BBBF9}} % Light Blue
+\newcommand{\pivot}[0]{\cellcolor[HTML]{FF67C5}} % Pink
+\newcommand{\complete}[0]{\cellcolor[HTML]{AB2A2A}} % Pink
+\newcommand{\ii}[0]{\cellcolor[HTML]{F39A3A}} % Orange
+\newcommand{\jj}[0]{\cellcolor[HTML]{E4E951}} % Yellow
+
+% Custom Calculus
+\newcommand{\parder}[2]{\ensuremath{  \frac{\partial #1}{\partial #2}  }}
+\newcommand{\secparder}[2]{\ensuremath{  \frac{\partial^2 #1}{\partial #2^2}  }}
+\newcommand{\Sum}[2]{\ensuremath{\displaystyle \sum_{#1}^{#2}}}
+\newcommand{\Int}[2]{$\ensuremath{\displaystyle \int_{#1}^{#2}}$}
+\newcommand{\Lim}[2]{$\ensuremath{\displaystyle \lim_{#1 \rightarrow #2}}$}
+
+\newcommand{\step}{\ensuremath{\quad \rightarrow \quad}} % My own custom rightarrow
+
+\newcommand{\e}{\ensuremath{\emptyset}}
+
+\title{Assignment \#6: Algorithm Analysis}
+\author{\textbf{Jack Stawasz}\\CSCI 303 - Algorithms\\William \& Mary}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Theoretical Problems}
+
+
+\subsection*{Question 1}
+A linear program is an algorithm that optimizes a linear function, such as minimizing path length, while being held to constraints, such as being a valid path. The single-pair shortest path problem requires the constraint that all nodes within a path have an edge coming from the source and going to the target, while the source has one outgoing edge and the target has an incoming edge. Once this constraint is checked over all vertices ($O(|V|)$), a "feasible region" will have been created for the linear program, representing all valid paths from source to target. For each path, sum the weight of all the edges for each path ($O(|E|)$); the shortest path will be the smallest sum. Placing the constraint and finding the solution combined takes $O(|V|+|E|)$ time, similar to the Bellman-Ford dynamically programmed method.
+
+
+
+
+
+
+
+
+
+
+
+\subsection*{Question 2}
+\subsubsection*{Part a)}
+Similar to the knapsack problem, this may be solved by dynamically saving the optimal score for the first $i$ pins in an array \texttt{score[i]}. First, define the base cases: for zero pins, assign value zero; for one pin, assign first pin value if positive. Next, check the max score possible by comparing the options of either not knocking any pins from \texttt{score[i-1]}, adding one additional pin to \texttt{score[i-1]}, or multiplying the next pin by the previous one and adding that score to \texttt{score[i-2]}. The edge case for the multiplying in the first pin is taken care of, since multiplying by zero is the same as not knocking the pin.
+%
+%
+\newpage
+\subsubsection*{Part b)}
+\begin{verbatim}
+max_score(pins[]) {
+    n = length(pins);
+    score[0...n] = 0;
+    score[1] = max(0, pins[1]);
+    for i=2 to n:
+        no_pin = score[i-1];
+        add_pin = score[i-1] + pins[i];
+        mult_pin = score[i-2] + (pins[i] * pins[i-1]);
+        score[i] = max(no_pin, add_pin, mult_pin);
+    return score[n];
+}
+\end{verbatim}
+%
+%
+\subsubsection*{Part c)}
+This algorithm computes $n$ solutions, each of which require comparing $t=3$ sums, leading to $O(t \cdot n)$ time, or $O(n)$ for this problem since $t$ is held fixed. 
+%
+%
+
+
+
+
+
+
+
+\subsection*{Question 3}
+Recursive modified knapsack problem:
+
+\begin{verbatim}
+max_score(pins[], i) {
+    if i < 0:
+        return 0;
+    no_pin = max_score(pins[], i-1);
+    add_pin = max_score(pins[], i-1) + pins[i];
+    mult_pin = 0;
+    if i > 0:        // Only calculate mult_pin if two pins available
+        max_score(pins[], i-2) + (pins[i] * pins[i-1]);
+    return max(no_pin, add_pin, mult_pin);
+}
+\end{verbatim}
+
+
+
+
+
+
+
+\end{document}

@@ -1,0 +1,573 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{}
+\titlespacing*{\section}{0pt}{0pt}{-0.3cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.3cm}
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, CSCI 420 (Homework 1)}
+\vskip 0.3cm
+
+
+%======================================================
+% IMPORTANT: for this document only, there are some parts with commented out answers. These were my original answers; however, a redo was assigned to the class, so I have merged the redo document's answers into this document while keeping the original answers commented.
+%======================================================
+
+
+
+\section*{\underline{Problem 1}}
+\hspace{-0.26cm} Note: assume a $\Ket{0}$ in the $C$ basis translates to a $\Ket{+}$ in the $H$ basis (likewise for $\Ket{1}$ and $\Ket{-}$).
+
+\vspace{-0.2cm}
+\subsection{\underline{Part a)}}
+Let $\psi_i$ represent the $i$-th qubit sent.
+\quad $\boxed{   \{ \psi_1, \psi_2, \psi_5 \} = \{ \Ket{0}, \Ket{1}, \Ket{+} \}   }$
+
+
+\vspace{-0.2cm}
+\subsection{\underline{Part b)}}
+$\boxed{\text{Yes}}$, the states can be determined. A qubit measurement can only ever output two states, $\Ket{0}$ or $\Ket{1}$ (which are analogous to $\Ket{+}$ and $\Ket{-}$ in the Hadamard basis). Therefore the third qubit's state is `0' ($\Ket{+}$) and the fourth qubit's state is `1' ($\Ket{1}$).
+% $\boxed{\text{No}}$, the states can not be determined. Assuming the qubits can only point along the 0/1 or +/- bases, measuring incorrectly still leaves three possible states for the unknown qubit. Possibilities for the third qubit: $\Ket{0}, \Ket{1}, \Ket{+}$. Possibilities for the fourth qubit: $\Ket{1}, \Ket{+}, \Ket{-}$.
+
+
+\vspace{-0.2cm}
+\subsection{\underline{Part c)}}
+Eve must have used the $\boxed{   C \text{ basis}   }$ for the 5th qubit because Bob measured in the $H$ basis which resulted in the disagreement with Alice.
+
+
+\vspace{-0.2cm}
+\subsection{\underline{Part d)}}
+% Given the information for $\Ket{\psi_5}$ is known, if the scenario is still the same then Alice must have sent $\boxed{   \Ket{\psi_5} = \Ket{+}   }$
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 2}} \vspace{-0.2cm}
+\subsection{\underline{Part a)}}
+The measurement $\Ket{0}$ took place in the computational basis which only has two possible outcomes ($\Ket{0}$ or $\Ket{1}$), and averaging the probabilities across all possible states gives equal probability for each outcome. Therefore, the probability that $\Ket{\psi_1} = \Ket{0}$ is $\boxed{   0.5 = 50 \%   }$.
+% Assuming each of the qubits appear equally as frequently in the quantum bill, the probability that $\Ket{\psi_1} = \Ket{0}$ is $\boxed{   0.25 = 25 \%   }$ due to the Central Limit Theorem.
+
+\subsection{\underline{Part b)}}
+While a single measurement cannot decipher $\Ket{\psi_1}$, the successful measurement of $\Ket{\psi_1} = \Ket{0}$ does allow for probabilities of possible $\Ket{\psi_1}$s to be extracted based on each of their representations in the computational basis:
+$\boxed{   P_{\Ket{0}} = \frac{1}{2},\,\, P_{\Ket{+}} = \frac{1}{4},\,\, P_{\Ket{-}} = \frac{1}{4},\,\, P_{\Ket{1}} = 0   }$
+% Successful Guess Case: $\boxed{   \Ket{\psi_1} = \Ket{0}   }$
+
+\subsection{\underline{Part c)}}
+\hspace{-0.2cm} Same explanation yet with roles reversed between $\Ket{0}$ and $\Ket{1}$: $\boxed{   \Ket{\psi} = \Ket{1} \bigotimes_{i=2}^n \Ket{\psi_i}   }$
+% \hspace{-0.2cm} Unsuccessful Guess Case: $\boxed{   \Ket{\psi_1} = \{ \Ket{1}, \Ket{+}, \Ket{-} \}   }$
+% b/c $\Ket{\psi_1}$ has three remaining possible states
+
+\subsection{\underline{Part d)}}
+\-\hspace{0.5cm} Without penalty for incorrect qubit guesses, we can use a brute force approach to guess and check the state of each qubit to find the correct qubits, effectively forging a counterfeit bill. To determine a qubit's state, alternate measurements between the $C$ and $H$ bases. Whichever basis is the first basis to yield a different result than its previous result must not be the proper basis. For example, qubit $\Ket{\psi_i}$ is measured in $C$ and yields $\Ket{0}$. Then it is measured in $H$ and yields $\Ket{-}$. Assuming none of the qubits are entangled, this operation can be carried out for every qubit in the sequence.
+% Without penalty for incorrect qubit guesses, we can use a brute force approach to guess and check the state of each qubit to find the correct qubits, effectively forging a counterfeit bill.
+
+
+
+
+
+
+
+\section*{\underline{Problem 3}}
+First 2 equations: definition of $\Ket{0}$ and $\Ket{1}$ in the +/- basis.
+\\ $\Ket{0} = \frac{1}{\sqrt{2}} \Ket{+} + \frac{1}{\sqrt{2}} \Ket{-}
+\step \boxed{   a = \frac{1}{\sqrt{2}} \,\&\, b = \frac{1}{\sqrt{2}}   }$
+%
+\\ $\Ket{1} = \frac{1}{\sqrt{2}} \Ket{+} - \frac{1}{\sqrt{2}} \Ket{-}
+\step \boxed{   a = \frac{1}{\sqrt{2}} \,\&\, b = -\frac{1}{\sqrt{2}}   }$
+%
+%
+%
+$
+\\ \frac{1}{2}\Ket{0} + \frac{\sqrt{3}}{2}\Ket{1} = a\Ket{+} + b\Ket{-}
+\step
+\frac{1}{2} \left[ \begin{array}{c}
+1 \\ 0
+\end{array} \right]
++ \frac{\sqrt{3}}{2} \left[ \begin{array}{c}
+0 \\ 1
+\end{array} \right]
+=
+\frac{a}{\sqrt{2}} \left[ \begin{array}{c}
+1 \\ 1
+\end{array} \right]
++ \frac{b}{\sqrt{2}} \left[ \begin{array}{c}
+1 \\ -1
+\end{array} \right]
+%
+\\ \hstep
+\left[ \begin{array}{c}
+\frac{1}{\sqrt{2}} \\ \frac{\sqrt{6}}{2}
+\end{array} \right]
+=
+\left[ \begin{array}{c}
+a + b \\ a - b
+\end{array} \right]
+\xtstep{Treat as system}{of linear equations}
+\left[ \begin{array}{cc}
+1 & 1 \\
+1 & -1
+\end{array} \right]
+\left[ \begin{array}{c}
+a \\ b
+\end{array} \right]
+=
+\left[ \begin{array}{c}
+\frac{1}{\sqrt{2}} \\
+\frac{\sqrt{6}}{2}
+\end{array} \right]
+\\ \xtstep{rref}{}
+\left[ \begin{array}{cc|c}
+1 & 0 & \frac{\sqrt{2} + \sqrt{6}}{4} \\
+0 & 1 & \frac{\sqrt{2} - \sqrt{6}}{4}
+\end{array} \right]
+%
+\step \boxed{   a = \frac{\sqrt{2} + \sqrt{6}}{4} \,\&\, b = \frac{\sqrt{2} - \sqrt{6}}{4}   }
+%
+%
+%
+\\ \frac{1}{2}\Ket{+} - \frac{\sqrt{3}}{2}\Ket{-} = a\Ket{0} + b\Ket{1}
+\step
+\frac{1}{2\sqrt{2}} \left[ \begin{array}{c}
+1 \\ 1
+\end{array} \right]
+- \frac{\sqrt{3}}{2\sqrt{2}} \left[ \begin{array}{c}
+1 \\ -1
+\end{array} \right]
+=
+a \left[ \begin{array}{c}
+1 \\ 0
+\end{array} \right]
++ b \left[ \begin{array}{c}
+0 \\ 1
+\end{array} \right]
+%
+\\ \hstep
+\left[ \begin{array}{c}
+\frac{1}{2\sqrt{2}} - \frac{\sqrt{3}}{2\sqrt{2}} \\
+\frac{1}{2\sqrt{2}} + \frac{\sqrt{3}}{2\sqrt{2}}
+\end{array} \right]
+=
+\left[ \begin{array}{c}
+a \\ b
+\end{array} \right]
+%
+\step \boxed{   a = \frac{\sqrt{2} - \sqrt{6}}{4} \,\&\, b = \frac{\sqrt{2} + \sqrt{6}}{4}   }
+% Fix: a minus sign was accidentally ignored from the original problem description.
+% \\ \frac{1}{2}\Ket{+} + \frac{\sqrt{3}}{2}\Ket{-} = a\Ket{0} + b\Ket{1}
+% \step
+% \frac{1}{2\sqrt{2}} \left[ \begin{array}{c}
+% 1 \\ 1
+% \end{array} \right]
+% + \frac{\sqrt{3}}{2\sqrt{2}} \left[ \begin{array}{c}
+% 1 \\ -1
+% \end{array} \right]
+% =
+% a \left[ \begin{array}{c}
+% 1 \\ 0
+% \end{array} \right]
+% + b \left[ \begin{array}{c}
+% 0 \\ 1
+% \end{array} \right]
+% %
+% \\ \hstep
+% \left[ \begin{array}{c}
+% \frac{1}{2\sqrt{2}} + \frac{\sqrt{3}}{2\sqrt{2}} \\
+% \frac{1}{2\sqrt{2}} - \frac{\sqrt{3}}{2\sqrt{2}}
+% \end{array} \right]
+% =
+% \left[ \begin{array}{c}
+% a \\ b
+% \end{array} \right]
+% %
+% \step \boxed{   a = \frac{\sqrt{2} + \sqrt{6}}{4} \,\&\, b = \frac{\sqrt{2} - \sqrt{6}}{4}   }
+$
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 4}}
+$
+\Ket{\psi} = \frac{1}{2}\Ket{+} - \frac{\sqrt{3}}{2}\Ket{-}
+= \frac{1}{2}\left(  \frac{1}{\sqrt{2}}\Ket{0} + \frac{1}{\sqrt{2}}\Ket{1}  \right) - \frac{\sqrt{3}}{2}\left(  \frac{1}{\sqrt{2}}\Ket{0} - \frac{1}{\sqrt{2}}\Ket{1}  \right)
+\\ \step \Ket{\psi} = \frac{1}{2\sqrt{2}}\Ket{0} + \frac{1}{2\sqrt{2}}\Ket{1} - \frac{\sqrt{3}}{2\sqrt{2}}\Ket{0} + \frac{\sqrt{3}}{2\sqrt{2}}\Ket{1}
+\step \Ket{\psi} = \frac{1 - \sqrt{3}}{2\sqrt{2}}\Ket{0} + \frac{1 + \sqrt{3}}{2\sqrt{2}}\Ket{1}
+%
+%
+%
+\\ P\left( \Ket{\psi} \rightarrow \Ket{0} \right) = \left| \Inner{0}{\psi} \right|^2
+= \left|
+\left[ \begin{array}{cc}
+1 & 0
+\end{array} \right]
+\left[ \begin{array}{c}
+\frac{1 - \sqrt{3}}{2\sqrt{2}} \\ \frac{1 + \sqrt{3}}{2\sqrt{2}}
+\end{array} \right]
+\right|^2
+= \left|   \frac{1 - \sqrt{3}}{2\sqrt{2}}   \right|^2
+= \frac{1^2 + (-\sqrt{3})^2 - 2(1)\sqrt{3}}{8}
+= \frac{2 - \sqrt{3}}{4}
+%
+\\ P\left( \Ket{\psi} \rightarrow \Ket{1} \right) = \left| \Inner{1}{\psi} \right|^2
+= \left|
+\left[ \begin{array}{cc}
+0 & 1
+\end{array} \right]
+\left[ \begin{array}{c}
+\frac{1 - \sqrt{3}}{2\sqrt{2}} \\ \frac{1 + \sqrt{3}}{2\sqrt{2}}
+\end{array} \right]
+\right|^2
+= \left|   \frac{1 + \sqrt{3}}{2\sqrt{2}}   \right|^2
+= \frac{1^2 + (\sqrt{3})^2 + 2(1)\sqrt{3}}{8}
+= \frac{2 + \sqrt{3}}{4}
+%
+\\ \boxed{
+P\left( \Ket{\psi} \rightarrow \Ket{0} \right) = \frac{2 - \sqrt{3}}{4}
+\quad \& \quad
+P\left( \Ket{\psi} \rightarrow \Ket{1} \right) = \frac{2 + \sqrt{3}}{4}
+}
+%
+%
+%
+\\ P\left( \Ket{\psi} \rightarrow \Ket{+} \right) = \left| \Inner{+}{\psi} \right|^2
+= \left|
+\left[ \begin{array}{cc}
+1 & 0
+\end{array} \right]
+\left[ \begin{array}{c}
+\frac{1}{2} \\ \frac{\sqrt{3}}{2}
+\end{array} \right]
+\right|^2
+= \left|   \frac{1}{2}   \right|^2
+= \frac{1}{4}
+%
+\\ P\left( \Ket{\psi} \rightarrow \Ket{-} \right) = \left| \Inner{-}{\psi} \right|^2
+= \left|
+\left[ \begin{array}{cc}
+0 & 1
+\end{array} \right]
+\left[ \begin{array}{c}
+\frac{1}{2} \\ \frac{\sqrt{3}}{2}
+\end{array} \right]
+\right|^2
+= \left|   \frac{\sqrt{3}}{2}   \right|^2
+= \frac{3}{4}
+%
+\\ \boxed{
+P\left( \Ket{\psi} \rightarrow \Ket{+} \right) = \frac{1}{4}
+\quad \& \quad
+P\left( \Ket{\psi} \rightarrow \Ket{-} \right) = \frac{3}{4}
+}
+%
+%
+%
+\\ \-\hspace{-0.5cm} P\left( \Ket{\psi} \rightarrow \Ket{u} \right) = \left| \Inner{u}{\psi} \right|^2
+= \left|
+\left[ \begin{array}{cc}
+\frac{1}{2} & -\frac{\sqrt{3}}{2}
+\end{array} \right]
+\left[ \begin{array}{c}
+\frac{1 - \sqrt{3}}{2\sqrt{2}} \\ \frac{1 + \sqrt{3}}{2\sqrt{2}}
+\end{array} \right]
+\right|^2
+= \left|   \frac{1 - \sqrt{3}}{4\sqrt{2}} - \frac{\sqrt{3} + 3}{4\sqrt{2}}   \right|^2
+= \left|   -\frac{1 + \sqrt{3}}{2\sqrt{2}}   \right|^2
+= \frac{2 + \sqrt{3}}{4}
+%
+\\ \-\hspace{-0.5cm} P\left( \Ket{\psi} \rightarrow \Ket{u^\perp} \right) = \left| \Inner{u^\perp}{\psi} \right|^2
+= \left|
+\left[ \begin{array}{cc}
+\frac{\sqrt{3}}{2} & \frac{1}{2}
+\end{array} \right]
+\left[ \begin{array}{c}
+\frac{1 - \sqrt{3}}{2\sqrt{2}} \\ \frac{1 + \sqrt{3}}{2\sqrt{2}}
+\end{array} \right]
+\right|^2
+= \left|   \frac{\sqrt{3} - 3}{4\sqrt{2}} + \frac{1 + \sqrt{3}}{4\sqrt{2}}   \right|^2
+= \left|   -\frac{1 - \sqrt{3}}{2\sqrt{2}}   \right|^2
+= \frac{2 - \sqrt{3}}{4}
+%
+\\ \boxed{
+P\left( \Ket{\psi} \rightarrow \Ket{u} \right) = \frac{2 + \sqrt{3}}{4}
+\quad \& \quad
+P\left( \Ket{\psi} \rightarrow \Ket{u^\perp} \right) = \frac{2 - \sqrt{3}}{4}
+}
+% Fix: a factor of 2 went missing.
+% \\ P\left( \Ket{\psi} \rightarrow \Ket{u} \right) = \left| \Inner{u}{\psi} \right|^2
+% = \left|
+% \left[ \begin{array}{cc}
+% \frac{1}{2} & -\frac{\sqrt{3}}{2}
+% \end{array} \right]
+% \left[ \begin{array}{c}
+% \frac{1 - \sqrt{3}}{2\sqrt{2}} \\ \frac{1 + \sqrt{3}}{2\sqrt{2}}
+% \end{array} \right]
+% \right|^2
+% = \left|   \frac{1 - \sqrt{3}}{4\sqrt{2}} - \frac{\sqrt{3} + 3}{4\sqrt{2}}   \right|^2
+% = \left|   -\frac{1 + \sqrt{3}}{2\sqrt{2}}   \right|^2
+% = \frac{2 + \sqrt{3}}{2}
+% %
+% \\ P\left( \Ket{\psi} \rightarrow \Ket{u^\perp} \right) = \left| \Inner{u^\perp}{\psi} \right|^2
+% = \left|
+% \left[ \begin{array}{cc}
+% \frac{\sqrt{3}}{2} & \frac{1}{2}
+% \end{array} \right]
+% \left[ \begin{array}{c}
+% \frac{1 - \sqrt{3}}{2\sqrt{2}} \\ \frac{1 + \sqrt{3}}{2\sqrt{2}}
+% \end{array} \right]
+% \right|^2
+% = \left|   \frac{\sqrt{3} - 3}{4\sqrt{2}} + \frac{1 + \sqrt{3}}{4\sqrt{2}}   \right|^2
+% = \left|   -\frac{1 - \sqrt{3}}{2\sqrt{2}}   \right|^2
+% = \frac{2 - \sqrt{3}}{2}
+% %
+% \\ \boxed{
+% P\left( \Ket{\psi} \rightarrow \Ket{u} \right) = \frac{2 + \sqrt{3}}{2}
+% \quad \& \quad
+% P\left( \Ket{\psi} \rightarrow \Ket{u^\perp} \right) = \frac{2 - \sqrt{3}}{2}
+% }
+$
+
+
+
+
+
+
+
+
+\section*{\underline{Problem 5}}
+$
+\phantom{}\hfill
+\Ket{\psi} = a\Ket{0} + b\Ket{1}
+= \left[ \begin{array}{c}
+a \\ b
+\end{array} \right]
+\hfill
+\Ket{\phi} = a\Ket{+} + b\Ket{-}
+= \frac{1}{\sqrt{2}} \left[ \begin{array}{c}
+a + b \\ a - b
+\end{array} \right]
+\hfill\phantom{}
+%
+\\ \hat{H} \Ket{\psi} =
+\frac{1}{\sqrt{2}} \left[ \begin{array}{cc}
+1 & 1 \\
+1 & -1
+\end{array} \right]
+\left[ \begin{array}{c}
+a \\ b
+\end{array} \right]
+= \frac{1}{\sqrt{2}} \left[ \begin{array}{c}
+a + b \\ a - b
+\end{array} \right]
+\step \boxed{   \hat{H} \Ket{\psi} = \Ket{\phi}   }
+%
+\\ \hat{H} \Ket{\phi} =
+\frac{1}{\sqrt{2}} \left[ \begin{array}{cc}
+1 & 1 \\
+1 & -1
+\end{array} \right]
+\frac{1}{\sqrt{2}}
+\left[ \begin{array}{c}
+a + b \\ a - b
+\end{array} \right]
+= \frac{1}{2} \left[ \begin{array}{c}
+2a \\ 2b
+\end{array} \right]
+\step \boxed{   \hat{H} \Ket{\phi} = \Ket{\psi}   }
+%
+%
+%
+\\ \hat{X} \Ket{\psi} =
+\left[ \begin{array}{cc}
+0 & 1 \\
+1 & 0
+\end{array} \right]
+\left[ \begin{array}{c}
+a \\ b
+\end{array} \right]
+= \left[ \begin{array}{c}
+b \\ a
+\end{array} \right]
+\step \boxed{   \hat{X} \Ket{\psi} = \left[ \begin{array}{c}
+b \\ a
+\end{array} \right]   }
+%
+\\ \hat{X} \Ket{\phi} =
+\left[ \begin{array}{cc}
+0 & 1 \\
+1 & 0
+\end{array} \right]
+\frac{1}{\sqrt{2}}
+\left[ \begin{array}{c}
+a + b \\ a - b
+\end{array} \right]
+= \frac{1}{\sqrt{2}} \left[ \begin{array}{c}
+a - b \\ a + b
+\end{array} \right]
+\step \boxed{   \hat{X} \Ket{\phi} = \frac{1}{\sqrt{2}} \left[ \begin{array}{c}
+a - b \\ a + b
+\end{array} \right]   }
+%
+%
+%
+\\ \hat{H}\hat{X} \Ket{\psi} =
+\hat{H} \left[ \begin{array}{cc}
+0 & 1 \\
+1 & 0
+\end{array} \right]
+\left[ \begin{array}{c}
+a \\ b
+\end{array} \right]
+=
+\frac{1}{\sqrt{2}} \left[ \begin{array}{cc}
+1 & 1 \\
+1 & -1
+\end{array} \right]
+\left[ \begin{array}{c}
+b \\ a
+\end{array} \right]
+\step \boxed{   \hat{H}\hat{X} \Ket{\psi} =
+\frac{1}{\sqrt{2}} \left[ \begin{array}{c}
+b + a \\ b -  a
+\end{array} \right]   }
+%
+\\ \hat{H}\hat{X} \Ket{\phi} =
+\hat{H} \left[ \begin{array}{cc}
+0 & 1 \\
+1 & 0
+\end{array} \right]
+\frac{1}{\sqrt{2}} \left[ \begin{array}{c}
+a + b \\ a - b
+\end{array} \right]
+=
+\frac{1}{\sqrt{2}} \left[ \begin{array}{cc}
+1 & 1 \\
+1 & -1
+\end{array} \right]
+\frac{1}{\sqrt{2}} \left[ \begin{array}{c}
+a-b \\ a+b
+\end{array} \right]
+\step \boxed{   \hat{H}\hat{X} \Ket{\phi} =
+\left[ \begin{array}{c}
+a \\ -b
+\end{array} \right]   }
+$
+
+
+
+
+
+\section*{\underline{Problem 6}}
+\subsection{\underline{Part a)}}
+$
+\text{Let } \hat{A} = \left[ \begin{array}{cc}
+2-2i & 4+5i \\
+2-3i & -i \\
+\end{array} \right]
+\hstep \hat{A}^\dag
+= \left( \hat{A}^* \right)^T
+= \left[ \begin{array}{cc}
+2+2i & 4-5i \\
+2+3i & i \\
+\end{array} \right]^T
+\hstep \boxed{   \hat{A}^\dag =
+\left[ \begin{array}{cc}
+2+2i & 2+3i \\
+4-5i & i \\
+\end{array} \right]
+}
+$
+
+\subsection{\underline{Part b)}}
+Let $\Ket{b} = A \big(   (2+i)\Ket{0} + (2-i)\Ket{1}   \big)$ where $A$ is the normalization factor.
+$
+\\ 1 = \left| \Innerbf{b}{b} \right|
+=
+\left|   A \left[ \begin{array}{cc}
+2 - i &  2 + i
+\end{array} \right]
+A \left[ \begin{array}{c}
+2 + i \\ 2 - i
+\end{array} \right]   \right|
+= A^2 \left| (2-i)(2+i) + (2+i)(2-i) \right|
+\\ \step 1 = 2A^2 \left| 4 - 2i + 2i -i^2 \right|
+= 2A^2 (5)
+\step A = \frac{1}{\sqrt{10}}
+\step \boxed{   \Ket{b} = \frac{2+i}{\sqrt{10}}\Ket{0} + \frac{2-i}{\sqrt{10}}\Ket{1}   }
+%
+%
+\\ P(\Ket{\psi} = \Ketbf{b}) = \left| \Innerbf{b}{\psi} \right|^2
+= \left| 
+\frac{1}{\sqrt{10}} \begin{Mx}{cc}   2-i & 2+i   \end{Mx}
+\frac{1}{2} \begin{Mx}{c}   1+i \\ 1-i   \end{Mx}
+\right|^2
+= \frac{1}{40} \left| (2-i)(1+i) + (2+i)(1-i) \right|^2
+\\ \step \frac{1}{40} \left| 2 -i + 2i - i^2 + 2 + i - 2i - i^2 \right|^2
+= \frac{|6|^2}{40}
+\step \boxed{   P(\Ket{\psi} = \Ketbf{b}) = \frac{9}{10} = 90\%   }
+$
+% Fix: the probability $P = \left| \Innerbf{b}{\psi} \right|^2$ was missing before
+% Let $\Ket{b} = A \big(   (2+i)\Ket{0} + (2-i)\Ket{1}   \big)$ where $A$ is the normalization factor.
+% $
+% \\ 1 = \left| \Innerbf{b}{b} \right|
+% =
+% \left|   A \left[ \begin{array}{cc}
+% 2 - i &  2 + i
+% \end{array} \right]
+% A \left[ \begin{array}{c}
+% 2 + i \\ 2 - i
+% \end{array} \right]   \right|
+% = A^2 \left| (2-i)(2+i) + (2+i)(2-i) \right|
+% \\ \step 1 = 2A^2 \left| 4 - 2i + 2i -i^2 \right|
+% = 2A^2 (5)
+% \step A = \frac{1}{\sqrt{10}}
+% \step \boxed{   \Ket{b} = \frac{2+i}{\sqrt{10}}\Ket{0} + \frac{2-i}{\sqrt{10}}\Ket{1}   }
+% $
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

@@ -1,0 +1,311 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{siunitx} % Units in math mode \SI{number}{\units}
+\usepackage{amsmath} % Math, this document uses its determinant notation for the cross product, and for piecewise functions
+\usepackage{amssymb} % For the \therefore symbol
+
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{1.8} % Adjust the value to inc/dec line spacing
+\newcommand{\step}{\ensuremath{\quad \rightarrow \quad}} % My own custom rightarrow
+\newcommand{\hstep}{$\, \rightarrow \,$} % Less spacing for \step
+\newcommand{\lincombo}[2]{\left\{   \genfrac{}{}{0pt}{}{#1}{#2}   \right\}} % Function over function curly bracket linear combo
+\newcommand{\Sum}[2]{\ensuremath{\displaystyle \sum_{#1}^{#2}}}
+\newcommand{\Int}[2]{$\ensuremath{\displaystyle \int_{#1}^{#2}}$}
+\newcommand{\parder}[2]{\ensuremath{  \frac{\partial #1}{\partial #2}  }}
+\newcommand{\secparder}[2]{\ensuremath{  \frac{\partial^2 #1}{\partial #2^2}  }}
+
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 254 (Homework 9 / Chapter 13)}
+\vskip 0.6cm
+
+
+
+{\bf Problem 2.10}
+\\ $T(x,y) = X(x) Y(y) = \lincombo{\sin(kx)}{\cos(kx)} \lincombo{e^{kx}}{e^{-kx}}$
+\\ Condition: $T(0, y) = 0$ \step $\therefore X(x) = \left\{   \sin(kx)   \right\}$
+\\ Condition: $T(10,y) = 0 = \sin(10k)$ \step $k = \frac{n\pi}{10}$ \, where $n$ is an integer
+\\ Condition: $T(x, 10) = 0 = \left\{   \sin(kx)   \right\} \lincombo{e^{k(10)}}{e^{-k(10)}}$ \step $Ae^{10k} + Be^{-10k} = 0$ \step $B = Ae^{20k}$
+\\ $T(x, y) = \Sum{n=1}{\infty} A_n (e^{\frac{n\pi}{10} y} - e^{2n\pi}e^{\frac{n\pi}{10} y}) \sin\left(  \frac{n\pi}{10} x  \right)
+= \Sum{n=1}{\infty} A_n (2e^{n\pi}) \frac{e^{-n\pi}e^{\frac{n\pi}{10} y} - e^{n\pi}e^{\frac{n\pi}{10} y}}{2} \sin\left(  \frac{n\pi}{10} x  \right)$
+$T(x, y) = \Sum{n=1}{\infty} A_n (2e^{n\pi})
+\sinh\left(   \frac{n\pi}{10} (y-10)   \right)
+\sin\left(  \frac{n\pi}{10} x  \right)$
+\\ Condition: $T(x, 0) = 100 = \Sum{n=1}{\infty} A_n (2e^{n\pi})
+\sinh\left(   \frac{n\pi}{10} (-10)   \right)
+\sin\left(  \frac{n\pi}{10} x  \right)
+= \Sum{n=1}{\infty} C_n \sin\left(  \frac{n\pi}{10} x  \right)$
+\\ $C_n = \frac{2}{10} \Int{0}{10} 100\sin\left(  \frac{n\pi}{10} x  \right) \, dx
+= \frac{-200}{n\pi} (\cos\left(  \frac{n\pi}{10} x  \right))\Big|_0^{10}
+= \frac{-200}{n\pi} (\cos(n\pi) - \cos(0))$
+\\ Nonzero terms only \step $n$ is odd \step  $C_n = \frac{400}{n\pi}$
+\\ $C_n = \frac{400}{n\pi} = A_n (2e^{n\pi}) \sinh\left(   \frac{n\pi}{10} (-10)   \right)$ \step $A_n = \frac{200}{n\pi \sinh\left(  -n\pi \right)} e^{-n\pi}$
+\\ $T(x,y) = \Sum{n=odd}{\infty} \frac{200}{n\pi \sinh\left(  -n\pi \right)} e^{-n\pi} (2e^{n\pi})
+\sinh\left(   \frac{n\pi}{10} (y-10)   \right)
+\sin\left(  \frac{n\pi}{10} x  \right)$
+\\ $\boxed{  T(x,y) = \Sum{n=odd}{\infty} \frac{400}{n\pi \sinh\left(  n\pi \right)}
+\sinh\left(   \frac{n\pi}{10} (10-y)   \right)
+\sin\left(  \frac{n\pi}{10} x  \right)  }$
+\hfill $\sinh(-x) = -\sinh(x)$
+\vspace{0.2cm}
+\\ $T(5,5) = 24.990409 \approx 25$
+\hfill (Desmos calculator only first 7 terms to show error margin)
+
+
+
+
+
+
+\vspace{0.5cm}
+{\bf Problem 2.11}
+\\ $\boxed{  T(x,y) = \Sum{n=1}{\infty} \frac{400}{n\pi \sinh\left(  n\pi \right)}
+\left(
+\sinh\left(   \frac{n\pi}{10} (10-y)   \right) \sin\left(  \frac{n\pi}{10} x  \right) 
++ \sinh\left(   \frac{n\pi}{10} (10-x)   \right) \sin\left(  \frac{n\pi}{10} y  \right) 
+\right)  }$
+\vspace{0.2cm}
+\\ Explanation: add the original with its variable-switched counterpart, analogous to \\ superimposing the first problem with a rotated copy of itself
+
+
+
+
+
+\newpage
+
+{\bf Problem 5.3}
+\\ $T(r, \theta, z) = R(r) \Theta(\theta) Z(z) = \lincombo{J_n(kr)}{N_n(kr)} \lincombo{\sin(n\theta)}{\cos(n\theta)} \lincombo{e^{kz}}{e^{-kz}}$
+\\ Condition: Rotationally Symmetric \step $\Theta(\theta) = A\sin(n\theta) + B\cos(n\theta) = 1$ \step $n=0$
+\\ Condition: well-defined at 0 \step $R(r) = \left\{   J_{n=0}(kr)   \right\}$
+\\ Condition: $T(r, 10) = 0$ \step $Z(10) = 0 = Ae^{10k} + Be^{-10k}$ \step $B = -Ae^{20k}$
+\\ $Z(z) = Ae^{kz} - Ae^{20k}e^{-kz}
+= 2Ae^{10k} \frac{1}{2}(e^{kz - 10k} - e^{-(kz - 10k)})
+= 2Ae^{10k} \sinh(k(z-10))$
+\\ $T(r,z) = \Sum{i=1}{\infty} A_i J_0(k_i r) \sinh(k_i(z-10))$
+\\ Condition: $T(r,0) = 100 = \Sum{i=1}{\infty} A_i J_0(k_i r) \sinh(-10k_i)
+= \Sum{i=1}{\infty} C_i J_0(k_i r)$
+\\ $100 \, (r J_0(k_p r)) = C_i J_0(k_i r) \,\, (r J_0(k_p r))$
+\step $100 \Int{0}{1} r J_0(k_i r) \, dr = C_i \Int{0}{1} r (J_0(k_i r))^2 \, dr$
+\\ \step $C_i = 100 \Int{0}{1} r J_0(k_i r) \, dr = \frac{200}{k_i J_1(k_i)}$
+\\ $C_i = A_i \sinh(-10k_i) = \frac{200}{k_i J_1(k_i)}$
+\step $A_i = \frac{200}{k_i J_1(k_i) \sinh(-10k_i)}$
+\\ $\boxed{  T(r,z) = \Sum{i=1}{\infty} \frac{200}{k_i J_1(k_i) \sinh(10k_i)} J_0(k_i r) \sinh(k_i(10-z))  }$
+\\ $\boxed{  T(r,z) = \Sum{i=1}{\infty} \frac{200}{k_i J_1(k_i) \sinh(\frac{H}{a}k_i)} J_0(k_i r) \sinh(\frac{k_i}{a}(H-z))  }$
+
+
+
+
+
+\newpage
+
+{\bf Problem 5.14}
+\\ $T(r, \theta) = R(r) \Theta(\theta)$
+\\ Polar Laplace: $\frac{1}{r} \parder{}{r} \left(   r \parder{T}{r}   \right) + \frac{1}{r^2} \secparder{T}{\theta} = 0$
+\\ $\frac{\Theta}{r} \parder{}{r} \left(   r \parder{R}{r}   \right) + \frac{R}{r^2} \secparder{\Theta}{\theta} = 0$
+\step $\frac{r}{R} \frac{d}{dr} \left(   r \frac{dR}{dr}   \right) + \frac{1}{\Theta} \frac{d^2\Theta}{d\theta^2} = 0$
+\hfill Let $\frac{r}{R} \frac{d}{dr} \left(   r \frac{dR}{dr}   \right) = -\frac{1}{\Theta} \frac{d^2\Theta}{d\theta^2} = n^2$
+\\ $-\frac{1}{\Theta} \frac{d^2\Theta}{d\theta^2} = n^2$
+\step $\frac{d^2\Theta}{d\theta^2} = -\Theta n^2$
+\step $\Theta(\theta) = \lincombo{\sin(n\theta)}{\cos(n\theta)}$
+\\ Assume \, $R(r) = \Sum{i=0}{\infty} a_i r^i$
+\step $\frac{r}{R} \frac{d}{dr} \left(   r \frac{d}{dr} \left(   \Sum{i=0}{\infty} a_i r^i   \right)   \right)$
+$= \frac{r}{R} \frac{d}{dr} \left(    \Sum{i=0}{\infty} i a_i r^{i-1+1}    \right) = n^2$
+\\ \step $n^2 R = n^2 \Sum{i=0}{\infty} a_i r^i = \Sum{i=0}{\infty} i^2 a_i r^{i}$
+\step $\therefore i = \pm n$
+\step $R(r) = \lincombo{r^n}{r^{-n}}$
+\\ \step when $\frac{dR}{dr}=0$ \step $R(r) = \lincombo{a=const}{\ln(r)}$
+\\ $T(r,\theta) =
+a + b\ln(r)
++ \Sum{n=1}{\infty} r^n (A_n\sin(n\theta) + B_n\cos(n\theta))
++ \Sum{n=1}{\infty} r^{-n} (C_n\sin(n\theta) + D_n\cos(n\theta))$
+\\ Condition: $T(1,\theta) = 0 =
+a + b\ln(1) + \Sum{n=1}{\infty} (A_n\sin(n\theta) + B_n\cos(n\theta) + C_n\sin(n\theta) + D_n\cos(n\theta))$
+\\ \step $a=0$, \quad $A_n = -C_n$, \quad $B_n = -D_n$
+\\ $T(r,\theta) = b\ln(r) + \Sum{n=1}{\infty} (r^n - r^{-n}) (A_n\sin(n\theta) + B_n\cos(n\theta))$
+\\ Condition: $T(2,\theta) = b\ln(2) + \Sum{n=1}{\infty} (2^n - 2^{-n})A_n\sin(n\theta) + (2^n - 2^{-n})B_n\cos(n\theta)$ \quad Fourier
+\\ $(2^n - 2^{-n})A_n = \frac{1}{\pi} \Int{0}{\pi} 100 \sin(n\theta) \, d\theta  + \Int{\pi}{2\pi} (0) \sin(n\theta) \, d\theta
+= \frac{-100}{n\pi} (\cos(n\theta)) \big|_0^\pi
+= \frac{200}{n\pi}$ \quad (odd $n$)
+\\ $(2^n - 2^{-n})B_n = \frac{1}{\pi} \Int{0}{\pi} 100 \cos(n\theta) \, d\theta  + \Int{\pi}{2\pi} (0) \cos(n\theta) \, d\theta
+= \frac{100}{n\pi} (\sin(n\theta)) \big|_0^\pi = \frac{100}{n\pi} (0-0) = 0$
+\\ $b\ln(2) = \frac{1}{2} \frac{1}{\pi} \Int{0}{\pi} 100 \, d\theta  + \Int{\pi}{2\pi} (0) \, d\theta
+= \frac{1}{2} \frac{1}{\pi} (100\theta) \big|_0^\pi
+= \frac{1}{2} (100)$ \step $b = \frac{50}{\ln(2)}$
+\\ $\boxed{   T(r,\theta) = \frac{50}{\ln(2)}\ln(r) + \frac{200}{\pi} \Sum{n=1}{\infty} \frac{r^n - r^{-n}}{n(2^n - 2^{-n})} \sin(n\theta)    }$
+
+
+
+
+
+
+
+
+\newpage
+
+{\bf Problem 3.3}
+\\  Linear Sol: Let $T_{lin}(x) = mx + b$
+\step $T_{lin}(x) = \frac{-100}{l} x + 100$
+\\ Condition: $T_{lin}(0)=0+b=100$ so $b=100$
+\hfill Condition: $T_{lin}(l)=ml+100=0$ so $m=\frac{-100}{l}$
+\\ 1D Diffusion Sol: $T_d(x) = \lincombo{\sin(kx)}{\cos(kx)}$
+\step $T_d(x) = \left\{  \sin(\frac{n\pi}{l}x) \right\}$
+\\ Condition: $T(0) = 0$  \step $T_d(x) = \left\{  \sin(kx) \right\}$
+\hfill Condition: $T(l) = 0 = \sin(kl)$ \step $k=\frac{n\pi}{l}$
+\vspace{0.2cm}
+\\ $T(x,t) = T_{lin} + T_d = \frac{-100}{l} x + 100 + \Sum{n=1}{\infty} b_n e^{-\frac{n^2\pi^2}{l^2} \alpha^2 t} \sin(\frac{n\pi}{l}x)$
+\\ Condition: $T(x,0) = \frac{100}{l}x$
+\step $\frac{100}{l}x - \left(   \frac{-100}{l} x + 100   \right) = \frac{200}{l} x + 100 = \Sum{n=1}{\infty} b_n \sin(\frac{n\pi}{l}x)$
+\\ $\frac{l}{2}b_n = \Int{0}{l} \left(   \frac{200}{l} x + 100   \right) \sin(\frac{n\pi}{l}x) \, dx
+= \frac{200}{l} \Int{0}{l} x \sin(\frac{n\pi}{l}x) \, dx
++ 100 \Int{0}{l} \sin(\frac{n\pi}{l}x)$
+\\ $\frac{l}{2}b_n = \frac{l}{n\pi} (-x\cos(\frac{n\pi}{l}x)) \big|_0^l
+- \frac{l^2}{n^2\pi^2} (\sin(\frac{n\pi}{l}x)) \big|_0^l
++ \frac{100l}{n\pi} (\cos(\frac{n\pi}{l}x)) \big|_0^l$
+\\ $\frac{l}{2}b_n = \frac{l}{n\pi} (-l\cos(n\pi) + 0)
+- \frac{l^2}{n^2\pi^2} (\sin(n\pi) - 0)
++ \frac{100l}{n\pi} (\cos(n\pi) - \cos(0))$
+\\ $\frac{l}{2}b_n = \frac{-l^2}{n\pi} (-1)^n - 0 + \frac{100l}{n\pi} ((-1)^n - 1)$
+\step $\frac{l}{2}b_n = \frac{100l}{n\pi} \left(    \frac{200}{l^2} (-1)^{n+1} + (-1)^n - 1   \right)$
+\\ $b_n = \frac{200}{n\pi} \left(    \frac{l}{100} (-1)^{n+1} + (-1)^n - 1   \right)$
+\step $b_n = \frac{-400}{n\pi}$ \quad for odd/even cases
+\\ $\boxed{   T(x,t) = 100 - \frac{100}{l} x - \frac{400}{\pi} \Sum{n=1}{\infty} \frac{1}{n} e^{-\frac{n^2\pi^2\alpha^2}{l^2} t} \sin(\frac{n\pi}{l}x)   }$
+
+
+
+
+
+
+
+\vspace{1cm}
+{\bf Problem 3.11}
+\\ Particle in a box Textbook Formula: $\Psi(x,t) = \Sum{n=1}{\infty} b_n \sin\left( \frac{n\pi}{l} x \right) e^{i \frac{E_n}{\hbar} t}$
+\\ Condition: $\Psi(x,0) = 1 = \Sum{n=1}{\infty} b_n \sin\left( \frac{n\pi}{l} x \right)$
+\\ $b_n = \frac{2}{\pi} \Int{0}{\pi} \sin(nx)
+= \frac{2}{\pi}(\frac{1}{n}\cos(nx)) \big|_0^\pi
+= \frac{2}{n\pi} (1-\cos(n\pi))
+= \frac{4}{n\pi}$ \hfill for odd ints $n$
+$\boxed{  \Psi(x,t) = \frac{4}{\pi} \Sum{n=odd}{\infty} \frac{1}{n} \sin\left( \frac{n\pi}{l} x \right) e^{i \frac{E_n}{\hbar} t}  }$
+\\ $E_n = \frac{\hbar^2 n^2}{2m} \frac{\pi^2}{l^2}$ \step $l=\pi$
+\step $\boxed{  E_n = \frac{\hbar^2 n^2}{2m}  }$
+
+
+
+
+
+\newpage
+
+{\bf Problem 4.2}
+\\ $y = \Sum{n=1}{\infty} b_n \sin\left(  \frac{n\pi x}{l}  \right) \cos\left(  \frac{n\pi v x}{l}  \right)$
+\hfill $y(x,0) = \begin{cases}
+    \frac{4h}{l} x & \text{when } 0 < x \leq \frac{l}{4}
+\\  -\frac{4h}{l}x + 2h & \text{when } \frac{l}{4} < x \leq \frac{l}{2}
+\\  0 & \text{when } \frac{l}{2} < x \leq l
+\end{cases}$
+\vspace{-1cm}
+\\ $y(x,0) = \Sum{n=1}{\infty} b_n \sin\left(  \frac{n\pi x}{l}  \right)$ \quad Fourier
+\vspace{0.2cm}
+\\ $b_n =  \frac{2}{l} \Int{0}{\frac{l}{4}} \frac{4h}{l} x \sin\left(  \frac{n\pi x}{l}  \right) \, dx
++ \frac{2}{l} \Int{\frac{l}{4}}{\frac{l}{2}} (-\frac{4h}{l}x + 2h) \sin\left(  \frac{n\pi x}{l}  \right) \, dx
++ \frac{2}{l} \Int{\frac{l}{2}}{l} 0 \, dx$
+\\ $b_n =  \frac{8h}{l^2} \Int{0}{\frac{l}{4}} x \sin\left(  \frac{n\pi x}{l}  \right) \, dx
++ \frac{4h}{l} \Int{\frac{l}{4}}{\frac{l}{2}} \sin\left(  \frac{n\pi x}{l}  \right) \, dx
+- \frac{8h}{l^2} \Int{\frac{l}{4}}{\frac{l}{2}} x \sin\left(  \frac{n\pi x}{l}  \right) \, dx$
+\\ $b_n =  \frac{8h}{l^2} \left(
+\frac{-l}{n\pi}(x \cos\left(  \frac{n\pi x}{l}  \right)) \big|_0^{\frac{l}{4}} + \frac{l^2}{n^2\pi^2} (\sin\left(  \frac{n\pi x}{l}  \right)) \big|_0^{\frac{l}{4}}
+\right)
++ \frac{4h}{l} \left(
+\frac{l}{n\pi} \sin\left(  \frac{n\pi x}{l}  \right) \big|_{\frac{l}{4}}^{\frac{l}{2}}
+\right)
+\\ \-\hspace{1cm} - \frac{8h}{l^2} \left(
+\frac{-l}{n\pi}(x \cos\left(  \frac{n\pi x}{l}  \right)) \big|_{\frac{l}{4}}^{\frac{l}{2}} + \frac{l^2}{n^2\pi^2} (\sin\left(  \frac{n\pi x}{l}  \right)) \big|_{\frac{l}{4}}^{\frac{l}{2}}
+\right)$
+\\ $b_n =  \frac{8h}{ln\pi} \left(
+(-\frac{l}{4} \cos\left(  \frac{n\pi}{4}  \right) + 0) + \frac{l}{n\pi} (\sin\left(  \frac{n\pi}{4}  \right) - \sin(0))
+\right)
++ \frac{4h}{n\pi} \left(
+\sin\left(  \frac{n\pi}{2}  \right) - \sin\left(  \frac{n\pi}{4}  \right)
+\right)
+\\ \-\hspace{1cm} - \frac{8h}{ln\pi} \left(
+(-\frac{l}{2} \cos\left(  \frac{n\pi}{2}  \right) + \frac{l}{4} \cos\left(  \frac{n\pi}{4}  \right)) + \frac{l}{n\pi} (\sin\left(  \frac{n\pi}{2}  \right) - \sin\left(  \frac{n\pi}{4}  \right))
+\right)$
+\\ $b_n =  \frac{8h}{ln\pi} \left(
+-\frac{l}{4} \cos\left(  \frac{n\pi}{4}  \right) + \frac{l}{n\pi} \sin\left(  \frac{n\pi}{4}  \right)
+\right)
++ \frac{4h}{n\pi} \left(
+\sin\left(  \frac{n\pi}{2}  \right) - \sin\left(  \frac{n\pi}{4}  \right)
+\right)
+\\ \-\hspace{1cm} - \frac{8h}{ln\pi} \left(
+-\frac{l}{2} \cos\left(  \frac{n\pi}{2}  \right) + \frac{l}{4} \cos\left(  \frac{n\pi}{4}  \right) + \frac{l}{n\pi} \sin\left(  \frac{n\pi}{2}  \right) - \frac{l}{n\pi} \sin\left(  \frac{n\pi}{4}  \right)
+\right)$
+\\ $b_n =  \frac{8h}{ln\pi} \left(
+-\frac{l}{2} \cos\left(  \frac{n\pi}{4}  \right)
++ \frac{2l}{n\pi} \sin\left(  \frac{n\pi}{4}  \right)
++ \frac{l}{2} \cos\left(  \frac{n\pi}{2}  \right)
+- \frac{l}{n\pi} \sin\left(  \frac{n\pi}{2}  \right)
+\right)
++ \frac{4h}{n\pi} \left(
+\sin\left(  \frac{n\pi}{2}  \right) - \sin\left(  \frac{n\pi}{4}  \right)
+\right)$
+\\ $b_n =  \frac{8h}{n\pi} \left(
+-\frac{1}{2} \cos\left(  \frac{n\pi}{4}  \right)
++ \frac{2}{n\pi} \sin\left(  \frac{n\pi}{4}  \right)
++ \frac{1}{2} \cos\left(  \frac{n\pi}{2}  \right)
+- \frac{1}{n\pi} \sin\left(  \frac{n\pi}{2}  \right)
++ \frac{1}{2}\sin\left(  \frac{n\pi}{2}  \right)
+- \frac{1}{2}\sin\left(  \frac{n\pi}{4}  \right)
+\right)$
+\\ $b_n = \frac{8h}{n^2\pi^2} \left(  2\sin\left( \frac{n\pi}{4} \right) - \sin\left( \frac{n\pi}{2} \right) \right)$
+\vspace{0.1cm}
+\\ $\boxed{   y = \frac{8h}{\pi^2} \Sum{n=1}{\infty} \frac{1}{n^2} \left(  2\sin\left( \frac{n\pi}{4} \right) - \sin\left( \frac{n\pi}{2} \right) \right) \sin\left(  \frac{n\pi x}{l}  \right) \cos\left(  \frac{n\pi v x}{l}  \right)   }$
+
+
+
+
+
+
+\newpage
+
+{\bf Problem 6.3}
+\\ $\nabla^2 Z = \frac{1}{v^2} \secparder{Z}{t}$ \qquad Let $Z(x,y,t) = F(x,y)T(t)$
+\\ $T \, \nabla^2 F = \frac{F}{v^2} \secparder{T}{t}$
+\step $\frac{1}{F} \nabla^2 F = \frac{1}{Tv^2} \, \secparder{T}{t} = -k^2$
+\\ $\secparder{T}{t} + Tv^2k^2 = 0$ \step $T(t) = \lincombo{\sin(kvt)}{\cos(kvt)}$
+\\ $\nabla^2 F + Fk^2 = 0$ \step Let $F(x,y) = X(x)Y(y)$ \step $\frac{1}{X} \frac{d^2X}{dx^2} + \frac{1}{Y} \frac{d^2Y}{dy^2} + k^2 = 0$
+\\ \step Let $k^2 = k_x^2 + k_y^2$
+\step $\left(    \frac{1}{X} \frac{d^2X}{dx^2} + k_x^2  \right)
++\left(    \frac{1}{Y} \frac{d^2Y}{dy^2} + k_y^2   \right) = 0$
+\\ \step $X(x) = \lincombo{\sin(k_x x)}{\cos(k_x x)}$ \,\, $Y(y) = \lincombo{\sin(k_y y)}{\cos(k_y y)}$
+\\ Condition: $X(0)=0 \rightarrow X(x) = \left\{   \sin(k_x x)   \right\}$
+\hfill Condition: $Y(0) = 0 \rightarrow Y(y) = \left\{   \sin(k_y y)   \right\}$
+\\ $X(a) = 0 = \sin(k_x a)$ \step $k_x = \frac{n\pi}{a}$
+\hfill $Y(b) = \sin(k_y b)$ \step $k_y = \frac{m\pi}{b}$
+\\ $k=k_{nm}$  \step $v_{nm} = \frac{k_{nm}v}{2\pi}
+= \frac{v}{2\pi} \sqrt{k_x^2 + k_y^2}
+= \frac{v}{2\pi} \sqrt{\left( \frac{n\pi}{a} \right)^2 + \left( \frac{m\pi}{b} \right)^2}$
+\step  $\boxed{  v_{nm} = \frac{v}{2} \sqrt{\left( \frac{n}{a} \right)^2 + \left( \frac{m}{b} \right)^2}  }$
+\\ $\boxed{  Z(x,y,t) = \Sum{n=0}{\infty} \Sum{m=0}{\infty} \sin(\frac{n\pi}{a} x) \sin(\frac{m\pi}{b} y)
+\left(  A_{nm} \sin(kvt) + B_{nm} \cos(kvt)    \right)  }$  \,\, where  $k = v\pi \sqrt{\left( \frac{n}{a} \right)^2 + \left( \frac{m}{b} \right)^2}$
+\vspace{-0.3cm}
+\\ Degeneracy note: swapping $n$ and $m$ results in the same frequency
+
+
+
+
+
+
+
+
+\end{document}
+% END DOCUMENT

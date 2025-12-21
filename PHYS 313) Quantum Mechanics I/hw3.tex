@@ -1,0 +1,416 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{siunitx} % Units in math mode \SI{number}{\units}
+\usepackage{amsmath} % Math, this document uses its determinant notation for the cross product, and for piecewise functions
+\usepackage{amssymb} % For the \therefore symbol
+\usepackage{dsfont} % For the identity operator \mathds{1}
+
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\newcommand{\step}{\ensuremath{\quad \rightarrow \quad}} % My own custom rightarrow
+\newcommand{\hstep}{\ensuremath{\, \rightarrow \,}} % Less spacing for \step
+\newcommand{\lincombo}[2]{\left\{   \genfrac{}{}{0pt}{}{#1}{#2}   \right\}} % Function over function curly bracket linear combo
+
+% Custom Quantum
+\newcommand{\Bra}[1]{\ensuremath{\langle\mathbf{#1}|}}
+\newcommand{\Ket}[1]{\ensuremath{|\mathbf{#1}\rangle}}
+\newcommand{\Inner}[2]{\ensuremath{\langle\bold{#1}|\bold{#2}\rangle}}
+\newcommand{\Outer}[2]{\ensuremath{\Ket{#1}\Bra{#2}}}
+
+% Custom Calculus
+\newcommand{\parder}[2]{\ensuremath{  \frac{\partial #1}{\partial #2}  }}
+\newcommand{\secparder}[2]{\ensuremath{  \frac{\partial^2 #1}{\partial #2^2}  }}
+\newcommand{\Sum}[2]{\ensuremath{\displaystyle \sum_{#1}^{#2}}}
+\newcommand{\Int}[2]{$\ensuremath{\displaystyle \int_{#1}^{#2}}$}
+\newcommand{\Lim}[2]{$\ensuremath{\displaystyle \lim_{#1 \rightarrow #2}}$}
+
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 313 (Homework 3 / Chapter 3)}
+\vskip 0.6cm
+
+
+
+{\bf Problem 3.5(a)}
+\\ $\Hat{R}(\theta \textbf{j}) = e^{-i\Hat{S_y}\theta / \hbar}
+= e^{-i\Hat{\sigma_y}\theta/2}$
+\hfill $\Hat{S_y} = \frac{\hbar}{2}\Hat{\sigma_y}$
+\\ \step $1 + \left( \frac{-i\theta}{2} \right)\Hat{\sigma_y}
++ \frac{1}{2!}\left( \frac{-i\theta}{2} \right)^2\Hat{\sigma_y}^2
++ \frac{1}{3!}\left( \frac{-i\theta}{2} \right)^3\Hat{\sigma_y}^3 + \cdots$
+\hfill $\Hat{\sigma_y} = \Hat{\sigma_y}$, $\Hat{\sigma_y}^2 = \Hat{\mathds{1}}$, $\Hat{\sigma_y}^3 = \Hat{\sigma_y}$
+%
+\\ \step $\Hat{R}(\theta \textbf{j}) =
+1 - \frac{1}{2!}\left( \frac{\theta}{2} \right)^2 + \frac{1}{4!}\left( \frac{\theta}{2} \right)^4
++ \cdots
+- i\Hat{\sigma_y} \left(
+\left( \frac{\theta}{2} \right)
+- \frac{1}{3!}\left( \frac{\theta}{2} \right)^3
+ + \cdots
+\right)
+= \cos\left( \frac{\theta}{2} \right) - i\Hat{\sigma_y}\sin\left( \frac{\theta}{2} \right)$
+\\ \step $\boxed{   \Hat{R}(\theta \textbf{j}) = \cos\left( \frac{\theta}{2} \right) - \frac{2i}{\hbar}\Hat{S_y}\sin\left( \frac{\theta}{2} \right)   }$
+
+
+\vspace{0.6cm}
+{\bf Problem 3.9}
+\\ $S_x, S_y, S_z =
+\frac{\hbar}{2}\begin{bmatrix}
+0 & 1\\
+1 & 0
+\end{bmatrix},
+\frac{\hbar}{2}\begin{bmatrix}
+0 & -i\\
+i & 0
+\end{bmatrix},
+\frac{\hbar}{2}\begin{bmatrix}
+1 & 0\\
+0 & -1
+\end{bmatrix}$ 
+\hfill $\Ket{+z}, \Ket{+x} =
+\begin{bmatrix}
+1 \\ 0
+\end{bmatrix},
+\frac{1}{\sqrt{2}}\begin{bmatrix}
+1 \\ 1
+\end{bmatrix}$
+%
+\vspace{0.2cm}
+\\ \underline{$S_z$ eigenstate particle}
+\\ $\Delta S_x = \sqrt{\langle S_x^2 \rangle - \langle S_x \rangle^2}$
+$= \sqrt{   \Bra{+z}S_x^2\Ket{+z} - \left( \Bra{+z}S_x\Ket{+z} \right)^2   }
+= \sqrt{   \left( \frac{\hbar}{2} \right)^2 - 0^2   }
+= \frac{\hbar}{2}$
+%
+\\ $\Delta S_y = \sqrt{  \langle S_y^2 \rangle - \langle S_y \rangle^2  }$
+$= \sqrt{   \Bra{+z}S_y^2\Ket{+z} - \left( \Bra{+z}S_y\Ket{+z} \right)^2   }
+= \sqrt{   \left( \frac{\hbar}{2} \right)^2 - 0^2   }
+= \frac{\hbar}{2}$
+%
+\\ $\langle S_z \rangle = \Bra{+z}S_z\Ket{+z} = \frac{\hbar}{2}$
+\hfill $\Delta S_x \Delta S_y \geq \frac{\hbar}{2} \langle S_z \rangle$
+\step $\boxed{   \frac{\hbar}{2} \cdot \frac{\hbar}{2} \geq \frac{\hbar}{2} \cdot \frac{\hbar}{2}   }$
+%
+\vspace{0.2cm}
+\\ \underline{$S_x$ eigenstate particle}
+\\ $\Delta S_x = \sqrt{\langle S_x^2 \rangle - \langle S_x \rangle^2}$
+$= \sqrt{   \Bra{+x}S_x^2\Ket{+x} - \left( \Bra{+x}S_x\Ket{+x} \right)^2   }
+= \sqrt{   \left( \frac{\hbar}{2} \right)^2 - \left( \frac{\hbar}{2} \right)^2   }
+= 0$
+%
+\\ $\Delta S_y = \sqrt{\langle S_y^2 \rangle + \langle S_y \rangle^2}$
+$= \sqrt{   \Bra{+x}S_y^2\Ket{+x} + \left( \Bra{+x}S_y\Ket{+x} \right)^2   }
+= \sqrt{   \left( \frac{\hbar}{2} \right)^2 + 0^2   }
+= \frac{\hbar}{2}$
+%
+\\ $\langle S_z \rangle = \Bra{+x}S_z\Ket{+x} = 0$
+\hfill $\Delta S_x \Delta S_y \geq \frac{\hbar}{2} \langle S_z \rangle$
+\step $\boxed{   0 \geq 0   }$
+
+
+
+
+
+
+
+{\bf Assigned Problem Q1}
+\\ \underline{Part a)}
+%
+%
+% +z
+\\ $H\Ket{+z} =
+\frac{1}{\sqrt{2}}\begin{bmatrix}
+1 & 1 \\
+1 & -1
+\end{bmatrix}
+\begin{bmatrix}
+1 \\ 0
+\end{bmatrix}
+=
+\frac{1}{\sqrt{2}}\begin{bmatrix}
+1 \\ 1
+\end{bmatrix}
+= \Ket{+x}$
+%
+%
+% -z
+\\ $H\Ket{-z} =
+\frac{1}{\sqrt{2}}\begin{bmatrix}
+1 & 1 \\
+1 & -1
+\end{bmatrix}
+\begin{bmatrix}
+0 \\ 1
+\end{bmatrix}
+=
+\frac{1}{\sqrt{2}}\begin{bmatrix}
+1 \\ -1
+\end{bmatrix}
+= \Ket{-x}$
+%
+%
+% +x
+\\ $H\Ket{+x} =
+\frac{1}{\sqrt{2}}\begin{bmatrix}
+1 & 1 \\
+1 & -1
+\end{bmatrix}
+\frac{1}{\sqrt{2}}\begin{bmatrix}
+1 \\ 1
+\end{bmatrix}
+=
+\frac{1}{2}\begin{bmatrix}
+2 \\ 0
+\end{bmatrix}
+= \Ket{+z}$
+%
+%
+% -x
+\\ $H\Ket{-x} =
+\frac{1}{\sqrt{2}}\begin{bmatrix}
+1 & 1 \\
+1 & -1
+\end{bmatrix}
+\frac{1}{\sqrt{2}}\begin{bmatrix}
+1 \\ -1
+\end{bmatrix}
+=
+\frac{1}{2}\begin{bmatrix}
+0 \\ 2
+\end{bmatrix}
+= \Ket{-z}$
+%
+%
+% +y
+\\ $H\Ket{+y} =
+\frac{1}{\sqrt{2}}\begin{bmatrix}
+1 & 1 \\
+1 & -1
+\end{bmatrix}
+\frac{1}{\sqrt{2}}\begin{bmatrix}
+1 \\ i
+\end{bmatrix}
+=
+\frac{1}{2}\begin{bmatrix}
+1+i \\ 1-i
+\end{bmatrix}$
+%
+%
+% -y
+\\ $H\Ket{-y} =
+\frac{1}{\sqrt{2}}\begin{bmatrix}
+1 & 1 \\
+1 & -1
+\end{bmatrix}
+\frac{1}{\sqrt{2}}\begin{bmatrix}
+1 \\ -i
+\end{bmatrix}
+=
+\frac{1}{2}\begin{bmatrix}
+1-i \\ 1+i
+\end{bmatrix}$
+%
+%
+\\ \underline{Part b)}
+% Eigenvalues
+\\ $H\vec{v} = \lambda\vec{v}$
+\step $(H - \lambda I)\vec{v} = 0$
+\step $0 = \det(H - \lambda I) =
+\det \left(
+\frac{1}{\sqrt{2}} \begin{bmatrix}
+1-\sqrt{2}\lambda & 1\\
+1 & -1-\sqrt{2}\lambda
+\end{bmatrix}    \right)
+\\ \hstep 0 = \frac{1}{\sqrt{2}} \left(   (1-\sqrt{2}\lambda)(-1-\sqrt{2}\lambda) - 1   \right)
+= \frac{1}{\sqrt{2}} \left(   -1 + 2\lambda^2 - 1   \right)
+= \sqrt{2} \left(   \lambda^2 - 1   \right)
+\step \lambda = \pm 1$
+%
+% Lambda 1 eigenvector
+\\ $H-1I = 0
+\step
+\left[ \begin{array}{cc|c}
+\frac{1}{\sqrt{2}} - 1 & \frac{1}{\sqrt{2}} & 0 \\
+\frac{1}{\sqrt{2}} & -\frac{1}{\sqrt{2}} - 1 & 0
+\end{array} \right]
+\step
+\lincombo{(\frac{1}{\sqrt{2}} - 1)v_1 + \frac{1}{\sqrt{2}}v_2 = 0}{\frac{1}{\sqrt{2}}v_1 + (-\frac{1}{\sqrt{2}} - 1)v_2 = 0}
+\\ \hstep \frac{1}{\sqrt{2}}v_1 + (-\frac{1}{\sqrt{2}} - 1)v_2 = 0
+\hstep \frac{1}{\sqrt{2}}v_1 = (\frac{1}{\sqrt{2}} + 1)v_2
+\hstep v_1 = (1 + \sqrt{2})v_2
+\hstep \boxed{ \vec{v}_{\lambda = 1} =
+\begin{bmatrix}
+1 + \sqrt{2} \\ 1
+\end{bmatrix} }$
+%
+% Lambda -1 eigenvector
+\\ $H-(-1)I = 0
+\step
+\left[ \begin{array}{cc|c}
+\frac{1}{\sqrt{2}} + 1 & \frac{1}{\sqrt{2}} & 0 \\
+\frac{1}{\sqrt{2}} & -\frac{1}{\sqrt{2}} + 1 & 0
+\end{array} \right]
+\step
+\lincombo{(\frac{1}{\sqrt{2}} + 1)v_1 + \frac{1}{\sqrt{2}}v_2 = 0}{\frac{1}{\sqrt{2}}v_1 + (-\frac{1}{\sqrt{2}} + 1)v_2 = 0}
+\\ \hstep \frac{1}{\sqrt{2}}v_1 + (-\frac{1}{\sqrt{2}} - 1)v_2 = 0
+\hstep \frac{1}{\sqrt{2}}v_1 = (\frac{1}{\sqrt{2}} - 1)v_2
+\hstep v_1 = (1 - \sqrt{2})v_2
+\hstep \boxed{ \vec{v}_{\lambda = -1} =
+\begin{bmatrix}
+1 - \sqrt{2} \\ 1
+\end{bmatrix} }$
+
+
+
+
+
+
+\newpage
+{\bf Assigned Problem Q2}
+\\ \underline{Part a)}
+\\ $HZH =
+\frac{1}{\sqrt{2}}\begin{bmatrix}
+1 & 1 \\
+1 & -1
+\end{bmatrix}
+\begin{bmatrix}
+1 & 0 \\
+0 & -1
+\end{bmatrix}
+\frac{1}{\sqrt{2}}\begin{bmatrix}
+1 & 1 \\
+1 & -1
+\end{bmatrix}
+=
+\frac{1}{2}\begin{bmatrix}
+1 & 1 \\
+1 & -1
+\end{bmatrix}
+\begin{bmatrix}
+1 & 1 \\
+-1 & 1
+\end{bmatrix}
+=
+\frac{1}{2}\begin{bmatrix}
+0 & 2 \\
+2 & 0
+\end{bmatrix}
+= X$
+\\ $\boxed{\therefore X=HZH}$
+%
+%
+\\ \underline{Part b)}
+\\ $S^2\Ket{\phi} =
+\begin{bmatrix}
+1 & 0\\
+0 & e^{\frac{i\pi}{2}}
+\end{bmatrix}
+\begin{bmatrix}
+1 & 0\\
+0 & e^{\frac{i\pi}{2}}
+\end{bmatrix} \Ket{\phi}
+=
+\begin{bmatrix}
+1 & 0\\
+0 & e^{i\pi}
+\end{bmatrix} \Ket{\phi}
+=
+\begin{bmatrix}
+1 & 0\\
+0 & -1
+\end{bmatrix} \Ket{\phi}
+= Z\Ket{\phi}$
+\\ $\boxed{\therefore S^2\Ket{\phi} = Z\Ket{\phi}}$
+
+
+
+{\bf Assigned Problem Q3}
+\\ \underline{Part a)}
+\\ $\frac{N_+}{N_-} = \frac{1000P_+}{1000P_-} = \frac{P_+}{P_-} = \frac{|\Inner{+y}{\psi}|^2}{|\Inner{-y}{\psi}|^2}$
+\\ Which-Way Detector OFF: $\Ket{\psi} = \Ket{+x} = \frac{1}{\sqrt{2}}(i\Ket{+y} - i\Ket{-y})
+\\ \step \frac{N_+}{N_-}
+= \frac{|\Inner{+y}{+x}|^2}{|\Inner{-y}{+x}|^2}
+= \frac{|\frac{i}{\sqrt{2}} - 0|^2}{|0 - \frac{i}{\sqrt{2}}|^2}
+= 1$
+\\ Which-Way Detector ON: $\Ket{\psi} = \Ket{+z}$ OR $\Ket{-z}$
+$= \frac{1}{\sqrt{2}}(\Ket{+y} + i\Ket{-y})$ OR $\frac{1}{\sqrt{2}}(\Ket{+y} - i\Ket{-y})
+\\ \step \frac{N_+}{N_-}
+= \frac{|\Inner{+y}{+z}|^2}{|\Inner{-y}{+z}|^2}
+= \frac{|\frac{1}{\sqrt{2}} - 0|^2}{|0 - \frac{i}{\sqrt{2}}|^2}
+= 1$
+\\ $\therefore$ This analyzer measurement $\boxed{\text{cannot}}$ determine presence of which-way detector
+\\ \underline{Part b)}
+\\ The analyzer must be oriented on the $\boxed{\text{x-axis}}$, since an off which-way detector will send all particles into the spin up position while the on which-way detector will have a mix of $\Ket{+z}$ and $\Ket{-z}$ particles which both have a 50\% chance to detect spin up and 50\% to detect spin down in the x-direction.
+
+
+\newpage
+{\bf Assigned Problem Q4}
+\\ $H S_\phi H \Ket{+z} =
+\frac{1}{\sqrt{2}}\begin{bmatrix}
+1 & 1\\
+1 & -1
+\end{bmatrix}
+\begin{bmatrix}
+1 & 0\\
+0 & e^{i\frac{\phi}{2}}
+\end{bmatrix}
+\frac{1}{\sqrt{2}}\begin{bmatrix}
+1 & 1\\
+1 & -1
+\end{bmatrix}
+\begin{bmatrix}
+1 \\ 0
+\end{bmatrix}
+=
+\frac{1}{2}\begin{bmatrix}
+1 & 1\\
+1 & -1
+\end{bmatrix}
+\begin{bmatrix}
+1 & 0\\
+0 & e^{i\frac{\phi}{2}}
+\end{bmatrix}
+\begin{bmatrix}
+1 \\ 1
+\end{bmatrix}
+\\ \step
+\frac{1}{2}\begin{bmatrix}
+1 & 1\\
+1 & -1
+\end{bmatrix}
+\begin{bmatrix}
+1 \\ e^{i\frac{\phi}{2}}
+\end{bmatrix}
+=
+\frac{1}{2}\begin{bmatrix}
+1+e^{i\frac{\phi}{2}} \\ 1-e^{i\frac{\phi}{2}}
+\end{bmatrix}
+\quad \xrightarrow[\Ket{+z} \rightarrow \phi=0]{} \quad
+\frac{1}{2}\begin{bmatrix}
+1+e^{0} \\ 1-e^{0}
+\end{bmatrix}
+=
+\begin{bmatrix}
+1 \\ 0
+\end{bmatrix}
+= \Ket{+z}$
+\\ $\therefore$ The chances of sending in a $\Ket{+z}$ neutron and receiving it in the same state is $\boxed{\text{guaranteed}}$.
+
+
+
+
+\end{document}
+% END DOCUMENT

@@ -1,0 +1,139 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{multirow} % For combining table cells into larger cells
+\usepackage[margin=3.2cm, top=1.8cm, letterpaper]{geometry} % this shaves off default margins which are too big
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{1.5} % Adjust the value to inc/dec line spacing
+
+% Table Colors
+\usepackage[table]{xcolor}
+\newcommand{\three}[0]{\cellcolor[HTML]{6BBBF9}} % Light Blue
+\newcommand{\pivot}[0]{\cellcolor[HTML]{FF67C5}} % Pink
+\newcommand{\complete}[0]{\cellcolor[HTML]{AB2A2A}} % Pink
+\newcommand{\ii}[0]{\cellcolor[HTML]{F39A3A}} % Orange
+\newcommand{\jj}[0]{\cellcolor[HTML]{E4E951}} % Yellow
+
+% Custom Calculus
+\newcommand{\parder}[2]{\ensuremath{  \frac{\partial #1}{\partial #2}  }}
+\newcommand{\secparder}[2]{\ensuremath{  \frac{\partial^2 #1}{\partial #2^2}  }}
+\newcommand{\Sum}[2]{\ensuremath{\displaystyle \sum_{#1}^{#2}}}
+\newcommand{\Int}[2]{$\ensuremath{\displaystyle \int_{#1}^{#2}}$}
+\newcommand{\Lim}[2]{$\ensuremath{\displaystyle \lim_{#1 \rightarrow #2}}$}
+
+\newcommand{\step}{\ensuremath{\quad \rightarrow \quad}} % My own custom rightarrow
+
+\title{Assignment \#4: Sorting and Graphs}
+\author{\textbf{Jack Stawasz}\\CSCI 303 - Algorithms\\William \& Mary}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Theoretical Problems}
+
+\subsection*{1.} 
+In-place Quicksort performed using median-of-three partitioning.
+\\ Color code: blue for median of three, orange for $i$, yellow for $j$, pink for current pivot, and red for completed pivot.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+12 \three & 15 & 6 & 9 & 15 \three & 7 & 8 & 11 & 9 & 3 \three  \\ \hline
+3 & 15\ii & 6 & 9 & 15 & 7 & 8 & 11 & 9\jj & 12\pivot  \\ \hline
+3 & 9 & 6 & 9 & 15\ii & 7 & 8 & 11\jj & 15 & 12\pivot  \\ \hline
+3 & 9 & 6 & 9 & 11 & 7 & 8\jj & 15\ii & 15 & 12\pivot  \\ \hline
+3\three & 9 & 6 & 9\three & 11 & 7 & 8\three & 12\complete & 15\three & 15\three  \\ \hline
+3 & 9\ii & 6 & 9 & 11 & 7\jj & 8\pivot & 12\complete & 15\ii & 15\pivot  \\ \hline
+3 & 7 & 6\jj & 9\ii & 11 & 9 & 8\pivot & 12\complete & 15\complete & 15\complete  \\ \hline
+3\three & 7\three & 6\three & 8\complete & 11\three & 9\three & 9\three & 12\complete & 15\complete & 15\complete  \\ \hline
+3\jj & 7\ii & 6\pivot & 8\complete & 11\ii & 9\jj & 9\pivot & 12\complete & 15\complete & 15\complete  \\ \hline
+3\three & 6\complete & 7\three & 8\complete & 9\jj & 11\ii & 9\pivot & 12\complete & 15\complete & 15\complete  \\ \hline
+3\complete & 6\complete & 7\complete & 8\complete & 9\three & 9\complete & 11\three & 12\complete & 15\complete & 15\complete  \\ \hline
+3\complete & 6\complete & 7\complete & 8\complete & 9\complete & 9\complete & 11\complete & 12\complete & 15\complete & 15\complete  \\ \hline
+3 & 6 & 7 & 8 & 9 & 9 & 11 & 12 & 15 & 15  \\ \hline
+\end{tabular}
+\label{tab:manual_quicksort}
+\end{table}
+
+
+\subsection*{2.} 
+For an array of size four, there will be $4! = 24$ permutations to be sorted. In a decision tree with 24 permutations will have a height of $\lceil \log_2(4!) \rceil = 5$, meaning five comparisons are required to sort an array of size four. For a simple algorithm that only works in the array size 4 case, we can start by comparing $a_1$ and $a_4$, swapping if $a_1>a_4$. Then compare $a_2$ and $a_3$, swapping if $a_2>a_3$. Then compare $a_1$ and $a_2$, swapping if $a_1>a_2$. Then compare $a_3$ and $a_4$, swapping if $a_3>a_4$. Finally, compare $a_2$ and $a_3$ again, swapping if $a_2>a_3$.
+\\ First Array: [6,5,4,3]
+\step [3,5,4,6]
+\step [3,4,5,6]
+\step [3,4,5,6]
+\step [3,4,5,6]
+\\ Second Array: [11,8,9,6]
+\step [6,8,9,11]
+\step [6,8,9,11]
+\step [6,8,9,11]
+\step [6,8,9,11]
+
+
+\subsection*{3.} 
+Quickselect process from given psuedocode where pivot $p$ is the first element of L.
+\\ L = [18, 84, 38, 10, 22, 21, 98, 21, 98, 54, 33], Median: $k = 6$
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$k$ & $p$ & L1 & L2 & L3 \\ \hline
+6 & 18 & [10] & [18] & [84, 38, 22, 21, 98, 21, 98, 54, 33] \\
+4 & 84 & [38, 22, 21, 21, 54, 33] & [84] & [98, 98]  \\
+4 & 38 &  [22, 21, 21, 33] & [38] & [54]  \\
+4 & 22 &  [21, 21] & [22] & [33]  \\
+1 & 33 &  [] & [33] & []  \\ \hline
+\multicolumn{5}{|c|}{\textbf{return 33}}    \\ \hline
+\end{tabular}
+\label{tab:quickselect}
+\end{table}
+
+
+\subsection*{4.} 
+\underline{Part a)}
+\\ Topological sort with $A$ as the source.
+\\ Color Code: orange is for the first in the queue, and yellow is for the second in the queue.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\multirow{2}{*}{\textbf{Vertex}} &  \multicolumn{10}{|c|}{\textbf{Indegree Before Dequeue}} \\ \cline{2-11}
+                                & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
+A                               & 0\ii & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ \cline{1-1}
+B                               & 3 & 2 & 2 & 2 & 1 & 1 & 0\jj & 0\ii & 0 & 0 \\ \cline{1-1}
+C                               & 3 & 2 & 1 & 0\ii & 0 & 0 & 0 & 0 & 0 & 0 \\ \cline{1-1}
+D                               & 1 & 0\ii & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ \cline{1-1}
+E                               & 1 & 1 & 0\ii & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ \cline{1-1}
+F                               & 3 & 3 & 3 & 2 & 1 & 0\ii & 0 & 0 & 0 & 0 \\ \cline{1-1}
+G                               & 1 & 1 & 1 & 0\jj & 0\ii & 0 & 0 & 0 & 0 & 0 \\ \cline{1-1}
+H                               & 4 & 4 & 4 & 4 & 4 & 3 & 2 & 1 & 0\ii & 0 \\ \cline{1-1}
+I                               & 3 & 3 & 2 & 1 & 1 & 0\jj & 0\ii & 0 & 0 & 0 \\ \hline
+\end{tabular}
+\caption{Sorted Graph: $\boxed{   A, D, E, C, G, F, I, B, H   }$}
+\label{tab:topological_sort}
+\end{table}
+%
+%
+\underline{Part b)}
+\\ Yes, a depth-first search would be different because that would mean using a LIFO stack instead of a FIFO queue to store the temporary source nodes. In this problem, that would mean node $B$ would be addressed before $I$, since $B$ is a neighbor of the recently addressed node $F$ and therefore was the most recent node to be added to the queue.
+
+\newpage
+\subsection*{5.} 
+\underline{Part a)}
+\\ Start at an arbitrary source and mark it as a member of $V_1$. Perform a breadth-first search, where layer of the search marks the nodes of the layer as the opposite subgroup than its predecessor in the search. If a node is already marked, check if the new mark is the same as the old one, and if the two marks are different it indicates that there are nodes from both $V_1$ and $V_2$ trying to visit this node. If this inconsistency occurs then the graph is not bipartite and the algorithm ends, but if it does not occur then the graph is bipartite.
+%
+\\ \underline{Part b)}
+\\ This algorithm checks every edge and must mark every vertex, therefore running in $O(|V| + |E|)$ aka linear time.
+
+
+
+
+
+
+
+\end{document}

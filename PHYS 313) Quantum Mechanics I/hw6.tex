@@ -1,0 +1,345 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{siunitx} % Units in math mode \SI{number}{\units}
+\usepackage{amsmath} % Math, this document uses its determinant notation for the cross product, and for piecewise functions
+\usepackage{amssymb} % For the \therefore symbol
+\usepackage{dsfont} % For the identity operator \mathds{1}
+\usepackage{ifthen} % For defining commands with different cases
+\usepackage{mathtools} % For \tiny
+
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\newcommand{\step}{\ensuremath{\quad \rightarrow \quad}} % My own custom rightarrow
+\newcommand{\hstep}{\ensuremath{\, \rightarrow \,}} % Less spacing for \step
+\newcommand{\lincombo}[2]{\left\{   \genfrac{}{}{0pt}{}{#1}{#2}   \right\}} % Function over function curly bracket linear combo
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+
+% Custom Quantum
+\newcommand{\Bra}[1]{\ensuremath{\langle#1|}}
+\newcommand{\Ket}[1]{\ensuremath{|#1\rangle}}
+\newcommand{\Inner}[2]{\ensuremath{\langle#1|#2\rangle}}
+\newcommand{\Outer}[2]{\ensuremath{\Ket{#1}\Bra{#2}}}
+\newcommand{\Brabf}[1]{\ensuremath{\langle#1|}}
+\newcommand{\Ketbf}[1]{\ensuremath{|\mathbf{#1}\rangle}}
+\newcommand{\Innerbf}[2]{\ensuremath{\langle\bold{#1}|\bold{#2}\rangle}}
+\newcommand{\Outerbf}[2]{\ensuremath{\Ket{#1}\Bra{#2}}}
+\newcommand{\Commutator}[2]{\ensuremath{   \left[   #1, #2   \right]   }}
+
+% Pauli Matrices
+\newcommand{\PauliX}{\ensuremath{   \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}   }}
+\newcommand{\PauliY}{\ensuremath{   \begin{bmatrix} 0 & -i \\ i & 0 \end{bmatrix}   }}
+\newcommand{\PauliZ}{\ensuremath{   \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}   }}
+
+% Angular Momentum Operators
+\newcommand{\Jx}[1]{
+    \ifthenelse{\equal{#1}{1/2}}{   \frac{\hbar}{2}\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{1}}{   \frac{\hbar}{\sqrt{2}}\begin{bmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{-1}}{   \begin{bmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{bmatrix}   }
+    {\text{Invalid Input}}    }}}
+\newcommand{\Jy}[1]{
+    \ifthenelse{\equal{#1}{1/2}}{   \frac{\hbar}{2}\begin{bmatrix} 0 & -i \\ i & 0 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{1}}{   \frac{\hbar}{\sqrt{2}}\begin{bmatrix} 0 & -i & 0 \\ i & 0 & -i \\ 0 & i & 0 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{-1}}{   \begin{bmatrix} 0 & -i & 0 \\ i & 0 & -i \\ 0 & i & 0 \end{bmatrix}   }
+    {\text{Invalid Input}}    }}}
+\newcommand{\Jz}[1]{
+    \ifthenelse{\equal{#1}{1/2}}{   \frac{\hbar}{2}\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{1}}{   \hbar\begin{bmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{bmatrix}   }
+    {\ifthenelse{\equal{#1}{-1}}{   \begin{bmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{bmatrix}   }
+    {\text{Invalid Input}}    }}}
+\newcommand\SmallMatrix[1]{{%
+\renewcommand{\arraystretch}{0.8} % Decrease row spacing
+  \tiny\arraycolsep=0.3\arraycolsep\ensuremath{\begin{bmatrix}#1\end{bmatrix}}}
+  \renewcommand{\arraystretch}{1.0}}
+\newcommand{\expect}[1]{\ensuremath{\langle #1 \rangle}}
+
+% Custom Calculus
+\newcommand{\parder}[2]{\ensuremath{  \frac{\partial #1}{\partial #2}  }}
+\newcommand{\secparder}[2]{\ensuremath{  \frac{\partial^2 #1}{\partial #2^2}  }}
+\newcommand{\der}[2]{\ensuremath{  \frac{d#1}{d#2}  }}
+\newcommand{\secder}[2]{\ensuremath{  \frac{d^2#1}{d#2^2}  }}
+\newcommand{\Sum}[2]{\ensuremath{\displaystyle \sum_{#1}^{#2}}}
+\newcommand{\Int}[2]{$\ensuremath{\displaystyle \int_{#1}^{#2}}$}
+\newcommand{\Lim}[2]{$\ensuremath{\displaystyle \lim_{#1 \rightarrow #2}}$}
+
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\centerline {\bf Jack Stawasz, PHYS 313 (Homework 6 / Chapter 6)}
+\vskip 0.6cm
+
+
+
+{\bf Problem 6.5}
+\\ \underline{Part a)}
+\\ $1 = \Int{-\infty}{\infty} dp|\Inner{p}{\psi}|^2
+= \Int{-\infty}{\infty} dp|N|^2
+= \Int{-\frac{P}{2}}{\frac{P}{2}} dp N^2
+= N^2 (\frac{P}{2} - (\frac{-P}{2}))
+= N^2P
+\step \boxed{   N = \frac{1}{\sqrt{P}}   }$
+%
+%
+\\ \underline{Part b)}
+\\ $\Ket{\psi} = \Int{-\infty}{\infty} dp \Ket{p} \Inner{p}{\psi}
+\step \Inner{x}{\psi} = \psi(x) = \Int{-\infty}{\infty} dp \, \Inner{x}{p} \psi(p)
+= \Int{-\frac{P}{2}}{\frac{P}{2}} dp \, \frac{1}{\sqrt{2\pi\hbar}} e^{ipx/\hbar} N
+\\ \step \frac{N}{\sqrt{2\pi\hbar}} \left(  \frac{\hbar}{ix}e^{ipx/\hbar}  \right) \Big|_{-\frac{P}{2}}^{\frac{P}{2}}
+= \frac{1}{ix}\sqrt{\frac{\hbar}{2\pi P}} \left(  e^{iPx/2\hbar} - e^{-iPx/2\hbar}  \right)
+\step \boxed{   \psi(x) = \frac{1}{x}\sqrt{\frac{2\hbar}{\pi P}} \sin\left(  \frac{Px}{2\hbar}  \right)   }$
+%
+%
+\\ \underline{Part c)}
+\\ Plot of $\psi(x)$ (red) and $\psi(p)$ (blue) for $P = 3$ and $\hbar = \frac{1}{2}$
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Quantum Mechanics/resources/Quantum Problem 6.5c.png}
+    \label{fig:enter-label}
+\end{figure}
+\\ Standard deviation for Uniform Distribution: $\Delta p_x \approx \frac{1}{2}\left(    \left|  \frac{-P}{2}  \right| + \left|  \frac{P}{2}  \right|    \right) = \frac{P}{4}$
+\\ SD for Gaussian Distribution (when $\psi(x)=0$): $\frac{P\Delta x}{2\hbar} = \frac{1}{2}\left(    \left|  \frac{-\pi}{3}  \right| + \left|  \frac{\pi}{3}  \right|    \right)
+\step \Delta x = \frac{4\pi\hbar}{3P}$
+\\ Uncertainty Relation: $\boxed{   \Delta x \Delta p_x \approx \frac{\pi \hbar}{3}   }$
+
+
+
+
+
+{\bf Problem 6.15}
+\\ \underline{Part a)}
+\\ $\psi(x,t) = e^{-iE_n t / \hbar} \psi(x)
+= e^{-iE_n t / \hbar} \left( \frac{1+i}{2} \right) \sqrt{\frac{2}{L}} \sin\frac{\pi x}{L}
++ e^{-iE_n t / \hbar} \frac{1}{\sqrt{2}}\sqrt{\frac{2}{L}} \sin\frac{2\pi x}{L}
+\hfill E_n = \frac{n^2\hbar^2\pi^2}{2mL^2}
+\\ \step \boxed{   \psi(x,t) = e^{-it\frac{\hbar\pi^2}{2mL^2}} \left( \frac{1+i}{2} \right) \sqrt{\frac{2}{L}} \sin\frac{n_1 \pi x}{L}
++ e^{-it\frac{2\hbar\pi^2}{mL^2}} \frac{1}{\sqrt{2}}\sqrt{\frac{2}{L}} \sin\frac{n_2 \pi x}{L}   }$
+%
+%
+\newpage
+\underline{Part b)}
+\\ $\langle E \rangle = |c_1|^2E_1 + |c_2|^2E_2
+= \left| \frac{1+i}{2} \right|^2 E_1 + \left| \frac{1}{\sqrt{2}} \right|^2 E_2
+= \frac{1-i^2}{4} \frac{1^2\hbar^2\pi^2}{2mL^2} + \frac{1}{2} \frac{2^2\hbar^2\pi^2}{2mL^2}
+\step \boxed{   \langle E \rangle = \frac{5\hbar^2\pi^2}{4mL^2}   }$
+%
+%
+\\ \underline{Part c)}
+\\ $\frac{\hbar^2\pi^2}{2mL} \rightarrow n=1
+\step P\left( E = \frac{\hbar^2\pi^2}{2mL} \right) = |c_1|^2
+= \left| \frac{1+i}{2} \right|^2
+\step \boxed{P\left( E = \frac{\hbar^2\pi^2}{2mL} \right) = \frac{1}{2}}$
+%
+%
+\\ \underline{Part d)}
+\\ Since $\psi(x,t)$ is an eigenfunction of two eigen-energies, their different phase factors will interfere periodically with respect to time, therefore changing $\langle x \rangle$ in time evolution.
+
+
+
+
+
+
+
+{\bf Problem 6.16}
+\\ \underline{Part a)}    \hfill Note: $E'_1$ is of the $2L$ ground state and $E_1$ is of $L$ ground state
+\\ $\Inner{E'_1}{E_1} = \Int{0}{L} dx \, \psi_1^*{'}(x) \psi_1(x)
+= \Int{0}{L} dx \, \sqrt{\frac{2}{2L}} \sin\left( \frac{\pi x}{2L} \right) \sqrt{\frac{2}{L}} \sin\left( \frac{\pi x}{L} \right)
+\\ \step \frac{\sqrt{2}}{L} \Int{0}{L} dx \, \frac{1}{2}\left(  \cos\left( \frac{\pi x}{2L} - \frac{\pi x}{L} \right) - \cos\left( \frac{\pi x}{2L} + \frac{\pi x}{L} \right)  \right)
+= \frac{\sqrt{2}}{2L} \left(  \frac{2L}{\pi}\sin\left( \frac{\pi x}{2L} \right) - \frac{2L}{3\pi}\sin\left( \frac{3\pi x}{2L} \right)  \right) \big|_0^L
+\\ \step \frac{\sqrt{2}}{\pi} \left(  \sin\left( \frac{\pi}{2} \right) - \frac{1}{3}\sin\left( \frac{3\pi}{2} \right)  \right)
+= \frac{4\sqrt{2}}{3\pi}
+\step P = |\Inner{E'_1}{E_1}|^2 = \frac{32}{9\pi^2} \step \boxed{P=0.36}$
+\\ \underline{Part b)}
+\\ $\Ket{\psi(t)} = e^{-i\hat{H}t/\hbar} \psi(0)
+= e^{-i\hat{H}t/\hbar} \Sum{n}{} c_n \Ket{E'_n}
+\step \boxed{   \Ket{\psi(t)} = \Sum{n}{} e^{-iE'_nt/\hbar}\Ket{E'_n} \Inner{E'_n}{E_n}   }$
+\\ $\boxed{   \text{Stationary State: FALSE}   }$, because different energy eigen-states will have differently evolving phase factors and therefore may interfere and no longer stay in the eigen-basis.
+
+
+
+
+
+
+
+{\bf Problem 6.19}
+\\ \underline{Part a)}
+\\ $\frac{2m}{\hbar^2} V(x) = -\frac{\lambda}{b} \delta(x)
+\step -\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2} + V(x)\psi = E\psi
+\hfill \text{Let } \Delta x \rightarrow 0
+\\ \hstep \Int{x-\Delta x}{x+\Delta x}dx \, \frac{d^2\psi}{dx^2} = \Int{x-\Delta x}{x+\Delta x}dx \, \frac{2m}{\hbar^2}(V-E)\psi
+\hstep \left( \frac{d\psi}{dx} \right)_{0^+} + \left( \frac{d\psi}{dx} \right)_{0^-} = \Int{x-\Delta x}{x+\Delta x} dx \left(   -\frac{\lambda}{b} \delta(x) - \frac{2m}{\hbar^2}E   \right)\psi
+\\ \hstep -\Int{x-\Delta x}{x+\Delta x} \frac{\lambda}{b} \delta(x) \psi(x) \, dx
+- \Int{x-\Delta x}{x+\Delta x} \frac{2m}{\hbar^2}E\psi \, dx
+= -\frac{\lambda}{b} \psi(0)
+\hstep \boxed{   \left( \frac{d\psi}{dx} \right)_{0^+} + \left( \frac{d\psi}{dx} \right)_{0^-} = -\frac{\lambda}{b} \psi(0)   }$
+%
+%
+\newpage
+\underline{Part b)}
+\\ $-\frac{\hbar^2}{2m} \secder{\psi(x)}{x} = E\psi(x)
+\step \secder{\psi(x)}{x} = -k^2\psi(x)$
+\hfill where $k = \sqrt{\frac{2mE}{\hbar^2}}$
+%
+\\ $\psi(x) = Ae^{ikx}$, \quad $\psi'(x) = ikAe^{ikx}$
+\hfill $\varphi(x) = Be^{-ikx}$, \quad $\varphi'(x) = ikBe^{-ikx}$
+%
+\\ $\psi(0) = \varphi(0)   \step    A=B$
+\\ $\varphi'(0) - \psi'(0) = -\frac{\lambda}{b} \psi(0)
+\step -ikB - ikA = -\frac{\lambda}{b}A
+\step 2ik = \frac{\lambda}{b}
+\step k = \frac{\lambda}{2ib} = \sqrt{\frac{2mE}{\hbar^2}}
+\\ \step -\frac{\lambda^2}{4b^2} = \frac{2mE}{\hbar^2}
+\step \boxed{   E = -\frac{\hbar^2\lambda^2}{8mb^2}   }$
+\quad Note: only one energy eigenfunction
+\\ Eigenfunction Plot for $A=1$ and $k=\frac{1}{2}$
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.65\linewidth]{Quantum Mechanics/resources/Quantum Problem 6.19b.png}
+    \label{fig:enter-label}
+\end{figure}
+
+
+
+
+{\bf Problem 6.22}
+\\ $x<0
+\step -\frac{\hbar^2}{2m}\secder{\psi}{x} = E\psi(x)
+\step \secder{\psi}{x} = -k^2\psi(x)$
+\hfill where $k=\sqrt{\frac{2mE}{\hbar^2}}$
+%
+\\ $x>0
+\step -\frac{\hbar^2}{2m}\secder{\varphi}{x} + V_0\varphi(x) = E\varphi(x)
+\step \secder{\varphi}{x} = -k_0^2\varphi(x)$
+\hfill where $k_0=\sqrt{\frac{2m(E-V_0)}{\hbar^2}}$
+%
+\\ \-\hspace{-1cm} $\psi(x) = -Be^{-ikx}$,
+\,\, $\psi'(x) = -ikBe^{-ikx}$,
+\,\, $\varphi(x) = Ce^{ik_0x} + De^{-ik_0x}$,
+\,\, $\varphi'(x) = ik_0Ce^{ik_0x} - ik_0De^{-ik_0x}$
+%
+\\ $\psi(0) = \varphi(0)
+\step B = C + D$
+\hfill $\psi'(0) = \varphi'(0)
+\step -ikB = ik_0C - ik_0D$
+%
+\\ $-ikB = ik_0(B-D) - ik_0D
+\step ikB + ik_0B = 2ik_0D
+\step \frac{B}{D} = \frac{2k_0}{k + k_0}
+\\ \step T = \frac{j_{trans}}{j_{inc}}
+= \frac{\frac{\hbar k}{m}|B|^2}{\frac{\hbar k_0}{m}|D|^2}
+= \frac{k}{k_0} \frac{4k_0^2}{(k + k_0)^2}
+\step \boxed{   T = \frac{4kk_0}{(k + k_0)^2}   }
+\\ -ik(C+D) = ik_0C - ik_0D
+\hstep -kC - k_0C = - k_0D + kD
+\hstep \frac{C}{D} = \frac{k - k_0}{k + k_0}
+\hstep \boxed{   R = \frac{(k - k_0)^2}{(k + k_0)^2}   }$
+
+
+
+
+
+
+
+{\bf Problem 6.24}
+\\ $V(x) = \displaystyle \left\{ \begin{array}{cc}
+0 & x<0
+\\ -V_0 & \quad 0<x<a
+\\ 0 & x>a
+\end{array} \right.
+\quad \begin{array}{cc}
+k = \sqrt{\frac{2mE}{\hbar^2}}
+\vspace{0.2cm}
+\\ q = \sqrt{\frac{2m(E+V_0)}{\hbar^2}}
+\end{array}
+\hfill \psi(x) = \displaystyle \left\{ \begin{array}{cc}
+Ae^{ikx} + Be^{-ikx} & x<0
+\\ Fe^{qx} + Ge^{-qx} & \quad 0<x<a
+\\ Ce^{ikx} & x>a
+\end{array} \right.$
+%
+\\ \underline{Boundary Conditions} (listed 1, 2, 3, 4)
+\\ $A + B = F + G$,
+\quad $ikA - ikB = qF - qG$,
+\quad $Fe^{qa} + Ge^{-qa} = Ce^{ika}$,
+\quad $qFe^{qa} - qGe^{-qa} = ikCe^{ika}$
+%
+\\ $\xrightarrow[\text{eq1}]{} B = F + G - A
+\xrightarrow[\text{eq2}]{} ik(A - (F + G - A)) = q(F - G)
+\step 2ikA = (ik+q)F + (ik-q)G
+\\ \xrightarrow[\text{eq3=eq4}]{\text{solve } G} Ce^{ika} - Ge^{-qa} = \frac{ik}{q}Ce^{ika} + Ge^{-qa}
+\hstep 2Ge^{-qa} = (1 - \frac{ik}{q})Ce^{ika}
+\hstep G = \frac{1}{2}(1 - \frac{ik}{q})Ce^{ika + qa}
+\\ \xrightarrow[\text{eq3=eq4}]{\text{solve } F} Ce^{ika} - Fe^{qa} = Fe^{qa} - \frac{ik}{q}Ce^{ika}
+\hstep 2Fe^{qa} = (1 + \frac{ik}{q})Ce^{ika}
+\hstep F = \frac{1}{2}(1 + \frac{ik}{q})Ce^{ika - qa}
+\\ \step 2ikA = (ik+q)\left(   \frac{1}{2}(1 + \frac{ik}{q})Ce^{ika - qa}   \right)
++ (ik-q)\left(   \frac{1}{2}(1 - \frac{ik}{q})Ce^{ika + qa}   \right)
+%
+\\ \step 4ikA = (ik+q)(1 + \frac{ik}{q})Ce^{ika - qa}
++ (ik-q)(1 - \frac{ik}{q})Ce^{ika + qa}
+\\ \step 4ikA = \left(   (ik + q + \frac{i^2k^2}{q} + ik)e^{-qa}
++ (ik - q - \frac{i^2k^2}{q} + ik)e^{qa}   \right) Ce^{ika}
+%
+\\ \underline{\text{Solve for } T}
+\\ \step T = \left| \frac{A}{C} \right|^{-2} = \left|    \frac{e^{ika}}{4ik}\left(   (2ik + q - \frac{k^2}{q})e^{-qa}
++ (2ik - q + \frac{k^2}{q})e^{qa}   \right)    \right|^{-2}
+\\ \step  \left(    \frac{1}{16k^2}\left(
+(2ik + q - \frac{k^2}{q})e^{-qa}(-2ik + q - \frac{k^2}{q})e^{-qa}
++ (2ik - q + \frac{k^2}{q})e^{qa}(-2ik - q + \frac{k^2}{q})e^{qa}
+\right) \right)^{-1}
+\\ \step  \left(   \frac{1}{16k^2} \left( 
+(4k^2 + q^2 - k^2 - k^2 + \frac{k^4}{q^2})e^{-2qa}
++ (4k^2 + q^2 - k^2 - k^2 + \frac{k^4}{q^2})e^{2qa}
+\right) \right)^{-1}
+\\ \step \left(   \frac{2k^2 + q^2 + \frac{k^4}{q^2}}{16k^2} (e^{-2qa} + e^{2qa})   \right)^{-1}
+= \left(   \left( \frac{1}{8} + \frac{q^2}{16k^2} + \frac{k^2}{16q^2} \right) \sin^2(qa)   \right)^{-1}
+\\ \step \left(   \left( \frac{1}{8} + \frac{\frac{2m(E+V_0)}{\hbar^2}}{16(\frac{2mE}{\hbar^2})} + \frac{\frac{2mE}{\hbar^2}}{16(\frac{2m(E+V_0)}{\hbar^2})} \right) \sin^2(qa)   \right)^{-1}
+= \left(   \left( \frac{1}{8} + \frac{E+V_0}{16E} + \frac{E}{16(E+V_0)} \right) \sin^2(qa)   \right)^{-1}
+\\ \step \left(   \left( 1 + \frac{(E+V_0)^2 + E^2}{4E(E+V_0)} \right) \sin^2(\sqrt{\frac{2m}{\hbar^2}(E+V_0)}a)   \right)^{-1}
+%
+% Final Answer
+\step \boxed{   T = \left(   1 + \frac{\sin^2\left(  \sqrt{\frac{2m}{\hbar^2}(E+V_0)} a  \right)}{4 \frac{E}{V_0} \frac{E+V_0}{V_0}}   \right)^{-1}   }$
+
+
+
+
+
+
+
+\newpage
+{\bf Assigned Problem Q1}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Quantum Mechanics/resources/Uncertainty Meme.png}
+    \caption{Position/Momentum Heisenberg Uncertainty Principle}
+    \label{fig:enter-label}
+\end{figure}
+
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Quantum Mechanics/resources/Wave-Particle Duality Meme.png}
+    \caption{Wave/Particle Duality}
+    \label{fig:enter-label}
+\end{figure}
+
+
+
+
+
+
+
+
+\end{document}
+% END DOCUMENT

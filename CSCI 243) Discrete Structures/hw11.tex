@@ -1,0 +1,249 @@
+\documentclass[11pt]{article}
+
+\usepackage{exscale}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{latexsym}
+\usepackage{times,mathptm}
+\usepackage{epsfig}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{mathpazo}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{wrapfig}
+
+\graphicspath{ {.} }
+
+\textwidth 6.5truein          
+\textheight 9.5truein
+\oddsidemargin 0.0in
+\topmargin -0.5in
+\thispagestyle{empty} 
+\newcommand{\tab}{\-\hspace{0.5cm}}
+\newcommand{\step}{$\quad \rightarrow \quad$} % My own custom rightarrow
+
+\parindent 0pt          
+\parskip 0pt
+
+\begin{document}
+
+\begin{large}
+\centerline {\bf CSCI 243 -- Section 3 MWF}
+\centerline {\bf Homework 11}
+\centerline {\bf Jack Stawasz}
+\vskip .7cm
+
+\bf Due: beginning of class, Wednesday, 4/24/24
+\end{large}
+
+\begin{enumerate}
+
+\vspace{-0.1cm}
+\item {[2 points each]}  List the ordered pairs in the relations below on A = $\{1, 2, 3, 4, 6\}$:
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item $R_1 = \{(a, b) \in R_1 \ | \  a \ | \ b\}$
+\\ $\left\{      (1,1), (2,2), (3,3), (4,4), (6,6), (1,2), (1,3), (1,4), (1,6), (2,4), (2,6), (3,6)      \right\}$
+\\
+\item $R_2 = \{(a, b) \in R_2 \ | \ a \cdot b$ is a power of 2$\}$
+\\ $\left\{      (1,1), (2,2), (4,4), (1, 2), (2,1), (1,4), (4,1), (2,4), (4,2)      \right\}$
+\\
+\item $R_3 = \{(a, b) \in R_3 \ | \ a$ and $b$ have the same number of letters$\}$
+\\ Context: one (3), two (3), three (5), four (4), six (3)
+\\ $\left\{      (1,1), (2,2), (3,3), (4,4), (6,6), (1,2), (2,1), (1,6), (6,1), (2,6), (6,2)       \right\}$
+\end{enumerate}
+
+\vskip 0.3cm
+\item {[1 point each]}  List the relations in problem 1 that are
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item Reflexive: $R_1 \& R_3$
+\item Symmetric: $R_2 \& R_3$
+\item Antisymmetric: $R_1$
+\item Transitive: $R_1 \& R_2 \& R_3$
+\end{enumerate}
+
+
+\vskip 0.3cm
+\item {[1 point each]}  Find the following on the relations in problem 1: 
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item $R_1 \cap R_2 = \left\{      (1,1), (2,2), (4,4), (1,2), (1,4), (2,4)      \right\}$
+\item $R_1 - R_3 = \left\{      (1,3), (1,4), (2,4), (3,6)      \right\}$
+\item $R_2 \circ R_3 = \left\{      (1,1), (1,2), (1,4), (2,1), (2,2), (2,4), (6,1), (6,2), (6,4)     \right\}$
+\end{enumerate}
+
+
+\vskip 0.5cm
+\item {[5 points]} For the relation $R = \{(0, 0), (0, 2), (1, 1), (1, 3), (2, 0), (2, 2), (2, 3), (3, 2), (3, 3)\}$ on the set $\{0, 1, 2, 3\}$,
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item {[1 points]} write the matrix representing $R$ \step
+$\begin{bmatrix*}[r]
+1 & 0 & 1 & 0 \\
+0 & 1 & 0 & 1 \\
+1 & 0 & 1 & 1 \\
+0 & 0 & 1 & 1 \\
+\end{bmatrix*}$
+\item {[1 points]} draw the digraph of $R$
+\\
+\vspace{2cm}
+\\
+\item {[3 points]} list any needed closures (type of closure and closure itself) for $R$ to make it an equivalence relation
+\vspace{0.1cm}
+\\ Reflexive: none needed
+\\ Symmetric: $\left\{   (3,1)   \right\}$
+\\ Transitive: $\left\{   (0,3), (1,2), (3,0), (1,0)   \right\}$
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+
+\item {[2 points each]}  Which of the following are equivalence relations?  For parts (b) and (c), assume relations on the set of all people.
+For those that are not, list all missing properties along with an example that demonstrates each missing property. 
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item $R_3$ from problem 1(c)
+\vspace{0.1cm}
+\\ Equivalence Relation? \step True, is reflexive because every element pairs with itself, is symmetric because iff len(a) = len(b) then len(b) = len(a), is transitive because iff \\ len(a) = len(b) = len(c) then len(a) = len(c).
+\\
+\item $R_4 = \{(a, b) \in R_4 \ | \ a$ and $b$ share a common parent$\}$
+\vspace{0.1cm}
+\\  Assumption: grandparents do count as a "common  parent", but if they did not then this would not be an equivalence relation.
+\vspace{0.1cm}
+\\ Equivalence Relation? \step True, is reflexive because your parents are the same as your parents, is symmetric since biological siblings both share the same common parent(s), is transitive because a parent and their child share a common parent through a grandparent family member (see note above).
+\\
+\item $R_5 = \{(a, b) \in R_5 \ | \ a$ and $b$ live in different towns$\}$
+\vspace{0.1cm}
+\\ Equivalence Relation? \step False, \textbf{not} reflexive because you cannot live in a different town than yourself (missing $(a,a)$ and $(b,b)$  in all cases), is symmetric because iff (a,b) then (b,a), \textbf{not} transitive because even if $b$ is in a different  town than $a$ and $c$ both $a$ and $c$ can still live in the same tow (missing $(a,c)$ in some cases).
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+
+\vskip 0.5cm
+\item {[4 points]}  Which of the following relations are posets?  For those that are not, state any missing properties.
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item {[2 points]} $\{(0, 0), (1, 1), (1, 2), (1, 3), (2, 2), (3, 1), (3, 3)\}$ on the set $\{0, 1, 2, 3\}$
+\\ Poset? \step False, (1,3) and (3,1) breaks anti-symmetry
+\\
+\item {[1 point]} $\{(0, 0), (1, 1), (2, 2), (3, 3)\}$ on the set $\{0, 1, 2, 3\}$
+\\ Poset? \step True, reflexive, anti-symmetric (trivially), transitive (trivially)
+\\
+\item {[1 point]} $(a, b) \in R$ if $a$ is taller than $b$ on the set of all people
+\\ Poset? \step False, not reflexive (you cannot be taller than yourself)
+\\
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+
+\item {[2 points each]}  Which of the following relations are posets on the set $\{$a, b, c, d$\}$?  For those that are not, state any missing properties.  
+For those that are, draw Hasse diagrams for each.
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+\item 
+$\begin{bmatrix*}[r]
+1 & 1 & 1 & 0 \\
+0 & 1 & 0 & 0\\
+0 & 0 & 1 & 0 \\
+1 & 1 & 1 & 1 \\
+\end{bmatrix*}$
+\step True
+\\
+\\
+\\
+\item 
+$\begin{bmatrix*}[r]
+1 & 0 & 1 & 0 \\
+0 & 1 & 1 & 0\\
+1 & 0 & 1 & 1 \\
+1 & 1 & 0 & 1 \\
+\end{bmatrix*}$
+\step False, (0,2) and (2,0) breaks the anti-symmetry
+\\
+\item 
+(Image not included) \step False, missing (a,d) for transitivity
+\\
+\\
+
+\item
+(Image not included) \step True
+\\
+\\
+\\
+\\
+\\
+
+\end{enumerate}
+
+
+\vskip .5cm
+\item {[2 points each]}  Answer the following questions for the poset represented by the following Hasse diagram:
+
+\begin{enumerate}[label=\alph*.]
+\itemsep-0mm
+
+\item Find the maximal elements. Find the minimal elements.
+\\ Maxes: l, m \qquad  Mins: a, b, c
+\\
+\item What, if any, is the greatest element?  The least element?
+\\ There is no greatest/lest element; there are multiple maxes/mins (not unique)
+\\
+\item Find all upper bounds of $\{$a, b, c$\}$.
+\\ Upper Bounds: k, l, m
+\\
+\item Find the least upper bound of $\{$a, b, c$\}$ if it exists.
+\\ Least Upper Bound: k
+\\
+\item Find all lower bounds of $\{$f, g, h$\}$.
+\\ No lower bound connects f, g, and h
+\\
+\item Find the greatest lower bound of $\{$f, g, h$\}$, if it exists.
+\\ No lower bound connects f, g, and h
+\\
+\item Find the least upper bound of $\{$c, e, j$\}$ if it exists.
+\\ Least Upper Bound: l
+\\
+\end{enumerate}
+
+
+\end{enumerate}
+
+\end{document}
