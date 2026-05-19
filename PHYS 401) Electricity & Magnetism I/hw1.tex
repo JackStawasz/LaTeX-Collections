@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{\underline}
+\titlespacing*{\section}{0pt}{0pt}{-0.2cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.1cm}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsubsection}{0pt}{0pt}{-0.1cm}
+\usepackage{titling}
+\setlength{\droptitle}{-2.75cm} % reduce vertical space above title
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\title{PHYS 401 (E\&M I) Homework \#1 \-\vspace{-1.4cm}} 
+\author{Jack Stawasz}
+\date{\vspace{-1.2cm} January 30, 2026}
+\maketitle
+\vspace{-1.15cm}
+
+
+
+
+\section*{Problem 1 (aka 1.12)}
+\vspace{-0.84cm}\phantom{Problem 1 (aka 1.12)}\hspace{2cm} $h(x,y) = 10 \p{2xy - 3x^2 - 4y^2 - 18x + 28y + 12}$
+
+\vspace{-0.42cm}
+\section*{Part a)} \vspace{0.15cm}
+$
+\vec{0} = \nabla (h(x,y))
+= \parder{h}{x} \hat{x} + \parder{h}{y} \hat{y}
+= 10 \p{2y - 6x - 18} \hat{x} + 10 \p{2x - 8y + 28} \hat{y}
+%
+\\ \step \left\{ \begin{array}{c}
+0\hat{x} = (y - 3x - 9)\hat{x} \\
+0\hat{y} = (x - 4y + 14)\hat{y}
+\end{array} \right.
+\step \begin{Mx}{cc}
+-3 & 1 \\
+1 & -4
+\end{Mx} \begin{Mx}{cc} x \\ y \end{Mx}
+= \begin{Mx}{cc} 9 \\ -14 \end{Mx}
+\xtstep{rref}{} \left\{ \begin{array}{c}
+x = -2 \\
+y = 3
+\end{array} \right.
+$
+%
+\vspace{0.05cm}
+\\ \begin{Explain}
+The tallest point on the hill is 2 miles west and 3 miles north of South Hadley.
+\end{Explain}
+
+\section*{Part b)}
+$
+h_{\text{max}} = h(-2,3) = 10 \p{2(-2)(3) - 3(-2)^2 - 4(3)^2 - 18(-2) + 28(3) + 12}
+\\ \step 10 \p{-12 - 12 - 36 + 36 + 84 + 12}
+\step \boxed{   h_{\text{max}} = 720 \,\text{ft}   }
+$
+
+
+\section*{Part c)}
+$
+\big| \nabla (h(1,1)) \big|
+= \sqrt{\p{\parder{h}{x}\big|_{(x,y)=(1,1)}}^2 + \p{\parder{h}{y}\big|_{(x,y)=(1,1)}}^2}
+= \sqrt{((1) - 3(1) - 9)^2 + ((1) - 4(1) + 14)^2}
+\\ \hstep \sqrt{(-11)^2 + (11)^2}
+\hstep \boxed{   \big| \nabla (h(1,1)) \big| = 11\sqrt{2} \,\frac{\text{ft}}{\text{mile}}   }
+%
+%
+\\ \theta = \arctan\p{\frac{\parder{h}{y}\big|_{(x,y)=(1,1)}}{\parder{h}{x}\big|_{(x,y)=(1,1)}}}
+= \arctan\p{\frac{11}{-11}}
+= \frac{3\pi}{2} \,\radian
+= 135^\circ
+$
+\qquad \begin{Explain}
+$\boxed{\text{Direction: northwest}}$
+\end{Explain}
+
+
+
+
+
+
+
+\vspace{0.5cm}
+\section*{Problem 2 (aka 1.16)}
+$
+\nabla \cdot \vec{v} = \frac{1}{r^2} \parder{}{r} \p{r^2 \p{\frac{1}{r^2}}}
+= \frac{1}{r^2} \parder{}{r} \p{\frac{r^2}{r^2}}
+= \left\{ \begin{array}{cc}
+0 & \text{when } \vec{r} \neq \vec{0} \\
+2 \cdot 2\pi & \text{when } \vec{r} = \vec{0}
+\end{array} \right.
+= 4\pi \delta^{(3)} (\vec{r})
+$
+\\ \begin{Explain}
+The spherical divergence formula contributes a term within the partial derivative to form $\frac{r^2}{r^2}$ which is constant for nonzero $\vec{r}$ (and thus has a zero derivative). However, at $\vec{r}=\vec{0}$, traditional calculus fails to describe the discontinuity so a delta function is appropriate. The $4\pi$ arises from the solid angle $d\Omega$ for 3D space. This solution mimics Gauss’s law for a point charge because an inverse-square field requires a localized delta-function source (a point particle) as the only contribution to the divergence. See sketch of vector field $\vec{v}$ in Fig.~\ref{fig:p2}.
+\end{Explain}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{E&M I/resources/Hw1 p2.png}
+    \caption{Sketch of $\frac{\hat{r}}{r^2}$ as a 2d vector field (not 3d for visual clarity purposes).}
+    \label{fig:p2}
+\end{figure}
+
+
+\newpage
+\section*{Problem 3 (aka 1.26)}
+$
+\nabla \cdot \p{\nabla \times \vec{v}_a}
+= \nabla \cdot \p{\nabla \times \p{x^2\hat{x} + 3xz^2\hat{y} - 2xz\hat{z}}}
+\\ \step \nabla \cdot \p{(\parder{}{y}(-2xz) - \parder{}{z}(3xz^2))\hat{x} - (\parder{}{x}(-2xz) - \parder{}{z}(x^2))\hat{y} + (\parder{}{x}(3xz^2) - \parder{}{y}(x^2))\hat{z}}
+%
+\\ \step \nabla \cdot \p{(0 - 6xz)\hat{x} - (-2z - 0)\hat{y} + (3z^2 - 0)\hat{z}}
+= \parder{}{x}(-6xz)\hat{x}^2 + \parder{}{y}(2z)\hat{y}^2 + \parder{}{z}(3z^2)\hat{z}^2
+\\ \step -6z + 0 + 6z
+\step \boxed{   \nabla \cdot \p{\nabla \times \vec{v}_a} = 0   }
+$
+
+
+
+
+\vspace{0.7cm}
+\section*{Problem 4 (aka 1.27)}
+$
+\nabla \times \p{\nabla f(x,y,z)}
+= \nabla \times \p{\nabla (x^2 y^3 z^4)}
+= \nabla \times \p{(2x y^3 z^4)\hat{x} + (3x^2 y^2 z^4)\hat{y} + (4x^2 y^3 z^3)\hat{z}}
+\\ \step (4x^2 (3y^2) z^3 - 3x^2 y^2 (4z^3))\hat{x} + (4(2x) y^3 z^3 - 2x y^3 (4z^3))\hat{y} + (3(2x) y^2 z^4 - 2x (3y^2) z^4)\hat{z}
+\\ \step 0\hat{x} + 0\hat{y} + 0\hat{z}
+\step \boxed{   \nabla \times \p{\nabla f(x,y,z)} = \vec{0}   }
+$
+
+
+
+
+
+
+
+\end{document}

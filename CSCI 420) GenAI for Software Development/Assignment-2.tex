@@ -1,0 +1,226 @@
+\documentclass[letterpaper,12pt]{article}
+\usepackage{tabularx} % extra features for tabular environment
+\usepackage{amsmath}  % improve math presentation
+\usepackage{graphicx} % takes care of graphic including machinery
+\usepackage[hmargin=2cm, top=2cm, bottom=2cm, letterpaper]{geometry} % adjusts default margins
+\usepackage{makecell} % For multiline cells
+\usepackage[table]{xcolor} % For \cellcolor{}
+\usepackage{setspace} % Package for adjusting line spacing
+\usepackage{enumitem} % Adjust table spacing
+\setstretch{1.1} % Adjust the value to inc/dec line spacing
+\usepackage{caption}
+\usepackage{hyperref}
+
+% My packages
+\usepackage{mypackage}
+\usepackage{mathpack}
+\usepackage{units}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\Large}{}{0cm}{\underline}
+\titlespacing*{\section}{0pt}{0.7cm}{0.2cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsection}{0pt}{0.7cm}{0.2cm}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsubsection}{0pt}{0.7cm}{0.2cm}
+\usepackage{titling}
+\setlength{\droptitle}{-1.5cm} % reduce vertical space above title
+
+
+% Reduce abstract label spacing
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\abstract}{\quotation}{\vspace{-0.5cm}\quotation}{}{}
+\makeatother
+
+
+
+\begin{document}
+
+\title{CSCI455 Assignment 2: LSTM Code Summarizer \-\vspace{-0.7cm}}
+\author{Jack Stawasz}
+\date{\vspace{-0.35cm} March 24th, 2026}
+\maketitle
+
+\vspace{-0.5cm}
+\textbf{Repo Link:} \href{https://GitHub.com/JackStawasz/WM-Code/tree/main/LSTM}{https://GitHub.com/JackStawasz/WM-Code/tree/main/LSTM}
+\vspace{0.5cm}
+
+\-\vspace{-1.1cm}
+\begin{abstract}
+The purpose of Assignment 2 is to build a Python LSTM (Long Short-Term Memory) model to generate code summarizations from Java source code. The training data is mined and tokenized from a collection of the 1000 GitHub repositories with the most stars. The model is trained on a T4 GPU from the Google Colab server, completing training in 15-20 minutes on average. Training is based on cross-entropy and stops after the validation BLEU-1 score prediction decreases at least three times. The model performs fairly well on BLEU-\{1-4\}, BERTScore-F1, and SIDE, although the METEOR score 0.13 leaves room for improvement. The LSTM model ultimately proves useful for capturing long-term semantic relationships although lacks the predictive power of transformer parallelization.
+\end{abstract}
+
+
+\vspace{-0.6cm}
+\section{Introduction \& Training Details}
+
+LSTM stands for Long Short-Term Memory and is a type of sequence-to-sequence Recurrent Neural Network (RNN). Among other RNNs, such as Markov chains or Gated Recurrent Units, LSTMs are designed to capture long-range dependencies by maintaining a dynamically updated internal state. Unlike $n$-gram models, which rely on fixed-size local context windows, LSTMs process sequences holistically, allowing information from earlier tokens to influence later predictions. This is achieved through a hidden state and a cell state, which together enable the model to retain, update, and discard information over time. As a result, tokens that were previously seen can regain relevance later in the sequence, effectively allowing the model to simulate a form of memory across long distances. Weight optimization is performed by minimizing the cross-entropy loss function from the PyTorch module \texttt{torch.nn} with early stopping performed on BLEU-1 score.
+
+
+
+
+
+
+
+
+
+
+\vspace{-0.6cm}
+\section{Data Mining}
+
+The Java source code is gathered from 1000 GitHub repositories that have Java code, contain over 1000 stars, and are not forks of other repositories. The methods from all of the Java files across these repositories are filtered such that methods are removed if they:
+
+\begin{enumerate}[itemsep=0pt, topsep=6pt]
+    \item Do not contain a ground-truth summary of the method
+    \item Have a summary length outside of 3-60 words
+    \item Contain non-ascii characters
+    \item Contain less than 10 code tokens or more than 512 code tokens
+    \item Are commented by 50\% or more of the method lines
+\end{enumerate}
+These filters assist the model in learning from rich code with reasonably size summaries. The filtered methods are then tokenized so that each method becomes a sample on a newline of the data file with space-separated tokens (see example in Tab.~\ref{tab:train_sample_example}).
+
+
+\begin{table}[h!]
+\centering
+{\setstretch{1.8}
+\begin{tabular}{|c|c|}
+\hline
+Summary & remove an attribute by key. \\ \hline
+Code & \texttt{public boolean hasKey(String key) \{ return indexOfKey(key) != NotFound; \}} \\
+\hline
+\end{tabular}
+}
+\caption{Example of a training sample containing a summary and the code for a java method.}
+\label{tab:train_sample_example}
+\end{table}
+
+
+
+
+
+
+
+
+\section{Model Theory}
+
+The Seq2Seq LSTM consists of an encoder and a decoder, each built from stacked LSTM layers. At each timestep, the LSTM cell passes its input through three learned gates: a forget gate to discard irrelevant information from the cell state, an input gate that incorporates new information into the cell state, and an output gate that controls how to expose the updated cell state to the hidden state. The encoder reads the full Java method token-by-token and compresses it into a final hidden and cell state, which is then passed to the decoder as its initial state. The decoder then generates the target natural language summary one token at a time, accounting for both the encoded representation and an attention mechanism that allows the decoder to re-weight all encoder hidden states at each step rather than relying solely on the final compressed state.
+
+Inference uses temperature-scaled top-$k$ sampling rather than greedy decoding. At each decoding step, the output logits are divided by temperature $T=0.4$ before applying softmax, which sharpens the resulting distribution toward higher-probability tokens. The top $k=10$ tokens are then retained and re-normalized, and the next token is sampled from this truncated distribution. Early stopping monitors BLEU-1 on the validation set every 800 training steps, saving the best-performing checkpoint and terminating training if no improvement is observed for three consecutive evaluations, thereby preventing overfitting while minimizing unnecessary compute.
+
+The model is evaluated using four complementary metrics. BLEU-$n$ measures the precision of $n$-gram overlap between the generated and reference summaries. METEOR extends unigram matching to include penalization of word-order differences, making it a stricter version of BLEU-1. BERTScore computes token-level cosine similarity between the generated and reference summaries in a pretrained contextual embedding space, capturing semantic equivalence even when the exact wording differs. SIDE also operates in embedding space but is specifically designed for code summarization.
+
+
+
+
+
+
+\section{Results Analysis}
+
+The model achieves a BLEU-1 score of 34.67 on the held-out test set, indicating that roughly one in three unigrams in the generated summaries match the ground truth. As expected, BLEU scores decay sharply with increasing $n$-gram which reflects the difficulty of reproducing exact multi-word phrases rather than individual tokens (see Tab.~\ref{tab:metrics}). While the METEOR score is low, it penalizes word-order mismatches and thus is more difficult to improve upon for short generation tasks such as code summarization. On the other hand, BERTScore-F1 and SIDE suggest that the semantic content of the generated summaries is meaningfully aligned with the references even when the surface-level wording diverges. This is consistent with CodeT5 pretrained models, as semantics are already well encoded so decoding becomes a simpler task.
+
+Training converged in well under the 20-epoch maximum in all runs. As shown in Figure~\ref{fig:val_loss}, the cross-entropy loss on the training set decreases steadily and smoothly, while validation BLEU-1 continues rising even during periods where the loss curve has flattened. This decoupling arises because cross-entropy measures token accuracy while BLEU-1 is based on unigram precision, allowing sequence-level quality to improve even after loss has plateaued.
+
+
+
+
+\vspace{-0.2cm}
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Metric} & \textbf{Score} \\ \hline
+BLEU-1        & 34.67  \\
+BLEU-2        & 26.86  \\
+BLEU-3        & 12.34  \\
+BLEU-4        & 5.24   \\
+METEOR        & 0.13   \\
+BERTScore-F1  & 0.5621 \\
+SIDE          & 0.2954 \\ \hline
+\end{tabular}
+\caption{various code evaluation metrics applied to the LSTM model using \texttt{test\_dataset\_tokenized.csv}.}
+\label{tab:metrics}
+\end{table}
+
+\vspace{-0.5cm}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\linewidth]{GenAI/resources/val_loss.png}
+    \caption{Cross entropy (left) and validation BLEU-1 score (right) during training. Each step represents a batch size of \texttt{BATCH\_SIZE=16} training samples. The BLEU score is evaluated every \texttt{EVAL\_STEPS=800} batches.}
+    \label{fig:val_loss}
+\end{figure}
+
+
+
+
+
+
+\subsection{Error Analysis} \vspace{-0.1cm}
+
+A notable source of error is the weak representational diversity in ground-truth summaries: Javadoc first-sentences often follow rigid formatting, meaning the model can achieve moderate BLEU-1 by learning these surface patterns without genuinely understanding the method (such as always predicting ``return the \{"). At the same time, methods where the summary requires domain-specific reasoning, such as advanced algorithms, produce low BLEU scores because the model will only be able to predict a surface-level description rather than the complex ground truth summary.
+
+Inherently, the LSTM architecture itself imposes limitations that limit potential performance (regardless of data quality). Even with attention, the encoder bottlenecks methods to a length of \texttt{MAX\_SRC\_LEN = 256} tokens leading to long summaries to be insufficiently represented in the decoded output. Additionally, because the model generates tokens forward-sequentially, it cannot revise earlier tokens in light of later decisions, making it prone to locally coherent but globally incoherent summaries. Transformer-based models avoid both of these limitations through full self-attention across the entire sequence, which explains the performance gap between the LSTM summarizer and modern baselines on benchmarks such as CodeXGLUE.
+
+
+
+
+
+
+\vspace{-0.3cm}
+\section{Reproducibility \& System Specifications} \vspace{-0.1cm}
+
+All experiments were run on Google Colab using the T4 GPU runtime, with training times ranging between 15 and 20 minutes. To run the full pipeline, start by importing packages in section 0 and ensuring the required files are accessible by the runtime, as per \texttt{README.md} instructions. Next, either run cells 1.1-1.5 or skip to the import of \texttt{all\_pairs.pkl} located in \texttt{LSTM/dataset/}. All following cells will then be accessible with cell 2.3 (model training) taking the longest to execute. Key parameters are summarized in Table~\ref{tab:params}.
+
+\begin{table}[h!]
+\centering
+{\setstretch{1.0}
+\begin{tabular}{|l|c|l|}
+\hline
+\textbf{Parameter} & \textbf{Value} & \textbf{Description} \\
+\hline
+\texttt{TRAIN\_SIZE}      & 50{,}000      & Code--summary pairs for training \\
+\texttt{VAL\_SIZE}        & 1{,}000       & Code--summary pairs for validation \\
+\texttt{BATCH\_SIZE}      & 16            & Samples per gradient update \\
+\texttt{LR}               & $3\times10^{-4}$ & Adam learning rate \\
+\texttt{PATIENCE}         & 3             & Early-stopping patience (evaluations) \\
+Early-stopping metric     & BLEU-1        & Validation metric for checkpoint selection \\
+\texttt{TEMPERATURE}      & 0.4           & Softmax temperature for decoding \\
+\texttt{TOP\_K}           & 10            & Top-$k$ candidates per decoding step \\
+\texttt{RANDOM\_SEED}     & 42            & Seed for reproducible shuffling \\
+\hline
+\end{tabular}
+}
+\caption{Fixed experimental parameters for the LSTM code summarization model.}
+\label{tab:params}
+\end{table}
+
+
+
+
+
+
+\section{Discussion \& Conclusion}
+
+This project displays how an LSTM-based Seq2Seq model with pretrained CodeT5+ embeddings can predict Java method summaries that are semantically meaningful, as reflected by competitive BERTScore and SIDE scores despite modest BLEU performance. The evaluation metrics highlight the tradeoff between simple comparisons, such as BLEU which ignores paraphrasing, and embedding-based metrics which better capture the intent of code within their summaries. The LSTM's sequential architecture remains its main hindrance, as the inability to parallelize across tokens or globally revise output limits both training efficiency and generation quality relative to transformer-based models. Future work on the LSTM could focus on reinforcing the long-term dependencies more explicitly than a constantly evolving hidden state or including beam search to foresee a best prediction from a later stage of the sequence.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

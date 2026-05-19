@@ -1,0 +1,182 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{\underline}
+\titlespacing*{\section}{0pt}{0pt}{-0.2cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.1cm}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsubsection}{0pt}{0pt}{-0.1cm}
+\usepackage{titling}
+\setlength{\droptitle}{-2.75cm} % reduce vertical space above title
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\title{PHYS 401 (E\&M I) Homework \#2 \-\vspace{-1.4cm}} 
+\author{Jack Stawasz}
+\date{\vspace{-1.2cm} February 4, 2026}
+\maketitle
+\vspace{-1.15cm}
+
+
+
+
+\section*{Problem 1 (aka 1.36)}
+\subsection*{Part a)}
+\begin{Explain}
+The following vector identity is derived by decomposing the curl into index notation using the Levi-Civita symbol $\epsilon_{ijk}$, the partial derivative operator $\partial$ wrt index $j$, and product rule.
+\end{Explain}
+$
+\p{\vec{\nabla} \times \p{f \vec{A}}}_i
+= \epsilon_{ijk} \partial_j \p{f A_k}
+= \epsilon_{ijk} \p{\p{\partial_j f} A_k + f \p{\partial_j A_k}}
+= \p{\p{\nabla f} \times \vec{A}}_i + f\p{\vec{\nabla} \times \vec{A}}_i
+%
+%
+\\ \-\hspace{-1.2cm} \Int{S}{} f\p{\vec{\nabla} \times \vec{A}} \cdot d\vec{a}
+= \Int{S}{} \p{\vec{\nabla} \times \p{f A_k} - \p{\nabla f} \times \vec{A}} \cdot d\vec{a}
+= \Int{S}{} \p{\vec{A} \times \p{\nabla f}} \cdot d\vec{a}
++ \Int{S}{} \p{\vec{\nabla} \times \p{f \vec{A}}} \cdot d\vec{a}
+%
+\\ \xtstep{Stokes'}{Theorem} \boxed{   \Int{S}{} f\p{\vec{\nabla} \times \vec{A}} \cdot d\vec{a}
+= \Int{S}{} \p{\vec{A} \times \p{\nabla f}} \cdot d\vec{a}
++ \Oint{P}{} \p{f \vec{A}} \cdot d\vec{l}
+}
+$
+
+\vspace{0.3cm}
+\subsection*{Part b)}
+$
+\text{Vector Identity Derivation:}\qquad \left(   \vec{\nabla} \cdot \p{\vec{A} \times \vec{B}}   \right)_i
+= \partial_i \p{\epsilon_{ijk} A_j B_k}
+= \epsilon_{ijk} A_j \partial_i \p{B_k} + \epsilon_{ijk} B_k \partial_i \p{A_j}
+\\ \step \left(   \vec{A} \cdot \p{-\vec{\nabla} \times \vec{B}} + \vec{B} \cdot \p{\vec{\nabla} \times \vec{A}}   \right)_i
+\step \vec{B} \cdot \p{\vec{\nabla} \times \vec{A}} = \vec{A} \cdot \p{\vec{\nabla} \times \vec{B}} + \vec{\nabla} \cdot \p{\vec{a} \times \vec{B}}
+%
+%
+\\ \Int{V}{} \vec{B} \cdot \p{\vec{\nabla} \times \vec{A}} d\tau
+= \Int{V}{} \left(   \vec{A} \cdot \p{\vec{\nabla} \times \vec{B}} + \vec{\nabla} \cdot \p{\vec{A} \times \vec{B}}   \right) d\tau
+\\ \step \Int{V}{} \vec{A} \cdot \p{\vec{\nabla} \times \vec{B}} d\tau + \Int{V}{} \vec{\nabla} \cdot \p{\vec{A} \times \vec{B}} d\tau
+%
+\\ \xtstep{Divergence}{Theorem} \boxed{
+\Int{V}{} \vec{B} \cdot \p{\vec{\nabla} \times \vec{A}} d\tau
+= \Int{V}{} \vec{A} \cdot \p{\vec{\nabla} \times \vec{B}} d\tau
++ \Oint{S}{} \p{\vec{A} \times \vec{B}} \cdot d\vec{a}
+}
+$
+
+
+
+\newpage
+\section*{Problem 2 (aka 1.40)}
+\vspace{-0.84cm}\phantom{Problem 2 (aka 1.40)}\hspace{2cm} $\vec{v} = \p{r\cos(\theta)}\hat{r} + \p{r\sin(\theta)}\hat{\theta} + \p{r\sin(\theta)\cos(\phi)}\hat{\phi}$
+%
+$
+\\ \vec{\nabla} \cdot \vec{v}
+= \frac{1}{r^2} \parder{(r^2 v_r)}{r}
++ \frac{1}{r\sin(\theta)} \parder{(v_{\theta} \sin(\theta))}{\theta}
++ \frac{1}{r\sin(\theta)} \parder{v_{\phi}}{\phi}
+%
+= \frac{1}{r^2} \parder{\p{r^3 \cos(\theta)}}{r}
++ \frac{1}{r\sin(\theta)} \parder{\p{r \sin^2(\theta)}}{\theta}
++ \frac{1}{r\sin(\theta)} \parder{\p{r\sin(\theta)\cos(\phi)}}{\phi}
+%
+\\ \step \frac{\cos(\theta)}{r^2} \p{3r^2}
++ \frac{1}{\sin(\theta)} \p{2\sin(\theta)\cos(\theta)}
++ \p{-\sin(\phi)}
+\step \boxed{   \vec{\nabla} \cdot \vec{v} = 5\cos(\theta) - \sin(\phi)   }
+%
+%\
+%
+%
+\\ \text{Volume Integral:}\qquad \Int{V}{} \vec{\nabla} \cdot \vec{v} \,d\tau
+= \Int{0}{2\pi} \Int{0}{\frac{\pi}{2}} \Int{0}{R} \p{5\cos(\theta) - \sin(\phi)} \p{r^2 \sin(\theta) dr d\theta d\phi}
+\\ \step \frac{1}{3}R^3 \Int{0}{2\pi} \Int{0}{\frac{\pi}{2}} \p{5\sin(\theta)\cos(\theta) - \sin(\theta)\sin(\phi)} \,d\theta d\phi
+= \frac{1}{3}R^3 \Int{0}{2\pi} \frac{5}{2} \, d\phi
+= \frac{5\pi}{3}R^3
+%
+% Divergence Theorem
+\\ \text{Divergence Theorem:}\qquad \Int{V}{} \vec{\nabla} \cdot \vec{v} \,d\tau = \Oint{S_{\text{tot}}}{} \vec{v} \cdot d\vec{a}
+= \Int{S_{\text{bowl}}}{} \-\hspace{-0.4cm} \vec{v} \cdot d\vec{a} + \Int{S_{\text{xy plane}}}{} \-\hspace{-0.8cm} \vec{v} \cdot d\vec{a}
+%
+\\ \step \Int{0}{2\pi}\Int{0}{\frac{\pi}{2}} \p{R\cos(\theta) \hat{r}} \cdot \p{R^2 \sin(\theta) \,d\theta d\phi \hat{r}}
++ \Int{0}{2\pi}\Int{0}{R} \p{r\cos(\theta) \hat{r}} \cdot \p{r \,dr d\phi \hat{z}}
+\\ \step \Int{0}{2\pi}\Int{0}{\frac{\pi}{2}} R^3 \sin(\theta)\cos(\theta)  \,d\theta d\phi
++ \Int{0}{2\pi}\Int{0}{R} r^2 \,dr d\phi
+\\ \step \Int{0}{2\pi} \left(   R^3 \p{\frac{\sin^2(\theta)}{2}}\Big|_{0}^{\frac{\pi}{2}} + \frac{R^3}{3}   \right) \,d\phi
+= 2\pi R^3 \p{\frac{1}{2} + \frac{1}{3}}
+= \frac{5\pi}{3} R^3
+%
+%
+\\ \boxed{
+\Int{V}{} \vec{\nabla} \cdot \vec{v} \,d\tau
+= \Oint{S_{\text{tot}}}{} \vec{v} \cdot d\vec{a}
+= \frac{5\pi}{3} R^3
+}
+$
+
+
+
+
+
+\vspace{0.8cm}
+\section*{Problem 3 (aka 1.42)}
+$
+\left\{   \begin{array}{cc}
+\hat{s} = \cos(\phi)\hat{x} + \sin(\phi)\hat{y} \\
+\hat{\phi} = -\sin(\phi)\hat{x} + \cos(\phi)\hat{y} \\
+\hat{z} = \hat{z}
+\end{array}   \right.
+\step \begin{Mx}{c}   \hat{s} \\ \hat{\phi} \\ \hat{z}   \end{Mx}
+=\begin{Mx}{ccc}
+\cos(\phi) & \sin(\phi) & 0 \\
+-\sin(\phi) & \cos(\phi) & 0 \\
+0 & 0 & 1 \\
+\end{Mx}
+\begin{Mx}{c}   \hat{x} \\ \hat{y} \\ \hat{z}   \end{Mx}
+%
+\\ \xtstep{Invert}{Matrix}
+\begin{Mx}{c}   \hat{x} \\ \hat{y} \\ \hat{z}   \end{Mx}
+=\begin{Mx}{ccc}
+\cos(\phi) & -\sin(\phi) & 0 \\
+\sin(\phi) & \cos(\phi) & 0 \\
+0 & 0 & 1 \\
+\end{Mx}
+\begin{Mx}{c}   \hat{s} \\ \hat{\phi} \\ \hat{z}   \end{Mx}
+\step \boxed{   \left\{   \begin{array}{cc}
+\hat{x} = \cos(\phi)\hat{s} - \sin(\phi)\hat{\phi} \\
+\hat{y} = \sin(\phi)\hat{s} + \cos(\phi)\hat{\phi} \\
+\hat{z} = \hat{z}
+\end{array}   \right.   }
+$
+
+
+
+
+
+
+
+\end{document}

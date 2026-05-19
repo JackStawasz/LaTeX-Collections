@@ -1,0 +1,309 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{\underline}
+\titlespacing*{\section}{0pt}{0pt}{-0.2cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.1cm}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsubsection}{0pt}{0pt}{-0.1cm}
+\usepackage{titling}
+\setlength{\droptitle}{-2.75cm} % reduce vertical space above title
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\title{MATH 302 (ODE) Homework \#8 \-\vspace{-0.95cm}} 
+\author{Jack Stawasz}
+\date{\vspace{-0.95cm} April 21, 2026}
+\maketitle
+\vspace{-1.15cm}
+
+
+
+
+\section*{Problem 3.5-4}
+\subsection*{Part a)} \vspace{-0.3cm}
+$
+0 = \det\p{\mathbf{A} - \lambda \mathbf{I}}
+= \det\p{\begin{Mx}{cc}
+0-\lambda & 1 \\
+-1 & -2-\lambda \\
+\end{Mx}}
+= \lambda(\lambda + 2) - (1)(-1)
+= (\lambda + 1)^2
+\hstep \boxed{   \lambda = -1   }
+$
+
+\subsection*{Part b)}
+$
+\begin{Mx}{cc|c}
+0-(-1) & 1 & 0 \\
+-1 & -2-(-1) & 0 \\
+\end{Mx}
+\hstep
+\begin{Mx}{cc|c}
+1 & 1 & 0 \\
+0 & 0 & 0 \\
+\end{Mx}
+\hstep \boxed{   \vec{v}_1 = \begin{Mx}{c}   1 \\ -1   \end{Mx}   }
+$
+
+\subsection*{Parts c, d, e)}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\linewidth]{ODEs/resources/p3.5-4.jpg}
+    \caption{Left: phase portrait with field direction (vector field for part c) and the solution for the initial condition $\mathbf{Y}_0 = (1,0)$ (dark shaded curve for part d). Right: parametric curves for $\mathbf{Y}(t) \propto te^{-t}$ ($x(t)$ and $y(t)$ for part e).}
+    \label{fig:p3.5-4}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+\newpage
+\section*{Problem 3.5-18}
+\subsection*{Part a)} \vspace{-0.3cm}
+$
+\-\hspace{-1cm} 0 = \det\p{\mathbf{A} - \lambda \mathbf{I}}
+= \det\p{\begin{Mx}{cc}
+2-\lambda & 4 \\
+3 & 6-\lambda \\
+\end{Mx}}
+= (2 - \lambda)(6 - \lambda) - (4)(3)
+= \lambda^2 - 8\lambda
+\hstep \boxed{   \lambda = 0, 8   }
+$
+
+\subsection*{Part b)} \vspace{-0.1cm}
+$
+\phantom{na}\hspace{-1cm}\xstep{\lambda=0}{} \begin{Mx}{cc|c}
+2-0 & 4 & 0 \\
+3 & 6-0 & 0 \\
+\end{Mx}
+\hstep
+\begin{Mx}{cc|c}
+1 & 2 & 0 \\
+0 & 0 & 0 \\
+\end{Mx}
+\hstep \boxed{   \vec{v}_1 = \begin{Mx}{c}   2 \\ -1   \end{Mx}   }
+%
+%
+\\ \phantom{na}\hspace{-1cm}\xstep{\lambda=8}{} \begin{Mx}{cc|c}
+2-8 & 4 & 0 \\
+3 & 6-8 & 0 \\
+\end{Mx}
+\hstep
+\begin{Mx}{cc|c}
+-3 & 2 & 0 \\
+0 & 0 & 0 \\
+\end{Mx}
+\hstep \boxed{   \vec{v}_2 = \begin{Mx}{c}   2 \\ 3   \end{Mx}   }
+$
+
+\subsection*{Part c, d)} \vspace{-0.2cm}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\linewidth]{ODEs/resources/p3.5-18.jpg}
+    \caption{Phase portrait (left -- part c). Parametric curves for $\mathbf{Y}_0 = (1,0)$ (right -- part d).}
+    \label{fig:p3.5-18}
+\end{figure}
+
+
+\subsection*{Part e)}
+$
+\boxed{   \mathbf{Y}(t) = k_1 \begin{Mx}{c}   2 \\ -1   \end{Mx} + k_2 e^{8t} \begin{Mx}{c}   2 \\ 3   \end{Mx}   }
+$
+
+\subsection*{Part f)}
+$
+\mathbf{Y}(0) = \begin{Mx}{c}   1 \\ 0   \end{Mx}
+= \begin{Mx}{cc}   2 & 2 \\ -1 & 3   \end{Mx} \begin{Mx}{c}   k_1 \\ k_2   \end{Mx}
+\step \left\{ \begin{array}{c}
+k_1 = \frac{3}{8} \\
+k_2 = \frac{1}{8}
+\end{array} \right.
+\step \boxed{   \mathbf{Y}(t) = \frac{3}{8} \begin{Mx}{c}   2 \\ -1   \end{Mx} + \frac{1}{8} e^{8t} \begin{Mx}{c}   2 \\ 3   \end{Mx}   }
+$
+
+
+
+
+
+
+
+\newpage
+\section*{Problem 3.7-4} \vspace{-0.25cm}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\linewidth]{ODEs/resources/p3.7-4.jpg}
+    \vspace{-0.25cm}
+    \caption{In trace-determinant space, the matrix $\mathbf{A} = \begin{Mx}{cc} a & a \\ 1 & 0 \end{Mx}$ forms a line $\det[\mathbf{A}] = -\text{tr}[\mathbf{A}]$. This line intersects the $\Delta = 0$ curve at points $a = 0,-4$, providing the bifurcation points. The matrix displays properties of a sink ($a<-4$), spiral sink ($-4<a<0$), and saddle ($a>0$). Behavior at bifurcation points is degenerate.}
+    \label{fig:p3.7-4}
+\end{figure}
+
+
+
+
+
+
+
+\section*{Problem 3.6-18}
+$
+\secder{y}{t} + 4\der{y}{t} - 5y = 0
+\hspace{-0.3cm}\xstep{\text{Let } v=\der{y}{t}}{}\hspace{-0.3cm} \der{v}{t} + 4v - 5y = 0
+\hstep \der{\mathbf{Y}}{t} = \begin{Mx}{cc}
+0 & 1 \\
+5 & -4 \\
+\end{Mx}\mathbf{Y}
+\hfill \left(   \mathbf{Y} = \begin{Mx}{c}   y(t) \\ v(t)   \end{Mx}   \right)
+%
+%
+\\ 0 = \det\p{\begin{Mx}{cc}
+0 - \lambda & 1 \\
+5 & -4 - \lambda \\
+\end{Mx}}
+= \lambda(\lambda + 4) - (1)(5)
+= \lambda^2 + 4\lambda - 5
+\step \lambda = -5, 1
+%
+%
+\\ \xstep{\lambda = 1}{} \begin{Mx}{cc|c}
+0 - 1 & 1 & 0 \\
+5 & -4 - 1 & 0 \\
+\end{Mx}
+\step \begin{Mx}{cc|c}
+-1 & 1 & 0 \\
+0 & 0 & 0 \\
+\end{Mx}
+\step \vec{v}_1 = \begin{Mx}{c}   1 \\ 1   \end{Mx}
+%
+\\ \xstep{\lambda = -5}{} \begin{Mx}{cc|c}
+0 - (-5) & 1 & 0 \\
+5 & -4 - (-5) & 0 \\
+\end{Mx}
+\step \begin{Mx}{cc|c}
+5 & 1 & 0 \\
+0 & 0 & 0 \\
+\end{Mx}
+\step \vec{v}_2 = \begin{Mx}{c}   1 \\ -5   \end{Mx}
+%
+%
+\\ \mathbf{Y}(0) = \begin{Mx}{c}   11 \\ -7   \end{Mx}
+= k_1 e^{(0)} \begin{Mx}{c}   1 \\ 1   \end{Mx} + k_2 e^{-5(0)} \begin{Mx}{c}   1 \\ -5   \end{Mx}
+= \begin{Mx}{cc}
+1 & 1 \\
+1 & -5 \\
+\end{Mx} \begin{Mx}{c}   k_1 \\ k_2   \end{Mx}
+\step \left\{ \begin{array}{c}
+k_1 = 8 \\
+k_2 = 3
+\end{array} \right.
+%
+\\ \boxed{
+\mathbf{Y}(t) = 8 e^t \begin{Mx}{c}   1 \\ 1   \end{Mx} + 3 e^{-5t} \begin{Mx}{c}   1 \\ -5   \end{Mx}
+}
+$
+
+
+
+
+
+
+
+
+
+\section*{Problem 3.8-6}
+\subsection*{Part a)}
+$
+0 = \det(\mathbf{A} - \lambda\mathbf{I})
+= \det\p{\begin{Mx}{ccc}
+1-\lambda & 0 & 3 \\
+0 & -1-\lambda & 0 \\
+-3 & 0 & 1-\lambda \\
+\end{Mx}}
+= (-1-\lambda) \abs{\begin{array}{cc}
+1-\lambda & 3 \\
+-3 & 1-\lambda \\
+\end{array}}
+%
+\\ \-\hspace{-1.8cm} \hstep 0 = (-1-\lambda)((1-\lambda)^2 - (3)(-3))
+= -(\lambda + 1)((1-\lambda)^2 + 9)
+\hstep \left\{ \begin{array}{c}
+0 = \lambda + 1 \\
+0 = (1-\lambda)^2 + 9
+\end{array} \right.
+\hspace{-0.2cm}\hstep \lambda = -1, 1 \pm 3i
+$
+
+\subsection*{Part b)}
+$
+\mathbf{Y} = \begin{Mx}{c}   y_1 \\ y_2 \\ y_3   \end{Mx}
+\step \boxed{
+\der{y_2}{t} = -y_2
+\quad\text{AND}\quad \begin{Mx}{c}   \der{y_1}{t} \\ \der{y_3}{t}   \end{Mx} = \begin{Mx}{cc}
+1 & 3 \\
+-3 & 1 \\
+\end{Mx} \begin{Mx}{c}   y_1 \\ y_3   \end{Mx}
+}
+$
+
+
+
+
+\begin{minipage}[t]{0.4\textwidth}
+    \subsection*{Part c)}
+    \includegraphics[width=\linewidth]{ODEs/resources/p3.8-6c.jpg}
+    \\ \begin{Explain}
+    Decoupled sketch of phase portrait for $y_1 \,\&\, y_3$ (top) and phase line for $y_2$ (bottom).
+    \end{Explain}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.56\textwidth}
+\subsection*{Part d)}
+    \includegraphics[width=\linewidth]{ODEs/resources/p3.8-6d.png}
+    \begin{Explain}
+    Sketch of four solutions in the full phase portrait. Plot made with Desmos 3D Graphing Calculator. Solutions spiral radially outwards in the $y_1-y_3$ plane as the approach $y_2=0$.
+    \end{Explain}
+\end{minipage}
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

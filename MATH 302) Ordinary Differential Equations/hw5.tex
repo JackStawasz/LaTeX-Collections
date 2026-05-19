@@ -1,0 +1,220 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{\underline}
+\titlespacing*{\section}{0pt}{0pt}{-0.2cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.1cm}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsubsection}{0pt}{0pt}{-0.1cm}
+\usepackage{titling}
+\setlength{\droptitle}{-2.75cm} % reduce vertical space above title
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\title{MATH 302 (ODE) Homework \#5 \-\vspace{-0.95cm}} 
+\author{Jack Stawasz}
+\date{\vspace{-0.95cm} March 24, 2026}
+\maketitle
+\vspace{-1.15cm}
+
+
+
+
+
+
+
+\section*{Problem 2.1-9}
+\begin{Explain}
+The units of $\alpha$ match those of $\der{R}{t}$ (prey per unit time). Assuming that the hunting rate remains constant over time, the $\alpha$ factor should be subtracted as a constant: $\boxed{   \der{R}{t} = f(R, F) - \alpha   }$
+\end{Explain}
+
+
+
+
+
+
+\vspace{0.7cm}
+\section*{Problem 2.1-21} \vspace{-0.3cm}
+$
+\vec{F}_{net} = \vec{0} = \vec{F}_g - k\vec{r}
+\step 0 = kx - F_g
+\step k = \frac{F_g}{x}
+= \frac{12 \,\text{lbf}}{3 \,\inch}
+\step \boxed{   k = 4 \,\frac{\text{lbf}}{\inch}   }
+$
+\\ \begin{Explain}
+I assume the problem's wording ``a mass weighing 12 pounds" to mean pound-force $\p{F_g = 12 \,\text{lbf}}$ and not the mass of the weight $\p{m = 12 \,\pound}$. The units of pounds are confusing as-is so the numerical answer may differ by a factor of $g=\gval$.
+\end{Explain}
+
+
+
+
+
+\vspace{0.7cm}
+\section*{Problem 2.1-22} \vspace{-0.3cm}
+\subsection{Part a)} \vspace{-0.25cm}
+$
+m\vec{a} = -k\vec{r}
+\step mx'' + kx = 0
+\step \boxed{   \secder{x}{t} + \frac{k}{m}x = 0   }
+$
+
+
+\subsection{Part b)}
+\vspace{-0.85cm}\phantom{Part b)}\hspace{1.4cm} Let $x(t) = A\cos(\omega t + \delta)$
+\vspace{-0.25cm}
+$
+\\ \vec{F}_{net} = \vec{0} = \vec{F}_g - k\vec{r}
+\step 0 = kx - F_g
+\step k = \frac{F_g}{x}
+= \frac{4 \,\text{lbf}}{4 \,\inch}
+\step k = 1 \,\frac{\text{lbf}}{\inch}
+%
+%
+\\ 0 = \secder{x}{t} + \frac{k}{m}x
+= -\omega^2 A\cos(\omega t + \delta) + \frac{k}{m}A\cos(\omega t + \delta)
+\step \omega = \sqrt{\frac{k}{m}}
+= \sqrt{\frac{1 \,\frac{\text{lbf}}{\inch}}{\frac{4 \,\text{lbf}}{32 \,\frac{\foot}{\second^2}}}}
+= 9.798 \,\frac{1}{\second}
+%
+%
+\\ \left\{ \begin{array}{l}
+x(0) = 1 \,\foot = A\cos(\omega \cdot 0 + \delta)
+\\ v(0) = \der{x}{t}\big|_{t=0} = 0 \,\frac{\foot}{\second} = -A\omega \sin(\omega \cdot 0 + \delta)
+\end{array} \right.
+\hstep \left\{ \begin{array}{c}
+A = 1 \,\foot \\
+\delta = 0
+\end{array} \right.
+%
+%
+\hfill \boxed{   x(t) = (1 \,\foot) \cos\p{\p{9.798 \,\frac{1}{\second}} t}   }
+$
+
+
+
+
+
+
+\newpage
+\section*{Problem 2.2-8}
+\begin{Explain}
+Note that only Parts a \& b have been assigned for this problem
+\end{Explain}
+
+
+
+
+
+\begin{minipage}{0.44\linewidth}
+\subsection{Part a)} \vspace{-0.2cm}
+$
+\secder{y}{t} + 2y = 0
+\step \left\{ \begin{array}{c}
+\der{y}{t} = v \\
+\der{v}{t} = -2y
+\end{array} \right.
+$
+\vspace{0.2cm}
+\\ \begin{Explain}
+This vector field is ellipsoidal in the $y-v$ plane because as $y$ increases $v$ will increase (first equation) which will in turn make $y$ decrease. The factor of $-2$ in the second equation means these two effects occur at different rates, hence the ellipse in phase space.
+\end{Explain}
+\end{minipage}
+\hfill
+\begin{minipage}{0.52\linewidth}
+\subsection{Part b)}
+\centering
+\includegraphics[width=\linewidth]{ODEs/resources/p2.2-8.jpg} \\
+\textbf{Figure:} Elliptical phase portrait of $y$ vs $v$.
+\label{fig:p2.2-8}
+\end{minipage}
+
+
+
+
+\newpage
+\section*{Problem 2.3-2}
+\vspace{-0.85cm}\phantom{Problem 2.3-2}\hspace{1.4cm} Note that only Parts b \& c have been assigned for this problem
+
+\vspace{-0.15cm}
+\subsection{Part b)}
+\vspace{-0.85cm}\phantom{Part b)}\hspace{1.4cm} Let $y(t) = A e^{\omega_1 t} + B e^{\omega_2 t}$
+$
+\\ 0 = \secder{y}{t} + 5\der{y}{t} + 6y 
+= \p{A \omega_1^2 e^{\omega_1 t} + B \omega_2^2 e^{\omega_2 t}} + 5\p{A \omega_1 e^{\omega_1 t} + B \omega_2 e^{\omega_2 t}} + 6\p{A e^{\omega_1 t} + B e^{\omega_2 t}}
+\\ \hstep 0 = Ae^{\omega_1 t}(\omega_1^2 + 5\omega_1 + 6) + Be^{\omega_2 t} (\omega_2^2 + 5\omega_2 + 6)
+\hstep 0 = \omega^2 + 5\omega + 6
+\hstep \omega = -2, -3
+\\ \boxed{   y(t) = A e^{-2 t} + B e^{-3 t}   }
+$
+
+
+\subsection{Part c)}
+\vspace{-0.45cm}
+
+\begin{figure}[h!]
+  \centering
+  \begin{minipage}{0.475\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{ODEs/resources/p2.3-2c1.pdf}
+    \label{fig:p2.3-2c1}
+  \end{minipage}
+  %
+  \hfill
+  %
+  \begin{minipage}{0.475\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{ODEs/resources/p2.3-2c2.pdf}
+    \label{fig:p2.3-2c2}
+  \end{minipage}
+\vspace{-0.7cm}
+\caption{Curves for solution $y(t)$ and its derivative $v(t)$ when $A=B=1$.}
+\label{fig:p2.3-2c}
+\end{figure}
+
+\vspace{-0.4cm}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.65\linewidth]{ODEs/resources/p2.3-2c3.pdf}
+    \vspace{-0.2cm}
+    \caption{Phase portrait $v(t)$ vs $y(t)$ for various constants $A \& B$ (determined by initial conditions).}
+    \label{fig:p2.3-2c3}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

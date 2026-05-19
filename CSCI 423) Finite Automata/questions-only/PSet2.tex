@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+
+\usepackage{exscale}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{latexsym}
+\usepackage{times,mathptm}
+\usepackage{epsfig}
+
+\textwidth 6.5truein
+\textheight 9.0truein
+\oddsidemargin 0.0in
+\topmargin -0.6in
+
+\parindent 0pt
+
+\begin{document}
+
+\begin{Large}
+\centerline {\bf CSci 423 PSet2}
+\end{Large}
+
+\centerline{Due: Submit to BB anytime before 11:59pm on 2/19/2026}
+\centerline{For each answer, if it is from discussion with classmates in this class, list their names as collaborators}
+
+\centerline{My name}
+
+\begin{enumerate}
+
+\item (2 points each) True or false? No need to explain.
+
+\begin{enumerate}
+
+\item There is no DFA that accepts language $\{0^{50}1^{100}\cup 1^{10}0^{200}\}$
+\item Any DFA is an NFA.
+\item An NFA accepts a string as soon as it enters a final state.
+\item An NFA accepts a string only if when the string is presented to the NFA, all paths terminate in a final state. %F
+\item For any NFA with $n$ states , there is an equivalent DFA with no more than $2^n$ states
+
+\end{enumerate}
+
+\item (3, 3 points) Try these two simple exercises to warm up.
+
+\begin{enumerate}
+\item Draw the diagram of a NFA with 3 states to accept language $L=\{0^n\ |\ n\ge 1\} \cup \{1^m0^k\ |\ m, k\ge 0\}$.
+\item Do you think the language described above can be accepted by an NFA with fewer than three states?
+\end{enumerate}
+
+\item (2, 4 points) Consider language $L=\{w\in \{0, 1\}^*\ |\ w=0x0,\ \forall x\in \{0, 1\}^*\}$
+
+\begin{enumerate}
+\item Draw the state diagram for a 3-state NFA that accepts $L$.
+\item Convert the NFA in 3(a) to a 4-state DFA that accepts $L$.  Draw the diagram for the DFA.
+\end{enumerate}
+
+\item (2, 3, 6 points) Consider the NFA defined by the following transition table:
+
+\begin{tabular}{r||c|c|c}
+$\delta$ & $0$ & $1$ & $\epsilon$\\\hline\hline
+$\rightarrow q_0$ & $\{q_1\}$ & $\{q_2\}$ & $\{q_1\}$\\\hline
+*$q_1$ & $\emptyset$ & $\{q_1, q_3\}$ & $\emptyset$\\\hline
+$q_2$ & $\emptyset$ & $\emptyset$ & $\{q_3\}$\\\hline
+$q_3$ & $\{q_0, q_3\}$ & $\{q_2\}$ & $\emptyset$\\
+\end{tabular}
+
+\begin{enumerate}
+\item Draw the state diagram of the NFA.
+For easy grading, please draw the four states in a horizontal line and in the order of $q_0, q_1, q_2, q_3$.
+Also make sure no arcs in the diagram are crossed.
+\item Compute the following $\epsilon$-closure, $E(\{q_0\})$ and $E(\{q_2\})$.
+\item Convert the NFA to an equivalent DFA using the subsets (omitting the braces) to name the states in your DFA.
+For easy grading, make sure the nodes are arranged so that no arcs are crossed in the diagram.
+\end{enumerate}
+
+\item (2 points)
+A json file describing a DFA is given along with this PSet. The DFA has 10 states, two binary alphabets, and three accepting states. For each of the following strings, decide (select yes or no) whether it is accepted by the DFA . (You can find or write Python code to plot the DFA or directly verify the strings)
+\begin{enumerate}
+	\item 11000100000   $\qquad\qquad Yes$ $\qquad\qquad No$
+	\item 00011001100   $\qquad\qquad Yes$ $\qquad\qquad No$
+\end{enumerate}
+
+\end{enumerate}
+
+\end{document}

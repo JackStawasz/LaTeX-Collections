@@ -1,0 +1,158 @@
+\documentclass[letterpaper,12pt]{article}
+\usepackage{tabularx} % extra features for tabular environment
+\usepackage{amsmath}  % improve math presentation
+\usepackage{graphicx} % takes care of graphic including machinery
+\usepackage[hmargin=2cm, top=2cm, bottom=2cm, letterpaper]{geometry} % adjusts default margins
+\usepackage{makecell} % For multiline cells
+\usepackage[table]{xcolor} % For \cellcolor{}
+\usepackage{setspace} % Package for adjusting line spacing
+\usepackage{enumitem} % Adjust table spacing
+\setstretch{1.1} % Adjust the value to inc/dec line spacing
+\usepackage{caption}
+\usepackage{hyperref}
+
+% My packages
+\usepackage{mypackage}
+\usepackage{mathpack}
+\usepackage{units}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\Large}{}{0cm}{\underline}
+\titlespacing*{\section}{0pt}{0.7cm}{0.2cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsection}{0pt}{0.7cm}{0.2cm}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsubsection}{0pt}{0.7cm}{0.2cm}
+\usepackage{titling}
+\setlength{\droptitle}{-1.5cm} % reduce vertical space above title
+
+
+% Reduce abstract label spacing
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\abstract}{\quotation}{\vspace{-0.5cm}\quotation}{}{}
+\makeatother
+
+
+
+\begin{document}
+
+\title{CSCI455 Assignment 3: Pre-training, Fine-tuning, \& RAG for Bug Fixing \-\vspace{-0.7cm}}
+\author{Jack Stawasz}
+\date{\vspace{-0.35cm} April 29th, 2026}
+\maketitle
+
+\vspace{-0.5cm}
+\textbf{Repo Link:} \href{https://github.com/JackStawasz/WM-Code/tree/main/CSCI-455-GenAI/pretrain-finetune-RAG}{https://github.com/JackStawasz/WM-Code/tree/main/CSCI-455-GenAI/pretrain-finetune-RAG}
+\vspace{0.5cm}
+
+\-\vspace{-1.1cm}
+\begin{abstract}
+Assignment 3 investigates whether pre-training a small T5 model improves Java bug fixing, and how a fine-tuned task-specific model compares against retrieval-augmented prompting (RAG) of a larger LLM. Three pipelines are evaluated: Pipeline A (span-corruption pre-training on 50K CodeSearchNet methods, then fine-tuned), Pipeline B (same T5 architecture fine-tuned from random init), and a RAG pipeline that prompts \texttt{Qwen2.5-Coder-1.5B-Instruct} with CodeBERT-retrieved exemplars. Counterintuitively, Pipeline B (CodeBLEU 86.82) outperforms Pipeline A (64.51), indicating the small corpus is insufficient for useful transfer. RAG presents a clear trade-off: zero training cost for orders-of-magnitude greater per-sample latency.
+\end{abstract}
+
+
+\vspace{-0.6cm}
+\section{Introduction \& Training Details}
+
+This assignment compares two paradigms for Java bug-fixing: (i) training a small task-specific T5 model, and (ii) prompting a frozen larger LLM with retrieved context. The first paradigm splits into two sub-pipelines that isolate the effect of pre-training: Pipeline A loads a span-corruption pre-trained checkpoint before fine-tuning, while Pipeline B fine-tunes an identical T5 architecture from scratch. The second paradigm uses \texttt{Qwen2.5-Coder-1.5B-Instruct} as a frozen generator with both 3-shot RAG and a zero-shot baseline. All experiments were conducted on a T4 GPU in Google Colab. Pre-training and each fine-tuning run took $\sim$1.5--2 hours, while RAG inference dominates wall-clock time at $\sim$6 seconds per test sample due to Qwen's larger parameter count.
+
+
+\vspace{-0.51cm}
+\section{Tokenizer \& Model Configuration}
+
+A single SentencePiece tokenizer is trained on the 50K-method pre-training corpus using the Unigram subword algorithm with a base vocabulary of 16{,}284 tokens. The HuggingFace \texttt{T5Tokenizer} wrapper appends 100 sentinel tokens (\texttt{<extra\_id\_0>}--\texttt{<extra\_id\_99>}) along with \texttt{<pad>}, \texttt{</s>}, and \texttt{<unk>}, yielding a final vocabulary of 16{,}384. This same tokenizer is reused by every downstream pipeline---no retraining or embedding re-initialization between stages---so any difference in fine-tuning results is attributable solely to pre-training. Sanity checks confirmed correct round-trip encoding on Java snippets and proper sentinel ID assignment. The T5 model is constructed manually via \texttt{T5Config} with \texttt{d\_model=512}, \texttt{d\_ff=2048}, \texttt{d\_kv=64}, \texttt{num\_heads=8}, and 6 encoder/decoder layers, producing a $\sim$52.4M-parameter model after \texttt{resize\_token\_embeddings(len(tokenizer))}. Special-token IDs (\texttt{decoder\_start}, \texttt{eos}, \texttt{bos}) match the tokenizer's mapping to ensure span-corruption targets and seq2seq decoding behave correctly.
+
+
+\vspace{-0.51cm}
+\section{Pre-training \& Fine-tuning Pipelines}
+
+\textbf{Pre-training (Pipeline A):} The corpus is sampled from the Java split of CodeSearchNet by extracting \texttt{whole\_func\_string} from 50{,}000 randomly-selected methods (seed 42), filtered to 10--512 tokens. Each example is corrupted at 15\% rate by masking spans of consecutive tokens with unique sentinel tokens; the decoder reconstructs the masked spans separated by their sentinels, exactly matching the original T5 objective. Training runs for 3 epochs with batch size 16, AdamW at LR $1\!\times\!10^{-4}$, mixed-precision via \texttt{GradScaler}, and gradient clipping at 1.0. Per the assignment specification, no validation split or checkpoint selection is used. Training loss decreases monotonically across all 3 epochs (Fig.~\ref{fig:loss}, left).
+
+\textbf{Fine-tuning (both pipelines):} Both use the CodeXGLUE \texttt{code\_x\_glue\_cc\_code\_refinement} medium split ($\sim$52K train / 6{,}545 val / 6{,}545 test \texttt{(buggy, fixed)} pairs), truncated to \texttt{MAX\_SRC\_LEN = MAX\_TGT\_LEN = 256}. Training uses AdamW at LR $1\!\times\!10^{-4}$, batch size 16, 10 epochs, with per-epoch checkpointing for mid-run resumption. Inference uses beam search (\texttt{num\_beams=4}) on the full 6{,}545 test instances. Pipeline A loads the pre-trained checkpoint; Pipeline B reconstructs an identical \texttt{T5Config} and trains from random initialization. Every fine-tuning hyperparameter is held constant across pipelines, so pre-training is the sole independent variable. Pipeline B's loss falls below Pipeline A's by mid-training (Fig.~\ref{fig:loss}, right), foreshadowing the test-set results.
+
+\vspace{-0.3cm}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.95\linewidth]{GenAI/resources/pretrain_loss.png}
+    \vspace{-0.2cm}
+    \includegraphics[width=0.95\linewidth]{GenAI/resources/finetune_loss.png}
+    \vspace{-0.2cm}
+    \caption{Top: span-corruption pre-training loss (Pipeline A) over 3 epochs on 50K CodeSearchNet methods, from Notebook 1. Bottom: fine-tuning training loss for Pipelines A and B on CodeXGLUE bug fixing, from Notebook 2. Both pipelines share identical fine-tuning hyperparameters; only the initial weights differ.}
+    \label{fig:loss}
+\end{figure}
+
+
+\vspace{-0.51cm}
+\section{RAG Pipeline}
+
+The RAG retriever uses \texttt{microsoft/codebert-base} with mean-pooling over the final hidden states. CodeBERT is preferred over Code2Vec because its transformer architecture produces dense contextual embeddings that capture token-level semantics directly from raw code, well-matched to a setting where small lexical perturbations distinguish bugs from fixes. The training-set buggy methods are encoded once and indexed in a FAISS \texttt{IndexFlatL2}; at query time, each test buggy method is encoded and its top-$k=3$ nearest neighbors are retrieved as few-shot exemplars. The generator is \texttt{Qwen/Qwen2.5-Coder-1.5B-Instruct} at \texttt{temperature=0} (greedy) for reproducibility. Two prompt formats are evaluated: a 3-shot RAG prompt presenting retrieved \texttt{(buggy, fixed)} pairs followed by the query, and a zero-shot baseline supplying only the query with the same instruction header. Outputs are post-processed to strip Markdown fences. To stay within Colab's GPU budget, RAG and zero-shot evaluation use a 500-sample test subset; the fine-tuned models retain full-test-set evaluation.
+
+
+\vspace{-0.51cm}
+\section{Results Analysis}
+
+Table~\ref{tab:metrics} reports CodeBLEU and exact-match across all four configurations. Pipeline B substantially outperforms Pipeline A on every sub-score, contradicting the typical assumption that pre-training transfers useful representations. Three plausible causes: (i) the 50K-method corpus is too small for span corruption to learn broadly transferable structure; (ii) the span-corruption objective is misaligned with seq2seq buggy$\rightarrow$fixed translation, biasing the optimizer toward suboptimal regions; (iii) using identical learning rates for both pipelines may over-perturb Pipeline A's pre-trained weights without warmup. The CodeBLEU breakdown tracks proportionally between pipelines, so the gap is uniform rather than localized. Exact-match remains very low for both---small whitespace or identifier-naming variations break exact equality.
+
+The RAG pipeline occupies a different design point. Despite using a model 25$\times$ larger than T5-small, RAG 3-shot achieves CodeBLEU 57.39---below both fine-tuned pipelines---while zero-shot Qwen achieves only 37.83. The 19.6-point lift from zero-shot to 3-shot confirms retrieval contributes genuine signal. A striking pattern is the gap between RAG's n-gram precision (34.00) and structural scores (syntax 73.45, dataflow 82.85): Qwen produces syntactically valid, semantically coherent Java but with different identifiers and phrasing than the reference, deflating n-gram overlap while structural quality remains high.
+
+\vspace{-0.2cm}
+\begin{table}[h!]
+\centering
+{\setstretch{1.0}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\textbf{Configuration} & \textbf{CodeBLEU} & \textbf{n-gram} & \textbf{wt. n-gram} & \textbf{syntax} & \textbf{dataflow} & \textbf{Exact} \\ \hline
+Pipeline A (pre-train + FT)  & 64.51 & 67.73 & 67.99 & 61.00 & 61.30 & 0.08 \\
+Pipeline B (FT only)         & 86.82 & 90.50 & 90.51 & 82.46 & 83.82 & 2.32 \\
+RAG 3-shot (Qwen 1.5B)       & 57.39 & 34.00 & 39.25 & 73.45 & 82.85 & 1.40 \\
+Zero-shot (Qwen 1.5B)        & 37.83 & 3.39  & 6.01  & 63.88 & 78.04 & 0.00 \\ \hline
+\end{tabular}}
+\caption{CodeBLEU (with sub-metric breakdown) and exact-match accuracy on the CodeXGLUE bug-fix test set. Fine-tuned pipelines evaluate on the full 6{,}545 instances; RAG and zero-shot evaluate on a 500-sample subset.}
+\label{tab:metrics}
+\end{table}
+
+
+\vspace{-0.5cm}
+\subsection{Trade-off: Training Time vs.\ Inference Time \& Error Analysis} \vspace{-0.1cm}
+
+The key difference between fine-tuning and RAG is not raw accuracy but \textit{when} compute is spent. Fine-tuning is expensive upfront and cheap at inference: each pipeline took $\sim$1.5--2 hours on a T4 for 10 epochs over 52K pairs, after which generation runs in $<$1 s/sample. RAG inverts this: zero training cost, but every call invokes a 1.5B LLM plus a CodeBERT encode and FAISS lookup at $\sim$6 s/sample. Index-building is fast ($<$5 min) and label-free. Fine-tuned T5 wins for stable, high-volume deployments---it amortizes training across cheap predictions on commodity hardware---while RAG wins when the task changes often, since rebuilding the FAISS index takes minutes versus hours of retraining on labeled data that may not exist. Pipeline A's underperformance is exacerbated by distribution shift: CodeSearchNet methods differ structurally from CodeXGLUE bug-fix deltas (often single-line), so the inductive bias is partially counterproductive. RAG's dominant failure mode is retrieval drift: when no top-3 exemplar shares the query's bug pattern, Qwen falls back to near-zero-shot generation.
+
+
+\vspace{-0.55cm}
+\section{Reproducibility \& System Specifications} \vspace{-0.1cm}
+
+All experiments ran on Google Colab with a T4 GPU, split across three notebooks: \\ \texttt{1\_tokenizer\_and\_pretrain.ipynb} (tokenizer + Pipeline A pre-training), \texttt{2\_finetune\_and\_evaluate.ipynb} (both fine-tuning pipelines + full-test-set CodeBLEU), and \texttt{3\_rag.ipynb} (FAISS index + RAG/zero-shot inference + metrics). All artifacts are written to \texttt{/content/drive/MyDrive/W\&M/GenAI/Assignment\_3/}. Reproduction requires installing dependencies (README), mounting Drive, and running each notebook top-to-bottom. Key parameters appear in Table~\ref{tab:params}.
+
+\vspace{-0.2cm}
+\begin{table}[h!]
+\centering
+{\setstretch{1.0}
+\begin{tabular}{|l|c|l|}
+\hline
+\textbf{Parameter} & \textbf{Value} & \textbf{Description} \\ \hline
+\texttt{SP\_VOCAB\_SIZE}                  & 16{,}384       & SentencePiece + 100 sentinels \\
+\texttt{PT\_EPOCHS} / \texttt{FT\_EPOCHS} & 3 / 10         & Pre-train / fine-tune epochs \\
+\texttt{LR} / \texttt{BATCH\_SIZE}        & $1\!\times\!10^{-4}$ / 16 & AdamW LR / batch size \\
+Corruption rate                           & 15\%           & Span-corruption mask rate \\
+\texttt{MAX\_SRC/TGT\_LEN}                & 256            & Token truncation length \\
+\texttt{NUM\_BEAMS}                       & 4              & Beam-search width \\
+RAG retriever / \texttt{TOP\_K}           & CodeBERT / 3   & Mean-pool + FAISS, 3-shot \\
+RAG generator / \texttt{TEMP}             & Qwen-1.5B / 0  & Frozen LLM, greedy \\
+\texttt{TEST\_SUBSET} / \texttt{SEED}     & 500 / 42       & RAG eval size / random seed \\ \hline
+\end{tabular}}
+\vspace{-0.2cm}
+\caption{Fixed experimental parameters across all three pipelines.}
+\label{tab:params}
+\end{table}
+
+
+\vspace{-0.91cm}
+\section{Discussion \& Conclusion}
+
+Three lessons emerge. First, pre-training is not a free win: with only 50K methods and 3 epochs of span corruption, Pipeline A's representations did not beat Pipeline B's random initialization---the bet failed at this corpus scale. Second, the fine-tuning vs. RAG comparison is a temporal trade: a 60M T5 at $<$1 s/sample suits embedded tooling (e.g., IDE linters), while RAG's KB-swap flexibility fits one-off audits or evolving codebases. Third, retrieval quality bounds RAG's ceiling---the zero-shot$\rightarrow$3-shot lift directly measures retriever quality, so accuracy depends on the encoder as much as the generator. Future work: (i) larger pre-training corpora to test whether Pipeline A's gap inverts at scale, (ii) warmup or lower fine-tuning LRs tailored to pre-trained initializations, and (iii) hybrid lexical-semantic retrieval to reduce drift.
+
+
+
+\end{document}

@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{\underline}
+\titlespacing*{\section}{0pt}{0pt}{-0.1cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.1cm}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsubsection}{0pt}{0pt}{-0.1cm}
+\usepackage{titling}
+\setlength{\droptitle}{-2.75cm} % reduce vertical space above title
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\title{PHYS 401 (E\&M I) Homework \#10 \-\vspace{-1.35cm}} 
+\author{Jack Stawasz}
+\date{\vspace{-1.15cm} April 27, 2026}
+\maketitle
+\vspace{-1.15cm}
+
+
+
+
+
+
+\section*{Problem 1 (aka 5.35)}
+\subsection*{Part a)}
+$
+\vec{\mu}_B = I A \hat{n}
+\step \boxed{   \vec{\mu} = \pi I R^2 \hat{z}   }
+$
+
+
+\subsection*{Part b)}
+$
+\vec{B}(\vec{r}) = \frac{\mu_0}{4\pi r^3} \p{3(\vec{\mu} \cdot \hat{r})\hat{r} - \vec{\mu}}
+= \frac{\mu_0}{4\pi r^3} \p{3\pi I R^2(\hat{z} \cdot \hat{r})\hat{r} - \pi I R^2 \hat{z}}
+\hstep \boxed{   \vec{B}(\vec{r}) = \frac{\mu_0 I}{4} \frac{R^2}{r^3} \p{3\cos(\theta)\hat{r} - \hat{z}}   }
+$
+
+
+\subsection*{Part c)}
+$
+\vec{B}(z) = \frac{\mu_0 I}{4} \frac{R^2}{z^3} \p{3\cos(0)\hat{z} - \hat{z}}
+\step \boxed{   \vec{B}(z) = \frac{\mu_0 I}{2} \frac{R^2}{z^3} \hat{z}   }
+%
+\\ \text{Comparison to Ex 5.6 Result ($z \gg R$): }
+\vec{B}(z) = \frac{\mu_0 I}{2} \frac{R^2}{\p{\quad\cancelto{z^2}{R^2 + z^2}\,\,\quad}^\frac{3}{2}} \hat{z}
+\step \vec{B}(z) = \frac{\mu_0 I}{2} \frac{R^2}{z^3} \hat{z}
+$
+
+
+
+
+
+
+
+
+
+\vspace{1.0cm}
+\section*{Problem 2 (aka 6.8)}
+$
+I_{enc} = \Int{A}{} \vec{J}_b \cdot d\vec{a}_\perp + \Int{l}{} \vec{K}_b \cdot d\vec{l}_\perp
+= \Int{A}{} \p{\nabla \times \vec{M}} \cdot d\vec{a}_\perp + \Int{l}{} \p{\vec{M} \times \hat{n}} \cdot d\vec{l}_\perp
+\\ \step \Int{A}{} \p{\nabla \times (ks^2 \hat{\phi})} \cdot \hat{z} da + \Int{l}{} \p{(ks^2 \hat{\phi}) \times \hat{s}} \cdot \hat{z} \,dl
+\\ \step \Int{A}{} \frac{1}{s}\parder{}{s}\p{s(ks^2)}(\hat{z} \cdot \hat{z}) da + \Int{l}{} \p{kR^2 (-\hat{z})} \cdot \hat{z} \,dl
+= 3k \Int{0}{s}\Int{0}{2\pi} s (s\,d\phi ds) - kR^2 \Int{0}{2\pi}(R\,d\phi)
+\\ \step I_{enc} = 3k (2\pi) \p{\frac{s^3}{3} - 0} - kR^2 (2\pi R)
+= 2\pi ks^3 - 2\pi kR^3
+= I_{vol}(s) + I_{surf}
+%
+\\ \Oint{}{} \vec{B}_{aux} \cdot d\vec{l} = \mu_0 I_{enc}
+\hstep \abs{\vec{B}_{aux}}(2\pi s) = \begin{piecewise}{cl}
+\mu_0 I_{vol}(s) & s<R \\
+\mu_0(I_{vol}(R) + I_{surf}) & s \geq R
+\end{piecewise}
+\hstep \boxed{
+\vec{B}_{aux} = \begin{piecewise}{cl}
+\mu_0 k s^2 \hat{\phi} & s<R \\
+0 & s \geq R
+\end{piecewise}
+}
+$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

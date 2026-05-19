@@ -1,0 +1,334 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{\underline}
+\titlespacing*{\section}{0pt}{0pt}{-0.2cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.1cm}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsubsection}{0pt}{0pt}{-0.1cm}
+\usepackage{titling}
+\setlength{\droptitle}{-2.75cm} % reduce vertical space above title
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\title{MATH 302 (ODE) Homework \#6 \-\vspace{-0.95cm}} 
+\author{Jack Stawasz}
+\date{\vspace{-0.95cm} March 31, 2026}
+\maketitle
+\vspace{-1.15cm}
+
+
+
+
+
+
+
+\section*{Problem 3.1-16}
+\subsection{Part a)}
+$
+\secder{y}{t} + p\der{y}{t} + qy = 0
+\step \left\{ \begin{array}{c}
+\der{y}{t} = v \\
+\der{v}{t} = -pv - qy
+\end{array} \right.
+%
+\step \boxed{
+\begin{Mx}{c}   \der{y}{t} \\ \der{v}{t}   \end{Mx}
+= \begin{Mx}{cc}
+0 & 1 \\
+-p & -q \\
+\end{Mx}
+\begin{Mx}{c}   y(t) \\ v(t)   \end{Mx}
+}
+$
+
+\subsection{Part b)}
+$
+\left\{ \begin{array}{c}
+0 = \der{y}{t} = v \\
+0 = \der{v}{t} = -pv - qy
+\end{array} \right.
+\step \left\{ \begin{array}{c}
+v = 0 \\
+0 = -p \cdot 0 - qy
+\end{array} \right.
+%
+\step \boxed{
+\begin{Mx}{c}   y(t) \\ v(t)   \end{Mx}
+= \begin{Mx}{c}   0 \\ 0   \end{Mx}
+}
+$
+
+
+\subsection{Part c)}
+$
+\secder{}{t}\p{\text{const}} + p\der{}{t}\p{\text{const}} + q\p{\text{const}} = 0
+\step 0 + p \cdot 0 + qy_0 = 0
+\step \boxed{y_0(t) = 0}
+$
+
+
+
+
+
+
+
+
+
+
+\section*{Problem 3.1-26}
+\subsection{Part a) \& b)}
+$
+0 = \det\p{\mathbf{A} - \lambda \mathbf{I}}
+= \det\p{\begin{Mx}{cc}
+-2 - \lambda & -1 \\
+2 & -5 - \lambda \\
+\end{Mx}}
+= (-2 - \lambda)(-5 - \lambda) - (-1)(2)
+\\ \step 0 = (\lambda + 2)(\lambda + 5) + 2
+= \lambda^2 + 7\lambda + 12
+= (\lambda + 3)(\lambda + 4)
+\step \lambda = -4, -3
+%
+%
+\\ \xstep{\lambda = -4}{} \begin{Mx}{cc|c}
+-2 - (-4) & -1 & 0 \\
+2 & -5 - (-4) & 0 \\
+\end{Mx}
+\xtstep{rref}{} \begin{Mx}{cc|c}
+2 & -1 & 0 \\
+0 & 0 & 0 \\
+\end{Mx}
+\step \vec{v}_1 = \begin{Mx}{c}   1 \\ 2   \end{Mx}
+%
+\\ \xstep{\lambda = -3}{} \begin{Mx}{cc|c}
+-2 - (-3) & -1 & 0 \\
+2 & -5 - (-3) & 0 \\
+\end{Mx}
+\xtstep{rref}{} \begin{Mx}{cc|c}
+1 & -1 & 0 \\
+0 & 0 & 0 \\
+\end{Mx}
+\step \vec{v}_2 = \begin{Mx}{c}   1 \\ 1   \end{Mx}
+%
+%
+\\ \mathbf{Y}(t) = k_1 \mathbf{Y}_1(t) + k_2 \mathbf{Y}_2(t)
+\step \boxed{   \mathbf{Y}(t) = k_1 e^{-4t} \begin{Mx}{c}   1 \\ 2   \end{Mx} + k_2 e^{-3t} \begin{Mx}{c}   1 \\ 1   \end{Mx}   }
+$
+\\ \begin{Explain}
+Vector functions $\mathbf{Y}_1(t)$ and $\mathbf{Y}_2(t)$ are both linearly-independent solutions to the equation $\der{\mathbf{Y}}{t} = \mathbf{A} \mathbf{Y}$ because $\mathbf{A}$ has two unique eigenvalues with corresponding eigenvectors.
+\end{Explain}
+
+\subsection{Part c)}
+$
+\mathbf{Y}(0) = k_1 e^{-4 \cdot 0} \begin{Mx}{c}   1 \\ 2   \end{Mx} + k_2 e^{-3 \cdot 0} \begin{Mx}{c}   1 \\ 1   \end{Mx} = \begin{Mx}{c}   2 \\ 3   \end{Mx}
+\step \begin{Mx}{cc}
+1 & 1 \\
+2 & 1 \\
+\end{Mx} \begin{Mx}{c}   k_1 \\ k_2   \end{Mx}
+= \begin{Mx}{c}   2 \\ 3   \end{Mx}
+\\ \xtstep{rref}{} \begin{Mx}{cc|c}
+1 & 0 & 1 \\
+0 & 1 & 1 \\
+\end{Mx}
+\step \left\{ \begin{array}{c}
+k_1 = 1 \\
+k_2 = 1
+\end{array} \right.
+$
+
+
+
+
+
+
+
+
+
+
+\vspace{1cm}
+\section*{Problem 3.2-6}
+\subsection{Part a)}
+$
+\left\{ \begin{array}{c}
+\der{x}{t} = 5x + 4y \\
+\der{y}{t} = 9x
+\end{array} \right.
+\step \begin{Mx}{c}   \der{x}{t} \\ \der{y}{t}   \end{Mx}
+= \begin{Mx}{cc}
+5 & 4 \\
+9 & 0 \\
+\end{Mx} \begin{Mx}{c}   x \\ y   \end{Mx}
+\step \der{\mathbf{Y}}{t} = \mathbf{A} \mathbf{Y}
+%
+%
+\\ 0 = \det\p{\mathbf{A} - \lambda \mathbf{I}}
+= \det\p{\begin{Mx}{cc}
+5 - \lambda & 4 \\
+9 & 0 - \lambda \\
+\end{Mx}}
+= (5 - \lambda)(-\lambda) - (4)(9)
+\\ \step \lambda^2 - 5\lambda - 36
+= (\lambda + 4)(\lambda - 9)
+\step \lambda = -4, 9
+$
+
+\subsection{Part b)}
+$
+\\ \xstep{\lambda = -4}{} \begin{Mx}{cc}
+5 - (-4) & 4 \\
+9 & 0 - (-4) \\
+\end{Mx}
+\xtstep{rref}{} \begin{Mx}{cc|c}
+9 & 4 & 0 \\
+0 & 0 & 0 \\
+\end{Mx}
+\step \vec{v}_1 = \begin{Mx}{c}   4 \\ -9   \end{Mx}
+%
+\\ \xstep{\lambda = -4}{} \begin{Mx}{cc}
+5 - (9) & 4 \\
+9 & 0 - (9) \\
+\end{Mx}
+\xtstep{rref}{} \begin{Mx}{cc|c}
+-1 & 1 & 0 \\
+0 & 0 & 0 \\
+\end{Mx}
+\step \vec{v}_2 = \begin{Mx}{c}   1 \\ 1   \end{Mx}
+%
+%
+\\ \mathbf{Y}(t) = k_1 \mathbf{Y}_1(t) + k_2 \mathbf{Y}_2(t)
+\step \boxed{   \mathbf{Y}(t) = k_1 e^{-4t} \begin{Mx}{c}   4 \\ -9   \end{Mx} + k_2 e^{9t} \begin{Mx}{c}   1 \\ 1   \end{Mx}   }
+$
+
+\newpage
+\subsection{Part c \& d)}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\linewidth]{ODEs/resources/p3.2-6.png}
+    \caption{Plot for eigenvalue solutions to $\der{\mathbf{Y}}{t} = \mathbf{A} \mathbf{Y}$. Created in Python.}
+    \label{fig:p3.2-6cd}
+\end{figure}
+
+
+\subsection{Part e)}
+$
+\mathbf{Y}(t) = k_1\mathbf{Y}_1(t) + k_2\mathbf{Y}_2(t)
+\step \boxed{   \mathbf{Y}(t) = e^{-4t} \begin{Mx}{c}   1 \\ 2   \end{Mx} + e^{-3t} \begin{Mx}{c}   1 \\ 1   \end{Mx}   }
+$
+
+
+
+
+
+
+
+
+
+
+
+\section*{Problem 3.2-22}
+\subsection{Part a)}
+$
+\secder{y}{t} + 5\der{y}{t} + 6y = 0
+\hstep \left\{ \begin{array}{c}
+\der{y}{t} = v \\
+\der{v}{t} = -5v -6y
+\end{array} \right.
+\hstep \begin{Mx}{c}   \der{y}{t} \\ \der{v}{t}   \end{Mx}
+= \begin{Mx}{cc}
+0 & 1 \\
+-6 & -5 \\
+\end{Mx} \begin{Mx}{c}   y \\ v   \end{Mx}
+\hstep \der{\mathbf{Y}}{t} = \mathbf{A} \mathbf{Y}
+$
+
+\subsection{Part b)} \vspace{-0.25cm}
+$
+0 = \det\p{\mathbf{A} - \lambda \mathbf{I}}
+= \det\p{\begin{Mx}{cc}
+0 - \lambda & 1 \\
+-6 & -5 - \lambda \\
+\end{Mx}}
+= (-\lambda)(-5 - \lambda) - (1)(-6)
+\\ \step \lambda^2 + 5\lambda + 6
+= (\lambda + 3)(\lambda + 2)
+\step \boxed{   \lambda = -3, -2   }
+%
+%
+\\ \xstep{\lambda = -3}{} \begin{Mx}{cc}
+0 - (-3) & 1 \\
+-6 & -5 - (-3) \\
+\end{Mx}
+\xtstep{rref}{} \begin{Mx}{cc|c}
+3 & 1 & 0 \\
+0 & 0 & 0 \\
+\end{Mx}
+\step \boxed{   \vec{v}_1 = \begin{Mx}{c}   1 \\ -3   \end{Mx}   }
+%
+\\ \xstep{\lambda = -2}{} \begin{Mx}{cc}
+0 - (-2) & 1 \\
+-6 & -5 - (-2) \\
+\end{Mx}
+\xtstep{rref}{} \begin{Mx}{cc|c}
+2 & 1 & 0 \\
+0 & 0 & 0 \\
+\end{Mx}
+\step \boxed{   \vec{v}_2 = \begin{Mx}{c}   1 \\ -2   \end{Mx}   }
+$
+
+\subsection{Part c)} \vspace{-0.25cm}
+$
+\mathbf{Y}(t) = k_1 \mathbf{Y}_1(t) + k_2 \mathbf{Y}_2(t)
+= k_1 e^{\lambda_1 t} \mathbf{V}_1 + k_2 e^{\lambda_2 t} \mathbf{V}_2
+\step \boxed{   \mathbf{Y}(t) = k_1 e^{-3t} \begin{Mx}{c}   1 \\ -3   \end{Mx} + k_2 e^{-2t} \begin{Mx}{c}   1 \\ -2   \end{Mx}   }
+$
+
+\subsection{Part d)}
+Guessed Solution (2.3-2): $
+y(t) = A e^{-2 t} + B e^{-3 t}
+\step y'(t) = -2 A e^{-2 t} - 3 B e^{-3 t}
+\\ \step \mathbf{Y}(t) = \begin{Mx}{c}   y(t) \\ y'(t)   \end{Mx}
+= A e^{-3t} \begin{Mx}{c}   1 \\ -3   \end{Mx} + B e^{-2t} \begin{Mx}{c}   1 \\ -2   \end{Mx}
+$
+\\ \begin{Explain}
+The guess and check method produced the same general solution as the matrix solution method.
+\end{Explain}
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

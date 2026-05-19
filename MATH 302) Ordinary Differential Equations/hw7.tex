@@ -1,0 +1,335 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{\underline}
+\titlespacing*{\section}{0pt}{0pt}{-0.2cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.1cm}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsubsection}{0pt}{0pt}{-0.1cm}
+\usepackage{titling}
+\setlength{\droptitle}{-2.75cm} % reduce vertical space above title
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\title{MATH 302 (ODE) Homework \#7 \-\vspace{-0.95cm}} 
+\author{Jack Stawasz}
+\date{\vspace{-0.95cm} April 7, 2026}
+\maketitle
+\vspace{-1.15cm}
+
+
+
+
+
+
+
+\section*{Problem 3.3-4}
+\begin{Explain}
+See Homework \#6 for steps towards finding the general solution $\mathbf{Y}(t)$ in Problem 3.2-6. The computer-generated plot was included in Homework \#6, so I included it here as well for convenience.
+\end{Explain}
+$
+\left\{ \begin{array}{c}
+\der{x}{t} = 5x + 4y \\
+\der{y}{t} = 9x
+\end{array} \right.
+%
+\step \mathbf{Y}(t) = \begin{Mx}{c}   x(t) \\ y(t)   \end{Mx}
+= k_1 e^{-4t} \begin{Mx}{c}   4 \\ -9   \end{Mx} + k_2 e^{9t} \begin{Mx}{c}   1 \\ 1   \end{Mx}
+$
+
+\begin{figure}[h]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{ODEs/resources/p3.3-4.jpg}
+        \caption{Hand-drawn sketch}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{ODEs/resources/p3.2-6.png}
+        \vspace{-0.2cm}
+        \caption{Python generated}
+    \end{minipage}
+\caption{Phase portrait for system in Problem 3.2-6.}
+\end{figure}
+
+
+
+
+
+
+
+\newpage
+\section*{Problem 3.3-14}
+\begin{Explain}
+See Homework \#6 for steps towards finding the general solution $\mathbf{Y}(t)$ in Problem 3.2-22.
+\end{Explain}
+$
+\secder{y}{t} + 5\der{y}{t} + 6y = 0
+%
+\step \mathbf{Y}(t) = \begin{Mx}{c}   y(t) \\ v(t)   \end{Mx}
+= k_1 e^{-3t} \begin{Mx}{c}   1 \\ -3   \end{Mx} + k_2 e^{-2t} \begin{Mx}{c}   1 \\ -2   \end{Mx}
+$
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.48\linewidth]{ODEs/resources/p3.3-14.jpg}
+    \caption{Phase portrait for 2nd order equation in Problem 3.2-22.}
+    \label{fig:p3.3-14}
+\end{figure}
+
+
+
+
+
+\vspace{1cm}
+\section*{Problem 3.3-26}
+$
+\mathbf{Y} = \begin{Mx}{c}   x(t) \\ y(t)   \end{Mx}
+\qquad \der{\mathbf{Y}}{t} = \begin{Mx}{cc}
+0.1 & 0 \\
+-0.2 & 0.2 \\
+\end{Mx} \mathbf{Y}
+$
+
+\subsection*{Part a)}
+% (a) Discuss briefly what sort of interaction between the species corresponds to the model; that is, whether the introduced fish work to increase or decrease the native fish population, etc.
+\begin{Explain}
+The new fish population will not affect the native fish population because the top right matrix element (the contribution of the new species to the native one) is zero.
+\end{Explain}
+
+\subsection*{Part b)}
+% (b) Decide if the model agrees with the information above about the system. That is, will the population of the native species return to equilibrium if the introduced species is not present?
+$
+\der{\mathbf{Y}}{t} = \begin{Mx}{cc}
+0.1 & 0 \\
+-0.2 & 0.2 \\
+\end{Mx} \mathbf{Y}
+\xstep{y(t)=0}{} \der{x}{t} = 0.1x(t)
+\hstep x(t) = e^{\frac{t}{10}}
+\hstep \boxed{   \Lim{t}{\infty} x(t) = 0   }
+$
+
+\newpage
+\subsection*{Part c)}
+% (c) Sketch the phase plane and describe the solutions of the linear system (using technology and information about eigenvalues and eigenvectors).
+\vspace{-1.1cm}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\linewidth]{ODEs/resources/p3.3-26.pdf}
+    \caption{Phase portrait (``using technology") for matrix equation. Note that only quadrant 1 is relevant because neither population can decrease below zero.}
+    \label{fig:p3.3-26}
+\end{figure}
+
+\subsection*{Part d)}
+% (d) State what predictions the model makes about what happens when a small number of the new species is introduced into the lake.
+\begin{Explain}
+Unless the original fish population was also small, adding only a small amount of the new fish will lead to the new fish population dying out fairly quickly. Graphically, this can be shown by the downwards-pointing arrows along the $y=1$ horizontal line. This behavior of the model could describe systems involving survival of the fittest or potential breeding size.
+\end{Explain}
+
+
+
+
+
+\vspace{1cm}
+\section*{Problem 3.4-6}
+\subsection*{Part a)}
+$
+\der{\mathbf{Y}}{t} = \begin{Mx}{cc}
+0 & 2 \\
+-2 & -1 \\
+\end{Mx} \mathbf{Y}
+\step 0 = \det\p{\mathbf{A} - \lambda \mathbf{I}}
+= \det\p{\begin{Mx}{cc}
+0 - \lambda & 2 \\
+-2 & -1 - \lambda \\
+\end{Mx}}
+\\ \step 0 = (-\lambda)(-1 - \lambda) - 2(-2)
+= \lambda^2 + \lambda + 4
+\step \lambda = \frac{-1 \pm \sqrt{1^2 - 4(1)(4)}}{2(1)}
+\step \boxed{   \lambda = \frac{-1 \pm i\sqrt{15}}{2}   }
+$
+
+\subsection*{Part b)}
+\begin{Explain}
+The origin is a $\boxed{\text{sink}}$ because the real components of both eigenvalues are negative therefore leading to exponentially decreasing solutions $\left(   \Lim{t}{\infty}\mathbf{Y}(t) = \begin{Mx}{c}   0 \\ 0   \end{Mx}   \right)$.
+\end{Explain}
+
+
+\subsection*{Part c)}
+$
+\xstep{\lambda = \frac{-1 + i\sqrt{15}}{2}}{} \begin{Mx}{cc|c}
+\frac{1 - i\sqrt{15}}{2} & 2 & 0 \\
+-2 & -1 - \frac{-1 + i\sqrt{15}}{2} & 0 \\
+\end{Mx}
+\step \begin{Mx}{cc|c}
+1 - i\sqrt{15} & 4 & 0 \\
+-4(3 + i\sqrt{15}) & (3 - i\sqrt{15})(3 + i\sqrt{15}) & 0 \\
+\end{Mx}
+\\ \step \begin{Mx}{cc|c}
+1 - i\sqrt{15} & 4 & 0 \\
+1 - i\sqrt{15} & 4 & 0 \\
+\end{Mx}
+\step \vec{v} = \begin{Mx}{c}   4 \\ 1 - i\sqrt{15}   \end{Mx}
+%
+%
+\\ \mathbf{Y}_c(t) = e^{\frac{-1 + i\sqrt{15}}{2} t} \begin{Mx}{c}   4 \\ 1 - i\sqrt{15}   \end{Mx}
+\hfill \mathbf{Y}(t) = k_1 \mathbf{Y}_{Re}(t) + k_2 \mathbf{Y}_{Im}(t)
+%
+\\ \mathbf{Y}_c(t) = e^{-\frac{t}{2}} \left(
+\begin{Mx}{c}
+4\cos{\frac{\sqrt{15}}{2} t} + 4i\sin{\frac{\sqrt{15}}{2} t} \\
+\cos{\frac{\sqrt{15}}{2} t} + i\sin{\frac{\sqrt{15}}{2} t} - i\sqrt{15} \cos{\frac{\sqrt{15}}{2} t} + \sqrt{15}\sin{\frac{\sqrt{15}}{2} t}
+\end{Mx}
+\right)
+%
+\\ \step \mathbf{Y}(t) = e^{-\frac{t}{2}} \left(
+k_1 \begin{Mx}{c}
+4\cos{\frac{\sqrt{15}}{2} t} \\
+\cos{\frac{\sqrt{15}}{2} t} + \sqrt{15}\sin{\frac{\sqrt{15}}{2} t}
+\end{Mx}
++ k_2 \begin{Mx}{c}
+4\sin{\frac{\sqrt{15}}{2} t} \\
+\sin{\frac{\sqrt{15}}{2} t} - \sqrt{15} \cos{\frac{\sqrt{15}}{2} t}
+\end{Mx}
+\right)
+$
+\vspace{-0.3cm}
+\begin{table}[h!]
+\centering
+{\setstretch{1.8}
+\begin{tabular}{|l|cc|}
+\hline
+Angular Velocity & $\omega$ & $\frac{\sqrt{15}}{2}$ \\
+Period & $\tau = \frac{2\pi}{\omega}$ & $\frac{4\pi}{\sqrt{15}}$ \\
+Frequency & $f = \frac{1}{\tau}$ & $\frac{\sqrt{15}}{4\pi}$ \\
+\hline
+\end{tabular}
+}
+\label{tab:p3.4-6c}
+\end{table}
+
+
+
+\begin{minipage}[t]{0.48\textwidth}
+    \subsection*{Part d)}
+    $
+    \der{\mathbf{Y}}{t} = \begin{Mx}{cc}
+    0 & 2 \\
+    -2 & 1 \\
+    \end{Mx} \begin{Mx}{c}   1 \\ 0   \end{Mx}
+    = \begin{Mx}{c}   0 \\ -2   \end{Mx}
+    $
+    \\ \begin{Explain}
+    The change (derivative) in direction is along $-\hat{y}$ for position $\hat{x}$ meaning solutions oscillate $\boxed{\text{clockwise}}$ around the origin.
+    \end{Explain}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\subsection*{Part e)}
+    \includegraphics[width=0.95\linewidth]{ODEs/resources/p3.4-6.pdf}
+    \begin{Explain}
+    Phase portrait with initial condition $\mathbf{Y}_0 = \begin{Mx}{c}   -1 \\ 1   \end{Mx}$.
+    \end{Explain}
+\end{minipage}
+
+
+
+
+
+
+
+\newpage
+\section*{Problem 3.4-8}
+\subsection*{Part a)}
+$
+\der{\mathbf{Y}}{t} = \begin{Mx}{cc}
+1 & 4 \\
+-3 & 2 \\
+\end{Mx} \mathbf{Y}
+\step 0 = \det\p{\mathbf{A} - \lambda \mathbf{I}}
+= \det\p{\begin{Mx}{cc}
+1 - \lambda & 4 \\
+-3 & 2 - \lambda \\
+\end{Mx}}
+\\ \step 0 = (1 - \lambda)(2 - \lambda) - 4(-3)
+= \lambda^2 - 3\lambda + 14
+\step \lambda = \frac{3 \pm \sqrt{3^2 - 4(1)(14)}}{2(1)}
+\step \boxed{   \lambda = \frac{3 \pm i\sqrt{47}}{2}   }
+$
+
+\subsection*{Part b)}
+\begin{Explain}
+The origin is a $\boxed{\text{source}}$ because the real components of both eigenvalues are positive therefore leading to exponentially increasing solutions $\left(   \Lim{t}{\infty}\mathbf{Y}(t) = \infty \in \mathds{R}^2   \right)$.
+\end{Explain}
+
+\subsection*{Part c)}
+\begin{table}[h!]
+\centering
+{\setstretch{1.8}
+\begin{tabular}{|l|cc|}
+\hline
+Angular Velocity & $\omega$ & $\frac{\sqrt{47}}{2}$ \\
+Period & $\tau = \frac{2\pi}{\omega}$ & $\frac{4\pi}{\sqrt{47}}$ \\
+Frequency & $f = \frac{1}{\tau}$ & $\frac{\sqrt{47}}{4\pi}$ \\
+\hline
+\end{tabular}
+}
+\caption{Seeing the process performed in Problem 3.4-6 part c, the angular velocity is just the magnitude of the complex component of the eigenvalue(s) $\lambda$. Therefore, the full solution steps have been omitted for simplicity.}
+\label{tab:p3.4-6c}
+\end{table}
+
+
+
+\begin{minipage}[t]{0.48\textwidth}
+    \subsection*{Part d)}
+    $
+    \der{\mathbf{Y}}{t} = \begin{Mx}{cc}
+    1 & 4 \\
+    -3 & 2 \\
+    \end{Mx} \begin{Mx}{c}   1 \\ 0   \end{Mx}
+    = \begin{Mx}{c}   1 \\ -3   \end{Mx}
+    $
+    \\ \begin{Explain}
+    The change (derivative) in direction is along both $\hat{x}$ and $-\hat{y}$ for position $\hat{x}$ meaning solutions oscillate $\boxed{\text{clockwise}}$ around the origin.
+    \end{Explain}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\subsection*{Part e)}
+    \includegraphics[width=0.95\linewidth]{ODEs/resources/p3.4-8.pdf}
+    \begin{Explain}
+    Phase portrait with initial condition $\mathbf{Y}_0 = \begin{Mx}{c}   1 \\ -1   \end{Mx}$.
+    \end{Explain}
+\end{minipage}
+
+
+
+
+\end{document}

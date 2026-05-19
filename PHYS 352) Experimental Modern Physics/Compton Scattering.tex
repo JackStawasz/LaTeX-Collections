@@ -1,0 +1,386 @@
+\documentclass[letterpaper,12pt]{article}
+\usepackage{tabularx} % extra features for tabular environment
+\usepackage{amsmath}  % improve math presentation
+\usepackage{graphicx} % takes care of graphic including machinery
+\usepackage{indentfirst} % Indents first paragraph
+\usepackage[hmargin=2.1cm, top=2.1cm, bottom=2.5cm, letterpaper]{geometry} % reduces default margins
+\usepackage{makecell} % For multiline cells
+\usepackage[table]{xcolor} % For \cellcolor{}
+\usepackage{setspace} % Package for adjusting line spacing
+\usepackage{enumitem} % Adjust table spacing
+\setstretch{1.16} % Adjust the value to inc/dec line spacing
+\usepackage{subcaption}
+\usepackage[final]{hyperref} % adds hyper links inside the generated pdf file
+\usepackage{siunitx}
+
+\hypersetup{
+	colorlinks=true,       % false: boxed links; true: colored links
+	linkcolor=blue,        % color of internal links
+	citecolor=blue,        % color of links to bibliography
+	filecolor=magenta,     % color of file links
+	urlcolor=blue         
+}
+
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{\thesection) }{0cm}{\underline}
+\titlespacing*{\section}{0pt}{0.7cm}{0.2cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{\thesection) }{0cm}{\underline}
+\titlespacing*{\subsection}{0pt}{0.7cm}{0.2cm}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{\thesection) }{0cm}{\underline}
+\titlespacing*{\subsubsection}{0pt}{0.7cm}{0.2cm}
+\usepackage{titling}
+\setlength{\droptitle}{-1.5cm} % reduce vertical space above title
+
+
+% Reduce abstract label spacing
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\abstract}{\quotation}{\vspace{-0.2cm}\quotation}{}{}
+\makeatother
+
+
+
+\begin{document}
+
+\title{Analyzing $\gamma$-Rays to Determine Absorption Coefficients and Observe the Compton Effect \-\vspace{-0.5cm}}
+\author{Grey Muldrow, Jack Stawasz, and Kat Blackwood}
+\date{\vspace{-0.2cm} March 5th, 2026}
+\maketitle
+
+
+
+% Link to google colab analysis:
+% https://colab.research.google.com/drive/1x3K3Vm3LDDWpKByY9UiZQ2y8qWAp6nX7?usp=sharing
+
+\-\vspace{-1cm}
+\begin{abstract}
+In this experiment, we investigate $\gamma$-rays absorption in plastic and aluminum as well as scattering from an aluminum target to observe the photoelectric and Compton effects. Emission spectra are measured from a collimated $\gamma$-ray source built into a circular enclosure of lead bricks. The absorption coefficients for plastic and aluminum are measured to be $\kappa_{\text{pl}}=5.254 \pm 1.318 \frac{1}{\text{m}}$ and $\kappa_{\text{Al}}=15.392 \pm 1.270 \frac{1}{\text{m}}$ with high accuracy but low precision which we attribute to uncertainty in material identification. The scattering energy angle dependence measured matches theory excellently. The measured scattering differential cross section behaves relativistically as expected, but our measurements differs from the accepted values by a constant factor of 40. Further investigation requires longer trial exposure time to measure small scattering angles and automated calibration procedures to account for equipment fluctuations.
+
+% The relationship between scattering angle and scattering energy described by the Compton effect is experimentally validated using $\gamma$ photons incident on an aluminum rod. The relationship between angle and differential cross section is also measured. $\gamma$ absorption coefficients for plastic and aluminum are measured. 
+\end{abstract}
+
+
+\section{Introduction}
+
+Photons are quanta of light, which function as both particles and waves, that carry electromagnetic energy. They are created from the energy released when charged particles transition between different states. $\gamma$-rays are an example of these electromagnetic waves that have energies greater than 100 keV. They are emitted as a form of radiation from $\gamma$ emitters, the most common of which is the radioactive element Cs-137 (Cesium). When nuclei transition from excited states to a lower energy levels, they release a $\gamma$-ray with a particular frequency associated with the difference of energy in the transition. We take advantage of the precise-energy photons to study the properties and behaviors of $\gamma$-rays. Specifically, we look at absorption of $\gamma$-rays in two materials and the angular dependence of scattered $\gamma$-rays given by the Compton effect.
+
+The Compton effect was discovered by Arthur H. Compton in 1922 while studying X-rays. He observed how electromagnetic radiation scatters off charged particles in elastic collisions and energy transfers from the photon to the particle. The equation describing this interaction supported the relativistic energy used in special relativity and the quantization of light as photons as described by Einstein \cite{compton}. This supported the idea that light could behave as a particle. Since these theories were so new at the time, this experimental evidence won Compton the Nobel Prize in 1927. We recreated this experiment to demonstrate the particle-like nature of photons, in this case $\gamma$-rays, that is described by the Compton effect.
+
+
+
+
+
+
+
+
+
+\section{Theory Overview}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\linewidth]{resources/compton_diagram.png}
+    \caption{Compton Scattering of an energetic photon incident on an electron. \cite{manual}}
+    \label{fig:compton_diagram}
+\end{figure}
+
+Compton scattering occurs when a photon collides with a charged particle. In this experiment, the photon is in the form of a $\gamma$-ray, and the charged particle is an electron. In this collision, the $\gamma$-ray transfers some energy to the electron which causes the electron to recoil (Fig.~\ref{fig:compton_diagram}). The change in $\gamma$-ray energy in turn changes its wavelength, which would be impossible under the assumption that photons behave solely as waves. The $\gamma$ energies post-collision depend on the angle they scatter:
+
+\begin{equation} \label{eq:E_theta}
+E_{\gamma}'(\theta) = \frac{E_{\gamma}}{1 + \epsilon(1 - \cos(\theta))}
+\end{equation}
+
+Where $\epsilon = \frac{E_{\gamma}}{m_e c^2}$, $E_{\gamma}$ is the incident photon energy, $E_{\gamma}'$ is the scattered photon energy, and $\theta$ is the scattering angle.
+Cross-sections, given by $\sigma$, are used to describe the probability of events or interactions between particles. The cross-section is the ratio between out-flux and in-flux of particles in units of target area. More relevant to this study is the differential cross-section $\frac{d\sigma}{d\Omega}$ which describes the probability of particles scattering to a particular angle. Experimentally, we determined this using the following equation:
+
+\begin{equation} \label{eq:exp_xsec}
+\frac{d\sigma}{d\Omega} = \frac{\text{scatter \#}}{\text{incident \#}} \left(   \frac{1}{N_t \Omega}   \right)
+= \frac{\text{scatter \#}}{\text{incident \#}} \left(   \frac{\rho_{\text{Al}} d_{\text{rod}} N_a}{M} \frac{A_{\text{det}}^2}{r_{\text{rod}\rightarrow\text{det}}^2}   \right)^{-1}
+\end{equation}
+
+where the scatter and incident counts are the number of photons entering the PMT detector, $\Omega$ is the solid angle of the detector, $N_t$ is the number of target atoms, $\rho_{\text{Al}}$ is the density of Aluminum, $N_a$ is Avogadro's number, $M$ is the molar mass of aluminum, and the distance variables are defined in Table~\ref{tab:distances}. It is important to note that the count variables may be replaced with rates that account for exposure time differences between scattering and incident datasets; however, for our experiment we kept exposure time constant at four minutes, canceling the time dependence.
+
+We compared our differential cross-section measurements to two theories to provide evidence for the effects of special relativity. The first of these was given by Thompson as a classical description of the scattering probability
+
+\begin{equation} \label{eq:Th_xsec}
+\frac{d\sigma_{\text{Th}}}{d\Omega} = \frac{r_c^2 (1 + \cos^2(\theta))}{2} Z
+\end{equation}
+
+where $r_c$ is the electron radius, $\theta$ is the scattering angle, and $Z$ is the electron count of Aluminum. The second theoretical differential cross-section model is the Klein-Nishina cross-section which describes Compton scattering using a relativistic model of the electron Eqn.~\ref{eq:KN_xsec}. Since $\gamma$-rays are highly energetic, they function on a relativistic scale.
+
+\begin{equation} \label{eq:KN_xsec}
+\frac{d\sigma_{\text{KN}}}{d\Omega} = \frac{r_c^2}{2}\left( \frac{E_{\gamma}'}{E_{\gamma}} \right)\left( \frac{E_{\gamma}}{E_{\gamma}'} + \frac{E_{\gamma}'}{E_{\gamma}} - \sin^2(\theta) \right) Z
+\end{equation}
+
+where the energy of the scattered photon $E_{\gamma}'$ is given by Eqn.~\ref{eq:E_theta}. Another important property of $\gamma$-rays is their absorption:
+
+\begin{equation} \label{eq:absorption}
+N_{\text{det}} = N_{\text{inc}} e^{-\kappa x}
+\end{equation}
+
+where $N_{\text{inc}}$ and $N_{\text{det}}$ are the number of photons that are incident and reach the detector respectively, $\kappa$ is the material-specific decay constant, and $x$ is the depth of the absorbing sample. While some photons scatter off electrons, others transfer all of their energy to an electron causing it to be ejected from its orbit in a process known as the photoelectric effect. This phenomenon makes experiments like Compton scattering possible as it governs the functioning of our scintillator and photomultiplier tube detector. Additionally, we can experimentally measure the consequences of this absorption. The proportion of $\gamma$-rays that are absorbed when passing through a target depends on the target's density and thickness. Varying atomic structure and electron density leads to each material having a unique absorption coefficient. Based on Eqn.~\ref{eq:absorption}, denser materials should have higher absorption coefficients. Experimentally measuring these coefficients can confirm that $\gamma$-rays are being absorbed by electrons according to the photoelectric effect.
+
+
+
+
+
+\section{Experimental Setup and Procedures}
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}{0.38\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{resources/setup.jpg}
+        \caption{Experimental setup without collimator. Cs-137 is contained in the yellow vessel.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.58\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{resources/setup_diagram.png}
+        \caption{Diagram of experimental setup.}
+    \end{subfigure}
+    \caption{Experimental setup with Cs-137 in yellow vessel, aluminum target rod in center, scintillator and PMT opposite radioactive source, and lead shielding around perimeter}
+    \label{fig:photo}
+\end{figure}
+
+Our experiment is set up for measuring the relative number of $\gamma$-rays detected at various energies. Incoming $\gamma$-rays are detected by a scintillator made of sodium iodide which produces a photon signal each time a $\gamma$-ray is absorbed. This signal is amplified by a photomultiplier tube (PMT). The energy of the incoming $\gamma$-ray determines the number of photons produced in the scintillator which is proportional to the voltage output of the PMT. This output is recorded by a Multi Channel Analyzer (MCA) which counts each voltage pulse and assigns it to a channel. Each channel represents a small range of voltages. With this detection system, we are able to determine the energy associated with each channel and therefore know the relative number of $\gamma$-rays detected with each energy.
+	
+The MCA requires certain settings in order for proper and consistent functioning. One such setting is the high voltage which allows the signal in the PMT to multiply. If this value is too high or too low, the signal cannot be analyzed on the MCA. The ideal value for the high voltage we found and used throughout the experiment is 1200 V. Additionally, we used a course gain of 4 and fine gain of 1 to consistently compare our results. Another important factor within the MCA is the live time. This determines how long the MCA is actively taking data and may be longer than the true run time if the MCA is overwhelmed and cannot process all the data at a certain moment. The live time used in this experiment was 300 s for absorption measurements and 240 s for scattering measurements.
+	
+We can see this detector setup shown in Fig.~\ref{fig:photo}. Opposite the detector is a yellow container which holds Cs-137 which is the primary $\gamma$-ray source we used in this experiment. In the center, there is an easily removable target rod which we set there during our Compton effect measurements to be our scattering target. Around the setup, lead bricks are used to shield from the radiation. Two additional lead bricks can be seen in our diagram which we used as a collimator when measuring scattering. This collimator is used to focus the incident radiation onto the target rod while measuring the scattering angle. A number of physical measurements of our setup are shown in Table~\ref{tab:distances} which were measured to inform our experimental cross-section as seen in Eqn.~\ref{eq:exp_xsec}.
+	
+Our initial setup does not need the collimator or target rod, as our first task was calibration of the MCA. For this we used three sources: Na-22,  Co-60, and our main source, Cs-137. For each source, we measured the incident radiation on the detector. The MCA shows peaks for the voltages associated with each $\gamma$-ray. Since the energy transitions in each of these sources are known and the MCE channel number is proportional to $\gamma$-ray energy, we are able to associate each channel number with its corresponding $\gamma$ energy. This gives the linear fit in Fig.~\ref{fig:calibration}. This relationship allows us to determine the energy of our scattered $\gamma$-rays when measuring the Compton effect.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\linewidth]{resources/calibration.png}
+    \caption{Relationship between MCA channel and incident photon energy, found using known $\gamma$ decay energies of several isotopes.}
+    \label{fig:calibration}
+\end{figure}
+
+However, next we measured absorption coefficients for two materials: plastic and aluminum. From here on we only used the Cs-137 source. Eqn.~\ref{eq:absorption} shows how the absorption depends on the length of material travelled through. We gathered various samples for each material and measured this length using a calliper. For each sample we measured the number of counts on the MCA at channel 176 (the channel with the peak associated with the $\gamma$-ray emitted by Cs-137 according to our calibration). Comparing the counts after absorption to the incident counts taken in the same time (live time 300 s) as a function of the sample length allows us to confirm our theory of the absorption and determine the absorption coefficients based on our data fit.
+
+Finally, we measured the Compton effect. Moving the detector to various angles allows us to measure the energies of scattered photons. For each angle, we first took a background spectrum. Then we placed the target rod and measured the spectrum with scattering. Subtracting the background from the scattering spectrum allows for analysis of the scattered $\gamma$-rays (though we may only do this since the spectra were taken with the same live time, 240 s). The location of these peaks can be associated with energy of the $\gamma$ given by our calibration fit. Comparing these energies for a variety of angles shows the experimentally determined result of the Compton effect as given by Eqn.~\ref{eq:E_theta}.
+
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|cl|cc|}
+\hline
+\textbf{Variable} & \textbf{Quantity} & \textbf{Value} & \textbf{Uncertainty} \\
+\hline
+$A_{\text{det}}$ & Detector area     & $7.017$ cm$^2$ & $\pm 0.024$ cm$^2$ \\
+$r_{\text{rod}\rightarrow\text{det}}$ & Target-detector distance & $22.86$ cm & $\pm 0.64$ cm \\
+$d_{\text{rod}}$ & Target rod radius & $1.270$ cm & $\pm 0.003$ cm \\
+\hline
+\end{tabular}
+\caption{Equipment size measurements used for cross section calculation. The target-detector distance was measured with a ruler while other measurements were made with a caliper.}
+\label{tab:distances}
+\end{table}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section{Experimental Data Analysis}
+To verify our calibration, we performed a Poisson statistics analysis. Due to the electron cascade within the PMT whenever a photon enters the detector, events are measured as distributions with a spread, measured as FWHM, that increases for larger energies. In Fig.~\ref{fig:poisson_stats}, we show that there is a linear relation between the square root of the peak energy of our calibrating elements and the FWHM of their energy distributions across the MCA channels.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\linewidth]{resources/poisson_statistics.png}
+    \caption{Relationship between FWHM of MCA signal peaks and incident photon energy.}
+    \label{fig:poisson_stats}
+\end{figure}
+
+The absorption fits for both plastic and aluminum are highly accurate for the model in Eqn.~\ref{eq:absorption} which describes exponential decay of transmitted photons as thickness increases (see Fig.~\ref{fig:absorption}). This fit-matching accuracy is well-shown by the $\chi^2$ values which imply the error bars to be slightly exaggerated. We observed the aluminum decay constant to be roughly three times as large as that of plastic which proves our assumption that denser materials absorb photons more efficiently.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l|cc|}
+\hline
+Material & Decay Constant & Uncertainty \\
+\hline
+Aluminum & $\kappa_{\text{Al}}=15.392$ & $\pm 1.270 \frac{1}{\text{m}}$ \\
+Plastic & $\kappa_{\text{pl}}=5.254$ & $\pm 1.318 \frac{1}{\text{m}}$ \\
+\hline
+\end{tabular}
+\caption{Caption}
+\label{tab:decay_consts}
+\end{table}
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=0.95\linewidth]{resources/aluminum_absorption.png}
+        \caption{Aluminum $\chi^2 = 0.615$.}
+        \label{fig:placeholder}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=0.95\linewidth]{resources/plastic_absorption.png}
+        \caption{Plastic $\chi^2 = 0.856$.}
+    \end{subfigure}
+    \caption{Radiation absorption in Aluminum (left) and Plastic (right) samples with varying thicknesses. Error bars are roughly the size of the data points.}
+    \label{fig:absorption}
+\end{figure}
+
+For the scattering energy measurements, our results match the theoretical expectations near-perfectly as shown by Fig.~\ref{fig:scatter_energy}. The main differences are that our data suggests the emitted Cs-137 $\gamma$-rays are more energetic by 0.020 MeV and that our zero angle is off from the true center by 0.33 degrees. Nonetheless, the overall trend of the data aligns very closely with the theoretical predictions.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\linewidth]{resources/scatter_energy.png}
+    \caption{Scattered photon energy as a function of scattering angle. $\chi^2 = 0.475$.}
+    \label{fig:scatter_energy}
+\end{figure}
+
+
+The differential cross section matches the relativistic Eqn.~\ref{eq:KN_xsec} more-so than the non-relativistic electron model Eqn.~\ref{eq:Th_xsec} which is expected for $\gamma$-rays because of how their energy is the same magnitude as the electron mass energy: $E_\gamma \approx m_e c^2$. However, it is crucial to disclaim that although the angle dependence resembled theory our calculations differed from literature by a factor of 40.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\linewidth]{resources/xsec_plot.png}
+    \caption{Angular dependence of differential cross section. The data has been scaled by a factor of \num{2.5e-2} to follow the same scaling as the Klein-Nishina formula. The source of this scaling factor is unclear; see the Discussion section for more. $\chi^2 = 0.043$.}
+    \label{fig:xsec_plot}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsection{Error analysis}
+We assume all MCA channel measurements to have uncertainty of $\pm 1$ channel. The channel error is the only error accounted for during calibration, as the emission energies of our calibration elements, obtained from literature, have incredibly small error bars \cite{manual}. Analysis of $\chi^2=0.475$ in Fig.~\ref{fig:scatter_energy} reveal our channel error to be larger than necessary.
+
+Let all $\Delta$ symbols represent the uncertainty of a measured quantity. The error on the decay constant is given by:
+
+\phantom{na} \hfill
+\begin{minipage}{0.3\textwidth}
+\begin{equation}
+\frac{dN_{\text{det}}}{dx} = -\kappa \, N_{\text{det}} \, e^{-\kappa x}
+\end{equation}
+\end{minipage}
+\hfill
+\begin{minipage}{0.6\textwidth}
+\begin{equation}
+\Delta \kappa = \sqrt{
+\left( \frac{\frac{dN_{\text{det}}}{dx}}{N_{\text{det}}^2} \, \Delta N_{\text{det}} \right)^2
++
+\left( \frac{\Delta \left( \frac{dN_{\text{det}}}{dx} \right)}{N_{\text{det}}} \right)^2
+}
+\end{equation}
+\end{minipage}
+\hfill \phantom{na}
+
+We experienced very small errors for both plastic and aluminum absorption processes because of the accuracy of the caliper for thickness measurements. The error on the differential cross section is given by:
+
+\begin{equation}
+\Delta \frac{d\sigma}{d\Omega} = \frac{d\sigma}{d\Omega} \sqrt{
+            \left(  \frac{\text{SNR}_{\text{scatter \#}}}{\text{scatter \#}}  \right)^2
+            + \left(  \frac{\text{SNR}_{\text{incident \#}}}{\text{incident \#}}  \right)^2
+            + \left(  \frac{\Delta N_t}{N_t}  \right)^2
+            + \left(  \frac{\Delta \Omega}{\Omega}  \right)^2
+        }
+\end{equation}
+where SNR is the inherent quantum signal-to-noise ratio:
+
+\begin{equation} \label{eq:snr}
+\text{SNR} = \frac{\langle N \rangle}{\langle \Delta N \rangle} = \sqrt{N}
+\end{equation}
+where $N$ is the number of detected particles for each MCA channel.
+
+\begin{equation}
+\Delta \Omega = \sqrt{
+    \left(   \frac{\Delta A_{\text{det}}}{r_{\text{rod}\rightarrow\text{det}}^2}   \right)^2
+    + \left(   2A_{\text{det}} \frac{\Delta r_{\text{rod}\rightarrow\text{det}}}{r_{\text{rod}\rightarrow\text{det}}}   \right)^2
+}
+\end{equation}
+
+The largest contributing error to the cross section is the target-detector distance (see Table~\ref{tab:distances}). Because of the unpredictable path lengths $\gamma$-rays could take from target to detector, we padded our instrumental error ($\pm 0.14$ cm) with additional systematic error ($\pm 0.5$ cm). The second largest differential cross section error contributor is the SNR given by Eqn.~\ref{eq:snr}.
+
+It is worth noting that external sources of error are also present, such as cosmic rays passing through the PMT as shown in Fig.~\ref{fig:cosmic_ray}. While most cosmic-ray noise contributions cancel in background subtraction, their randomness still introduces further error to the flux calculations used for the differential cross section. Furthermore, fluctuations in PMT temperature, voltage, and room light error contributions inherently exist within our measurements despite attempts to remove them during calibration and background subtraction.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\linewidth]{resources/scope_cosmic_ray.jpg}
+    \caption{Scope image of a cosmic ray passing through the PMT.}
+    \label{fig:cosmic_ray}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section{Discussion}
+The calibration stage of the experiment proved successful in providing a channel to energy conversion. The precise calibration allowed for direct comparison of theoretical values used in Eqn.~\ref{eq:E_theta} to our measured data in Fig.~\ref{fig:poisson_stats}. While the calibration was effective at first, as days passed between trials and equipment shut off we noticed a slight shift in our data. We propose that future, in-depth experiments for Compton scattering calibrate daily, preferably autonomously, to account for potential equipment fluctuations that occur overnight and in-between sessions. Also, the Poisson statistics correlation proved to be less linear than expected. We believe the FWHM measurements were skewed by uneven background signal.
+
+The absorption fits proved to be highly accurate to Eqn.~\ref{eq:absorption}. Although the fits appear fairly linear, there is still a noticeable curvature which means our sample thickness data points only cover a small region of the exponential curve. Despite the high accuracy of the aluminum decay constant measurement $\kappa = 15.392 \pm 1.270 \frac{1}{\text{m}}$, the precision proves to be quite low when comparing to the value obtained by NIST $\kappa = 21.057 \frac{1}{\text{m}}$ which differs by 4.46 error bars \cite{osti_76335,stopping_power}. We attribute this difference to the impurities of our aluminum, as there may be substantial amounts of less-dense trace elements such as Silicon, Iron, and Copper.
+
+The Compton Effect measurements matched the expected behaviors of displaying normal-like distributions for both scattered photon energy as well as interaction probability (measured as the differential cross section). Both of these measurements could benefit from longer experiment run-times, as we performed four minute exposures for each angle. Longer exposure trials would not only make large angle measurements possible, it would also solve the issue where small angles are unable to distinguish non-interacting photons from scattering photons due to their relatively similar energies. Additionally, more measurements for negative angles would verify the true 0 degree angle shift from our intended center as well as test the available symmetry of our setup. Lastly, the collimator holds much room for improvement, as emitted photons from our Cs-137 source may ``clip" the edges of the lead bricks of our collimator or slip through the cracks and form a path between the target and bricks to bypass straight into the detector at low angles without scattering.
+
+For the differential cross-section measurement, further investigation is required to discover the factor of 40 that scales our data from theoretical values. Although effects may amplify or diminish the cross section, such as absorption or detector geometry integrating over multiple angles for any given measurement, these angle-dependent contributions do not sufficiently scale near the factor of 40 that our data experiences. We attribute the true cause as either a systematic misrepresentation of the incident flux or a inability of Eqn.~\ref{eq:KN_xsec} to describe multi-electron interactions.
+
+
+
+
+
+\section{Conclusion}
+
+Scattered photon energy as a function of scattering angle agreed with Compton theoretical predictions with a $\chi^2$ of 0.475. Measured differential cross section agreed with theory with a $\chi^2$ of 0.043, but only once a scaling factor of unknown origin had been applied. This scaling factor requires further investigation to determine its physical meaning. The absorption rate of $\gamma$ photons in aluminum and plastic agreed with $\chi^2$ of 0.615 and 0.856 respectively.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\bibliographystyle{abbrv}
+\bibliography{references}
+
+
+
+
+
+
+\end{document}

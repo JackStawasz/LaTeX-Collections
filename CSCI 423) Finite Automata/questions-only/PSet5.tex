@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+
+\usepackage{exscale}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{latexsym}
+\usepackage{times,mathptm}
+\usepackage{epsfig}
+
+\textwidth 6.5truein
+\textheight 9.0truein
+\oddsidemargin 0.0in
+\topmargin -0.6in
+
+\parindent 0pt
+\parskip 5pt
+\def\baselinestretch{1.1}
+
+\begin{document}
+
+\begin{Large}
+\centerline {\bf CSci 423 PSet 5}
+\end{Large}
+\vskip 0.25cm
+
+\centerline{Due: Submit to BB anytime before 11:59 pm on Thursday, 3/26/2026}
+\centerline{For each answer, if it is from discussion with classmates in this class, list their names as collaborators}
+\centerline{My name}
+
+\begin{enumerate}
+
+\item (2, 2, 2, 3 points) Suppose $h$ is a homomorphism that maps alphabet $\{0, 1, 2\}$ to alphabet $\{a, b\}$ defined by : $h(0)=a$, $h(1)=ab$, and $h(2)=ba$. Answer the following simple questions.
+
+\begin{itemize}
+\item What is $h(0120)?$
+\item What is $h(21120)?$
+
+\item If $L$ is the language $L(01^*2)$, what is $h(L)$?
+\item If $L$ is the language $L(0 \cup 12)$, what is $h(L)$?
+\end{itemize}
+
+\item (5 points) Give simple CFGs for following language.
+
+\begin{itemize}
+
+\item $\{0^n1^m\ |\ n\le m\le 2n\}$ (Language)
+
+\end{itemize}
+
+\item (6 points) Show that the following grammar is ambiguous by drawing two different parse trees for the same string
+
+$S\rightarrow aSbS\ |bSaS\ | \epsilon$
+
+\item (2, 2 point) Give a simple CFG for each of the following similar languages, where $\Sigma=\{0, 1\}$.
+
+\begin{enumerate}
+	\item $L_2=\{wgw^R\ |\ w, g\in \Sigma^*\}$
+	\item $L_3=\{wgw^R\ |\ w\in \Sigma^+, g\in \Sigma^*\}$
+\end{enumerate}
+
+\item (4, 4 points) Give a simple CFG for each of the following languages, where $\Sigma=\{a, b, c\}$ and $i, j, k\ge0$.
+
+\begin{enumerate}
+	
+	\item $B=\{a^ib^jc^k\ |\ |i-j|=k\}$
+	
+	(Hint: Define $B$ as the union of two languages depending on whether $i-j<0$ or $i-j\ge 0$.)
+	
+	\item $C=\{a^ib^jc^k\ |\ i+j=k\}$. (This is trivial.)
+	
+\end{enumerate}
+
+\item (3 points each) Determine whether or not the following languages are CFLs. Justification of your answers are helpful but not required.
+(Hint: If you suspect that a language might be context-free, try to figure out its CFG or PDA to make sure.)
+
+\begin{enumerate}
+\item $A=\{a^mb^na^mb^n\ |\ m,n\ge0\}$
+\item $B=\{a^mb^na^nb^m\ |\ m,n\ge0\}$
+\item $C=\{a^ib^jc^kd^l\ |\ i+j\le k+l\}$
+\item $D=\{a^ib^jc^kd^l\ |\ i+l\le j+k\}$
+\item $E=\{a^nww^Rb^n\ |\ n\ge0, w\in\{a, b\}^*\}$
+\item $F=\{wa^nb^nw^R\ |\ n\ge0, w\in\{a, b\}^*\}$
+\end{enumerate}
+
+\end{enumerate}
+
+\end{document}

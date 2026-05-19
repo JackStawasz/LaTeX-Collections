@@ -1,0 +1,486 @@
+\documentclass[letterpaper,12pt]{article}
+\usepackage{tabularx} % extra features for tabular environment
+\usepackage{amsmath}  % improve math presentation
+\usepackage{graphicx} % takes care of graphic including machinery
+\usepackage{indentfirst} % Indents first paragraph
+\usepackage[hmargin=2.1cm, top=2.1cm, bottom=2.5cm, letterpaper]{geometry} % reduces default margins
+\usepackage{makecell} % For multiline cells
+\usepackage[table]{xcolor} % For \cellcolor{}
+\usepackage{setspace} % Package for adjusting line spacing
+\usepackage{enumitem} % Adjust table spacing
+\setstretch{1.16} % Adjust the value to inc/dec line spacing
+\usepackage{subcaption}
+\usepackage[final]{hyperref} % adds hyper links inside the generated pdf file
+\usepackage{siunitx}
+\usepackage{multirow} % \multirow{<num_rows>}{<width>}{<content>}
+\usepackage{amssymb}
+
+\hypersetup{
+	colorlinks=true,       % false: boxed links; true: colored links
+	linkcolor=blue,        % color of internal links
+	citecolor=blue,        % color of links to bibliography
+	filecolor=magenta,     % color of file links
+	urlcolor=blue         
+}
+
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{\thesection) }{0cm}{\underline}
+\titlespacing*{\section}{0pt}{0.7cm}{0.2cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{\thesection) }{0cm}{\underline}
+\titlespacing*{\subsection}{0pt}{0.7cm}{0.2cm}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{\thesection) }{0cm}{\underline}
+\titlespacing*{\subsubsection}{0pt}{0.7cm}{0.2cm}
+\usepackage{titling}
+\setlength{\droptitle}{-1.5cm} % reduce vertical space above title
+
+
+% Reduce abstract label spacing
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\abstract}{\quotation}{\vspace{-0.2cm}\quotation}{}{}
+\makeatother
+
+
+
+\begin{document}
+
+\title{Hyperfine Parameter Extraction from Mössbauer Spectra of Iron-Containing Materials \-\vspace{-0.5cm}}
+\author{K. Blackwood, G. Muldrow, J. Stawasz}
+\date{\vspace{-0.2cm} April 9th, 2026}
+\maketitle
+
+
+
+\-\vspace{-1cm}
+\begin{abstract}
+M\"ossbauer spectroscopy is a technique for observing nuclear energy level transitions including isomer shift, quadropole splitting, and hyperfine splitting. Data from a past experiment is used due to a critical equipment malfunction \cite{labreport}. These spectra span several bonding environments, from quadrupole-split compounds such as sodium nitroprusside to magnetically split ferromagnets such as magnetite. The SEE Co M\"ossbauer apparatus measures energy spectra with the use of a Doppler shifting device and a $^{57}$Co source producing $\gamma$-rays of energy $\sim$14.4 keV to excite transitions in samples of several materials of which the emission spectra are measured. From the enriched $^{57}$Fe spectrum, an excited-state lifetime of $\tau = 146.7 \pm 3.4$ ns was extracted, consistent with the accepted $141.8 \pm 5$ ns.
+\end{abstract}
+
+
+
+
+
+
+
+\section{Introduction}
+
+Spectroscopy is the measurement and analysis of how electromagnetic radiation is absorbed, emitted, or scattered as a function of energy (or frequency), revealing how photons interact with a material. Atoms and molecules absorb and emit these photons whenever their electrons or nuclei transition between different energy states. Resonance fluorescence specifically looks at emitted $\gamma$-rays being reabsorbed by the same energy transition. Notably, when these $\gamma$-rays are emitted they transfer some recoil energy $E_r$ to the source meaning the emitted photon has an energy of $E_0 - E_r$. Likewise, recoil energy is transferred to the target, so when trying to absorb a $\gamma$-ray for the same energy transition, the required $\gamma$ energy is $E_0 + E_r$. This causes a gap between these energy peaks leaving the probability of the $\gamma$ being reabsorbed to be determined by the linewidth of the peaks~$\Gamma$~\cite{labmanual}. 
+
+At higher temperatures, it is expected that these peaks would widen and therefore would overlap more and reabsorb more. In the 1950s, M\"ossbauer studied this effect by observing the amount of absorbance at low temperatures. Shockingly, he found increased resonance fluorescence at low temperatures. This proved to be the result of ``recoilless" emission and absorbance which led to strong, thin peaks with significant overlap ($E_\gamma \sim E_0$ instead of $E_\gamma = E_0 \pm E_r$). This discovery allows resonance fluorescence to be used as an important application for spectroscopy. M\"ossbauer discovered that by using the Doppler effect to create small energy shifts in the emitted $\gamma$-ray, he could observe the absorbing nuclear structure in precise detail. This precision has made M\"ossbauer spectroscopy a ubiquitous tool in nuclear physics \cite{article}.
+%cite source
+%If someone could cite this that would be lit
+%https://edu.rsc.org/feature/the-beginnings-of-m%C3%B6ssbauer-spectroscopy/2020243.article
+
+
+
+
+
+\section{Theory Overview} \label{sec:theory}
+
+In this lab, we used the $^{57}$Co $\rightarrow^{57}$Fe transition which produces an $E_0 = 14.4$ keV $\gamma$-ray to analyze the nuclear structure in various iron-containing target materials. The $^{57}$Co source is attached to a mechanical drive, so we can take advantage of the Doppler effect. As the source moves forward and backwards, the target is stationary. Therefore, the motion causes the emitted $\gamma$-rays to have a different wavelength relative to the source's reference frame. This causes the target to absorb at a slightly different energy than the source emitted. Eqn.~\ref{eq:doppler_effect} shows this energy difference $\Delta E$ from the $\gamma$ energy were the source stationary $E_0$.
+
+\begin{equation} \label{eq:doppler_effect}
+\frac{\Delta E}{E_0} = \frac{v}{c}
+\end{equation}
+
+This change in energy is dependent on the velocity of the source $v$ which varies as the drive moves back and forth with constant acceleration and therefore linear change in velocity. This allows us to observe what velocities $\gamma$-rays are absorbed at and therefore what energies correspond to fine structure nuclear transitions.
+
+The nuclear structure can be described by a number of phenomena. First, we will talk about isomer shifts which are caused by electron charge distributions interacting with the nucleus. For a pure compound, this shift is defined to be zero. Therefore, the isomer shift tells about bonding within the compound as this causes a change in the electron distribution at the nucleus. Eqn.~\ref{eq:isomer_shift} shows the difference between absorbed and emitted energies $E_{a/e}$ due to the isomer shift which is determined by the electron densities in each of their nuclei $\left| \psi_{a/e}(0) \right|^2$ and also the isomer and ground state radii $R_{is/gr}$.
+
+\begin{equation} \label{eq:isomer_shift}
+E_a - E_e = \frac{2}{5}\pi Ze^2
+\left( R_{is}^2 - R_{gr}^2 \right)
+\left(    \left| \psi_a(0) \right|^2 - \left| \psi_e(0) \right|^2    \right)
+\end{equation}
+
+Another feature of nuclear structure is energy level splitting which comes in two forms: quadrupole splitting and Zeeman splitting. Quadrupole splitting can occur when nuclei have a non-spherical charge distribution, $I>\frac{1}{2}$ where $I$ is the nuclear spin quantum number. The electric field from the electrons causes the nuclear energy levels to split by the magnitude of the magnetic quantum number $|m|$. Eqn~\ref{eq:quadrupole_splitting} describes the difference in the split energy levels for each value of $|m|$ which also depends on the quadrupole moment $Q$ and the electric field gradient $V_{zz}$. Similarly, Zeeman splitting, also known as magnetic hyperfine splitting, is caused by nuclear interactions with the magnetic field, $H$. This time, each value of $m$, both positive and negative, split. Eqn.~\ref{eq:zeeman_splitting} describes this energy splitting which depends on the nuclear magneton $\mu_{nm}$ and Landé g-factor $g_I$. These two effects can also be seen in Fig. \ref{fig:placeholder} where the splitting causes an increased number of energy transitions \cite{labmanual}.
+
+
+\begin{minipage}[h!]{0.48\linewidth}
+\begin{equation} \label{eq:quadrupole_splitting}
+E_{QS} = eQV_{zz} \frac{3m^2 - I(I+1)}{4I(2I-1)}
+\end{equation}
+\end{minipage}
+\hfill
+\begin{minipage}[h!]{0.48\linewidth}
+\begin{equation} \label{eq:zeeman_splitting}
+E_{I,m} = -\vec{\mu} \cdot \vec{H} = -g_I \mu_{nm} m H
+\end{equation}
+\end{minipage}
+
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{resources/energy_diagram.png}
+    \caption{Energy level splitting for Fe. Numbers 2-7 show the physically possible transitions.}
+    \label{fig:placeholder}
+\end{figure}
+
+
+The six possible energy transitions shown by numbers 2 though 7 in Fig.~\ref{fig:placeholder} become peaks in the observed absorption spectrum of the target material. Transitions 1 and 8 are not allowed because they would require a photon to be emitted with half-integer spin which is impossible for bosons. These peaks can be fit to Lorentzians according to Eqn. \ref{eq:lorentzian}:
+
+\begin{equation} \label{eq:lorentzian}
+L(\nu) = \sum_{i=0}^{N} \frac{A_i}{(\nu - \nu_{0, i})^2 + (\Gamma_{a, i}/2)^2} + \text{bg}
+\end{equation}
+
+Where $A$ is the amplitude, $\nu_{0, i}$ is the center of the peak, $\Gamma_a$ is the absorption FWHM (or the linewidth), and `bg' is the constant background. The FWHM represents the uncertainty in the transition energy, meaning the lifetime $\tau$ of the transition $^{57}$Fe* $\rightarrow^{57}$Fe (de-excitation) can be found using the uncertainty principle:
+
+\phantom{na}\hfill
+\begin{minipage}[h!]{0.3\linewidth}
+\begin{equation} \label{eq:uncertainty_principle}
+\Delta E \Delta t \gtrsim \frac{\hbar}{2}
+\end{equation}
+\end{minipage}
+\hfill
+\begin{minipage}[h!]{0.3\linewidth}
+\begin{equation} \label{eq:lifetime}
+\tau \approx \frac{\hbar}{\Gamma_a}
+\end{equation}
+\end{minipage}
+\hfill\phantom{na}
+
+Eqn.~\ref{eq:uncertainty_principle} shows the typical uncertainty principle, but if we rearrange and consider that the energy $\Delta E$ is the HWHM, then two times this should give $\Gamma_a$ which gives Eqn.~\ref{eq:lifetime} which is relevant to assessing the time-uncertainty (lifetime) of our system's emitting source material. 
+
+
+
+
+
+
+\begin{table}[h!]
+\centering
+{\setstretch{1.2}
+\begin{tabular}{|c|c@{\hspace{1cm}}p{8cm}|}
+\hline
+Equation & Symbol & Variable Description \\
+\hline
+\multirow{3}{*}{Eqn.~\ref{eq:doppler_effect}} & $\Delta E$ & Splitting energy perturbation \\
+ & $E_0 = 14.4 \,\text{keV}$ & $^{57}$Fe* $\rightarrow^{57}$Fe emission energy \\
+  & v & Doppler shifter speed \\
+%
+\hline
+%
+\multirow{5}{*}{Eqn.~\ref{eq:isomer_shift}} & $R_{is}$ & Isomeric state radius \\
+ & $R_{gr}$ & Ground state radius \\
+ & $\left| \psi_{a/e}(0) \right|^2$ & Nuclear electron density for absorbing/emitting (a/e) atoms \\
+ & $E_a$ & Absorption energy \\
+ & $E_e$ & Emission energy \\
+%
+\hline
+%
+\multirow{3}{*}{Eqn.~\ref{eq:quadrupole_splitting}} & $Q$ & Quadrupole moment \\
+ & $V_{zz}$ & External electric field gradient \\
+ & $I = \{ \frac{1}{2}, \frac{3}{2} \}$ & Total nuclear angular momentum \\
+ & $m = \{ \pm\frac{1}{2}, \pm\frac{3}{2} \,\big|\, |m| \leq I \}$ & Magnetic quantum number \\
+%
+\hline
+%
+\multirow{3}{*}{Eqn.~\ref{eq:zeeman_splitting}} & $\mu_{nm}$ & Nuclear magneton \\
+ & H  & Magnetic field strength\\
+ & $g_I$ & Land\'e g-factor \\
+\hline
+\end{tabular}
+}
+\caption{Definitions for equation variables used in Section~\ref{sec:theory}.}
+\label{tab:variables}
+\end{table}
+
+
+
+
+
+
+
+\section{Experimental Setup and Procedures}
+
+The SEE Co. M\"ossbauer Spectroscopy system includes a W304S Doppler shifter velocity controller and a W202 high voltage and Multi-Channel Scaler (MCS) to acquire spectra \cite{\cite{devicemanual}}. The $^{57}$Co source is threaded by hand onto the actuator shaft of the Doppler shifter, which oscillates driven by a sawtooth wave as shown in Fig.~\ref{fig:sidebyside}. The velocity scale of the Doppler shifter was set to 10 mm/s while recording 256 data points per sweep (Fig.~\ref{fig:software}), which provides sufficient energy range to resolve the widest expected hyperfine splittings.
+
+Before any data acquisition can begin, the gas chamber is purged of any atmospheric gases and filled from a tank with a mix of 90\% argon and 10\% methane gases. We increased the pressure of the tank until there was a steady stream of atmospheric gas flowing out of the chamber, detected by directing the gas chamber's output to a beaker of water so we could visually moniter the flow via the bubbles in the water. Because oxygen concentration decays exponentially with the volume of gas exchanged, the chamber requires a full 24-48 hours of purging at this high flow rate. It is important to note the high voltage (HV) autotuning feature must remain disabled during this initial period to prevent the bias voltage from being driven excessively high in attempts to stimulate an inert chamber of air.
+
+With the chamber purged and gas flowing steadily, the high-voltage autotuning in the W-202 software is enabled to lock the 14.4 keV photopeak to channel 100 in order to center the spectrum. Target materials (Fig.~\ref{fig:target_materials}) are slotted one at a time between the actuator and gas chamber (Fig.~\ref{fig:detector}). Then, in the W202 software (Fig.~\ref{fig:software}), the bias voltage is set to 2000V and HV autotuning enabled to maintain the center of the radiation roughly on channel 100 to prevent drift. The window of active radiation radiation (roughly channel 85-115) is then sent from the W202 software into the W304S software to filter out unwanted background radiation far from $E_0=14.4$ keV. Finally, once all settings are in place, the W304S software is set to save data compoundingly every hour, meaning each hour of data adds onto previous hours data. We found that at least 30 minutes is required to verify a spectrum is being generated, and a day's worth of data is required to sharpen the spectral lines.
+
+
+\begin{figure}[h!]
+    \centering 
+    \includegraphics[width=0.9\linewidth]{resources/ms6s_diagram.png}
+    \caption{Diagram of MS6S M\"ossbauer Spectroscopy System \cite{devicemanual}.}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\linewidth]{resources/software_image.jpg}
+    \caption{Image of SEE Co. M\"ossbauer acquisition software. Left: W202 Gamma-Ray spectrometer. Top right: W304S control for doppler shifter and MCS settings. Bottom right: raw data image from MCS.}
+    \label{fig:software}
+\end{figure}
+
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{resources/velocity_triangle_wave.jpg}
+        \label{fig:v_wave}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{resources/velocity_error.jpg}
+        \label{fig:v_err}
+    \end{subfigure}
+    \caption{Oscilloscope images showing the voltage controlling the velocity waveform (left) and the error between the reference and output velocity (right). The waveform is ideally triangular, as observed during our data runs, but in this capture it appears to have distorted into a more parabolic-wave shape.}
+    \label{fig:sidebyside}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{resources/detector_image.jpg}
+    \caption{Overhead view of SEE Co Model MS6S. The radioactive $^{57}$Co is inserted into the actuator shaft which emits radiation through the target sample placed in the center and into the gas chamber to be detected by the MCS.}
+    \label{fig:detector}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{resources/target_materials_labelled.jpg}
+    \caption{Selection of sample target materials. The fridge magnet could not be present because the chicken was too busy crossing the road.}
+    \label{fig:target_materials}
+\end{figure}
+
+
+
+
+\section{Experimental Data Analysis}
+
+Within the calibration data, a $\sim$20 hours acquisition of radiation spectra, there is a duplication of the set of resonance peaks due to data taken during forward and backwards passes of the Doppler shifter. Since the forward and backwards passes generate identical (yet mirrored) spectra, we have taken the raw spectrum (see Fig.~\ref{fig:unfolded}) and ``folded" the two sets of peaks onto one another to merge their data and double our count of events.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=1.05\linewidth]{resources/unfolded.pdf}
+    \caption{Raw data from the spectrum acquisition prior to folding the mirrored peaks.}
+    \label{fig:unfolded}
+\end{figure}
+
+Once folded, the histograms for each target sample are fit to Lorentzians (see Eqn.~\ref{eq:lorentzian}) that each specify a characteristic spectral line exhibited by the material. Fig.~\ref{fig:velocity_calibration} displays how plotting the linear relationship between known velocities for peak resonances and the $\nu_0$ value for each Lorentzian displayed by the calibration target (enriched $^{57}$Fe) allows the data calibrate from channel-space into velocity-space \cite{labmanual}. The relativistic energy formula Eqn.~\ref{eq:doppler_effect} then linearly transforms the data from velocity-space to splitting-energy-space. The full calibration transition from channel to velocity to energy is shown in Fig.~\ref{fig:calibrated_spectra}.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.65\linewidth]{resources/Velocity Calibration.png}
+    \vspace{-0.25cm}
+    \caption{Linear relation between experimental peak resonance channel numbers and known Doppler shifter velocities \cite{labmanual}. Error bars are roughly the size of the data points. Fit quality: $\chi^2 = 1.30$.}
+    \label{fig:velocity_calibration}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=1.05\linewidth]{resources/Calibrated Spectra.png}
+    \vspace{-0.2cm}
+    \vspace{-0.5cm}\caption{Progression of x-axis calibration from channel numbers to energy. Note that the energy spectrum (right plot) is centered around $E_0 = 14.4 \,\text{keV}$ and the axis are in units of splitting energy $\Delta E$.}
+    \label{fig:calibrated_spectra}
+\end{figure}
+
+After taking our calibration data, the experimental setup unfortunately stopped functioning. We believe the inner electronics of the W202 are the cause of the disfunction because its ability to generate test pulses stopped working even after a reset of all connected systems. Fortunately, however, we have procured raw datasets obtained from a similar setup and set of procedures to those of which we used \cite{labreport}. This external raw data included the spectra for the various ferrous materials that respond to M\"ossbauer spectroscopy. We fit these spectra in Fig.~\ref{fig:target_spectra} where plots appear in the order of left-to-right top-to-bottom order as they appear in Fig.~\ref{fig:target_materials}.
+
+The spectra across the set of target materials vary in number of peaks, symmetry, and absorption probability. The cleanest data is that of the enriched iron (Fig.~\ref{fig:calibrated_spectra} and Fig.~\ref{fig:enriched_Fe}) because the target isotope is identical to the emitting radiation. All six allowed energy transitions are clearly visible. From the enriched $^{57}$Fe data, our fit produced a linewidth of $\Gamma_a = (4.488 \pm 0.044) \cdot 10^{-9} \,\text{keV}$. Using this uncertainty along with Eqn.~\ref{eq:lifetime}, we get that the lifetime of excited $^{57}$Fe is $\tau = 146.7 \pm 5.4 \,\text{ns}$.
+
+The isomers of iron contain different geometries to that of enriched $^{57}$Fe; therefore, they are able to either have more complex and more simple Lorentzian structures. The aluminum foil (Fig.~\ref{fig:aluminum}) contained only one very small absorption dip because aluminum is mostly transparent to the 14.4 keV photons. The campaign button (Fig.~\ref{fig:ferrous}), on the other hand, primarily contained iron similar to the enriched $^{57}$Fe sample, producing a recognizable six-line Zeeman pattern, though with broader linewidths consistent with the disordered local magnetic environments expected in a ferrous alloy.
+
+Elements with high purity of iron, such as the stainless steel (Fig.~\ref{fig:SS}), iron fluoride (Fig.~\ref{fig:iron_fluoride}) and sodium nistroprusside (Fig.~\ref{fig:sodium_nitroprusside}), display high amounts of absorption. However, despite being ferrous, these elements both have a more symmetric charge distribution and therefore do not undergo the same hyperfine splitting as the enriched $^{57}$Fe due to a lack of electric field gradient (no quadrupole splitting) or magnetic field provided by surrounding atoms (no Zeeman splitting). 
+
+The last, more complex target materials are the magnetite (Fig.~\ref{fig:magnetite}) and fridge magnet (Fig.~\ref{fig:magnet}). These all contain more split-peaks than the six that are displayed by $^{57}$Fe. We believe the extra spectral lines to be due to different lattice structures, such as A- and B-sites for iron cystals, which vary the nuclear electron density and local magnetic field strengths \cite{caltech_report}. Each geometry then has the potential to produce its own singlet, doublet, or sextuplet of split energies with superimpose onto one another forming a complex spectrum.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|ccc|}
+\hline
+\multirow{2}{*}{Material} & Isomer Shift & Electric Field Gradient & Magnetic Field \\
+ & $E_a - E_e$ [eV] (Eqn.~\ref{eq:isomer_shift}) & $V_{zz}$ [V m$^{-2}$] (Eqn.~\ref{eq:quadrupole_splitting}) & $H$ [T] (Eqn.~\ref{eq:zeeman_splitting}) \\
+\hline
+\hline
+Sodium Nitroprusside         & $1.2 \times 10^{-8}$              & $(7.9 \pm 0.8) \times 10^{21}$      & $(0 \pm 1) \times 10^{-15}$ \\
+Magnetite B Site             & $(-2.8 \pm 0.2) \times 10^{-8}$ & $(1 \pm 4) \times 10^{20}$         & $(46.4 \pm 0.9)$ \\
+Magnet A Site                & $(-1.5 \pm 0.3) \times 10^{-8}$ & $(7 \pm 5) \times 10^{20}$         & $(50.7 \pm 0.5)$ \\
+Stainless Steel              & $4.9 \times 10^{-9}$              & $(2 \pm 2) \times 10^{5}$           & $(0.0 \pm 0.8) \times 10^{-16}$ \\
+Magnetite A Site             & $(-1.7 \pm 0.2) \times 10^{-8}$ & $(-3 \pm 2) \times 10^{20}$        & $(49.7 \pm 0.6)$ \\
+Magnet B Site                & $(-1.6 \pm 0.1) \times 10^{-8}$ & $(1.7 \pm 0.3) \times 10^{21}$     & $(41.2 \pm 0.3)$ \\
+Aluminum Foil                & $-8.6 \times 10^{-9}$             & $(2 \pm 3) \times 10^{5}$           & $(0 \pm 2) \times 10^{-16}$ \\
+Enriched $^{57}$Fe             & $0$ eV                          & $(3 \pm 8) \times 10^{19}$          & $(33.01 \pm 0.09)$ \\
+Iron Fluoride                 & $-6.5 \times 10^{-8}$             & $(1.3 \pm 0.2) \times 10^{22}$      & $(1 \pm 2) \times 10^{-15}$ \\
+\hline
+\end{tabular}
+\caption{Parameters which contribute to energy splitting $\Delta E$. Elements follow the order shown in Fig.~\ref{fig:target_materials}. Isomer shift errors smaller than 5 orders of magnitude of the shift value are not reported.}
+\label{tab:splitting_params}
+\end{table}
+
+The hyperfine parameters summarized in Table~\ref{tab:splitting_params} highlight the distinct local electronic and magnetic environments across the measured materials. The isomer shifts are consistently small, indicating only minor variations in the s-electron density at the nucleus relative to the reference state. In contrast, the electric field gradient $V_{zz}$ spans several orders of magnitude, ranging from effectively negligible values in metallic systems such as stainless steel and aluminum foil to strongly anisotropic environments in molecular and ionic compounds such as sodium nitroprusside and magnetite, reflecting the sensitivity of the quadrupole interaction to local symmetry breaking and charge distribution. The hyperfine magnetic field $H$ likewise shows strong variation between materials, being negligible within uncertainty for non-magnetic samples, while ferromagnetic materials such as the enriched iron and magnetite exhibit large internal fields on the order of 40-50 T, consistent with long-range magnetic ordering; the small differences between A and B sites in magnetite further reflect inequivalent crystal structure and electron dynamics between molecular arrangements.
+
+
+
+
+
+
+
+
+
+
+
+\subsection{Error analysis} \label{sec:err_analysis}
+
+The fundamental statistical error for this experiment comes from the statistical uncertainty $\Delta \text{count} = \sqrt{N}$. The Lorentzian fitting, performed by \texttt{scipy.optimize} in Python, uses this statistical error to find each parameter error (corresponding to Tab.~\ref{tab:variables} variables for Eqn.~\ref{eq:lorentzian}).
+
+While there may have been “smearing error,” where MCS channels register events that actually belong to neighboring channels (introducing uncertainty along the channel axis), incorporating this effect would require assumptions about the underlying event distribution within each bin. Because these assumptions cannot be independently justified, this source of uncertainty was not included. As a result, we found that the fundamental statistical error could only capture the systematic uncertainty for fits with less absorption (see Fig.~\ref{fig:target_spectra}). This meant that non-ferrous targets with less spectral lines, such as the aluminum foil and iron fluoride, produced much better $\chi^2$ values that the other plots.
+
+With our statistical error assumptions, the calibration error $\delta E$ propagates as:
+
+\begin{equation} \label{eq:E_err}
+\delta E = \frac{E_0}{c} \sqrt{
+(\nu_0 \cdot \Delta m)^2
++ (\Delta b)^2
++ (m \cdot \Delta \nu_0)^2
++ 2x \sigma_{mb}
+}
+\end{equation}
+
+where $\nu_0$ is the peak channel at resonance, $m$ and $b$ are the linear fitting parameters from Fig.~\ref{fig:velocity_calibration} with equation $y = mx + b$, and then $\Delta$ and $\sigma$ represent the error and covariance on these quantities respectively. As for the lifetime error $\Delta \tau$, the calculation is: 
+
+\begin{equation} \label{eq:lifetime_error}
+\Delta \tau = \tau \frac{\Delta \Gamma_a}{\Gamma_a}
+\end{equation}
+
+where $\Delta \Gamma_a$ is the linewidth uncertainty from the Lorentzian fit.
+
+From the residuals in Fig.~\ref{fig:target_spectra}, is is clear that the Lorentzian line shape struggles to fit to spectra with linewidths of 3-4 data points. While increasing the binning on the software would grant a denser line of data points, it would only increase channel error and thus be counterproductive. We attribute the physical cause for our error to Doppler broadening which introduces a Gaussian contribution to the linewidth. Doppler broadening refers to the ensemble of target atoms all relativistically experiencing a different photon energy depending on their temperature-induced kinetic energy. While we use Doppler \textit{shifting} to generate our spectra, Doppler \textit{broadening} introduces error.
+
+A recurring challenge in fitting the multi-peak spectra was overfitting, particularly for complex targets such as magnetite and the fridge magnet. When fitting eight or more Lorentzians simultaneously, the optimizer has significant freedom to redistribute amplitude and width between neighboring peaks, especially when those peaks partially overlap. This can produce fits that trace the noise, especially for small peaks that get absorbed by the background or peaks with very little spacing between them.
+
+A subtler systematic effect visible in several residual plots is a low-frequency oscillation in the background. We attribute this to mechanical resonances in the Doppler shifter drive: the triangular velocity waveform contains odd harmonic content, and any nonlinearity in the drive response or slight parabolic distortion of the waveform (as visible in Fig.~\ref{fig:sidebyside}) introduces periodic artifacts into the channel-space spectrum. Because our model assumes a flat background, these oscillations are absorbed into the residuals and can locally bias peak amplitudes.
+
+
+
+
+
+
+
+
+
+
+
+
+\section{Discussion}
+
+Since the absorption signal required a long exposure time of $\sim$20 hours, the statistical error was able to be greatly reduced. The best way to increase efficiency in the long-exposure datasets would be to replace the current radiation source. Past experiments using our setup attain radiation of up to 250 counts per second (cps) while our experiment only produced about 75 cps (shown in Fig.~\ref{fig:software}) \cite{labreport}. Seeing as to how the past experiment occurred roughly two half lives ago ($2 \cdot \tau_{1/2}$), this behavior is consistent with the predicted population of radioactive isotopes as given by
+
+\vspace{-0.45cm}
+\begin{equation} \label{eq:half_life}
+R(t) = R_0 \left( \frac{1}{2} \right)^{t / \tau_{1/2}}
+\end{equation}
+where $R(t)$ and $R$ are radiation rates measured in cps and $\tau_{1/2} \approx 270 \,\text{days}$ is the half-life of $^{57}$Co.
+
+As for the folding procedure, the interpolation of one set of mirrored peaks onto the other provided a convenient reduction in statistical error. By double the radiation count, we reduced our uncertainty by a factor of $\sqrt{2}$. Future experiments should similarly investigate channel smearing, wherein finite detector timing resolution convolves the true spectrum with a narrow instrumental response function, as this broadening is non-negligible for spectral lines spanning only 3-4 channels and causes $\Gamma_a$ to be systematically overestimated, biasing the derived lifetime $\tau$.
+
+The lifetime of excited $^{57}$Fe we measured, $\tau = 146.7 \pm 5.4 \,\text{ns}$, is slightly larger than the accepted value of $\tau = 141.8 \pm 5 \,\text{ns}$. We attribute this difference to the spectra fit's background  to be higher than reality, because the fit attempts to overestimate the background (explained in Section~\ref{sec:err_analysis}). A higher background requires the Lorentzian to slightly extend its amplitude and therefore shrink its width, which in turn inversely magnifies the lifespan because $\tau \propto \frac{1}{\Gamma_a}$ (Eqn.~\ref{eq:lifetime}).
+
+
+
+
+
+\section{Conclusion}
+
+M\"ossbauer spectroscopy allows for observation of fine nuclear structure. The Doppler effect allows for this energy to vary slightly which can be used to create a full absorbance spectrum for the nuclear transitions of iron-containing materials. From the enriched $^{57}$Fe spectrum, we extracted an excited-state lifetime of $\tau=146.7 \pm 5.4$ ns, in agreement with the accepted value of $\tau = 141.8 \pm 0.5$ ns within combined uncertainties. We managed to obtain one spectrum for enriched Fe before the apparatus stopped working. Fortunately, we were able to analyze the data from previous years in order to observe how the bonding in various materials lead to changes in the nuclear structure. Across the dataset, sodium nitroprusside and iron fluoride exhibited quadrupole splitting from asymmetric charge environments, while magnetite and the ferromagnetic fridge magnet displayed full six-line Zeeman splitting from strong internal magnetic fields, demonstrating how M\"ossbauer spectroscopy cleanly distinguishes bonding environments that appear identical to bulk techniques.
+
+
+
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+
+
+
+
+
+\newpage
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}{1.052\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{resources/past fits/Sodium Nitroprusside.pdf}
+    \vspace{-0.3cm}\vspace{-0.5cm}\caption{Sodium Nitroprusside}
+    \label{fig:sodium_nitroprusside}
+\end{subfigure}
+\\
+\begin{subfigure}{1.052\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{resources/past fits/Magnetite (Fe₃O₄).pdf}
+    \vspace{-0.3cm}\vspace{-0.5cm}\caption{Magnetite (Fe$_3$O$_4$)}
+    \label{fig:magnetite}
+\end{subfigure}
+\end{figure}
+%
+%
+%
+\begin{figure}[t]\ContinuedFloat
+\centering
+\begin{subfigure}{1.052\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{resources/past fits/Ferrous Alloy (Campaign Button).pdf}
+    \vspace{-0.3cm}\vspace{-0.5cm}\caption{Ferrous Alloy}
+    \label{fig:ferrous}
+\end{subfigure}
+\\
+\begin{subfigure}{1.052\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{resources/past fits/Stainless Steel.pdf}
+    \vspace{-0.3cm}\vspace{-0.5cm}\caption{Stainless Steel}
+    \label{fig:SS}
+\end{subfigure}
+\end{figure}
+%
+%
+%
+\begin{figure}[t]\ContinuedFloat
+\centering
+\begin{subfigure}{1.052\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{resources/past fits/Fridge Magnet.pdf}
+    \vspace{-0.3cm}\vspace{-0.5cm}\caption{Chicken-shaped fridge magnet}
+    \label{fig:magnet}
+\end{subfigure}
+\\
+\begin{subfigure}{1.052\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{resources/past fits/Aluminum Foil.pdf}
+    \vspace{-0.3cm}\vspace{-0.5cm}\caption{Aluminum Foil. Error bars appear larger due to small relative absorption peak.}
+    \label{fig:aluminum}
+\end{subfigure}
+\end{figure}
+%
+%
+%
+\begin{figure}[t]\ContinuedFloat
+\centering
+\begin{subfigure}{1.052\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{resources/past fits/Enriched ^(57)Fe Spectrum.pdf}
+    \vspace{-0.3cm}\vspace{-0.5cm}\caption{Enriched $^{57}$Fe}
+    \label{fig:enriched_Fe}
+\end{subfigure}
+%
+\begin{subfigure}{1.052\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{resources/past fits/Iron Fluoride.pdf}
+    \vspace{-0.3cm}\vspace{-0.5cm}\caption{Iron Fluoride}
+    \label{fig:iron_fluoride}
+\end{subfigure}
+\vspace{-0.3cm}\caption{Supplemental spectra obtained from past W\&M Mossbauer experiments \cite{labreport}. Each absorption peak is shaded with a unique color. The legend contains peak centers $\nu_0$ and linewidths $\Gamma$ in units of channels for each spectral line. Normalized residuals are displayed underneath each spectrum and $\chi^2$ fit qualities are reported in plot titles.}
+\label{fig:target_spectra}
+\end{figure}
+
+
+
+
+
+
+
+
+\end{document}

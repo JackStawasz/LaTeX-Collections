@@ -1,0 +1,266 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{\underline}
+\titlespacing*{\section}{0pt}{0pt}{-0.1cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.1cm}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsubsection}{0pt}{0pt}{-0.1cm}
+\usepackage{titling}
+\setlength{\droptitle}{-2.75cm} % reduce vertical space above title
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\title{PHYS 401 (E\&M I) Homework \#6 \-\vspace{-1.35cm}} 
+\author{Jack Stawasz}
+\date{\vspace{-1.15cm} March 27, 2026}
+\maketitle
+\vspace{-1.15cm}
+
+
+
+
+\section*{Problem 1 (aka 3.15)}
+\subsection*{Part a)}
+\vspace{-0.85cm}\phantom{Part a)}\hspace{1.4cm} Let $V(x,y,z_0) = X(x)Y(y)$ \,\, for any $z_0$
+$
+\\ 0 = \nabla^2 V
+= \secparder{X}{x} Y + X \secparder{Y}{y}
+\step 0 = \frac{1}{X} \secparder{X}{x} + \frac{1}{Y} \secparder{Y}{y}
+\step \frac{1}{X} \secparder{X}{x} = -\frac{1}{Y} \secparder{Y}{y} = k^2
+%
+\\ \step \left\{ \begin{array}{l}
+\secparder{X}{x} = k^2 X \\
+\secparder{Y}{y} = -k^2 Y \\
+\end{array} \right.
+\step \left\{ \begin{array}{l}
+X(x) = A\sinh{kx} + B\cosh{kx} \\
+Y(y) = C\sin{ky} + D\cos{ky} \\
+\end{array} \right.
+%
+\\ \text{BCs:}
+\hfill
+\left\{ \begin{array}{l}
+X(0) = 0 \hstep B=0 \\
+Y(0) = 0 \hstep D=0 \\
+\end{array} \right.
+\hfill
+\left\{ \begin{array}{l}
+X(b) = V(y) \hstep A_n \sinh{\frac{n\pi}{a} b} = \frac{2}{a}\Int{0}{a} V(y) \sin{\frac{n\pi}{a} y} \,dy \\
+Y(a) = 0 \hstep C\sin{ky} = 0 \hstep k = \frac{n\pi}{a} \\
+\end{array} \right.
+%
+%
+%
+\\ \boxed{   V(x,y) = \Sum{n=1}{\infty} \p{\frac{2}{a}\Int{0}{a} V(y) \sin{\frac{n\pi}{a} y} \,dy} \frac{\sinh{\frac{n\pi}{a} x}}{\sinh{\frac{n\pi}{a} b}} \sin{\frac{n\pi}{a} y}   }
+$
+
+\subsection*{Part b)}
+$
+\frac{2}{a}\Int{0}{a} V \sin{\frac{n\pi}{a} y} \,dy
+= \frac{2V}{a} \frac{a}{n\pi} \p{-\cos{n\pi} + \cos{0}}
+= \frac{2V}{n\pi} \p{-(-1)^n + 1}
+\step \frac{4V}{n\pi} \quad\text{for odd } n
+%
+\\ \boxed{   V(x,y) = \frac{4V}{\pi} \Sum{n=1,3,5\ldots}{\infty} \frac{1}{n} \frac{\sinh{\frac{n\pi}{a} x}}{\sinh{\frac{n\pi}{a} b}} \sin{\frac{n\pi}{a} y}   }
+$
+
+
+
+
+
+
+
+
+\vspace{0.4cm}
+\section*{Problem 2 (aka 3.19)}
+$
+0 = \nabla^2 V
+= \frac{1}{r^2} \parder{}{r} \p{r^2 \parder{V}{r}} + \frac{1}{r^2\sin{\theta}} \parder{}{\theta} \p{\sin{\theta} \parder{V}{\theta}} + \frac{1}{r^2\sin^2{\theta}} \secparder{V}{\phi}
+\\ \-\hspace{-1.5cm} \xstep{z \text{-axis symmetry}}{\secparder{V}{\phi} = 0} 0 = \parder{}{r} \p{r^2 \parder{V}{r}} + \frac{1}{\sin{\theta}} \parder{}{\theta} \p{\sin{\theta} \parder{V}{\theta}}
+\xstep{V(r,\theta) = R(r)\Theta(\theta)}{} 0 = \Theta \parder{}{r} \p{r^2 \parder{R}{r}} + \frac{R}{\sin{\theta}} \p{\sin{\theta} \Theta}
+\\ \-\hspace{-1cm} \step \frac{1}{R} \parder{}{r} \p{r^2 \parder{R}{r}} = -\frac{1}{\Theta \sin{\theta}} \p{\sin{\theta} \Theta} = \ell(\ell + 1)
+\xtstep{Griffiths}{Solutions} \left\{ \begin{array}{c}
+R(r) = A_\ell r^\ell + \frac{B_\ell}{r^{\ell+1}} \\
+\Theta(\theta) = P_\ell (\cos{\theta})
+\end{array} \right.
+%
+%
+\\ \-\hspace{-1.5cm} V(r, \theta) = \Sum{\ell=0}{\infty} \p{A_\ell r^\ell + \frac{B_\ell}{r^{\ell+1}}} P_\ell (\cos{\theta})
+\hspace{-0.2cm}\xstep{\text{Inside:} B \rightarrow 0}{\text{Outside:} A \rightarrow 0}\hspace{-0.2cm}
+\left\{ \begin{array}{lc}
+V(r, \theta) = \Sum{\ell=0}{\infty} A_\ell r^\ell P_\ell (\cos{\theta}) & 0<r<R \\
+V(r, \theta) = \Sum{\ell=0}{\infty} B_\ell r^{-(\ell + 1)} P_\ell (\cos{\theta}) & r \geq R \\
+\end{array} \right.
+%
+%
+\\ \-\hspace{-1.5cm} V(R, \theta) = \Sum{\ell=0}{\infty} A_\ell R^\ell P_\ell (\cos{\theta}) = \Sum{\ell=0}{\infty} B_\ell R^{-(\ell + 1)} P_\ell (\cos{\theta})
+\hstep A_\ell R^\ell = B_\ell R^{-(\ell + 1)}
+\hstep B_\ell = A_\ell R^{2\ell + 1}
+%
+%
+\\ V(R, \theta) = k\cos{3\theta} = \Sum{\ell=0}{\infty} A_\ell R^\ell P_\ell (\cos{\theta})
+%\hfill \text{Orthogonality:} \Int{0}{\pi} P_\ell(\cos{\theta}) P_{\ell'}(\cos{\theta}) \sin{\theta} \,d\theta = \frac{2}{2\ell' + 1} \delta_{\ell \ell'}
+\\ \step \Int{0}{\pi} k\cos{2\theta + \theta} P_{\ell'}(\cos{\theta}) \sin{\theta} \,d\theta = \Int{0}{\pi} \Sum{\ell=0}{\infty} A_\ell R^\ell P_\ell (\cos{\theta}) P_{\ell'}(\cos{\theta}) \sin{\theta} \,d\theta
+\\ \step \Int{0}{\pi} k\p{\cos{\theta}\cos{2\theta} - \sin{\theta}\sin{2\theta}} P_{\ell'}(\cos{\theta}) \sin{\theta} \,d\theta = \Sum{\ell=0}{\infty} A_\ell R^\ell \p{\frac{2}{2\ell' + 1} \delta_{\ell \ell'}}
+\\ \step \Int{0}{\pi} k\p{\cos{\theta}\p{2\cos^2(\theta) + 1} - \sin{\theta}\p{2\sin{\theta}\cos{\theta}}} P_{\ell'}(\cos{\theta}) \sin{\theta} \,d\theta = A_\ell R^\ell \frac{2}{2\ell + 1}
+% Skip ahead in trig derivation
+\\ \step A_\ell = \frac{2\ell + 1}{2R^\ell} k\Int{0}{\pi} \p{4\cos^3(\theta) - 3\cos{\theta}} P_{\ell'}(\cos{\theta}) \sin{\theta} \,d\theta
+% Substitute P_l format
+\\ \step A_\ell = \frac{2\ell + 1}{2R^\ell} k\Int{0}{\pi} \p{\frac{8}{5} P_3(\cos{\theta}) - \frac{3}{5}P_1(\cos{\theta})} P_{\ell'}(\cos{\theta}) \sin{\theta} \,d\theta
+\\ \step A_\ell = \frac{2\ell + 1}{2R^\ell} k \left(
+\frac{8}{5} \Int{0}{\pi} P_3(\cos{\theta}) P_{\ell'}(\cos{\theta}) \sin{\theta} \,d\theta
+- \frac{3}{5} \Int{0}{\pi} P_1(\cos{\theta}) P_{\ell'}(\cos{\theta}) \sin{\theta} \,d\theta
+\right)
+%
+\\ \xstep{\ell = 1,3}{A_{\ell \neq \{1,3\}} = 0} \left\{ \begin{array}{cc}
+A_1 = \frac{2\ell + 1}{2R^\ell} k \left(   \frac{8}{5} \p{\frac{2}{2(3) + 1}}   \right) \\
+A_3 = \frac{2\ell + 1}{2R^\ell} k \left(   -\frac{3}{5} \p{\frac{2}{2(1) + 1}}   \right) \\
+\end{array} \right.
+\hstep \left\{ \begin{array}{cc}
+A_1 = \frac{2(1) + 1}{2R^1} k \p{\frac{16}{35}} \\
+A_3 = \frac{2(3) + 1}{2R^3} k \p{-\frac{6}{25}} \\
+\end{array} \right.
+\hstep \left\{ \begin{array}{cc}
+A_1 = \frac{24k}{35R} \\
+A_3 = -\frac{21k}{25R^3} \\
+\end{array} \right.
+%
+%
+%
+\\ V(r, \theta) = \Sum{\ell=1,3}{} \left\{ \begin{array}{lc}
+A_\ell r^\ell P_\ell (\cos{\theta}) & 0<r<R \\
+\p{A_\ell R^{2\ell + 1}} r^{-(\ell + 1)} P_\ell (\cos{\theta}) & r \geq R \\
+\end{array} \right.
+\\ \step \left\{ \begin{array}{lc}
+\p{\frac{24k}{35R}} r^1 P_1 (\cos{\theta}) + \p{-\frac{21k}{25R^3}} r^3 P_3 (\cos{\theta}) & 0<r<R \\
+\p{\p{\frac{24k}{35R}} R^{2(1) + 1}} r^{-(1 + 1)} P_1 (\cos{\theta})
++ \p{\p{-\frac{21k}{25R^3}} R^{2(3) + 1}} r^{-(3 + 1)} P_3 (\cos{\theta}) & r \geq R \\
+\end{array} \right.
+\\ \step \left\{ \begin{array}{lc}
+\frac{24k}{35} \p{\frac{r}{R}} \p{\cos{\theta}} - \frac{21k}{25} \p{\frac{r}{R}}^3 \p{\frac{1}{2}\p{5\cos^3(\theta) - 3\cos(\theta)}} & 0<r<R \\
+\frac{24k}{35} \p{\frac{R^3}{R r^2}} (\cos{\theta})
+- \frac{21k}{25} \p{\frac{R^7}{R^3 r^4}} \p{\frac{1}{2}\p{5\cos^3(\theta) - 3\cos(\theta)}} & r \geq R \\
+\end{array} \right.
+\\ \step \boxed{   V(r, \theta) = \left\{ \begin{array}{lc}
+\frac{3k}{5} \left(
+\frac{8}{7} \p{\frac{r}{R}} \cos{\theta}
+- \frac{7}{2} \p{\frac{r}{R}}^3 \cos^3(\theta)
++ \frac{21}{10} \p{\frac{r}{R}}^3 \cos(\theta)
+\right) & 0<r<R \\
+\frac{3k}{5} \left(
+\frac{8}{7} \p{\frac{R}{r}}^2 \cos{\theta}
+- \frac{7}{2} \p{\frac{R}{r}}^4 \cos^3(\theta)
++ \frac{21}{10} \p{\frac{R}{r}}^4 \cos(\theta)
+\right) & r \geq R \\
+\end{array} \right.   }
+%
+%
+%
+$
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{E&M I/resources/hw6p2.png}
+    \vspace{-0.3cm}
+    \caption{While a plot is not required, I thought it interesting to display the $V(r, \theta)$ behavior for Problem \#2.}
+    \label{fig:p2}
+\end{figure}
+
+$
+\frac{\sigma(R, \theta)}{\epsilon_0} = \Delta E_\perp
+= \abs{\vec{E}_{\perp\, out}} - \abs{\vec{E}_{\perp\, in}}
+= -\partial_r \p{V_{out} - V_{in}}
+\step \sigma(\theta) = \epsilon_0 \p{\partial_r V_{in} -  \partial_r V_{out}}
+\\ \step \sigma(\theta) = \frac{3k\epsilon_0}{5} \parder{}{r} \left(
+\frac{8}{7} \p{\p{\frac{R}{r}} - \p{\frac{R}{r}}^2} \cos{\theta}
+- \frac{7}{2} \p{\p{\frac{R}{r}}^3 - \p{\frac{R}{r}}^4} \cos^3(\theta)
++ \frac{21}{10} \p{\p{\frac{R}{r}}^3 - \p{\frac{R}{r}}^4} \cos(\theta)
+\right) \big|_{r=R}
+\\ \step \frac{3k\epsilon_0}{5} \left(
+\frac{8}{7} \p{(-1) - (-2)} \p{\frac{1}{R}} \cos{\theta}
+- \frac{7}{2} \p{(-3) - (-4)} \p{\frac{1}{R}} \cos^3(\theta)
++ \frac{21}{10} \p{(-3) - (-4)} \p{\frac{1}{R}} \cos(\theta)
+\right)
+\\ \step \frac{3k\epsilon_0}{5R} \left(   \frac{8}{7} \cos{\theta} - \frac{7}{2} \cos^3(\theta) + \frac{21}{10} \cos(\theta)   \right)
+\step \boxed{   \sigma(\theta) = \frac{3k\epsilon_0}{10R} \left(   \frac{227}{35} \cos{\theta} - 7 \cos^3(\theta)   \right)   }
+$
+
+
+
+
+
+
+
+\section*{Problem 3 (aka 3.24)}
+$
+0 = \nabla^2 V
+= \frac{1}{s} \parder{}{s} \p{s \parder{V}{s}} + \frac{1}{s^2} \secparder{V}{\theta} + \secparder{V}{z}
+\xstep{V(s, \theta) = S(s)\Theta(\theta)}{z\text{-invariance: }\secparder{V}{z} = 0} 0 = \Theta s \parder{}{s} \p{s \parder{S}{s}} + S \secparder{\Theta}{\theta}
+\\ \step \frac{s}{S} \parder{}{s} \p{s \parder{S}{s}} = -\frac{1}{\Theta} \secparder{\Theta}{\theta} = k^2
+\hstep \left\{ \begin{array}{c}
+s^2 \secparder{S}{s} + s \parder{S}{s} - k^2 S = 0 \\
+\secparder{\Theta}{\theta} = -k^2 \Theta
+\end{array} \right.
+\hstep \left\{ \begin{array}{c}
+S(s) = Cs^k + Ds^{-k} \\
+\Theta(\theta) = A\sin(k\theta) + B\cos(k\theta)
+\end{array} \right.
+%
+%
+\\ \text{Let } S=s^n
+\step s^2 \p{n(n-1)s^{n-2}} + s \p{ns^{n-1}} - k^2 s^n = 0
+= (n^2 - n) s^n + n s^n - k^2 s^n
+\\ \phantom{na}\hfill \step n^2 - k^2 = 0
+\step n = \pm k
+\\ \Theta(\theta) = \Theta(\theta + 2\pi)
+\hstep A\sin(k\theta) + B\cos(k\theta) = A\sin(k\theta + 2\pi k) + B\cos(k\theta + 2\pi k)
+\hstep k \in \mathds{Z}
+%
+%
+\\ \boxed{   V(s, \theta) = \left\{ \begin{array}{lc}
+\Sum{k=1}{\infty} s^k \p{A_k\sin(k\theta) + B_k\cos(k\theta)} & 0<s<R \\
+V(s, \theta) = C_0\ln(s) + D_0 + \Sum{k=1}{\infty} s^{-k} \p{A_k\sin(k\theta) + B_k\cos(k\theta)} & s \geq R
+\end{array} \right.   }
+$
+\\ \begin{Explain}
+The constants $C_0$ and $D_0$ are special linearly independent cases for when $k=0$. The $D_0$ term represents a constant shift that applies to any potential. The $C_0$ term is the solution for an infinite line charge where $V \propto \ln(s)$.
+\end{Explain}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

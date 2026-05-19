@@ -1,0 +1,248 @@
+\documentclass[letterpaper,12pt]{article}
+\usepackage{tabularx} % extra features for tabular environment
+\usepackage{amsmath}  % improve math presentation
+\usepackage{graphicx} % takes care of graphic including machinery
+\usepackage[hmargin=2cm, top=2cm, bottom=2cm, letterpaper]{geometry} % adjusts default margins
+\usepackage{makecell} % For multiline cells
+\usepackage[table]{xcolor} % For \cellcolor{}
+\usepackage{setspace} % Package for adjusting line spacing
+\usepackage{enumitem} % Adjust table spacing
+\setstretch{1.1} % Adjust the value to inc/dec line spacing
+\usepackage{caption}
+\usepackage{hyperref}
+
+% My packages
+\usepackage{mypackage}
+\usepackage{mathpack}
+\usepackage{units}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\Large}{}{0cm}{\underline}
+\titlespacing*{\section}{0pt}{0.7cm}{0.2cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsection}{0pt}{0.7cm}{0.2cm}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsubsection}{0pt}{0.7cm}{0.2cm}
+\usepackage{titling}
+\setlength{\droptitle}{-1.5cm} % reduce vertical space above title
+
+
+% Reduce abstract label spacing
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\abstract}{\quotation}{\vspace{-0.5cm}\quotation}{}{}
+\makeatother
+
+
+
+\begin{document}
+
+\title{CSCI455 Assignment 1: N-gram Predictor AI \-\vspace{-0.7cm}}
+\author{Jack Stawasz}
+\date{\vspace{-0.35cm} February 20th, 2026}
+\maketitle
+
+\vspace{-0.5cm}
+\textbf{Repo Link:} \href{https://GitHub.com/JackStawasz/WM-Code/tree/main/n-gram}{https://GitHub.com/JackStawasz/WM-Code/tree/main/n-gram}
+\vspace{0.5cm}
+
+\-\vspace{-1cm}
+\begin{abstract}
+The purpose of Assignment 1 is to build a Python n-gram model to predict the next token of Java source code. The training data is mined and tokenized from a collection of the 700 GitHub repositories with the most stars. The model is trained on the CPUs from Google Colab servers, completing training in 2-10 seconds on average. Three models are constructed, each with an increasing training size. Analysis reveals model perplexity increased with $n$, the n-gram size, and the best performing size proved to be $n=3$. N-gram models prove that sparsity, smoothing, and vocabulary effects limit performance as context length increases and fail to capture the long-distance dependencies of code.
+\end{abstract}
+
+
+\section{Introduction \& Training Details}
+
+The n-gram model is trained on three independently constructed corpora of increasing size, each drawn from the same pool of tokenized Java source code. A corpus here refers to a collection of Java method samples, where each sample is a single newline-delimited sequence of space-separated tokens. The three models--Model 1, Model 2, and Model 3--are trained on subsets of approximately 15,000, 25,000, and 35,000 functions respectively, allowing controlled comparison of training size effects on model quality. Each subset is drawn independent of one another, meaning that their training samples are entirely unique from one another.
+
+All three models share the same architecture and hyperparameters aside from training size, and are each evaluated against the same held-out validation and test sets. Training is performed on Google Colab CPUs and completes within seconds per model. The core n-gram hyperparameters explored are the context window size $n$, which controls how many preceding tokens the model conditions on when making a prediction, and the smoothing coefficient $\alpha$, which prevents zero probabilities for unseen token sequences.
+
+
+
+
+
+
+
+
+
+
+
+\section{Data Mining}
+
+The Java source code is gathered from 700 GitHub repositories that have Java code, contain over 400 stars, and are not forks of other repositories. The methods from all of the Java files across these repositories are filtered such that methods are removed if they:
+
+\begin{enumerate}[itemsep=0pt, topsep=6pt]
+    \item Contain non-ascii characters
+    \item Start with `get' or `set' in their method name
+    \item Contain less than 10 tokens or more than 512 tokens
+    \item Are commented by 50\% or more of the method lines
+\end{enumerate}
+These filters standardize and enhance the quality of the training data so that the model learns from meaningful code that is representative of core problem-solving. The filtered methods are then tokenized so that each method becomes a sample on a newline of the data file with space-separated tokens. At the end of this process, one Java method sample should appear similar to this example:
+
+\begin{verbatim}
+public static boolean isContent ( String url ) { if ( TextUtils . isEmpty ( url ) )
+                { return false ; } return url . startsWith ( "content://" ) ; }
+\end{verbatim}
+
+
+
+
+
+
+\vspace{0.2cm}
+\section{Model Theory}
+
+The n-gram model works by building a probability distribution for possible words (predictions) given a context of tokens that appear before the target word. Each probability $P$ for the token $t_i$ appearing given a context window $\mathbf{c}_i = (t_{i-(n-1)}, \dots, t_{i-1})$ of $n-1$ previous tokens is written as such: \vspace{-0.6cm}
+
+\begin{equation}
+\quad P(t_i \mid \mathbf{c}_i) = \frac{\text{count}(\mathbf{c}_i, t_i) + \alpha}{\text{count}(\mathbf{c}_i) + \alpha \cdot |\mathbf{v}| }
+\end{equation}
+where $|\mathbf{v}|$ is the vocab length and $\alpha$ is a smoothing parameter to prevent zero probabilities and avoid assigning zero likelihood to n-grams not seen within the training corpus. From the resulting probability distribution, a greedy decoding strategy is implemented by selecting the most probable token as the ground truth prediction (aka the \texttt{argmax} probability). For model evaluation, the primary metric used is perplexity:
+
+\begin{minipage}[h!]{0.4\textwidth}
+\begin{equation}
+PP(W) = \sqrt[N]{\Prod{i=1}{N} \frac{1}{P(t_i | \mathbf{c}_i)}}
+\end{equation}
+\end{minipage}
+\hfill
+\begin{minipage}[h!]{0.48\textwidth}
+\begin{equation}
+PP(W) = \exp\left( -\frac{1}{N}\Sum{i=1}{N} \ln P(t_i \mid \mathbf{c}_i)\right)
+\end{equation}
+\end{minipage}
+By multiplying inverse probabilities (or equivalently summing over negative log-likelihoods), the perplexity captures how well a model predicts a given
+
+
+
+
+
+
+
+\vspace{0.2cm}
+\section{Results Analysis}
+
+Perplexity drives the analysis of n-gram models because it captures how well the model assigns probability to observed token sequences. For small $n$, perplexity decreases steadily with training size as the model is exposed to more observed n-gram counts. However, as $n$ grows, not only does perplexity grow exponentially but the amount of training samples in a model actually increases the model's perplexity as well. This may seem counterintuitive, but since most of the probabilities are near-zero anyways the larger models suffer more due to their larger vocabularies which in turn takes the ``focus" off of the most likely probability by accounting for so many near-zero probabilities.
+
+
+
+
+
+\begin{figure}[h!]
+\centering
+
+\begin{minipage}{0.45\textwidth}
+\centering
+\begin{tabular}{|c|c|c|c|}
+\hline
+\cellcolor{gray} & \multicolumn{3}{|c|}{Perplexity} \\ \hline
+$n$ & Model 1 & Model 2 & Model 3 \\ \hline
+2 & 458 & 456 & 451 \\
+3 & 1907 & 1883 & 1858 \\
+4 & 6699 & 6934 & 7012 \\
+5 & 15642 & 17010 & 17914 \\
+6 & 25828 & 29449 & 32218 \\
+7 & 34523 & 40973 & 46038 \\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}{0.52\textwidth}
+\centering
+\includegraphics[width=\linewidth]{GenAI/resources/perplexity.png}
+\end{minipage}
+
+\caption{Validation set perplexity vs ngram size $n$ for three models over increasing training sizes. }
+\label{fig:perplexity}
+
+\end{figure}
+
+
+
+
+
+
+
+\newpage
+\subsection{Error Analysis}
+
+The main failure of the n-gram model is its inability to handle unseen contexts. When a context window appears in the test set that was never observed during training, the model falls back to a uniform probability of $\frac{1}{|\mathbf{v}|}$ over the entire vocabulary. This fallback is particularly punishing as vocabulary size grows with training size, which explains the counterintuitive result visible in Figure~\ref{fig:perplexity}: for $n \geq 4$, Model 3 achieves \textit{higher} perplexity than Model 1 despite being trained on more data. The larger corpus introduces more unique tokens, inflating $|\mathbf{v}|$ and diluting the probability mass for any given prediction.
+
+The exponential growth of perplexity with $n$ reflects the fundamental sparsity problem of n-gram models. As $n$ increases, the space of possible context windows grows exponentially while the training corpus remains fixed, meaning an increasingly large fraction of test contexts are unseen. Add-alpha smoothing mitigates but does not resolve this: for large $n$, nearly every probability estimate reverts to the smoothed fallback rather than a true learned distribution.
+
+
+
+
+
+
+\vspace{0.2cm}
+\section{Reproducibility \& System Specifications}
+
+All experiments were run on Google Colab using a standard CPU runtime, with training times ranging from approximately 2--10 seconds per model. To run the full pipeline, generate the \texttt{train.txt}, \texttt{val.txt}, and \texttt{test.txt} using the notebook \texttt{Ngram\_Dataset\_Collection.ipynb} and run \texttt{n-gram\_constructor.ipynb} for training and evaluation adjusting \texttt{REPO\_PATH} to match the .txt locations. Key parameters are summarized in Table~\ref{tab:params}.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Parameter} & \textbf{Value} & \textbf{Description} \\
+\hline
+$\alpha$            & 0.1           & Add-alpha smoothing coefficient \\
+$n$                 & 2--7          & Context window sizes evaluated \\
+$T_1/T_2/T_3$      & 15k/25k/35k   & Training subset sizes \\
+Prediction          & Greedy        & $\arg\max$ over $P(t_i \mid \mathbf{c}_i)$ \\
+Runtime             & Colab CPU     & Standard tier, no GPU \\
+\hline
+\end{tabular}
+\caption{Fixed experimental parameters.}
+\label{tab:params}
+\end{table}
+
+
+
+
+
+
+
+\newpage
+\section{Discussion \& Conclusion}
+
+This project reveals the ground-level capabilities of the n-gram model and its resistance to scaling to larger context windows, preventing the model from analyzing any long-distance dependencies. Future work on the n-gram model should address the vocabulary size issue and implement more sophisticated probability sampling techniques. The vocabulary issue could be addressed with a minimum token appearance requirement so that tokens that only appear once or twice do not inflate perplexity with their incredibly low probabilities. For probability sampling, introducing a temperature that smooths the probability distribution would help the n-gram model in generalizing to more abstract source code. While the greedy approach is deterministic and reproducible, the decoding ignores uncertainty and may underestimate model capability compared to sampling. In summary, n-gram models offer insight into how AIs fundamentally construct probability distributions, but they inherently lack the ability to effectively model long-range structure in code.
+
+\vspace{0.5cm}
+\textbf{Repo Link:} \href{https://GitHub.com/JackStawasz/WM-Code/tree/main/n-gram}{https://GitHub.com/JackStawasz/WM-Code/tree/main/n-gram}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% \begin{thebibliography}{99}
+% %
+% %
+% \-\vspace{-0.9cm}
+% \bibitem{pwm}
+% Yin M, Ghovanloo M. ``Using pulse width modulation for wireless transmission of neural signals in multichannel neural recording systems." IEEE Trans Neural Syst Rehabil Eng, available at \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC3579626/}. Accessed May 12, 2025.
+% %
+% %
+% \end{thebibliography}
+
+
+
+
+
+
+\end{document}

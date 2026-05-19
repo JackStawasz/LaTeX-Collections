@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{\underline}
+\titlespacing*{\section}{0pt}{0pt}{-0.1cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.1cm}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsubsection}{0pt}{0pt}{-0.1cm}
+\usepackage{titling}
+\setlength{\droptitle}{-2.75cm} % reduce vertical space above title
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\title{PHYS 401 (E\&M I) Homework \#9 \-\vspace{-1.35cm}} 
+\author{Jack Stawasz}
+\date{\vspace{-1.15cm} April 15, 2026}
+\maketitle
+\vspace{-1.15cm}
+
+
+
+
+\section*{Problem 1 (aka 5.3)}
+\begin{Explain}
+Let $\vec{v} = v\hat{z}$, $\vec{E} = E\hat{x}$, and $\vec{B} = B\hat{y}$
+\end{Explain}
+
+\subsection*{Part a)}
+$
+\vec{F} = q\p{\vec{v} \times \vec{B} + \vec{E}}
+= q\p{vB\sin{\theta} + E} \hat{y}
+\step 0 = q\p{-vB + E}
+\step \boxed{   \vec{v} = \frac{E}{B}\hat{z}   }
+$
+
+\subsection*{Part b)}
+$
+F = \frac{mv^2}{R} = q|\vec{v} \times \vec{B}|
+\step \frac{mv^2}{R} = q|\vec{v} \times \vec{B}|
+\step \frac{q}{m} = \frac{v^2}{R |vB\sin(\theta)|}
+= \frac{v}{R B}
+\step \boxed{   \frac{q}{m} = \frac{E}{R B^2}   }
+$
+
+
+
+
+
+
+
+
+
+\section*{Problem 2 (aka 5.11)}
+\begin{Explain}
+Let $\vec{z}$ be the axis through the center of the solenoid pointing rightward. Let the solenoid's current travel counterclockwise (right-handed) about the $z$-axis. Starting point (Ex. 5.6 result): $\vec{B}(z) = \frac{\mu_0 I}{2} \frac{R^2}{\p{R^2 + z^2}^\frac{3}{2}} \hat{z}$.
+\end{Explain}
+$
+B(z) = \Sum{i=1}{N} \frac{\mu_0 (I \Delta N)}{2} \frac{a^2}{\p{a^2 + z_i^2}^\frac{3}{2}}
+= \Int{0}{N} \frac{\mu_0 I}{2} \frac{a^2}{\p{a^2 + (z - z')^2}^\frac{3}{2}} \,dN'
+= \frac{\mu_0 I}{2} \Int{0}{L} \frac{a^2}{\p{a^2 + (z - z')^2}^\frac{3}{2}} (n \,dz')
+\\ \step \frac{\mu_0 I n}{2} \p{\frac{z - z'}{\sqrt{a^2 + (z - z')^2}}} \Big|_0^L
+= \frac{\mu_0 I n}{2} \p{\frac{z - L}{\sqrt{a^2 + (z - L)^2}} - \frac{z^2}{\sqrt{a^2 + z^2}}}
+\\ \step \boxed{   B(z) = \frac{\mu_0 I n}{2} \p{\cos{\theta_1} - \cos{\theta_2}}   }
+$
+
+
+
+
+
+
+
+
+
+
+\section*{Problem 3 (aka 5.15)}
+$
+\vec{B}(\vec{r}) = \frac{\mu_0}{4\pi} \Int{V}{} \frac{\vec{J}(\vec{r}) \times (\vec{r} - \vec{r}\,')}{\abs{\vec{r} - \vec{r}\,'}^3} \,d\tau'
+\hspace{-0.3cm}\xstep{\text{Let } \rho'^2=x'^2+y'^2}{d\tau' = d\phi' d\rho' dz'}\hspace{-0.3cm}
+\frac{\mu_0 J}{4\pi} \Int{}{} \Int{0}{2\pi} \-\hspace{-0.3cm} d\phi' \Int{0}{\infty} \-\hspace{-0.3cm} \frac{\cancelto{0}{(-y'\hat{z})} - (z - z')\hat{y} \,\,(\rho \,d\rho' dz')}{\p{\sqrt{(-x')^2 + (-y')^2 + (z - z')^2}}^3}
+%
+\\ \step \frac{\mu_0 J}{4\pi} \hat{y} (2\pi) \Int{}{} \Int{0}{\infty} \frac{-(z - z') \rho}{\p{\rho'^2 + (z - z')^2}^{\frac{3}{2}}} \,d\rho' dz'
+\xstep{u=\rho'^2 + (z - z')^2}{du = 2\rho'} -\frac{\mu_0 J}{2} \hat{y} \Int{}{} (z - z') \left(   \Int{0}{\infty} u^{-\frac{3}{2}} \,\frac{du}{2}   \right) dz'
+\\ \step -\frac{\mu_0 J}{2} \hat{y} \Int{}{} (z - z') \left(   \frac{-1}{\sqrt{\infty^2 + (z - z')^2}} + \frac{1}{\sqrt{0^2 + (z - z')^2}}   \right) \,dz'
+= -\frac{\mu_0 J}{2} \hat{y} \Int{}{} \frac{\text{sgn}(z-z') |z - z'|}{|z - z'|} \,dz'
+%
+\\ \step \vec{B}(\vec{r}) = \left\{ \begin{array}{cl}
+-\frac{\mu_0 J}{2} (\text{sgn}(z-z') z') \big|_{-z}^z \,\hat{y} & \text{Inside} \\
+-\text{sgn}(z) \frac{\mu_0 J}{2} (z') \big|_{-a}^a \,\hat{y} & \text{Outside}
+\end{array} \right.
+\step \boxed{
+\vec{B}(\vec{r}) = \left\{ \begin{array}{cl}
+\mu_0 J a \,\hat{y} & z < a \\
+-\mu_0 J z \,\hat{y} & |z| \leq a \\
+-\mu_0 J a \,\hat{y} & z > a \\
+\end{array} \right.
+}
+$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

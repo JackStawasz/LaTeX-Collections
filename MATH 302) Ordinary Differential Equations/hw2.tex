@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{\underline}
+\titlespacing*{\section}{0pt}{0pt}{-0.2cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.1cm}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsubsection}{0pt}{0pt}{-0.1cm}
+\usepackage{titling}
+\setlength{\droptitle}{-2.75cm} % reduce vertical space above title
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\title{MATH 302 (ODE) Homework \#2 \-\vspace{-1.4cm}} 
+\author{Jack Stawasz}
+\date{\vspace{-1.2cm} February 19, 2026}
+\maketitle
+\vspace{-1.15cm}
+
+
+
+
+\section*{Problem 1.5-2}
+\begin{Explain}
+The uniqueness theorem states that distinct solutions do not intersect one another. Given equilibria $y=0,2,4$, the solution containing $y(0)=1$ must remain within $0<y<2$ to satisfy uniqueness.
+\end{Explain}
+
+
+
+
+
+
+
+
+\vspace{1cm}
+\section*{Problem 1.5-10} \vspace{-0.3cm}
+\subsection*{Part a)}
+$
+\text{Equilibrium: }
+y(t) = 0
+\hstep \der{}{t}(y(t)) = 0
+%
+\hfill \der{y}{t} = 2\sqrt{|y|}
+\hstep (0) = 2\sqrt{|0|}
+\hstep 0=0
+$
+
+\subsection*{Part b)}
+$
+\der{y}{t} = 2\sqrt{|y|}
+\step \Int{}{} \frac{1}{\sqrt{|y|}} \,dy = 2\Int{}{} dt
+\xstep{u=-y}{du=-dy} \left\{   \begin{array}{c}
+\Int{}{} \frac{1}{\sqrt{y}} \,dy = 2(t-c) \\
+\Int{}{} \frac{1}{\sqrt{u}} \,(-du) = 2(t-c) \\
+\end{array}   \right.
+%
+\\ \step \left\{   \begin{array}{c}
+2\sqrt{y} = 2(t-c) \\
+-2\sqrt{-y} = 2(t-c) \\
+\end{array}   \right.
+\step \left\{   \begin{array}{c}
+y = (t-c)^2 \\
+y = -(t-c)^2 \\
+\end{array}   \right.
+%
+\\ \step \boxed{   y(t) = \left\{   \begin{array}{cc}
+0 & t < c \\
+(t-c)^2 & t \geq c \\
+\end{array}   \right.
+\qquad \text{OR} \qquad
+y(t) = \left\{   \begin{array}{cc}
+-(t-c)^2 & t \leq c \\
+0 & t > c \\
+\end{array}   \right.
+}
+$
+\\ \begin{Explain}
+The differential equation has three types of behavior: positive, negative, and the equilibrium at $y=0$. Any single solution may remain at the equilibrium for an arbitrary time and then change into either the positive or negative branch, but it cannot simultaneously follow both.
+\end{Explain}
+
+
+
+\subsection*{Part c)}
+\begin{Explain}
+Despite failing the condition that $f(y)=2\sqrt{|y|}$ must be differentiable to satisfy the Uniqueness Theorem, there is no contradiction because the differential equation is still allowed to contain entirely unique solutions considering the Uniqueness Theorem does not claim to encompass all unique differential equations.
+\end{Explain}
+
+
+\subsection*{Part d)}
+\begin{Explain}
+The instructor has advised to skip all HPGSolver problems.
+\end{Explain}
+
+
+
+
+
+\newpage
+\section*{Problem 1.5-18}
+\subsection*{Part a)}
+$
+v = \frac{4\pi}{3}r^3
+\step r = \p{  \frac{3}{4\pi} v  }^\frac{1}{3}
+\hfill s = 4\pi r^2
+= 4\pi \p{  \frac{3}{4\pi} v  }^\frac{2}{3}
+\step s = \p{  36\pi  }^\frac{1}{3} v^{\frac{2}{3}}
+%
+\\ \der{v}{t} \propto s
+\step \der{v}{t} = C \cdot \p{  36\pi  }^\frac{1}{3} v^{\frac{2}{3}}
+\step \boxed{   \der{v}{t} = kv^{\frac{2}{3}}   }
+$
+
+
+\subsection*{Part b)}
+\begin{Explain}
+The function $f(v) = kv^{\frac{2}{3}}$ is non-differentiable at $v=0$ and therefore fails to satisfy the Uniqueness Theorem's assumptions.
+\end{Explain}
+
+
+\subsection*{Part c)}
+\begin{Explain}
+The initial condition $v(0)=0$ is not unique because the model allows for raindrops to remain at zero volume (non-existing) for any arbitrary time until growth begins. Thus the drop can start forming at an arbitrary time $c$, showing that the equation does not determine when formation begins.
+\end{Explain}
+
+
+
+
+
+
+
+
+\end{document}

@@ -1,0 +1,236 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{\underline}
+\titlespacing*{\section}{0pt}{0pt}{-0.2cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.1cm}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsubsection}{0pt}{0pt}{-0.1cm}
+\usepackage{titling}
+\setlength{\droptitle}{-2.75cm} % reduce vertical space above title
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\title{MATH 302 (ODE) Homework \#9 \-\vspace{-0.95cm}} 
+\author{Jack Stawasz}
+\date{\vspace{-0.95cm} April 28, 2026}
+\maketitle
+\vspace{-1.1cm}
+
+
+
+\section*{Problem 6.1-21}
+\subsection*{Parts a,b,c)} \vspace{-0.2cm}
+$
+\der{y}{t} = -y + e^{-2t}
+\step \mathcal{L}\brac{\der{y}{t}} = -\mathcal{L}\brac{y} + \mathcal{L}\brac{e^{-2t}}
+\\ \hstep \p{s\mathcal{L}\brac{y} - y(0)} + \mathcal{L}\brac{y} = \frac{1}{s - (-2)}
+\hstep (s+1)\mathcal{L}\brac{y} = \frac{1}{s + 2} + y(0)
+\hstep \mathcal{L}\brac{y} = \frac{1 + y(0)(s+2)}{(s + 2)(s+1)}
+%
+\\ \xstep{y(0)=1}{} \frac{s + 3}{(s + 2)(s+1)} = \frac{A}{s+2} + \frac{B}{s+1}
+\step \left\{ \begin{array}{lcccc}
+\text{Let } s=-2 & & -2 + 3 = A(-2+1) + 0 & & A=-1 \\
+\text{Let } s=-1 & & -1 + 3 = 0 + B(-1+2) & & B=2
+\end{array} \right.
+%
+\\ \mathcal{L}\brac{y} = -\frac{1}{s+2} + 2\p{\frac{1}{s+1}}
+\hstep y(t) = -\mathcal{L}^{-1}\brac{\frac{1}{s+2}} + 2\mathcal{L}^{-1}\brac{\frac{1}{s+1}}
+\step \boxed{   y(t) = -e^{-2t} + 2e^{-t}   }
+$
+
+\subsection*{Part d)} \vspace{-0.2cm}
+$
+\text{Solution Verification: } \der{y}{t} = -y + e^{-2t}
+\step \der{}{t}\p{-e^{-2t} + 2e^{-t}} = -\p{-e^{-2t} + 2e^{-t}} + e^{-2t}
+\\ \step 2e^{-2t} - 2e^{-t} = e^{-2t} - 2e^{-t} + e^{-2t}
+\step 2e^{-2t} - 2e^{-t} = 2e^{-2t} - 2e^{-t}
+\quad \therefore\text{LHS=RHS}
+$
+
+
+
+
+
+
+
+
+
+
+\vspace{0.8cm}
+\section*{Problem 6.1-23}
+\subsection*{Parts a,b,c)} \vspace{-0.2cm}
+$
+\der{y}{t} = -y + t^2
+\step \mathcal{L}\brac{\der{y}{t}} = -\mathcal{L}\brac{y} + \mathcal{L}\brac{t^2}
+\step \p{s\mathcal{L}\brac{y} - y(0)} + \mathcal{L}\brac{y} = \frac{2!}{s^{2+1}}
+\\ \step (s+1)\mathcal{L}\brac{y} = \frac{2}{s^3} + y(0)
+\step \mathcal{L}\brac{y} = \frac{2 + y(0)s^3}{s^3(s+1)}
+\xstep{y(0)=1}{} \mathcal{L}\brac{y} = \frac{2}{s^3(s+1)} + \frac{1}{s+1}
+%
+\\ \frac{2}{s^3(s+1)} = \frac{A}{s^3} + \frac{B}{s^2} + \frac{C}{s} + \frac{D}{s+1}
+\step 2 = A(s+1) + Bs(s+1) + Cs^2(s+1) + Ds^3
+\\ {\setstretch{1.3}
+\step \begin{Mx}{cccc}
+0 & 0 & 1 & 1 \\
+0 & 1 & 1 & 0 \\
+1 & 1 & 0 & 0 \\
+1 & 0 & 0 & 0 \\
+\end{Mx} \begin{Mx}{c}   A \\ B \\ C \\ D   \end{Mx}
+= \begin{Mx}{c}   0 \\ 0 \\ 0 \\ 2   \end{Mx}
+\xtstep{rref}{}
+\begin{Mx}{cccc|c}
+1 & 0 & 0 & 0 & 2 \\
+0 & 1 & 0 & 0 & -2 \\
+0 & 0 & 1 & 0 & 2 \\
+0 & 0 & 0 & 1 & -2 \\
+\end{Mx}
+\step
+\left\{ \begin{array}{c}    A=2 \\ B=-2 \\ C=2 \\ D=-2    \end{array} \right.
+}
+%
+\\ \mathcal{L}\brac{y} = \frac{2}{s^3} - \frac{2}{s^2} + \frac{2}{s} - \frac{2}{s+1} + \frac{1}{s+1}
+\\ \step y(t) = 2\p{\frac{1}{2!}}\mathcal{L}^{-1}\brac{\frac{2!}{s^3}} - 2\mathcal{L}^{-1}\brac{\frac{1}{s^2}} + 2\mathcal{L}^{-1}\brac{\frac{1}{s}} - \mathcal{L}^{-1}\brac{\frac{1}{s+1}}
+\step \boxed{   y(t) = t^2 - 2t + 2 - e^{-t}   }
+$
+
+\subsection*{Part d)} \vspace{-0.2cm}
+$
+\text{Solution Verification: } \der{y}{t} = -y + t^2
+\step \der{}{t}\p{t^2 - 2t + 2 - e^{-t}} = -\p{t^2 - 2t + 2 - e^{-t}} + t^2
+\\ \step 2t - 2 + e^{-t} = -t^2 + 2t - 2 + e^{-t} + t^2
+\step 2t - 2 + e^{-t} = 2t - 2 + e^{-t}
+\quad \therefore\text{LHS=RHS}
+$
+
+
+
+
+
+
+
+
+
+
+\newpage
+\section*{Problem 6.2-1} \vspace{0.1cm}
+\subsection*{Part a)}
+\vspace{-1.1cm}\phantom{Part a)}\hspace{0.5cm}
+$
+g_a(t) = \left\{ \begin{array}{cc}
+1 & t < a \\
+0 & t \geq a
+\end{array} \right.
+\step \boxed{   g_a(t) = U(a-t)   }
+$
+
+\subsection*{Part b)}
+\vspace{-0.85cm}\phantom{Part b)}\hspace{0.5cm}
+$
+\mathcal{L}\brac{U(a-t)} = \Int{0}{\infty} U(a-t)e^{-st} \,dt
+= \Int{0}{a} e^{-st} \,dt
+= \frac{e^{-sa}}{-s} - \frac{e^{-s(0)}}{-s}
+\hstep \boxed{   \mathcal{L}\brac{U(a-t)} = \frac{1 - e^{-sa}}{s}   }
+$
+
+
+
+
+
+
+\vspace{0.31cm}
+\section*{Problem 6.2-12}
+$
+\der{y}{t} = -y + 2U_3(t)
+\step \mathcal{L}\brac{\der{y}{t}} + \mathcal{L}\brac{y} = 2\mathcal{L}\brac{U_3(t)}
+\step (s+1)\mathcal{L}\brac{y} - y(0) = \frac{2e^{-3s}}{s}
+\\ \step \mathcal{L}\brac{y} = \frac{2e^{-3s}}{s(s+1)} + \frac{y(0)}{s+1}
+\xstep{y(0) = 4}{} \mathcal{L}\brac{y} = \frac{2e^{-3s}}{s} - \frac{2e^{-3s}}{s+1} + \frac{4}{s+1}
+%
+\\ \step y(t) = 2\mathcal{L}^{-1}\brac{\frac{e^{-3s}}{s}} - 2\mathcal{L}^{-1}\brac{\frac{e^{-3s}}{s+1}} + 4\mathcal{L}^{-1}\brac{\frac{1}{s+1}}
+\\ \step \boxed{   y(t) = 2U_3(t) - 2U_3(t)e^{-(t-3)} + 4e^{-t}   }
+$
+
+
+
+
+
+
+
+
+\vspace{0.31cm}
+\section*{Problem 6.2-13}
+$
+\der{y}{t} = -y + 2U_1(t)(t-1)
+\step \mathcal{L}\brac{\der{y}{t}} + \mathcal{L}\brac{y} = 2\mathcal{L}\brac{U_1(t) t} - 2\mathcal{L}\brac{U_1(t)}
+\\ \step (s+1)\mathcal{L}\brac{y} - y(0) = 2e^{-s}\mathcal{L}\brac{t+1} - \frac{2e^{-s}}{s}
+\step \mathcal{L}\brac{y} = \frac{2e^{-s}}{s+1}\p{\frac{1!}{s^{1+1}} + \frac{0!}{s^{0+1}}} - \frac{2e^{-s}}{s(s+1)} + \frac{y(0)}{s+1}
+\\ \xstep{y(0) = 2}{} \mathcal{L}\brac{y} = \frac{2e^{-s}}{s^2(s+1)} + \cancel{\frac{2e^{-s}}{s(s+1)}} - \cancel{\frac{2e^{-s}}{s(s+1)}} + \frac{2}{s+1}
+= 2e^{-s}\p{\frac{1}{s^2} - \frac{1}{s} + \frac{1}{s+1}} + \frac{2}{s+1}
+%
+\\ \step y(t) = 2U_1(t)\mathcal{L}^{-1}\brac{\frac{1}{s^2}}(t-1) - 2U_1(t)\mathcal{L}^{-1}\brac{\frac{1}{s}}(t-1) + 2U_1(t)\mathcal{L}^{-1}\brac{\frac{1}{s+1}}(t-1) + 2\mathcal{L}^{-1}\brac{\frac{1}{s+1}}
+\\ \step \boxed{   y(t) = 2U_1(t)(t-1) - 2U_1(t) + 2U_1(t)e^{-(t-1)} + 2e^{-t}   }
+$
+
+
+
+
+
+
+
+
+
+
+\vspace{0.31cm}
+\section*{Problem 6.2-16}
+$
+\mathcal{L}\brac{f(t)} = \Int{0}{\infty} f(t+T) e^{-st} \,dt
+= \Sum{n=0}{\infty} \Int{nT}{(n+1)T} f(t) e^{-st} \,dt
+\\ \xstep{\text{Let } u=t-nT}{du = dt} \mathcal{L}\brac{f} = \Sum{n=0}{\infty} \Int{(nT)-nT}{(n+1)T - nT} f(u + nT) e^{-s(u+nT)} \,du
+= \Sum{n=0}{\infty} \p{e^{Ts}}^{-n} \Int{0}{T} f(u) e^{-su} \,du
+\\ \xtstep{Geometric}{Series} \boxed{   \mathcal{L}\brac{f(t)} = \frac{1}{1 - e^{-Ts}}\Int{0}{\infty} f(t+T) e^{-st} \,dt   }
+\hfill \text{req: } \abs{e^{Ts}} < 1 \hstep Ts > 0
+$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

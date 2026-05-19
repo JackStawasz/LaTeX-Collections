@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{\underline}
+\titlespacing*{\section}{0pt}{0pt}{-0.1cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.1cm}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsubsection}{0pt}{0pt}{-0.1cm}
+\usepackage{titling}
+\setlength{\droptitle}{-2.75cm} % reduce vertical space above title
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\title{PHYS 401 (E\&M I) Homework \#5 \-\vspace{-1.35cm}} 
+\author{Jack Stawasz}
+\date{\vspace{-1.15cm} February 25, 2026}
+\maketitle
+\vspace{-1.15cm}
+
+
+
+
+\section*{Problem 1 (aka 2.22)}
+\begin{Explain}
+Let $s_0$ be an arbitrary distance $s$ from the charged wire.
+\end{Explain}
+$
+V(\vec{r}) = \frac{1}{4\pi \epsilon_0} \Int{\infty}{\infty} \frac{\lambda(\vec{r}\,')}{\left| \vec{r} - \vec{r}\,' \right|} dl'
+\step V(s) - V(s_0) = \frac{1}{4\pi \epsilon_0} \Int{\infty}{\infty} \p{   \frac{\lambda}{\sqrt{s^2 + z'^2}} - \frac{\lambda}{\sqrt{s_0^2 + z'^2}}   } dz'
+%
+\\ \step V(s) = \frac{\lambda}{4\pi \epsilon_0} \Lim{l}{\infty} \p{   \ln\p{z + \sqrt{s^2 + z^2}} - \ln\p{z + \sqrt{s_0^2 + z^2}}   } \Big|_{-l}^{l}
+\\ \step \frac{\lambda}{4\pi \epsilon_0} \Lim{l}{\infty} \p{   \ln\p{\frac{l + \sqrt{s^2 + l^2}}{-l + \sqrt{s^2 + (-l)^2}}} - \ln\p{\frac{l + \sqrt{s_0^2 + l^2}}{-l + \sqrt{s_0^2 + (-l)^2}}}   }
+%
+\\ \step \frac{\lambda}{4\pi \epsilon_0} \Lim{l}{\infty} \ln\left(   \frac{1 + \sqrt{\p{\frac{s}{l}}^2 + 1}}{-1 + \sqrt{\p{\frac{s}{l}}^2 + 1}} \cdot \frac{-1 + \sqrt{\p{\frac{s_0}{l}}^2 + 1}}{1 + \sqrt{\p{\frac{s_0}{l}}^2 + 1}}   \right)
+\\ \xstep{\text{Taylor Expand}}{\sqrt{\p{\frac{s}{l}}^2 + 1}} \frac{\lambda}{4\pi \epsilon_0} \Lim{l}{\infty} \ln\left(   \frac{1 + \p{1 + \frac{s^2}{2l^2} + O(l^{-4})}}{-1 + \p{1 + \frac{s^2}{2l^2} + O(l^{-4})}} \cdot \frac{-1 + \p{1 + \frac{s_0^2}{2l^2} + O(l^{-4})}}{1 + \p{1 + \frac{s_0^2}{2l^2} + O(l^{-4})}}   \right)
+\\ \step \frac{\lambda}{4\pi \epsilon_0} \Lim{l}{\infty} \ln\left(   \frac{2 + \frac{s^2}{2l^2}}{\frac{s^2}{2l^2}} \cdot \frac{\frac{s_0^2}{2l^2}}{2 + \frac{s_0^2}{2l^2}}   \right)
+= \frac{\lambda}{4\pi \epsilon_0} \Lim{l}{\infty} \ln\left(   \p{\frac{4l^2}{s^2} + 1} \cdot \p{\frac{s_0^2}{4l^2} + 1}   \right)
+%
+\\ \step \frac{\lambda}{4\pi \epsilon_0} \ln\p{\frac{s_0^2}{s^2}}
+\step \boxed{   V(s) = -\frac{\lambda}{2\pi \epsilon_0} \ln\p{\frac{s}{s_0}}   }
+%
+%
+%
+%
+%
+\\ \Oint{S}{} \vec{E} \cdot d\vec{A} = \frac{Q_{enc}}{\epsilon_0}
+\step \abs{E(s)} \cdot (2\pi s l) = \frac{\lambda l}{\epsilon_0}
+\step E(s) = \frac{\lambda}{2\pi s \epsilon_0}
+%
+\\ E(s) = -\nabla \p{V(s)}
+= -\nabla \p{-\frac{\lambda}{2\pi \epsilon_0} \ln\p{\frac{s}{s_0}}}
+= \frac{\lambda}{2\pi \epsilon_0} \nabla \p{\ln(s) - \ln(s_0)}
+= \frac{\lambda}{2\pi \epsilon_0} \p{\frac{1}{s} - 0}
+%
+\\ \step \boxed{   E(s) = \frac{\lambda}{2\pi s \epsilon_0} = -\nabla V   }
+$
+
+
+
+
+
+
+\newpage
+\section*{Problem 2 (aka 2.34)}
+$
+\text{Gauss's Law:}
+\hfill E(r<a) = 0
+\hfill E(a<r<b) = \frac{1}{4\pi \epsilon_0} \frac{q}{r^2}
+\hfill E(r>b) = 0
+$
+
+\subsection*{Part a) (eq 2.45)}
+$
+W = \frac{\epsilon_0}{2} \Int{\text{all space}}{}\hspace{-0.85cm} \vec{E}^2 \,d\tau
+= \frac{\epsilon_0}{2} \Int{0}{2\pi} \Int{0}{\pi} \Int{0}{\infty} \vec{E}^2 \p{r^2 \sin(\theta) \,dr d\theta d\phi}
+= \frac{\epsilon_0}{2} \p{4\pi} \Int{a}{b} \p{\frac{1}{4\pi \epsilon_0} \frac{q}{r^2}}^2 r^2 \,dr
+\\ \step 2\pi \epsilon_0 \p{\frac{q}{4\pi \epsilon_0}}^2 \Int{a}{b} \frac{1}{r^2} \,dr
+= \frac{q^2}{8\pi \epsilon_0} \p{\frac{-1}{r}}\big|_a^b
+%
+\step \boxed{   W = \frac{q^2}{8\pi \epsilon_0} \p{\frac{1}{a} - \frac{1}{b}}   }
+$
+
+\subsection*{Part b) (eq 2.47)}
+$
+W = W_1 + W_2 + \epsilon_0 \Int{\text{all space}}{}\hspace{-0.85cm} \vec{E}_1 \cdot \vec{E}_2 \,d\tau
+= \frac{1}{8\pi \epsilon_0}\frac{q_1^2}{R_1} + \frac{1}{8\pi \epsilon_0}\frac{q_1^2}{R_1} + \epsilon_0 \Int{\text{all space}}{}\hspace{-0.85cm} \p{\frac{1}{4\pi \epsilon_0} \frac{q_1}{r^2} \hat{r}} \cdot \p{\frac{1}{4\pi \epsilon_0} \frac{q_2}{r^2} \hat{r}} \p{r^2 \sin(\theta) \,dr d\theta d\phi}
+%
+\\ \step \frac{1}{8\pi \epsilon_0} \left(   \frac{q^2}{a} + \frac{(-q)^2}{b}   \right) + \frac{\epsilon_0}{16\pi^2 \epsilon_0^2} \Int{0}{2\pi} \Int{0}{\pi} \Int{b}{\infty} \frac{q(-q)}{r^2} \sin(\theta) \,dr d\theta d\phi
+\\ \step \frac{q^2}{8\pi \epsilon_0} \left(
+\p{\frac{1}{a} + \frac{1}{b}} - \frac{1}{2\pi} \p{4\pi} \p{\frac{-1}{r}}\big|_b^\infty
+\right)
+= \frac{q^2}{8\pi \epsilon_0} \left(   \frac{1}{a} + \frac{1}{b} - 2 \p{\cancelto{0}{\frac{-1}{\infty}} - \frac{-1}{b}}   \right)
+%
+\\ \step \boxed{   W = \frac{q^2}{8\pi \epsilon_0} \p{\frac{1}{a} - \frac{1}{b}}   }
+$
+
+
+
+
+
+\vspace{1cm}
+\section*{Problem 3 (aka 2.39)}
+$
+\Oint{S}{} \vec{E} \cdot d\vec{A} = \frac{Q_{enc}}{\epsilon_0}
+\step |E| \cdot (2\pi r L) = \frac{Q}{\epsilon_0}
+\step E(r) = \frac{Q}{2\pi \epsilon_0 r L}
+%
+%
+\\ Q = CV
+\step \frac{C}{L} = \frac{Q}{V L}
+= \frac{Q}{L} \abs{-\Int{a}{b} \vec{E}(r) \cdot d\vec{l}}^{-1}
+= \frac{Q}{L} \abs{-\Int{a}{b} \frac{Q}{2\pi \epsilon_0 r L} \,dr}^{-1}
+%
+\\ \step \frac{Q}{L} \p{\frac{Q}{L} \frac{1}{2\pi \epsilon_0} \p{\ln(r)}\big|_a^b}^{-1}
+\step \boxed{   \frac{C}{L} = \frac{2\pi \epsilon_0}{\ln\p{\frac{b}{a}}}   }
+$
+
+
+
+
+
+
+
+
+
+
+\end{document}

@@ -1,0 +1,230 @@
+\documentclass[11pt]{article}
+
+\usepackage{exscale}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{latexsym}
+\usepackage{times,mathptm}
+\usepackage{epsfig}
+
+\textwidth 6.5truein
+\textheight 9.0truein
+\oddsidemargin 0.0in
+\topmargin -0.6in
+
+\parindent 0pt
+
+\begin{document}
+
+\begin{Large}
+\centerline {\bf CSCI 423 PSet2}
+\end{Large}
+
+\centerline{Due: Submit to BB anytime before 11:59pm on 2/19/2026}
+\centerline{For each answer, if it is from discussion with classmates in this class, list their names as collaborators}
+
+\centerline{Name: Jack Stawasz}
+
+\begin{enumerate}
+
+\item (2 points each) True or false? No need to explain.
+
+\begin{enumerate}
+
+\item There is no DFA that accepts language $\{0^{50}1^{100}\cup 1^{10}0^{200}\}$
+\\ $\boxed{\text{False}}$
+
+\item Any DFA is an NFA.
+\\ $\boxed{\text{True}}$
+
+\item An NFA accepts a string as soon as it enters a final state.
+\\ $\boxed{\text{False}}$
+
+\item An NFA accepts a string only if when the string is presented to the NFA, all paths terminate in a final state. 
+\\ $\boxed{\text{False}}$
+
+\item For any NFA with $n$ states, there is an equivalent DFA with no more than $2^n$ states
+\\ $\boxed{\text{True}}$
+
+
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+\vspace{1cm}
+\item (3, 3 points) Try these two simple exercises to warm up.
+
+\begin{enumerate}
+\item Draw the diagram of a NFA with 3 states to accept language $L=\{0^n\ |\ n\ge 1\} \cup \{1^m0^k\ |\ m, k\ge 0\}$.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.4\linewidth]{Finite Automata/resources/hw2p2a.png}
+    \caption{problem 2 NFA diagram}
+    \label{fig:p2a}
+\end{figure}
+
+\item Do you think the language described above can be accepted by an NFA with fewer than three states?
+\\ $\boxed{\text{Yes}}$ this NFA can be described in a minimum of two states. Rather than containing a ``termination node" (node $q_1$ in Fig.~\ref{fig:p2a}), the NFA could instead have a termination branch. Both nodes of this NFA would be accepted: one representing $\{0^n\ |\ n\ge 1\}$ and one for $\{1^m0^k\ |\ m, k\ge 0\}$.
+\end{enumerate}
+
+
+
+
+
+
+
+
+\newpage
+\item (2, 4 points) Consider language $L=\{w\in \{0, 1\}^*\ |\ w=0x0,\ \forall x\in \{0, 1\}^*\}$
+
+\vspace{-0.3cm}
+\begin{enumerate}
+\item Draw the state diagram for a 3-state NFA that accepts $L$.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.4\linewidth]{Finite Automata/resources/hw2p3a.png}
+    \vspace{-0.15cm}
+    \caption{problem 3a NFA diagram}
+    \label{fig:p3a}
+\end{figure}
+
+
+\item Convert the NFA in 3(a) to a 4-state DFA that accepts $L$.  Draw the diagram for the DFA.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.4\linewidth]{Finite Automata/resources/hw2p3b.png}
+    \vspace{-0.15cm}
+    \caption{problem 3b DFA diagram}
+    \label{fig:p3b}
+\end{figure}
+
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+
+
+\vspace{1cm}
+\item (2, 3, 6 points) Consider the NFA defined by the following transition table:
+
+\begin{tabular}{r||c|c|c}
+$\delta$ & $0$ & $1$ & $\epsilon$\\\hline\hline
+$\rightarrow q_0$ & $\{q_1\}$ & $\{q_2\}$ & $\{q_1\}$\\\hline
+*$q_1$ & $\emptyset$ & $\{q_1, q_3\}$ & $\emptyset$\\\hline
+$q_2$ & $\emptyset$ & $\emptyset$ & $\{q_3\}$\\\hline
+$q_3$ & $\{q_0, q_3\}$ & $\{q_2\}$ & $\emptyset$\\
+\end{tabular}
+
+\begin{enumerate}
+\item Draw the state diagram of the NFA.
+For easy grading, please draw the four states in a horizontal line and in the order of $q_0, q_1, q_2, q_3$.
+Also make sure no arcs in the diagram are crossed.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\linewidth]{Finite Automata/resources/hw2p4a.png}
+    \vspace{-0.15cm}
+    \caption{problem 4c DFA diagram}
+    \label{fig:p4a}
+\end{figure}
+
+
+\item Compute the following $\epsilon$-closure, $E(\{q_0\})$ and $E(\{q_2\})$.
+\\ $
+\phantom{na}\hfill
+\boxed{
+E(\{q_0\}) = \{  q_0, q_1  \}
+\hfill
+E(\{q_2\}) = \{  q_2, q_3  \}
+}
+\hfill\phantom{na}
+$
+
+
+\item Convert the NFA to an equivalent DFA using the subsets (omitting the braces) to name the states in your DFA.
+For easy grading, make sure the nodes are arranged so that no arcs are crossed in the diagram.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\linewidth]{Finite Automata/resources/hw2p4c.png}
+    \vspace{-0.15cm}
+    \caption{problem 4 NFA diagram}
+    \label{fig:p4c}
+\end{figure}
+
+
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+\vspace{1cm}
+\item (2 points)
+A json file describing a DFA is given along with this PSet. The DFA has 10 states, two binary alphabets, and three accepting states. For each of the following strings, decide (select yes or no) whether it is accepted by the DFA . (You can find or write Python code to plot the DFA or directly verify the strings)
+\begin{enumerate}
+	\item 11000100000   $\qquad\qquad \boxed{\text{Yes}}$ $\qquad\qquad \text{No}$
+	\item 00011001100   $\qquad\qquad \boxed{\text{Yes}}$ $\qquad\qquad \text{No}$
+\end{enumerate}
+
+\begin{minipage}[h!]{0.48\textwidth}
+\begin{verbatim}
+Enter binary string: 00011001100
+Start at: q0
+Step 1: read '0' -> q0 → q1
+Step 2: read '0' -> q1 → q2
+Step 3: read '0' -> q2 → q3
+Step 4: read '1' -> q3 → q7
+Step 5: read '1' -> q7 → q2
+Step 6: read '0' -> q2 → q3
+Step 7: read '0' -> q3 → q4
+Step 8: read '1' -> q4 → q8
+Step 9: read '1' -> q8 → q8
+Step 10: read '0' -> q8 → q9
+Step 11: read '0' -> q9 → q9
+End at: q9
+Result: ACCEPT
+\end{verbatim}
+\end{minipage}
+\hfill
+\begin{minipage}[h!]{0.48\textwidth}
+\begin{verbatim}
+Enter binary string: 11000100000
+Start at: q0
+Step 1: read '1' -> q0 → q7
+Step 2: read '1' -> q7 → q2
+Step 3: read '0' -> q2 → q3
+Step 4: read '0' -> q3 → q4
+Step 5: read '0' -> q4 → q5
+Step 6: read '1' -> q5 → q9
+Step 7: read '0' -> q9 → q9
+Step 8: read '0' -> q9 → q9
+Step 9: read '0' -> q9 → q9
+Step 10: read '0' -> q9 → q9
+Step 11: read '0' -> q9 → q9
+End at: q9
+Result: ACCEPT
+\end{verbatim}
+\end{minipage}
+
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+
+\usepackage{exscale}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{latexsym}
+\usepackage{times,mathptm}
+\usepackage{epsfig}
+
+\textwidth 6.5truein
+\textheight 9.0truein
+\oddsidemargin 0.0in
+\topmargin -0.6in
+
+\parindent 0pt
+\parskip 5pt
+\def\baselinestretch{1.1}
+
+\begin{document}
+
+\begin{Large}
+\centerline {\bf CSci 423 PSet 7}
+\end{Large}
+\vskip 0.25cm
+
+\centerline{Due: Submit to BB anytime before 11:59 pm on Tuesday, 4/14/2026}
+\centerline{For each answer, if it is from discussion with classmates in this class, list their names as collaborators}
+\centerline{My name}
+
+\begin{enumerate}
+
+\item (12 points) Prove Turing-decidability of the following languages by giving implementation-level description of the TMs.
+\begin{enumerate}
+\item (6 points) $L_1=\{<N, w>\ |\ {\rm N\ is\ an\ NFA\ that\ accepts\ string\ w}\}$
+\item (6 points) $L_2=\{<M>\ |\ {\rm TM\ }M {\rm\ accepts\ at\ least\ one\ string\ in\ no\ more\ than\ 9\ steps}\}$
+\end{enumerate}
+
+Hint: Problem (a) \& (b): In both problems, you need to describe a TM. But the description of the TM can be similar to the pseudocode description of an algorithm, i.e., at implementation-level. You can even say ``convert the NFA to its corresponding DFA using the subset method" or ``search for a path from the start state to final state". Just make sure you use Sisper's format to describe the TM. Read section 4.1 in Sipser.
+
+Additional hint for (b): What is the maximum number of tape squares a TM can scan in $\le$ 9 steps?
+
+\item (12 points) Prove the following closure properties of TRLs.
+\begin{enumerate}
+\item (6 points) If $L_1$ and $L_2$ are Turing-recognizable, so is $L_1L_2$.
+\item (6 points) If $L_1$ and $L_2$ are Turing-recognizable, so is $L_1\cap L_2$
+\end{enumerate}
+
+Hint: For (a), you may use a Nondeterministic TM (or NTM). But for (b), a basic TM will be enough.
+
+\item 11 extra points for learning Turing Machines.
+
+\end{enumerate}
+
+\end{document}

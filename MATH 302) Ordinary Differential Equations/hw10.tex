@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{\underline}
+\titlespacing*{\section}{0pt}{0pt}{-0.2cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.1cm}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsubsection}{0pt}{0pt}{-0.1cm}
+\usepackage{titling}
+\setlength{\droptitle}{-2.9cm} % reduce vertical space above title
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\title{MATH 302 (ODE) Homework \#10 \-\vspace{-1.05cm}} 
+\author{Jack Stawasz}
+\date{\vspace{-0.95cm} April 30, 2026}
+\maketitle
+\vspace{-0.9cm}
+
+
+
+\section*{Problem 6.3-33} \vspace{-0.1cm}
+$
+\secder{y}{t} + 4\der{y}{t} + 9y = 20 U_2(t) \sin(t-2)
+\step \mathcal{L}\brac{\secder{y}{t}} + 4\mathcal{L}\brac{\der{y}{t}} + 9\mathcal{L}\brac{y} = 20 \mathcal{L}\brac{U_2(t) \sin(t-2)}
+\\ \step \p{s^2 \mathcal{L}\brac{y} - sy(0) - y'(0)} + 4\p{s\mathcal{L}\brac{y} - y(0)} + 9\mathcal{L}\brac{y} = 20 e^{-2s} \mathcal{L}\brac{\sin(t)}
+\\ \step (s^2 + 4s + 9) \mathcal{L}\brac{y} = 20 e^{-2s} \p{\frac{1}{1 + s^2}} + y'(0) + (s+4)y(0)
+\\ \xstep{y(0)=1}{y'(0)=2} \mathcal{L}\brac{y} = \frac{\frac{20 e^{-2s}}{1 + s^2} + 2 + (s+4)(1)}{s^2 + 4s + 9}
+= \frac{20 e^{-2s}}{(s^2 + 4s + 9)(s^2 + 1)} + \frac{s + 6}{s^2 + 4s + 9}
+%
+%
+\\ {\setstretch{1.3}
+\begin{array}{l}
+\frac{1}{(s^2 + 4s + 9)(s^2 + 1)} = \frac{As+B}{s^2 + 4s + 9} + \frac{Cs+D}{s^2 + 1} \\
+1 = (As+B)(s^2 + 1) + (Cs+D)(s^2 + 4s + 9) \\
+1 = As^3 + Bs^2 + As + B + Cs^3 + Ds^2 + 4Cs^2 + 4Ds + 9Cs + 9D \\
+\end{array}
+\hspace{-0.3cm}\hstep \left\{ \begin{array}{c|l}
+s^3 & A + C = 0 \\
+s^2 & B + 4C + D = 0 \\
+s & A + 9C + 4D = 0 \\
+1 & B + 9D = 1 \\
+\end{array} \right.
+}
+%
+\\ {\setstretch{1.3}
+\step \begin{Mx}{cccc}
+1 & 0 & 1 & 0 \\
+0 & 1 & 4 & 1 \\
+1 & 0 & 9 & 4 \\
+0 & 1 & 0 & 1 \\
+\end{Mx} \begin{Mx}{c}   A \\ B \\ C \\ D   \end{Mx}
+= \begin{Mx}{c}   0 \\ 0 \\ 0 \\ 1   \end{Mx}
+\xtstep{rref}{} \begin{Mx}{cccc|c}
+1 & 0 & 0 & 0 & \frac{1}{4} \\
+0 & 1 & 0 & 0 & \frac{1}{2} \\
+0 & 0 & 1 & 0 & -\frac{1}{4} \\
+0 & 0 & 0 & 1 & \frac{1}{2} \\
+\end{Mx}
+%
+\step \left\{ \begin{array}{l}
+A = \frac{1}{4} \\
+B = \frac{1}{2} \\
+C = -\frac{1}{4} \\
+D = \frac{1}{2} \\
+\end{array} \right.
+}
+%
+%
+\\ \-\hspace{-1.0cm} \mathcal{L}\brac{y} = 20 e^{-2s}\p{\frac{\frac{1}{4}s + \frac{1}{2}}{s^2 + 4s + 9} + \frac{-\frac{1}{4}s + \frac{1}{2}}{s^2 + 1}} + \frac{s + 6}{s^2 + 4s + 9}
+= \frac{5se^{-2s}}{(s+2)^2 + 5} + \frac{10e^{-2s}}{(s+2)^2 + 5} - \frac{5se^{-2s}}{s^2 + 1} + \frac{10e^{-2s}}{s^2 + 1} + \frac{s}{(s+2)^2 + 5} + \frac{6}{(s+2)^2 + 5}
+%
+\\ \-\hspace{-1.25cm} \hstep y(t) = 5U_2(t) \mathcal{L}^{-1}\brac{\frac{s}{(s+2)^2 + 5} + \frac{2}{\sqrt{5}}\frac{\sqrt{5}}{(s+2)^2 + 5} - \frac{s}{s^2 + 1} + 2\frac{\sqrt{1}}{s^2 + 1}}(t-2) + \mathcal{L}^{-1}\brac{\frac{s}{(s+2)^2 + 5}} + \frac{5}{\sqrt{5}}\mathcal{L}^{-1}\brac{\frac{\sqrt{5}}{(s+2)^2 + 5}}
+%
+\\ \-\hspace{-1.25cm} \hstep \boxed{ \begin{aligned}
+y(t) = 5U_2(t) \left(
+e^{-2(t-2)}\cos{\sqrt{5}(t-2)} + \frac{2}{\sqrt{5}} e^{-2(t-2)} \sin{\sqrt{5}(t-2)} - \cos(t) + 2\sin(t)
+\right)
+\\ \phantom{na}\hfill + e^{-2(t-2)}\cos{\sqrt{5}(t-2)} + \sqrt{5}e^{-2(t-2)} \sin{\sqrt{5}(t-2)}
+\end{aligned}}
+$
+
+
+
+
+
+
+
+\vspace{0.2cm}
+\section*{Problem 6.4-5} \vspace{-0.1cm}
+\setstretch{1.75}
+$
+\secder{y}{t} + 2\der{y}{t} + 3y = \delta_1(t) - 3\delta_4(t)
+\step \mathcal{L}\brac{\secder{y}{t}} + 2\mathcal{L}\brac{\der{y}{t}} + 3\mathcal{L}\brac{y} = \mathcal{L}\brac{\delta_1(t)} - 3\mathcal{L}\brac{\delta_4(t)}
+\\ \step \p{s^2 \mathcal{L}\brac{y} - sy(0) - y'(0)} + 2\p{s\mathcal{L}\brac{y} - y(0)} + 3\mathcal{L}\brac{y} = e^{-s} - 3e^{-4s}
+\\ \step (s^2 + 2s + 3) \mathcal{L}\brac{y} = e^{-s} - 3e^{-4s} + y'(0) + (s+2)y(0)
+\xstep{y(0)=0}{y'(0)=0} \mathcal{L}\brac{y} = \frac{e^{-s} - 3e^{-4s} + 0}{s^2 + 2s + 3}
+%
+\\ \step y(t) = \mathcal{L}^{-1}\brac{   \frac{e^{-s}}{(s+1)^2 + 2} - \frac{3e^{-4s}}{(s+1)^2 + 2}   }
+\\ \step \frac{1}{\sqrt{2}} U_1(t) \mathcal{L}^{-1}\brac{   \frac{\sqrt{2}}{(s+1)^2 + 2}   }(t-1) - \frac{3}{\sqrt{2}} U_4(t) \mathcal{L}^{-1}\brac{   \frac{\sqrt{2}}{(s+1)^2 + 2}   }(t-4)
+\\ \step \frac{1}{\sqrt{2}} U_1(t) e^{-(1)(t-1)} \mathcal{L}^{-1}\brac{   \frac{\sqrt{2}}{s^2 + 2}   }(t-1) - \frac{3}{\sqrt{2}} U_4(t) e^{-(1)(t-4)} \mathcal{L}^{-1}\brac{   \frac{\sqrt{2}}{s^2 + 2}   }(t-4)
+\\ \step \boxed{   y(t) = \frac{1}{\sqrt{2}} U_1(t) e^{-(t-1)} \sin{\sqrt{2}(t-1)} - \frac{3}{\sqrt{2}} U_4(t) e^{-(t-4)} \sin{\sqrt{2}(t-4)}   }
+$
+
+
+
+
+
+
+
+
+
+\end{document}

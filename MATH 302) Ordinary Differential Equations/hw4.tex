@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{\underline}
+\titlespacing*{\section}{0pt}{0pt}{-0.2cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.1cm}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsubsection}{0pt}{0pt}{-0.1cm}
+\usepackage{titling}
+\setlength{\droptitle}{-2.75cm} % reduce vertical space above title
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\title{MATH 302 (ODE) Homework \#4 \-\vspace{-0.95cm}} 
+\author{Jack Stawasz}
+\date{\vspace{-0.95cm} March 5, 2026}
+\maketitle
+\vspace{-1.15cm}
+
+
+
+
+\section*{Problem 1.8-4}
+\vspace{-0.85cm}\phantom{Problem 1.8-4}\hspace{1.75cm} Let $y_p(t) = A\sin(2t) + B\cos(2t)$
+%
+$
+\\ \der{y_p}{t} = 2y_p + \sin(2t)
+\step \der{}{t}\p{A\sin(2t) + B\cos(2t)} = 2\p{A\sin(2t) + B\cos(2t)} + \sin(2t)
+\\ \step 2A\cos(2t) - 2B\sin(2t) = (A+1)\sin(2t) + B\cos(2t)
+%
+\\ \hstep \left\{ \begin{array}{c}
+-2B\sin(2t) = (A+1)\sin(2t) \\
+2A\cos(2t) = B\cos(2t)
+\end{array} \right.
+\hstep \left\{ \begin{array}{c}
+A + 2B = -1 \\
+2A - B = 0
+\end{array} \right.
+\hstep \begin{Mx}{cc|c}
+1 & 2 & -1 \\
+2 & -1 & 0
+\end{Mx}
+%
+\\ \hstep \begin{Mx}{cc|c}
+1 & 2 & -1 \\
+0 & -5 & 2
+\end{Mx}
+\hstep \begin{Mx}{cc|c}
+1 & 2 & -1 \\
+0 & 1 & -\frac{2}{5}
+\end{Mx}
+\hstep \begin{Mx}{cc|c}
+1 & 0 & -\frac{1}{5} \\
+0 & 1 & -\frac{2}{5}
+\end{Mx}
+\hstep \left\{ \begin{array}{c}
+A = -\frac{1}{5} \\
+B = -\frac{2}{5}
+\end{array} \right.
+%
+%
+\\ \der{y_h}{t} = 2y_h
+\step \Int{}{} \frac{1}{y_h} dy_h = \Int{}{} 2 \,dt
+\step \ln|y_h| = 2t + c
+\step y_h(t) = Ce^{2t}
+%
+%
+\\ y(t) = y_h(t) + y_p(t)
+\step \boxed{   y(t) = Ce^{2t} - \frac{1}{5} \big( \sin(2t) + 2\cos(2t) \big)   }
+$
+
+
+
+
+\vspace{0.5cm}
+\section*{Problem 1.8-12}
+\vspace{-0.85cm}\phantom{Problem 1.8-12}\hspace{1.75cm} Let $y_p(t) = Ate^{2t}$
+%
+$
+\\ \der{y_p}{t} - 2y_p = 7e^{2t}
+\step \der{}{t}\p{Ate^{2t}} - 2\p{Ate^{2t}} = 7e^{2t}
+\step A \p{e^{2t} + 2te^{2t}} = \p{7 + 2At} e^{2t}
+\\ \step A + 2At = 7 + 2At
+\step A = 7
+\step y_p(t) = 7te^{2t}
+%
+%
+\\ \der{y_h}{t} - 2y_h = 0
+\step \Int{}{} \frac{1}{y_h} dy_h = \Int{}{} 2 \,dt
+\step \ln|y_h| = 2t + c
+\step y_h(t) = Ce^{2t}
+%
+%
+\\ y(t) = y_h(t) + y_p(t)
+y(t) = Ce^{2t} + 7te^{2t}
+\step y(0) = 3 = Ce^{2(0)} + 7(0)e^{2(0)}
+\step C = 3
+%
+\\ \step \boxed{   y(t) = (3 + 7t)e^{2t}   }
+$
+
+
+
+
+\newpage
+\section*{Problem 1.8-33}
+\subsection{Part a)}
+\vspace{-0.85cm}\phantom{Part a)}\hspace{1.4cm} Given: $\der{y_h}{t} = a(t)y_h$ \& $\der{y_p}{t} = a(t)y_p + b(t)$
+%
+$
+\\ \der{y}{t}
+= \der{}{t}\p{y_h + y_p}
+= y_h' - y_p'
+= \p{a(t)y_h} - \p{a(t)y_p + b(t)}
+= a(t)\p{y_h + y_p} + b(t)
+\\ \step \boxed{   \der{y}{t} = a(t) y + b(t)   }
+\qquad \therefore y = y_h + y_p \text{ is a solution to the nonhomogeneous equation.}
+$
+
+\subsection{Part b)}
+\vspace{-0.85cm}\phantom{Part b)}\hspace{1.4cm} Given: $\der{y_p}{t} = a(t)y_p + b(t)$ \& $\der{y_q}{t} = a(t)y_q + b(t)$
+%
+$
+\\ \der{y}{t}
+= \der{}{t}\p{y_p - y_q}
+= y_p' - y_q'
+= \p{a(t)y_p + b(t)} - \p{a(t)y_q + b(t)}
+= a(t)\p{y_p - y_q} + b(t) - b(t)
+\\ \step \boxed{   \der{y}{t} = a(t) y   }
+\qquad \therefore y = y_p - y_q \text{ is a solution to the homogeneous equation.}
+$
+
+
+
+
+
+\vspace{0.5cm}
+\section*{Problem 1.9-4}
+$
+\mu(t) = e^{\,\int{}{} 2t \,dt}
+= e^{2\p{\frac{1}{2}t^2} + c}
+= e^{t^2}
+%
+\\ \der{y}{t} = -2ty + 4e^{-t^2}
+\step \der{}{t} \p{y e^{t^2}} = 4e^{-t^2}e^{t^2}
+\step y e^{t^2} = \Int{}{} 4 \,dt
+\step \boxed{   y(t) = (4t + c)e^{-t^2}   }
+$
+
+
+
+
+\vspace{0.5cm}
+\section*{Problem 1.9-12}
+$
+\mu(t) = e^{\,\int{}{} \p{-\frac{3}{t}} \,dt}
+= e^{-3\ln(t) + c}
+= \frac{1}{t^3}
+%
+\\ \der{y}{t} - \frac{3}{t}y = 2t^3 e^{2t}
+\step \der{}{t} \p{y \frac{1}{t^3}} = 2t^3 e^{2t} \p{\frac{1}{t^3}}
+\step y \frac{1}{t^3} = \Int{}{} 2 e^{2t} \,dt
+\step y(t) = (e^{2t} + c) t^3
+%
+\\ y(1) = 0 = (e^{2(1)} + c) (1^3)
+= e^2 + c
+\step c = -e^2
+\step \boxed{   y(t) = (e^{2t} - e^2) t^3   }
+$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

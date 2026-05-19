@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+
+\usepackage{exscale}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{latexsym}
+\usepackage{times,mathptm}
+\usepackage{epsfig}
+
+\textwidth 6.5truein
+\textheight 9.0truein
+\oddsidemargin 0.0in
+\topmargin -0.6in
+
+\parindent 0pt
+\parskip 5pt
+\def\baselinestretch{1.1}
+
+\begin{document}
+
+\begin{Large}
+\centerline {\bf CSci 423 PSet 6}
+\end{Large}
+\vskip 0.25cm
+
+\centerline{Due: Submit to BB anytime before 11:59 pm on Tuesday, 04/03/2026}
+\centerline{For each answer, if it is from discussion with classmates in this class, list their names as collaborators}
+
+\centerline{My name}
+
+\begin{enumerate}
+
+\item (2, 2, 2 points) True or false? No explanation needed.
+\begin{enumerate}
+\item Any Turing-decidable language is Turing-recognizable.
+\item A language is Turing-recognizable if and only if some nondeterministic Turing machine recognizes it.
+\item A language is Turing-decidable if and only if some nondeterministic Turing machine decides it.
+\end{enumerate}
+
+\item (2, 2, 5 points)  Let $\Sigma=\{0,1\}$.
+For each of the following $\delta$ functions of Turing machines, describe the corresponding language $L(M)$.
+\begin{enumerate}
+\item $\delta(q_0,0)=(q_0,B,R)$, $\delta(q_0,1)=(q_1,B,R)$, $\delta(q_1,1)=(q_1,B,R)$, and $\delta(q_1,B)=(q_{accept},B,R)$.
+
+\item $\delta(q_0,0)=(q_1,1,R)$, $\delta(q_1,1)=(q_2,0,L)$, $\delta(q_2,1)=(q_0,1,R)$, and $\delta(q_1,B)=(q_{accept},B,R)$.
+
+\item $\delta(q_0,0)=\{(q_0,1,R),(q_1,1,R)\}$, $\delta(q_1,1)=\{(q_2,0,L)\}$,
+$\delta(q_2,1)=\{(q_0,1,R)\}$, and $\delta(q_1,B)$ $=\{(q_{accept},B,R)\}$.  (Note: This is a nondeterministic TM.)
+\end{enumerate}
+
+\item (8 points) Give the implementation-level description of a Turing machine that {\bf decides} the following language
+$$L=\{w\in\{0, 1\}^*\ |\ w{\rm\ contains\ twice\ as\ many\ 0s\ as\ 1s}\}$$
+
+\item (6, 6 points) Prove the following closure properties of TDLs, following the method shown in class.
+\begin{enumerate}
+\item If $L_1$ and $L_2$ are Turing-decidable, so is $L_1L_2$.
+\item If $L_1$ and $L_2$ are Turing-decidable, so is $L_1\cap L_2$
+\end{enumerate}
+
+\item (5 points) Implement or find a Python Turing machine simulator to simulate the TM that {\bf accepts} $\{0^n1^n\ |\ n\ge0\}$. The state transition is defined in a json file \textbf{(0n\_1n\_tm.json)} which can be found on the Blackboard along with a file \textbf{(0n\_1n.txt)} containing three different tape inputs.  You may need to modify the simulator to accept the json file in order to build correct state transition table in the simulator. Run the simulator and list whether inputs are accepted or rejected by the TM and write out the final tape outputs.
+\begin{enumerate}
+	\item 011 \hspace{2cm}Accept/Reject: \hspace{2cm} Tape:
+	\item 0011 \hspace{2cm}        Accept/Reject:       \hspace{2cm}                           Tape:
+	\item 000111  \hspace{2cm}   Accept/Reject:        \hspace{2cm}                         Tape:
+\end{enumerate}
+
+\end{enumerate}
+
+\end{document}

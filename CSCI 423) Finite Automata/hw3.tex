@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+
+\usepackage{exscale}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{latexsym}
+\usepackage{times,mathptm}
+\usepackage{epsfig}
+
+\textwidth 6.5truein
+\textheight 9.0truein
+\oddsidemargin 0.0in
+\topmargin -0.6in
+
+\parindent 0pt
+\parskip 5pt
+\def\baselinestretch{1.1}
+
+\begin{document}
+
+\begin{Large}
+\centerline {\bf CSci423 PSet3}
+\end{Large}
+\vskip 0.25cm
+
+\centerline{Due: Submit to BB anytime before 11:59 pm on 2/26/2025}
+\centerline{For each answer, if it is from discussion with classmates in this class, list their names as collaborators}
+
+\centerline{\bf Name: Jack Stawasz}
+
+\begin{enumerate}
+
+\item (3, 3, 3 points) Let $\Sigma=\{a, b\}$.
+Draw state diagrams for NFAs that accept the following regular languages (given in the forms of regular expressions).
+Your NFAs should use states as few as possible.
+Also, note that the ``+'' operator means one or more repetitions of a pattern.
+
+\begin{enumerate}
+\item $a(abb)^*\cup b$ (no more than 5 states)
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.46\linewidth]{Finite Automata/resources/hw3p1a.png}
+    \vspace{-0.1cm}
+    \caption{5-state NFA for part a).}
+    \label{fig:p1a}
+\end{figure}
+
+
+\item $a^+\cup (ab)^+$ (no more than 4 states)
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.46\linewidth]{Finite Automata/resources/hw3p1b.png}
+    \vspace{-0.1cm}
+    \caption{4-state NFA for part b).}
+    \label{fig:p1b}
+\end{figure}
+
+
+\item $(a\cup b^+)a^+b^+$ (no more than 5 states)
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Finite Automata/resources/hw3p1c.png}
+    \vspace{-0.1cm}
+    \caption{5-state NFA for part c).}
+    \label{fig:p1c}
+\end{figure}
+
+
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+\newpage
+\item (2 points each) Let $R_1$ and $R_2$ be any regular expressions. For each identity below, decide True or False. No explanation needed.
+\begin{enumerate}
+\item $(R_1\cup R_2)^* = R_1^*\cup R_2^*$
+\qquad $\boxed{\text{False}}$
+
+\item $(R_1R_2\cup R_1)^*R_1 = R_1(R_2R_1\cup R_1)^*$
+\qquad $\boxed{\text{True}}$
+
+\item $(R_1R_2\cup R_1)^*R_1R_2 = (R_1R_1^*R_2)^*$
+\qquad $\boxed{\text{False}}$
+
+\item $(R_1\cup R_2)^*R_2 = (R_1^*R_2)^*$
+\qquad $\boxed{\text{False}}$
+
+\item $R_2(R_1R_2\cup R_2)^*R_1 = R_1R_1^*R_2(R_1R_1^*R_2)^*$
+\qquad $\boxed{\text{False}}$
+
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+\item (4, 4 points) For each language given, identify regular expressions that correctly define the language, and write "yes" next to the regular expression. In case there is an incorrect regular expression, find a counter-example of a string that is not in the language of the regular expression, and write "no" next to the regular expression.
+\begin{enumerate}
+
+
+
+\item Let $L_1=\{w\in\{0,1\}^* | w{\rm\ has\ no\ substring\ of\ 00}\}$.
+
+\begin{enumerate}
+\item $(01^+)^*\cup (1^+0)^*$
+\qquad $\boxed{\text{No}}$, counterexample: ``101" is not included by this RE
+
+\item $(1\cup\epsilon)(01^+)^*(0\cup\epsilon)$
+\qquad $\boxed{\text{Yes}}$
+
+\item $(1\cup 01)^*(0\cup \epsilon)$
+\qquad $\boxed{\text{Yes}}$
+
+\end{enumerate}
+
+
+
+
+\item Let $L_2=\{w\in\{0,1\}^* | w{\rm\ does\ not\ have\ 101\ as\ a\ substring}\}$.
+
+\begin{enumerate}
+\item $(\epsilon\cup 01)(1\cup 000^*)^*(\epsilon\cup 10)$
+\qquad $\boxed{\text{No}}$, counterexample: ``1001" is not included by this RE
+
+\item $(1\cup 100^+1)^*\cup 0^*$
+\qquad $\boxed{\text{No}}$, counterexample: ``01" is not included by this RE
+
+\item $0^*(1^*\cup 1000^*1)^*0^*$
+\qquad $\boxed{\text{Yes}}$
+
+\item $0^*(1^*000^*)^*1^*0^*$
+\qquad $\boxed{\text{Yes}}$
+
+\end{enumerate}
+
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+\item (4, 4 points) Let $\Sigma=\{a, b\}$.
+Let $D$ be a language of strings that contain an even number of $a$'s and an odd number of $b$'s and do not contain the substring $ab$.
+
+\begin{enumerate}
+\item Given a simple regular expression for $D$.
+\qquad $\boxed{b(bb)^*(aa)^*}$ \,\, (note that zero is an even number)
+
+\item Draw the state diagram for the DFA with no more than five or six states.
+\end{enumerate}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Finite Automata/resources/hw3p4b.png}
+    \caption{6-state DFA for language $D$.}
+    \label{fig:p4b}
+\end{figure}
+
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

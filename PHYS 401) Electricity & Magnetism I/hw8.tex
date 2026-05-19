@@ -1,0 +1,186 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{\underline}
+\titlespacing*{\section}{0pt}{0pt}{-0.1cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.1cm}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsubsection}{0pt}{0pt}{-0.1cm}
+\usepackage{titling}
+\setlength{\droptitle}{-2.75cm} % reduce vertical space above title
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\title{PHYS 401 (E\&M I) Homework \#8 \-\vspace{-1.35cm}} 
+\author{Jack Stawasz}
+\date{\vspace{-1.15cm} April 8, 2026}
+\maketitle
+\vspace{-1.15cm}
+
+
+
+
+\section*{Problem 1 (aka 4.10)}
+% 1. (10 points) (Griffiths 4.10) A sphere of radius R carries a polarization P(r) = kr, where k is a constant
+% and \vec{r} is the vector from the center.
+
+\subsection*{Part a)}
+% (a) Calculate the bound charges σb and ρb
+$
+\sigma_b = \p{ \vec{P}(\vec{r}) \cdot \hat{n} } \big|_{r=R}
+= k\vec{R} \cdot \hat{r}
+= kR
+\\ \rho_b = -\nabla_{\vec{r}} \vec{P}(\vec{r})
+= -\frac{1}{r^2} \parder{}{r} \p{r^2 P_r}
+= -\frac{1}{r^2} \parder{}{r} \p{k r^3}
+= -3k
+$
+
+
+\subsection*{Part b)}
+% (b) Find the electric field inside and outside the sphere
+$
+\Oint{S}{} \vec{E} \cdot d\vec{a} = \frac{Q_{enc}}{\epsilon_0}
+\step |\vec{E}| (4\pi r^2) = \frac{1}{\epsilon_0} \Int{V}{} \rho(\vec{r}\,') \,d\tau'
+\\ \step \vec{E} = \frac{\hat{r}}{4\pi\epsilon_0} \frac{1}{r^2} \left\{ \begin{array}{cc}
+\Int{0}{2\pi} d\phi \Int{0}{\pi} \sin(\theta) d\theta \Int{0}{r} \p{-3k} r^2 \,dr & r < R \\
+\Int{0}{2\pi} d\phi \Int{0}{\pi} \sin(\theta) d\theta \Int{0}{R} \p{-3k} r^2 \,dr + \Int{0}{2\pi} d\phi \Int{0}{\pi} \p{kR} R^2 \sin(\theta) d\theta & r \geq R
+\end{array} \right.
+\\ \step \frac{\hat{r}}{4\pi\epsilon_0} \frac{1}{r^2} \left\{ \begin{array}{cc}
+4\pi \p{\frac{1}{3}r^3}\p{-3k} & r < R \\
+4\pi \p{\frac{1}{3}r^3}\p{-3k} + 4\pi R^3\p{kR} & r \geq R
+\end{array} \right.
+\step \boxed{   \vec{E} = \left\{ \begin{array}{cc}
+-\frac{kr}{\epsilon_0}\hat{r} & r < R \\
+0 & r \geq R
+\end{array} \right.   }
+$
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+\section*{Problem 2 (aka 4.18)}
+% 2. (15 points) (Griffiths 4.18) The space between the plates of a parallel-plate capacitor (see Fig. 4.24 of
+% the textbook) is filled with two slabs of linear dielectric material. Each slab has thickness a, so the
+% total distance between the plates is 2a. Slab 1 has a dielectric constant of 2, and slab 2 has a dielectric
+% constant of 1.5. The free charge density on the top plate is σ and on the bottom plate −σ.
+
+\subsection*{Part a)}
+% (a) Find the electric displacement⃗ D in each slab.
+$
+\Oint{S}{} \vec{D} \cdot d\vec{A} = Q_{enc, f}
+\xtstep{Gaussian}{Surface} |\vec{D}| \cdot A = \Int{}{} \Int{}{} \sigma \,dA
+\step \boxed{   \vec{D} = -\sigma \hat{z}   }
+$
+
+\subsection*{Part b)}
+% (b) the electric field⃗ E in each slab.
+$
+\vec{D} = \epsilon_0 \vec{E} + \vec{P}
+= \epsilon_0 \vec{E} + \epsilon_0 \chi_e \vec{E}
+= \epsilon_0 (1 + \chi_e) \vec{E}
+\hstep \vec{E} = \frac{\vec{D}}{\epsilon_0 \kappa}
+\hstep \boxed{   \vec{E} = \left\{ \begin{array}{ccc}
+-\frac{1}{2} \frac{\sigma}{\epsilon_0} \hat{z} & -a < z < 0 & \text{(slab 1)} \\
+-\frac{2}{3} \frac{\sigma}{\epsilon_0} \hat{z} & 0 < z < a & \text{(slab 2)} \\
+\end{array} \right.   }
+$
+
+\subsection*{Part c)}
+% (c) the polarization⃗ P in each slab.
+$
+\vec{P} = \epsilon_0 \chi_e \vec{E}
+= \epsilon_0 (\kappa - 1) \vec{E}
+\step \boxed{   \vec{P} = \left\{ \begin{array}{ccc}
+-\frac{1}{2} \sigma \hat{z} & -a < z < 0 & \text{(slab 1)} \\
+-\frac{1}{3} \sigma \hat{z} & 0 < z < a & \text{(slab 2)} \\
+\end{array} \right.   }
+$
+
+\subsection*{Part d)}
+% (d) Find the potential difference between the plates.
+$
+\Delta V = -\Int{-a}{a} \vec{E} \cdot d\vec{z}
+= -\frac{\sigma}{\epsilon_0} \left(   \Int{-a}{0} \p{-\frac{1}{2}\hat{z}} \cdot d\vec{z} + \Int{0}{a} \p{-\frac{2}{3}\hat{z}} \cdot d\vec{z}   \right)
+\\ \step \frac{\sigma}{\epsilon_0} \left(   \frac{1}{2}(0 - (-a)) + \frac{2}{3}(a-0)   \right)
+\step \boxed{   \Delta V = \frac{7\sigma a}{6\epsilon_0}   }
+$
+
+\subsection*{Part e)}
+% (e) Find the location and amount of all bound charge.
+$
+\rho_b(\vec{r}) = \vec{\nabla} \cdot \vec{P}
+\hstep \boxed{   \rho_b(\vec{r}) = 0   }
+%
+\hfill \sigma_b(\vec{r}) = \vec{P} \cdot \hat{n}
+\hspace{-0.3cm}\xstep{\hat{n}=\hat{z}}{}\hspace{-0.15cm} \boxed{   \sigma_b(\vec{r}) = \left\{ \begin{array}{ccc}
+-\frac{1}{2} \sigma & -a < z < 0 & \text{(slab 1)} \\
+-\frac{1}{3} \sigma & 0 < z < a & \text{(slab 2)} \\
+\end{array} \right.   }
+$
+
+\subsection*{Part f)}
+% (f) Now that you know all the charge (free and bound), recalculate the field in each slab, and confirm your answer to (b).
+$
+\Oint{S}{} \vec{E} \cdot d\vec{A} = \frac{Q_{enc}}{\epsilon_0}
+\step \vec{E} = \frac{1}{A}\p{\frac{\sigma_f A + \sigma_b A}{\epsilon_0}} (-\hat{z})
+= \left\{ \begin{array}{ccc}
+\frac{\sigma - \frac{1}{2}\sigma}{\epsilon_0} (-\hat{z}) & -a < z < 0 \\
+\frac{\sigma - \frac{1}{3}\sigma}{\epsilon_0} (-\hat{z}) & 0 < z < a \\
+\end{array} \right.
+%
+\\ \step \boxed{   \vec{E} = \left\{ \begin{array}{ccc}
+-\frac{1}{2} \frac{\sigma}{\epsilon_0} \hat{z} & -a < z < 0 & \text{(slab 1)} \\
+-\frac{2}{3} \frac{\sigma}{\epsilon_0} \hat{z} & 0 < z < a & \text{(slab 2)} \\
+\end{array} \right.   }
+$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

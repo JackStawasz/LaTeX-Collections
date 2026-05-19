@@ -1,0 +1,303 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{\underline}
+\titlespacing*{\section}{0pt}{0pt}{-0.2cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.1cm}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsubsection}{0pt}{0pt}{-0.1cm}
+\usepackage{titling}
+\setlength{\droptitle}{-2.75cm} % reduce vertical space above title
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\title{MATH 302 (ODE) Homework \#1 \-\vspace{-1.4cm}} 
+\author{Jack Stawasz}
+\date{\vspace{-1.2cm} February 10, 2026}
+\maketitle
+\vspace{-1.15cm}
+
+
+
+
+\section*{Problem 1.1-8}
+\begin{Explain}
+Note that parts c) and d) are omitted as per syllabus instructions.
+\end{Explain}
+Decay Rate: $
+\frac{1}{2}P_0 = P_0 e^{-\lambda (5230 \,\text{yr})}
+\step \ln\p{\frac{1}{2}} = -\lambda (5230 \,\text{yr})
+\step \lambda = \frac{\ln(2)}{5230} \frac{1}{\text{yr}}
+$
+\subsection*{Part a)}
+$
+0.88P = P_0 e^{-\p{\frac{\ln(2)}{5230} \frac{1}{\text{yr}}} t}
+\hstep \ln(0.88) = -\p{\frac{\ln(2)}{5230} \frac{1}{\text{yr}}} t
+\hstep t = -\p{5230 \,\text{yr}} \frac{\ln(0.88)}{\ln(2)}
+\hstep \boxed{t = 964.541 \,\text{yr}}
+$
+
+
+\subsection*{Part b)}
+$
+0.12P = P_0 e^{-\p{\frac{\ln(2)}{5230} \frac{1}{\text{yr}}} t}
+\hstep \ln(0.12) = -\p{\frac{\ln(2)}{5230} \frac{1}{\text{yr}}} t
+\hstep t = -\p{5230 \,\text{yr}} \frac{\ln(0.12)}{\ln(2)}
+\hstep \boxed{t = 15998.014 \,\text{yr}}
+$
+
+
+
+
+
+
+\section*{Problem 1.1-12}
+\vspace{-0.84cm}\phantom{Problem 1.1-12}\hspace{2cm} $m \der{v}{t} = mg - kv^2$
+
+\subsection*{Part a)} \vspace{0.1cm}
+% Perform a qualitative analysis of this model.
+\begin{Explain}
+Type of differential equation: autonomous, first-order, and nonlinear. Equilibrium solution (zero acceleration \& constant velocity) is shown in Part b. The skydiver will initially accelerate due to the constant force of gravity. However, this acceleration increases velocity and hence increases the drag force, slowing the acceleration. Once the contributions of gravity and drag are equal, the velocity will no longer change $\p{\der{v}{t}=0}$ and will approach terminal velocity. This phenomena continues towards $t=\infty$ so the terminal velocity is treated as an asymptote.
+\end{Explain}
+
+
+
+\subsection*{Part b)} \vspace{-0.2cm}
+$
+0 = mg - kv^2
+\step kv^2 = mg
+\step \boxed{   v = \sqrt{\frac{mg}{k}}   }
+$
+
+
+
+
+\section*{Problem 1.2-30}
+$
+\der{y}{t} = \frac{t}{y - t^2 y}
+\xtstep{Heuristic}{Method} \Int{}{} y \,dy = \Int{}{} \frac{t}{1 - t^2} \,dt
+\xstep{\text{Let } u=1-t^2}{du=-2\,dt} \frac{1}{2}y^2 = \Int{}{} \frac{1}{u} \p{-\frac{1}{2} \,du}
+\\ \hstep y = \pm\sqrt{-\ln(1 - t^2)} + c
+\xstep{y(0) = 4}{} 4 = \pm\sqrt{\ln(1 - 0^2)} + c
+\hstep c = 4
+\hstep \boxed{   y = \pm\sqrt{\ln\p{\frac{1}{1 - t^2}}} + 4   }
+$
+
+
+
+
+\newpage
+\section*{Problem 1.2-40} \vspace{-0.1cm}
+$
+\-\hspace{-1.5cm} \der{C}{t} = k_1 (N - C) + k_2 E
+\hspace{-0.2cm}\xtstep{Heuristic}{Method}\hspace{-0.2cm} \Int{}{} \frac{dC}{C - N - \frac{k_2}{k_1} E} = -\Int{}{} k_1 \,dt
+\hstep \ln\p{C - N - \frac{k_2}{k_1} E} = -k_1 t + c_1
+\\ \step C - N - \frac{k_2}{k_1} E = e^{-k_1 t + c_1}
+\step C(t) = c_2e^{-k_1 t} + N + \frac{k_2}{k_1} E
+$
+
+
+\subsection*{Part a)} \vspace{-1cm}
+\begin{table}[h!]
+\centering
+\begin{tabular}{|*{5}{c|}}
+\hline
+$N = 200$ & $k_1 = 0.1$ & $k_2 = 0.1$ & $E = 400$ & $C(0) = 150$ \\
+\hline
+\end{tabular}
+\vspace{-0.15cm}
+\caption{Initial values for given differential equation.}
+\label{tab:1.2-40a}
+\end{table}
+\vspace{-0.5cm}
+
+$
+C(0) = 150 = c_2e^{-\p{0.1}\p{0}} + 200 + \frac{0.1}{0.1} (400)
+\step 150 = c_2e^{0} + 600
+\step c_2 = -450
+%
+\\ C(t) = -450e^{-\frac{t}{10}} + 600
+\step \boxed{   C(2) = -450e^{-\frac{1}{5}} + 600 = 231.571 \,\frac{\text{milligram}}{\text{deciliter}}   }
+$
+
+\subsection*{Part b)}
+% With the initial conditions as above, what will the person’s cholesterol level be after 5 days on this diet?
+$
+\boxed{   C(2) = -450e^{-\frac{1}{2}} + 600 = 327.061 \,\frac{\text{milligram}}{\text{deciliter}}   }
+$
+
+\subsection*{Part c)}
+% What will the person’s cholesterol level be after a long time on this diet?
+$
+\boxed{   \Lim{t}{\infty} C(t) = 600 \,\frac{\text{milligram}}{\text{deciliter}}   }
+$
+
+\subsection*{Part d)} \vspace{-0.2cm}
+% High levels of cholesterol in the blood are known to be a risk factor for heart disease. Suppose that, after a long time on the high cholesterol diet described above, the person goes on a very low cholesterol diet, so E changes to E = 100. (The initial cholesterol level at the starting time of this diet is the result of part (c).) What will the person’s cholesterol level be after 1 day on the new diet, after 5 days on the new diet, and after a very long time on the new diet?
+$
+C(0) = 600 = c_2e^{-\p{0.1}\p{0}} + 200 + \frac{0.1}{0.1} (100)
+\step 600 = c_2e^{0} + 300
+\step c_2 = 300
+$
+
+\vspace{-0.2cm}
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+Time $t$ (days) & Equation $C(t)$ & Numerical Solution $\p{\frac{\text{milligram}}{\text{deciliter}}}$ \\
+\hline
+$t$ & $300e^{-\frac{t}{10}} + 300$ & n/a \\
+1 & $300e^{-\frac{1}{10}} + 300$ & 571.451 \\
+5 & $300e^{-\frac{1}{2}} + 300$ & 481.959 \\
+many & $\cancelto{0}{300e^{-\frac{\infty}{10}}} + 300$ & 300 \\
+\hline
+\end{tabular}
+\vspace{-0.2cm}
+\caption{Cholesterol level after 1, 5, and many days given parameters in Table~\ref{tab:1.2-40a} and $E=100$.}
+\label{tab:p1.2-40d}
+\end{table}
+
+
+\vspace{-0.5cm}
+\subsection*{Part e)}
+% Suppose the person stays on the high cholesterol diet but takes drugs that block some of the uptake of cholesterol from food, so k2 changes to k2 = 0.075. With the cholesterol level from part (c), what will the person’s cholesterol level be after 1 day, after 5 days, and after a very long time?
+\begin{Explain}
+Note that the value for $E$ has been reset to that of part a) rather than part d).
+\end{Explain}
+
+$
+C(0) = 600 = c_2e^{-\p{0.1}\p{0}} + 200 + \frac{0.075}{0.1} (400)
+\step 600 = c_2e^{0} + 500
+\step c_2 = 100
+$
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+Time $t$ (days) & Equation $C(t)$ & Numerical Solution $\p{\frac{\text{milligram}}{\text{deciliter}}}$ \\
+\hline
+$t$ & $100e^{-\frac{t}{10}} + 500$ & n/a \\
+1 & $100e^{-\frac{1}{10}} + 500$ & 590.484 \\
+5 & $100e^{-\frac{1}{2}} + 500$ & 560.653 \\
+many & $\cancelto{0}{100e^{-\frac{\infty}{10}}} + 500$ & 500 \\
+\hline
+\end{tabular}
+\vspace{-0.2cm}
+\caption{Cholesterol level after 1, 5, and many days given Table~\ref{tab:1.2-40a} and $k_2=0.075$ parameters.}
+\label{tab:p1.2-40d}
+\end{table}
+
+
+
+
+
+\newpage
+\section*{Problem 1.3-4}
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[h!]{0.51\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{ODEs/resources/p1.3-4.png}
+        \label{fig:p1.3-4a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.44\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{ODEs/resources/p1.3-4.jpg}
+        \label{fig:p1.3-4b}
+    \end{subfigure}
+    %
+    \caption{Computer (left) and hand-drawn (right) slope fields for $\der{y}{t} = y + t + 1$.}
+    \label{fig:p1.3-4}
+\end{figure}
+
+
+
+
+
+\section*{Problem 1.3-6}
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[h!]{0.52\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{ODEs/resources/p1.3-6.png}
+        \label{fig:p1.3-6a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[h!]{0.43\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{ODEs/resources/p1.3-6.jpg}
+        \label{fig:p1.3-6b}
+    \end{subfigure}
+    %
+    \caption{Computer (left) and hand-drawn (right) slope fields for $\der{y}{t} = y + t + 1$.}
+    \label{fig:p1.3-6}
+\end{figure}
+
+
+
+
+
+
+\newpage
+\section*{Problem 1.4-8}
+
+\begin{table}[h!]
+\centering
+{\setstretch{1.6}
+\begin{tabular}{|*{5}{c|}}
+\hline
+$k$ & $t_k$ & $y_k(t)$ & $\der{y}{t} \big|_{(t_k,y_k)}$ & $y_{k+1} = y_k + \p{\der{y}{t} \big|_{(t_k,y_k)}} \Delta t$ \\
+\hline
+1 & 1 & 2 & 2.718 & 3.359 \\
+2 & 1.5 & 3.359 & 1.814 & 4.266 \\
+3 & 2 & 4.266 & 1.598 & 5.065 \\
+4 & 2.5 & 5.065 & 1.484 & 5.807 \\
+5 & 3 & $\boxed{5.807}$ & \cellcolor{gray} & \cellcolor{gray} \\
+\hline
+\end{tabular}
+}
+\caption{Euler's Method of linear approximation of $y(3)$ given $\der{y}{t} = e^{\frac{2}{y}}$, $y(1)=2$, and $\Delta t = 0.5$. Note that the exact approximation quickly becomes complicated so rounded numbers are substituted instead.}
+\label{tab:p1.4-8}
+\end{table}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\linewidth]{ODEs/resources/p1.4-8.png}
+    \caption{Sketch of solution evaluated at the five points listed in Table~\ref{tab:p1.4-8}. Plot generated with Python. Numerical solution for the equation is also calculated for comparison.}
+    \label{fig:p1.4-8}
+\end{figure}
+
+
+
+
+\end{document}

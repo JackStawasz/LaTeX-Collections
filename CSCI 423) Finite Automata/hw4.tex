@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+
+\usepackage{exscale}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{latexsym}
+\usepackage{times,mathptm}
+\usepackage{epsfig}
+\usepackage{amsmath}
+\usepackage{dsfont}
+\usepackage{amssymb}
+
+\textwidth 6.5truein
+\textheight 9.0truein
+\oddsidemargin 0.0in
+\topmargin -0.6in
+
+\parindent 0pt
+
+
+\begin{document}
+
+\begin{Large}
+\centerline {\bf CSci 423 PSet 4}
+\end{Large}
+\vskip 0.25cm
+
+\centerline{Jack Stawasz}
+\centerline{Due: Submit to BB anytime before 11:59 pm on 03/18/2026}
+\centerline{For each answer, if it is from discussion with classmates in this class, list their names as collaborators}
+
+\begin{enumerate}
+
+\item (5, 5 points) Assume that $L_1$ and $L_2$ use the same alphabet $\{0,1\}$.
+For each statement below, give a counter-example to show it is not always true.
+
+\begin{enumerate}
+%
+%
+\item If $L_1$ is regular but $L_2$ is not, then $L_1 \cup L_2$ is not regular.
+$
+\\ L_1 = \{0,1\}^* \quad \text{(regular)}
+\\ L_2 = \{ 0^n 1^n \mid n \geq 0 \} \quad \text{(not regular)}
+\\ L_1 \cup L_2 = \{0,1\}^* \quad \text{(regular)}
+$
+
+\vspace{0.3cm}
+\item If $L_1$ and $L_2$ are not regular, then $L_1 \cup L_2$ is not regular.
+$
+\\ L_1 = \{ 0^n1^m \mid n \leq m \} \quad \text{(not regular)}
+\\ L_2 = \{ 0^n1^m \mid n \geq m \} \quad \text{(not regular)}
+\\ L_1 \cup L_2 = \{ 0^n1^m \mid n,m \geq 0 \} = 0^*1^* \quad \text{(regular)}
+$
+%
+%
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+\vspace{1cm}
+\item (5, 5 points) Determine whether or not the following languages are regular. Give one-line proofs.
+\begin{enumerate}
+%
+%
+\item $L_1=\{0^n1^n\ |\ n\ge 0\} \cup \{0^n1^m\ |\ m,n\ge 0\}$
+\\ The language is regular because it has a regular expression:
+\\ $L_1 = \{0^n1^n\ |\ n\ge 0\} \cup \{0^n1^m\ |\ m,n\ge 0\} = \{0^n1^m\ |\ m,n\ge 0\} = 0^*1^*$.
+%
+%
+\vspace{0.3cm}
+\item $L_2=\{0^m1^n\ |\ 0\le m\le 50{\rm\ and\ }n\ge 100\}$
+\\ The language is regular because it has a regular expression: $L_2 = (\epsilon \cup 0 \cup 0^2 \ldots 0^{50}) 1^{100} 1^*$.
+%
+%
+\end{enumerate}
+
+
+
+
+
+\vspace{1cm}
+\item (5 points) Prove by the pumping lemma that $A=\{0^i(01)^j0^{2i}\ |\ i, j\ge 0\}$ is not regular.
+(Hint: Select $s= 0^p(01)0^{2p}$)
+%
+%
+\begin{itemize}
+    \item Assume $A$ satisfies the PL, $\therefore \,\, \exists x,y,z$ s.t. $s=xyz$ with $|y|>0$, $|xy| \leq p$, $|s| > p$, and $x y^i z \in A$ for any $i \geq 0$
+    \item Let $s = 0^p(01)^10^{2p}$ where $x=0^{p-k}$, $y=0^{k}$, $z=10^{2p}$ and $k \leq p$.
+    \item In order for $y$ to be pumped, it must be assigned to the zeroes in the first block because of the unique placement of the `1'
+    \item When $i=0$, $x y^i z = xz = 0^{p-k}10^{2p}$; however, the language sets forth that number of trailing 0s must be twice the number of starting 0s $\rightarrow 2p \neq 2(p-k)$ which is not true.
+    \item This means $s = 0^p(01)^10^{2p} \in A$ contradicts the PL $\therefore A$ is irregular.
+\end{itemize}
+
+
+
+
+
+\newpage
+\item (5 points) Prove by the pumping lemma that $B=\{vgv\ |\ v,\ g\in\{0,1\}^+\}$ is not regular. Note that $\{0,1\}^+=\{0,1\}^*-\epsilon$.
+(Hint: Select $s=0^p110^p1$.)
+%
+%
+\begin{itemize}
+    \item Assume $A$ satisfies the PL, $\therefore \,\, \exists x,y,z$ s.t. $s=xyz$ with $|y|>0$, $|xy| \leq p$, $|s| > p$, and $x y^i z \in A$ for any $i \geq 0$
+    \item Let $s=0^p110^p1$ where $x=0^a$, $y=0^b$, $z=0^{p-(a+b)}110^p1$ and $a+b \leq p$.
+    \item In order for $y$ to be pumped, it must be assigned to the zeroes in the first block because of the unique placement of the `11'
+    \item When $i=0$, $x y^i z = xz = 0^{p-b}110^p1$; however, the language sets forth that the starting string $v$ must match the ending string $v$, yet this is not the case for this $s$ when $i=0$
+    \item This means $s=0^p110^p1 \in B$ contradicts the PL $\therefore B$ is irregular.
+\end{itemize}
+
+
+
+
+\vspace{1cm}
+\item 5 free points for a hard-working month so far!
+\\ Thank you!!
+
+
+
+
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{\underline}
+\titlespacing*{\section}{0pt}{0pt}{-0.2cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.1cm}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsubsection}{0pt}{0pt}{-0.1cm}
+\usepackage{titling}
+\setlength{\droptitle}{-2.75cm} % reduce vertical space above title
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\title{MATH 302 (ODE) Homework \#3 \-\vspace{-0.95cm}} 
+\author{Jack Stawasz}
+\date{\vspace{-0.95cm} February 26, 2026}
+\maketitle
+\vspace{-1.15cm}
+
+
+\section*{Problem 1.6-8 \& 1.6-20}
+$
+\der{w}{t} = 3w^3 - 12w^2
+\step 0 = 3w^2(w - 4)
+\step \boxed{\text{Equilibria: } w = 0, 4}
+$
+
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.68\linewidth]{ODEs/resources/p1.6-20.png}
+    \caption{Phase diagram with source/sink/node labels (left / 1.6-8) and four solution sketches (right / 1.6-20). Note that the sketch for initial value $w(0)=0$ may be hard to distinguish because it sits directly on the equilibrium line $w(t)=0$ for all $t$.}
+    \label{fig:p1.6-20}
+\end{figure}
+
+
+
+
+
+\vspace{-0.3cm}
+\section*{Problem 1.6-44} \vspace{-0.2cm}
+\subsection*{Part a)}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.13\linewidth]{ODEs/resources/p1.6-44.png}
+    \caption{Phase diagram for $\der{y}{t} = \frac{1}{(y-2)(y+1)}$.}
+    \label{fig:p1.6-44}
+\end{figure}
+\begin{Explain}
+Initial Condition Discussion: the solution for the initial value $y(0)=\frac{1}{2}$ will remain in region $-1 \leq y \leq 2$ and only be decreasing. However, unlike stable equilibria, these end values will be reached by the solution in finite time as opposed to asymptoting after infinite time.
+\end{Explain}
+
+\subsection*{Part b)}
+$
+\der{y}{t} = \frac{1}{(y-2)(y+1)}
+\step \Int{}{} (y^2 - y - 2) \,dy = \Int{}{} dt
+\step \frac{1}{3}y^3 - \frac{1}{2}y^2 - 2y = t + c
+%
+\\ \xstep{y(0)=\frac{1}{2}}{} \frac{1}{3}\p{\frac{1}{2}}^3 - \frac{1}{2}\p{\frac{1}{2}}^2 - 2\p{\frac{1}{2}} = 0 + c
+\step c = \frac{1}{24} - \frac{1}{8} - 1
+\step c = -\frac{13}{12}
+%
+\\ \step \boxed{   \frac{1}{3}y^3 - \frac{1}{2}y^2 - 2y = t - \frac{13}{12}   }
+$
+\\ \begin{Explain}
+Comparison: the differential equation's solution is not a function in and of itself (a single time $t_i$ may result in multiple $y$ values, failing the vertical line test). However, applying the domain restriction set forth by the analysis in part a, the analytic solution displays the behavior of decreasing from $y=2$ to $y=-1$ in finite time.
+\end{Explain}
+
+
+
+
+
+\vspace{0.2cm}
+\section*{Problem 1.7-6}
+$
+\der{y}{t} = \alpha - |y| = 0
+\step |y| = \alpha
+\step y = \pm \alpha \,\,(\text{when}\, \alpha \geq 0)
+$
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.42\linewidth]{ODEs/resources/p1.7-6.png}
+    \caption{Bifurcation diagram for $\der{y}{t} = \alpha - |y|$ with bifurcation point at $\alpha=0$.}
+    \label{fig:p1.7-6}
+\end{figure}
+
+
+
+
+
+
+\section*{Problem 1.7-8}
+$
+\der{y}{t} = y^6 - 2y^3 + \alpha = 0
+\step y^3 = \frac{2 \pm \sqrt{(-2)^2 - 4(1)(\alpha)}}{2(1)}
+= 1 \pm \sqrt{1 - \alpha}
+\step \boxed{   \alpha = 1   }
+$
+\\ \begin{Explain}
+This is a saddle bifurcation. There are 2 solutions for $\alpha < 1$, 1 for $\alpha=1$, and 0 for $\alpha > 1$. The type of equilibrium when $\alpha=1$ is a node.
+\end{Explain}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

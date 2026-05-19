@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+
+\usepackage{exscale}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{latexsym}
+\usepackage{times,mathptm}
+\usepackage{epsfig}
+\usepackage{amssymb}
+
+\textwidth 6.5truein
+\textheight 9.0truein
+\oddsidemargin 0.0in
+\topmargin -0.6in
+
+\parindent 0pt
+\parskip 5pt
+\def\baselinestretch{1.1}
+
+\begin{document}
+
+\begin{Large}
+\centerline {\bf CSci423 PSet 8}
+\end{Large}
+\vskip 0.25cm
+
+\centerline{Due: Submit to BB anytime before 11:59 pm on Friday, 4/24/2026}
+
+\centerline{Jack Stawasz}
+
+\begin{enumerate}
+
+\item (5, 5, 5 points) In class, we learned that $A_D$ is non-TR, $A_{TM}$ and $HALT_{TM}$ are TR but non-TD. What can you say about their complements? Circle or check the correct answers below.
+
+\begin{enumerate}
+\item ${\overline A_D}$ is \qquad (i) TD; \qquad (ii) TR but non-TD; \qquad $\boxed{\text{(iii) non-TR}}$.
+\item ${\overline A_{TM}}$ is \qquad (i) TD; \qquad (ii) TR but non-TD; \qquad $\boxed{\text{(iii) non-TR}}$.
+\item ${\overline {HALT}_{TM}}$ is \qquad (i) TD; \qquad (ii) TR but non-TD; \qquad $\boxed{\text{(iii) non-TR}}$.
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+\item (12 total points, 2 points each) True or false? \vspace{-0.3cm}
+
+\begin{enumerate}
+	\item If {\bf NPC} $\cap$ {\bf P} $\not=\Phi$, then {\bf P} $=$ {\bf NP}
+    \qquad $\boxed{\text{TRUE}}$
+
+    
+	\item If {\bf NPC} $-$ {\bf P} $\not=\Phi$, then {\bf P} $\not=$ {\bf NP}.
+    \qquad $\boxed{\text{TRUE}}$
+
+    
+	\item If $\Pi_1\le_p\Pi_2$ and $\Pi_2\le_p\Pi_1$, then $\Pi_1, \Pi_2\in${\bf NPC}
+    \qquad $\boxed{\text{FALSE}}$
+
+    
+	\item If $\Pi_1, \Pi_2\in${\bf NPC}, then $\Pi_1\le_p\Pi_2$ and $\Pi_2\le_p\Pi_1$
+    \qquad $\boxed{\text{TRUE}}$
+
+    
+	\item If $\Pi_1\le_p\Pi_2$, then $\Pi_1\in${\bf NPC} implies $\Pi_2\in${\bf NPC}
+    \qquad $\boxed{\text{FALSE}}$
+
+    
+	\item If $\Pi_1\le_p\Pi_2$, then $\Pi_2\in${\bf P} implies $\Pi_1\in${\bf P}
+    \qquad $\boxed{\text{TRUE}}$
+
+    
+\end{enumerate}
+
+
+
+
+
+
+
+
+\item (8 points total, 4 points each) True of false?
+\begin{enumerate}
+	\item Any NP-complete problem can be solved by an exponentially slow algorithm.
+    \qquad $\boxed{\text{TRUE}}$
+    
+	\item There is no polynomial time algorithm for any NP problem.
+    \qquad $\boxed{\text{FALSE}}$
+    
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+\item (10 total points, 1 point for each answer) Closure properties of {\bf P} and {\bf NP}.\\
+\vspace{-0.5cm}
+\begin{enumerate}
+	\item Is {\bf P} closed under union, intersection, concatenation, complement and star? Just answer "yes" or "no" for each operation.
+    \begin{enumerate}
+        \item union $\quad\rightarrow\quad \boxed{\text{TRUE}}$
+        \item intersection $\quad\rightarrow\quad \boxed{\text{TRUE}}$
+        \item concatenation $\quad\rightarrow\quad \boxed{\text{TRUE}}$
+        \item complement $\quad\rightarrow\quad \boxed{\text{TRUE}}$
+        \item star $\quad\rightarrow\quad \boxed{\text{TRUE}}$
+    \end{enumerate}
+	
+	\item Is {\bf NP} closed under union, intersection, concatenation, complement and star? Just answer "yes" or "no" for each operation.
+    \begin{enumerate}
+        \item union $\quad\rightarrow\quad \boxed{\text{TRUE}}$
+        \item intersection $\quad\rightarrow\quad \boxed{\text{TRUE}}$
+        \item concatenation $\quad\rightarrow\quad \boxed{\text{TRUE}}$
+        \item complement $\quad\rightarrow\quad \boxed{\text{FALSE}}$
+        \item star $\quad\rightarrow\quad \boxed{\text{TRUE}}$
+    \end{enumerate}
+\end{enumerate}
+
+
+
+
+
+
+
+
+\item (7 points) Prove that $ES_{TM}=\{\langle M\rangle \mid M \text{ accepts } \epsilon\}$ is undecidable.
+\\
+\\ Let $A_{TM} = \{\langle M', w\rangle \mid M' \text{ accepts } w\}$ where $A_{TM}$ is known to be undecidable.
+\\ Given an instance $\langle M', w \rangle$ of $A_{TM}$, construct a Turing machine $M$ such that $M$ ignores inputs $x$ and simulates $M'$ on input $w$.
+\\ If $M'$ accepts $w$, then $M$ accepts; otherwise $M$ does not accept.
+\\ Note that $M$ accepts $\epsilon$ if and only if $M'$ accepts $w$.
+\\ Therefore $\langle M', w \rangle \in A_{TM} \iff \langle M\rangle \in ES_{TM}$, so $A_{TM} \le_m ES_{TM}$.
+\\ If $ES_{TM}$ were decidable, then $A_{TM}$ would also be decidable, contradicting the fact that $A_{TM}$ is undecidable.
+\\ Therefore, $ES_{TM}$ is undecidable.
+
+
+
+
+
+
+\vspace{1.25cm}
+\item (8 points) Prove that the question ``Does $L(M)$ contain any string of length $5$'' is undecidable.
+\\
+\\ Let $A_{TM} = \{\langle M', w\rangle \mid M' \text{ accepts } w\}$ where $A_{TM}$ is known to be undecidable.
+\\ Define $L_5 = \{\langle M\rangle \mid L(M) \text{ contains a string of length } 5\}$.
+\\ Given an instance $\langle M', w \rangle$ of $A_{TM}$, construct a Turing machine $M$ such that: $M$ on input $x$ rejects if $|x| \neq 5$.
+\\ If $|x| = 5$, $M$ ignores $x$ and simulates $M'$ on input $w$.
+\\ If $M'$ accepts $w$, then $M$ accepts $x$; otherwise $M$ does not accept $x$.
+\\ Thus, if $M'$ accepts $w$, then $L(M)$ contains a string of length $5$, and if not, it does not.
+\\ Hence $\langle M', w \rangle \in A_{TM} \iff \langle M\rangle \in L_5$, so $A_{TM} \le_m L_5$.
+\\ If $L_5$ were decidable, then $A_{TM}$ would also be decidable, contradicting the fact that $A_{TM}$ is undecidable.
+\\ Therefore, $L_5$ is undecidable.
+
+
+
+
+
+
+
+\vspace{1.25cm}
+\item Please complete the {\bf CS423 course evaluation} by May 1st (starting April 17).
+\\ $\boxed{\text{\checkmark Completed}}$
+
+
+\end{enumerate}
+
+
+
+\end{document}

@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+
+\usepackage{exscale}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{latexsym}
+\usepackage{times,mathptm}
+\usepackage{epsfig}
+
+\textwidth 6.5truein
+\textheight 9.0truein
+\oddsidemargin 0.0in
+\topmargin -0.6in
+
+\parindent 0pt
+\parskip 5pt
+\def\baselinestretch{1.1}
+
+\begin{document}
+
+\begin{Large}
+\centerline {\bf CSci 423 PSet 5}
+\end{Large}
+\vskip 0.25cm
+
+\centerline{Due: Submit to BB anytime before 11:59 pm on Thursday, 3/26/2026}
+\centerline{For each answer, if it is from discussion with classmates in this class, list their names as collaborators}
+\centerline{Jack Stawasz}
+
+\begin{enumerate}
+
+\item (2, 2, 2, 3 points) Suppose $h$ is a homomorphism that maps alphabet $\{0, 1, 2\}$ to alphabet $\{a, b\}$ defined by : $h(0)=a$, $h(1)=ab$, and $h(2)=ba$. Answer the following simple questions.
+
+\begin{itemize}
+\item What is $h(0120)? \qquad \boxed{aabbaa}$
+\item What is $h(21120)? \qquad \boxed{baababbaa}$
+
+\item If $L$ is the language $L(01^*2)$, what is $h(L)$? $\qquad \boxed{a(ab)^*ba}$
+\item If $L$ is the language $L(0 \cup 12)$, what is $h(L)$? $\qquad \boxed{(a \cup ab)a}$
+\end{itemize}
+
+
+
+
+
+
+
+
+
+\item (5 points) Give simple CFGs for following language.
+
+\begin{itemize}
+
+\item $\{0^n1^m\ |\ n\le m\le 2n\}$ (Language)
+\\ $\boxed{   S \,\rightarrow\, 0S1 \,\big|\, 0S11 \,\big|\, \epsilon   }$
+
+\end{itemize}
+
+
+
+
+
+
+
+
+
+\item (6 points) Show that the following grammar is ambiguous by drawing two different parse trees for the same string
+
+$S\rightarrow aSbS\ |bSaS\ | \epsilon$
+
+\begin{figure}[h!]
+\centering
+\begin{minipage}{0.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{Finite Automata/resources/hw5p3a.png}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{Finite Automata/resources/hw5p3b.png}
+\end{minipage}
+\caption{Two different parse trees for the string $abab$. The final string is read left-to-right from tree leaf nodes. Nodes are color-coded in rainbow order for visual purposes.}
+\end{figure}
+
+
+
+
+
+\item (2, 2 point) Give a simple CFG for each of the following similar languages, where $\Sigma=\{0, 1\}$.
+
+\begin{enumerate}
+	\item $L_2=\{wgw^R\ |\ w, g\in \Sigma^*\}$
+    $ \\ \boxed{
+    S \,\rightarrow\, 0S0 \,\big|\, 1S1 \,\big|\, S_2
+    \qquad S_2 \,\rightarrow\, 0S_2 \,\big|\, 1S_2 \,\big|\, \epsilon
+    }$
+
+    
+	\item $L_3=\{wgw^R\ |\ w\in \Sigma^+, g\in \Sigma^*\}$
+    $ \\ \boxed{
+    S \,\rightarrow\, 0S0 \,\big|\, 1S1 \,\big|\, S_1
+    \qquad S_1 \,\rightarrow\, 0S_10 \,\big|\, 1S_11 \,\big|\, S_2
+    \qquad S_2 \,\rightarrow\, 0S_2 \,\big|\, 1S_2 \,\big|\, \epsilon
+    }$
+
+    
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+\item (4, 4 points) Give a simple CFG for each of the following languages, where $\Sigma=\{a, b, c\}$ and $i, j, k\ge0$.
+
+\begin{enumerate}
+	
+	\item $B=\{a^ib^jc^k\ |\ |i-j|=k\}$
+    $ \\ \boxed{
+    S \,\rightarrow\, S_1 \,\big|\, S_2
+    \qquad S_1 \,\rightarrow\, aS_1bA \,\big|\, A
+    \qquad A \,\rightarrow\, aS_1c \,\big|\, \epsilon
+    \qquad S_2 \,\rightarrow\, aS_1bB \,\big|\, B
+    \qquad B \,\rightarrow\, bBc \,\big|\, \epsilon
+    }$
+	
+	(Hint: Define $B$ as the union of two languages depending on whether $i-j<0$ or $i-j\ge 0$.)
+	
+	\item $C=\{a^ib^jc^k\ |\ i+j=k\}$. (This is trivial.)
+    $ \\ \boxed{
+    \\ S \,\rightarrow\, aSc \,\big|\, S_2
+    \qquad S_2 \,\rightarrow\, bS_2c \,\big|\, \epsilon
+    }$
+	
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+\item (3 points each) Determine whether or not the following languages are CFLs. Justification of your answers are helpful but not required.
+(Hint: If you suspect that a language might be context-free, try to figure out its CFG or PDA to make sure.)
+
+\begin{enumerate}
+\item $A=\{a^mb^na^mb^n\ |\ m,n\ge0\}     \qquad \boxed{\text{CFL: FALSE}}$
+\\ Cannot track two identical non-symmetric strings of arbitrary length
+
+
+\vspace{0.2cm}
+\item $B=\{a^mb^na^nb^m\ |\ m,n\ge0\}     \qquad \boxed{\text{CFL: TRUE}}$
+\\ $S \,\rightarrow\, aSb \,\big|\, S_2$
+\qquad $S_2 \,\rightarrow\, bS_2a \,\big|\, \epsilon$
+
+
+\vspace{0.2cm}
+\item $C=\{a^ib^jc^kd^l\ |\ i+j\le k+l\}    \qquad \boxed{\text{CFL: TRUE}}$
+$ \\   S \,\rightarrow\, A B C
+\qquad A \,\rightarrow\, aAD \,\big|\, \epsilon
+\qquad B \,\rightarrow\, bBD \,\big|\, \epsilon
+\qquad C \,\rightarrow\, cC \,\big|\, Cd \,\big|\, \epsilon
+\qquad D \,\rightarrow\, c \,\big|\, d
+$
+
+
+\vspace{0.2cm}
+\item $D=\{a^ib^jc^kd^l\ |\ i+l\le j+k\}     \qquad \boxed{\text{CFL: FALSE}}$
+\\ Lack of symmetry. A CFG could only capture the $i+j\le k+l$ condition or the $a^*b^*c^*d^*$ ordering but not both.
+
+
+\vspace{0.2cm}
+\item $E=\{a^nww^Rb^n\ |\ n\ge0, w\in\{a, b\}^*\}     \qquad \boxed{\text{CFL: TRUE}}$
+\\ $S \,\rightarrow\, aSb \,\big|\, S_2$
+\qquad $S_2 \,\rightarrow\, aS_2a \,\big|\, bS_2b \,\big|\, \epsilon$
+
+
+\vspace{0.2cm}
+\item $F=\{wa^nb^nw^R\ |\ n\ge0, w\in\{a, b\}^*\}     \qquad \boxed{\text{CFL: TRUE}}$
+\\ $S \,\rightarrow\, aSa \,\big|\, bSb \,\big|\, S_2$
+\qquad $S_2 \,\rightarrow\, aS_2b  \,\big|\, \epsilon$
+
+
+
+\end{enumerate}
+
+\end{enumerate}
+
+
+
+
+\end{document}

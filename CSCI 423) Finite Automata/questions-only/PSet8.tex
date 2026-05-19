@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+
+\usepackage{exscale}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{latexsym}
+\usepackage{times,mathptm}
+\usepackage{epsfig}
+
+\textwidth 6.5truein
+\textheight 9.0truein
+\oddsidemargin 0.0in
+\topmargin -0.6in
+
+\parindent 0pt
+\parskip 5pt
+\def\baselinestretch{1.1}
+
+\begin{document}
+
+\begin{Large}
+\centerline {\bf CSci423 PSet 8}
+\end{Large}
+\vskip 0.25cm
+
+\centerline{Due: Submit to BB anytime before 11:59 pm on Friday, 4/24/2026}
+
+\centerline{My name}
+
+\begin{enumerate}
+
+\item (5, 5, 5 points) In class, we learned that $A_D$ is non-TR, $A_{TM}$ and $HALT_{TM}$ are TR but non-TD. What can you say about their complements?
+
+Circle or check the correct answers below.
+\begin{enumerate}
+\item ${\overline A_D}$ is \qquad (i) TD; \qquad (ii) TR but non-TD; \qquad (iii) non-TR.
+\item ${\overline A_{TM}}$ is \qquad (i) TD; \qquad (ii) TR but non-TD; \qquad (iii) non-TR.
+\item ${\overline {HALT}_{TM}}$ is \qquad (i) TD; \qquad (ii) TR but non-TD; \qquad (iii) non-TR.
+\end{enumerate}
+
+
+\item (12 total points, 2 points each) True or false?
+
+\begin{enumerate}
+	\item If {\bf NPC} $\cap$ {\bf P} $\not=\Phi$, then {\bf P} $=$ {\bf NP}
+	\item If {\bf NPC} $-$ {\bf P} $\not=\Phi$, then {\bf P} $\not=$ {\bf NP}.
+	\item If $\Pi_1\le_p\Pi_2$ and $\Pi_2\le_p\Pi_1$, then $\Pi_1, \Pi_2\in${\bf NPC}
+	\item If $\Pi_1, \Pi_2\in${\bf NPC}, then $\Pi_1\le_p\Pi_2$ and $\Pi_2\le_p\Pi_1$
+	\item If $\Pi_1\le_p\Pi_2$, then $\Pi_1\in${\bf NPC} implies $\Pi_2\in${\bf NPC}
+	\item If $\Pi_1\le_p\Pi_2$, then $\Pi_2\in${\bf P} implied $\Pi_1\in${\bf P}
+\end{enumerate}
+
+\item (8 points total, 4 points each) True of false?
+\begin{enumerate}
+	\item Any NP-complete problem can be solved by an exponentially slow algorithm.
+	\item There is no polynomial time algorithm for any NP problem.
+\end{enumerate}
+
+
+\item (10 total points, 1 point for each answer) Closure properties of {\bf P} and {\bf NP}.\\
+\vspace{-0.5cm}
+\begin{enumerate}
+	\item Is {\bf P} closed under union, intersection, concatenation, complement and star? Just answer "yes" or "no" for each operation.
+	
+	\item Is {\bf NP} closed under union, intersection, concatenation, complement and star? Just answer "yes" or "no" for each operation.
+\end{enumerate}
+
+\item (7 points) Prove that $ES_{TM}=\{<M>\ |\ M{\rm\ accepts\ }\epsilon\}$ is non-TD. (Hint: Reduce from $A_{TM}$.)
+
+\item (8 points) Prove that the question ``Does $L(M)$ contain any string of length $5$'' is undecidable. (Hint: Reduce from $A_{TM}$)
+
+\end{enumerate}
+
+\vspace{1.0cm}
+
+\hspace{0.9cm} Please complete the {\bf CS423 course evaluation} by May 1st (starting April 17).
+
+\end{document}

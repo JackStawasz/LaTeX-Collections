@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}
+
+\usepackage[12pt]{extsizes} %  Document-wide font size, allows sizes 8, 9, 10, 11, 12, 14, 17, 20, and 25. Anything else will get defaulted to 11pt.
+\usepackage{subcaption} % for subfigures
+\usepackage{setspace} % Package for adjusting line spacing
+\setstretch{2} % Adjust the value to inc/dec line spacing
+\renewcommand{\arraystretch}{0.8} % Array/Matrix row spacing
+\usepackage{multirow}
+
+% Redefine sections to remove spacing
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\large}{}{0cm}{\underline}
+\titlespacing*{\section}{0pt}{0pt}{-0.1cm} % Left, top, bottom spacing
+\titleformat{\subsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsection}{0pt}{0pt}{-0.1cm}
+\titleformat{\subsubsection}[block]{\bfseries\normalsize}{}{0cm}{\underline}
+\titlespacing*{\subsubsection}{0pt}{0pt}{-0.1cm}
+\usepackage{titling}
+\setlength{\droptitle}{-2.75cm} % reduce vertical space above title
+
+% The Ultimate Package!!!!!!!!!
+\usepackage{mypackage}
+\usepackage{units}
+\usepackage{mathpack}
+
+\textwidth 6.5truein          
+\textheight 9.1truein
+\oddsidemargin 0.0in
+\topmargin -0.9in
+\thispagestyle{empty} 
+\parindent 0pt          
+\parskip 0pt
+
+% BEGIN DOCUMENT
+\begin{document}
+
+% Header
+\title{PHYS 401 (E\&M I) Homework \#4 \-\vspace{-1.35cm}} 
+\author{Jack Stawasz}
+\date{\vspace{-1.15cm} February 18, 2026}
+\maketitle
+\vspace{-1.15cm}
+
+
+
+
+\section*{Problem 1 (aka 2.16)}
+\begin{Explain}
+Let $S$ be a cylindrical gaussian surface such that its circular faces are parallel to the electric field $\vec{E}(\vec{r})$. Let $\hat{s}$ be the radial vector with no $z$-dependence.
+\end{Explain}
+
+\vspace{-0.5cm}
+\section*{Part (i) ($s<a$)}
+$
+\Oint{S}{} \vec{E} \cdot d\vec{a} = \frac{Q_{enc}}{\epsilon_0}
+\step E_r (2\pi r h) = \frac{1}{\epsilon_0} \Int{0}{h} \Int{0}{2\pi} \Int{0}{r} \rho \,r dr d\phi dz
+\\ \step E_r = \frac{\rho}{\epsilon_0} \frac{1}{2\pi r h} \p{\frac{1}{2}r^2 \cdot 2\pi \cdot h}
+\step \boxed{   \vec{E}(\vec{r}) = \frac{\rho r}{2\epsilon_0} \hat{s}   }
+$
+
+
+\section*{Part (ii) ($a<s<b$)}
+$
+\Oint{S}{} \vec{E} \cdot d\vec{a} = \frac{Q_{enc}}{\epsilon_0}
+\step E_r (2\pi r h) = \frac{1}{\epsilon_0} \Int{0}{h} \Int{0}{2\pi} \Int{0}{a} \rho \,r dr d\phi dz
+\\ \step E_r = \frac{\rho}{\epsilon_0} \frac{1}{2\pi r h} \p{\frac{1}{2}a^2 \cdot 2\pi \cdot h}
+\step \boxed{   \vec{E}(\vec{r}) = \frac{\rho a^2}{2\epsilon_0 r} \hat{s}   }
+$
+
+
+\section*{Part (iii) ($s>b$)}
+$
+\Oint{S}{} \vec{E} \cdot d\vec{a} = \frac{Q_{enc}}{\epsilon_0}
+\xstep{\text{Net Neutral Charge}}{Q_{enc} = 0} \boxed{   \vec{E}(\vec{r}) = \vec{0}   }
+$
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.65\linewidth]{E&M I/resources/hw4p1.png}
+    \vspace{-0.3cm}
+    \caption{$|\vec{E}|$ vs $s$ for coaxial cable. Constants: $\rho=1$, $\epsilon_0=1$, $a=1$, $b=2$.}
+    \label{fig:p1}
+\end{figure}
+
+
+
+
+\section*{Problem 2 (aka 2.18)}
+$
+\Oint{S}{} \vec{E}_{\text{internal}} \cdot d\vec{a} = \frac{Q_{enc}}{\epsilon_0}
+\step |\vec{E}_{\text{int}}| \cdot (4\pi r^2) = \frac{1}{\epsilon_0} \Int{0}{2\pi} \Int{0}{\pi} \Int{0}{r} \rho \,r^2\sin(\theta) dr d\theta d\phi
+\\ \step |\vec{E}_{\text{int}}| = \frac{\rho}{\epsilon_0} \frac{1}{4\pi r^2} \p{\frac{4\pi}{3}r^3}
+\step |\vec{E}_{\text{int}}| = \frac{\rho r}{3\epsilon_0}
+%
+%
+\\ \vec{E}_{\text{shared}} = \vec{E}_{\text{int, 1}} + \vec{E}_{\text{int, 2}}
+= \frac{\rho}{3\epsilon_0} \vec{r}_+ + \frac{(-\rho)}{3\epsilon_0} \vec{r}_-
+= \frac{\rho}{3\epsilon_0} \left(   \vec{r}_+ - \p{\vec{r}_+ + \vec{d}}   \right)
+\step \boxed{   \vec{E}_{\text{shared}} = \frac{\rho}{3\epsilon_0} \vec{d}   }
+$
+\\ \begin{Explain}
+The electric field within the shared region is constant for any fixed $\vec{d} < 2R$.
+\end{Explain}
+
+
+
+
+\vspace{1cm}
+\section*{Problem 3 (aka 2.26)}
+$
+\Delta V = \Int{0}{h} \vec{E} \cdot d\vec{l}
+= \Int{0}{h} E_z(z) \,dz
+= \Int{0}{h} \left(
+\frac{1}{4\pi\epsilon_0} \Int{S}{} \frac{\p{\vec{r} - \vec{r}\,'}}{\left|  \vec{r} - \vec{r}\,'  \right|^3} \sigma(\vec{r}\,') \,da'
+\right) dz
+%
+\\ \step \frac{\sigma}{4\pi\epsilon_0} \Int{0}{h} \left(
+\Int{0}{h} \frac{\vec{z} - \vec{z}\,'}{\left(  (z-z')^2 + r^2  \right)^{\frac{3}{2}}} \p{2\pi r' \sqrt{1+\p{\der{r'}{z'}}^2} dz'}
+\right) dz
+%
+\\ \xstep{u=z-z' \quad du=-dz'}{\text{\& swap integrals}} \frac{\sigma}{2\epsilon_0} \Int{-z'}{h-z'} \left(
+\Int{0}{h} \frac{u}{\left(  u^2 + r^2  \right)^{\frac{3}{2}}} \p{z' \sqrt{1+(1)^2} \p{-du}}
+\right) dz'
+\\ \step \frac{\sqrt{2} \sigma}{2\epsilon_0} \Int{0}{h} z' \left(
+\Int{-z'}{h-z'} \frac{-u}{\left(  u^2 + z'^2  \right)^{\frac{3}{2}}} \,du
+\right) dz'
+= \frac{\sqrt{2} \sigma}{2\epsilon_0} \Int{0}{h} z' \left(
+\frac{1}{\sqrt{u^2 + z'^2}}
+\right) \Big|_{-z'}^{h-z'} dz'
+%
+\\ \step \frac{\sqrt{2} \sigma}{2\epsilon_0} \Int{0}{h} \left(   \frac{z'}{\sqrt{2z'^2 + h^2 - 2hz'}} - \frac{z'}{\sqrt{2}z'}   \right) dz'
+= \frac{\sqrt{2} \sigma}{2\epsilon_0} \Int{0}{h} \left(   \frac{z'}{\sqrt{2}\sqrt{\p{z' - \frac{h}{2}}^2 + \frac{h}{2}}} - \frac{1}{\sqrt{2}}   \right) dz'
+%
+\\ \xstep{u=z'-\frac{h}{2}}{du=dz'} \frac{\sqrt{2} \sigma}{2\epsilon_0} \Int{-\frac{h}{2}}{\frac{h}{2}} \left(   \frac{u}{\sqrt{2}\sqrt{u^2 + \frac{h}{2}}} + \frac{h}{2\sqrt{2}\sqrt{u^2 + \frac{h}{2}}} - \frac{1}{\sqrt{2}}   \right) du
+\\ \step \frac{\sqrt{2} \sigma}{2\epsilon_0} \left(   \frac{\sqrt{u^2 + \p{\frac{h}{2}}^2}}{\sqrt{2}} + \frac{h}{2\sqrt{2}}\ln\p{u + \sqrt{u^2 + \p{\frac{h}{2}}^2}} - \frac{1}{\sqrt{2}}u   \right) \Big|_{-\frac{h}{2}}^{\frac{h}{2}}
+%
+\\ \step \frac{\sigma h}{4\epsilon_0} \left(   \ln\p{\frac{h}{2} + \sqrt{\p{\frac{h}{2}}^2 + \p{\frac{h}{2}}^2}} - \ln\p{\frac{h}{2} + \sqrt{\p{-\frac{h}{2}}^2 + \p{\frac{h}{2}}^2}}   \right)
+\\ \step \frac{\sigma h}{4\epsilon_0} \left(   \ln\p{\frac{\frac{h}{2} (1 + \sqrt{2})}{\frac{h}{2} (-1 + \sqrt{2})}}   \right)
+= \frac{\sigma h}{4\epsilon_0} \left(   \ln\p{(1+\sqrt{2})^2}   \right)
+\step \boxed{   \Delta V = \frac{\sigma h}{2\epsilon_0} \ln\p{1+\sqrt{2}}   }
+$
+
+
+
+
+
+
+
+
+\newpage
+\section*{Problem 4}
+\subsection*{Part a)}
+$
+Q_{enc} = \Int{V}{} \rho(r') dV'
+\step Q = \Int{0}{2\pi} \Int{0}{\pi} \Int{0}{a} \rho_0\p{1 - \p{\frac{r}{a}}^2} r^2\sin(\theta) \,dr d\theta d\phi
+\\ \step 4\pi \rho_0 \Int{0}{a} \p{r^2 - \frac{1}{a^2}r^4} \,dr
+= 4\pi \rho_0 \p{\frac{a^3}{3} - \frac{1}{a^2}\frac{a^5}{5}}
+\step \boxed{   Q = \frac{8\pi \rho_0 a^3}{15}   }
+%
+\\ Q = \frac{8\pi \p{5 \cdot 10^{25} \,\frac{C}{m^3}} \p{3.4 \,\fmeter}^3}{15}
+\step \boxed{   Q = 3.293 \cdot 10^{-18} \,\coulomb   }
+$
+
+\subsection*{Part b)}
+\begin{Explain}
+The spherical atomic nucleus has the electric field and potential of a point charge for $r>a$.
+\end{Explain}
+$
+\Oint{S}{} \vec{E} \cdot d\vec{a} = \frac{Q_{enc}}{\epsilon_0}
+\hstep |\vec{E}| \cdot (4\pi r^2) = \frac{Q_{enc}}{\epsilon_0}
+\hstep \boxed{   \vec{E} = \left\{ \begin{array}{ll}
+%
+\frac{\rho_0}{\epsilon_0} \p{\frac{r}{3} - \frac{r^3}{a^2}} \hat{r} & 0 \leq r \leq a \\
+%
+\frac{1}{4\pi \epsilon_0} \p{\frac{8\pi \rho_0 a^3}{15}} \p{\frac{1}{r^2}} \hat{r} & r > a \\
+%
+\end{array} \right.   }
+%
+%
+%
+\\ V = -\Int{\infty}{r} \vec{E} \cdot d\vec{l}
+\step \boxed{   V = \left\{ \begin{array}{ll}
+%
+\frac{\rho_0}{\epsilon_0} \p{\frac{r^4}{4a^2} - \frac{r^2}{6}} & 0 \leq r \leq a \\
+%
+\frac{1}{4\pi \epsilon_0} \p{\frac{8\pi \rho_0 a^3}{15}} \p{\frac{1}{r}} & r > a \\
+%
+\end{array} \right.   }
+$
+
+\subsection*{Part c)}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\linewidth]{E&M I/resources/hw4p4.png}
+    \caption{$|\vec{E}|$ vs $\frac{r}{a}$ where $E_{max} = E\p{\sqrt{\frac{5}{9}} a} = \frac{5 \cdot 10^25 \,\frac{\coulomb}{\meter^3}}{\enaughtval} \p{\frac{\sqrt{\frac{5}{9}}(3.4 \,\fmeter)}{3} - \frac{\p{\sqrt{\frac{5}{9}} (3.4 \,\fmeter)}^3}{(3.4 \,\fmeter)^2}}
+    \\ \step \boxed{E_{max} = 3.180 \cdot 10^{21} \,\frac{\volt}{\meter}}$}
+    \label{fig:placeholder}
+\end{figure}
+
+
+
+
+
+
+
+\end{document}
